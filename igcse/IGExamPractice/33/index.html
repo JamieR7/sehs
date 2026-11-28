@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IGCSE PE Revision - Collège du Léman</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.cdnfonts.com/css/gotham" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cdlBlue: '#004587',
+                        cdlRed: '#E73037',
+                        cdlGold: '#FBBA07',
+                        cdlBrightBlue: '#1EB9DC',
+                        cdlBrightRed: '#EF8162',
+                        cdlBrightYellow: '#FFE37E'
+                    },
+                    fontFamily: {
+                        gotham: ['Gotham', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Gotham', sans-serif; background-color: #f3f4f6; color: #004587; }
+        .btn-blue { background-color: #004587; color: white; transition: all 0.2s; }
+        .btn-blue:hover { background-color: #003366; }
+        .btn-gold { background-color: #FBBA07; color: #004587; transition: all 0.2s; }
+        .btn-gold:hover { background-color: #e5a806; }
+        .btn-red { background-color: #E73037; color: white; transition: all 0.2s; }
+        .btn-red:hover { background-color: #cc2a31; }
+        
+        .modal-overlay {
+            background-color: rgba(0, 69, 135, 0.7);
+            backdrop-filter: blur(4px);
+        }
+        
+        .highlight-text {
+            font-weight: 700;
+            color: #1EB9DC;
+            letter-spacing: 0.05em;
+        }
+
+        select {
+            color: #111827 !important; 
+            background-color: #ffffff !important;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            background-size: 1em;
+        }
+        select option {
+            color: #111827 !important;
+            background-color: #ffffff !important;
+        }
+        optgroup {
+            font-weight: bold;
+            color: #004587;
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col items-center py-10 px-4">
+
+    <!-- Header -->
+    <header class="w-full max-w-4xl bg-white rounded-t-xl shadow-md p-6 border-b-4 border-cdlRed flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+        <div>
+            <div class="mb-2">
+                <a href="../../" class="inline-flex items-center text-xs font-bold text-cdlBlue bg-gray-100 hover:bg-cdlBrightBlue hover:text-white px-3 py-1.5 rounded-full transition-colors">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                    </svg>
+                    Back to IGCSE Hub
+                </a>
+            </div>
+            <h1 class="text-3xl font-light text-cdlBlue mb-1">IGCSE <span class="highlight-text font-bold">Physical Education</span></h1>
+            <h2 class="text-lg font-bold text-gray-500">Topic 3: (3.3) Sports Psychology</h2>
+        </div>
+        <div class="hidden sm:block flex-shrink-0">
+            <img src="../../images/athletics-logo.png" alt="Collège du Léman Athletics" class="h-16 w-auto object-contain">
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="w-full max-w-4xl bg-white shadow-lg rounded-b-xl p-6 md:p-8 flex flex-col space-y-6">
+        
+        <!-- Controls -->
+        <div class="flex flex-col sm:flex-row gap-4 items-center justify-between bg-gray-50 p-4 rounded-lg border border-gray-200">
+            <div class="w-full sm:w-2/3">
+                <label for="section-select" class="block text-sm font-bold text-cdlBlue mb-2">Select Syllabus Section:</label>
+                <select id="section-select" class="w-full h-12 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-cdlBrightBlue text-base cursor-pointer">
+                    <option value="all">All Sections (Random - 56 Questions)</option>
+                    <optgroup label="(3.3) Sports Psychology">
+                        <option value="Goal setting">&nbsp;&nbsp;&nbsp;&nbsp;Goal setting (SMARTER)</option>
+                        <option value="Motivation">&nbsp;&nbsp;&nbsp;&nbsp;Motivation</option>
+                        <option value="Arousal">&nbsp;&nbsp;&nbsp;&nbsp;Arousal &amp; Inverted-U theory</option>
+                        <option value="Anxiety">&nbsp;&nbsp;&nbsp;&nbsp;Anxiety</option>
+                        <option value="Relaxation techniques">&nbsp;&nbsp;&nbsp;&nbsp;Relaxation techniques</option>
+                        <option value="Personality types">&nbsp;&nbsp;&nbsp;&nbsp;Personality types</option>
+                    </optgroup>
+                </select>
+            </div>
+            <div class="w-full sm:w-1/3 flex justify-end">
+                <button id="btn-random" class="w-full h-12 sm:w-auto btn-blue px-6 py-2 mt-auto rounded-md font-bold shadow-md">
+                    Load Question
+                </button>
+            </div>
+        </div>
+
+        <!-- Question Display -->
+        <div id="question-container" class="hidden flex flex-col space-y-4">
+            
+            <!-- Traffic Light Indicator -->
+            <div id="traffic-light-banner" class="flex items-start p-3 rounded-md border text-sm font-bold w-full transition-colors">
+                <div id="traffic-light-dot" class="w-4 h-4 rounded-full mr-3 mt-0.5 flex-shrink-0"></div>
+                <div id="traffic-light-text" class="text-gray-700 leading-tight"></div>
+            </div>
+
+            <div class="flex justify-between items-start pt-2">
+                <h3 class="text-xl font-bold text-cdlBlue leading-snug" id="display-question">Question goes here</h3>
+                <span id="display-marks" class="bg-cdlRed text-white text-sm font-bold px-3 py-1 rounded-full whitespace-nowrap ml-4"></span>
+            </div>
+            
+            <div class="flex flex-col space-y-2">
+                <label for="user-answer" class="text-sm font-bold text-gray-600">Your Answer:</label>
+                <textarea id="user-answer" rows="5" class="w-full p-4 border-2 border-gray-200 rounded-md focus:outline-none focus:border-cdlBrightBlue resize-none text-gray-800" placeholder="Type your answer here..."></textarea>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-between items-center gap-4 mt-2">
+                <button id="btn-hint" class="text-cdlBlue font-bold underline hover:text-cdlBrightBlue text-sm flex items-center">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
+                    </svg>
+                    Need a hint?
+                </button>
+                <button id="btn-reveal" class="w-full sm:w-auto btn-gold px-8 py-3 rounded-md font-bold shadow-md text-lg">
+                    Reveal Mark Scheme
+                </button>
+            </div>
+
+            <!-- Hint Box -->
+            <div id="hint-box" class="hidden bg-cdlBrightYellow bg-opacity-30 border-l-4 border-cdlGold p-4 rounded-r-md mt-4">
+                <p class="text-sm text-gray-600 mb-2 italic"><strong>Note:</strong> If you're asking for a hint, you should probably come back here later to see if you can manage without one!</p>
+                <p id="display-hint" class="font-bold text-cdlBlue"></p>
+            </div>
+        </div>
+
+        <!-- Mark Scheme Display -->
+        <div id="mark-scheme-container" class="hidden mt-6 border-t-2 border-gray-100 pt-6">
+            <h3 class="text-lg font-bold text-cdlRed mb-3 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                Mark Scheme
+            </h3>
+            <div id="display-mark-scheme" class="bg-gray-50 p-5 rounded-md border border-gray-200 text-gray-800 leading-relaxed prose max-w-none">
+                <!-- Mark scheme content injected here -->
+            </div>
+
+            <!-- Metacognitive Prompt -->
+            <div class="mt-6 bg-cdlBlue text-white p-5 rounded-md shadow-inner">
+                <h4 class="font-bold text-cdlBrightBlue mb-2 text-sm uppercase tracking-wider">Reflection</h4>
+                <p id="display-reflection" class="text-lg font-light"></p>
+            </div>
+            
+            <div class="mt-6 flex justify-end">
+                <button id="btn-next" class="btn-blue px-6 py-3 rounded-md font-bold shadow-md flex items-center">
+                    Next Question
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal" class="fixed inset-0 modal-overlay z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 border-t-8 border-cdlRed transform transition-all">
+            <h3 id="modal-title" class="text-2xl font-bold text-cdlBlue mb-2">Notice</h3>
+            <p id="modal-message" class="text-gray-600 mb-6 leading-relaxed"></p>
+            <div class="flex flex-col space-y-3 mt-4">
+                <button id="modal-btn-secondary" class="px-4 py-2 rounded-md font-bold text-gray-600 border border-gray-300 hover:bg-gray-100 hidden text-sm"></button>
+                <button id="modal-btn-primary" class="btn-blue px-6 py-2 rounded-md font-bold shadow-sm text-sm"></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // ==========================================
+            // 1. Goal setting (10 Questions)
+            // ==========================================
+            {
+                section: "Goal setting",
+                marks: 4,
+                question: "A basketball player has set themself the following target: 'Score a personal best of 12 points in a game by the end of the season.'<br><br>Explain if this target meets each of the following goal-setting principles. Give a reason for each of your answers:<br>• Specific<br>• Measurable<br>• Agreed<br>• Time-phased",
+                markScheme: "<em>1 mark for each correct reason. Allow yes or no, so long as the reason is explained correctly.</em><br><br>for example:<ul><li><strong>specific:</strong> reason – yes, as it relates to the game of basketball and is focused on a specific skill within the game;</li><li><strong>measurable:</strong> reason – yes, as it is easy to measure and monitor at the end of each game as the points scored are recorded;</li><li><strong>agreed:</strong> reason – no, as the player set their own target without agreement from the coach / other players;</li><li><strong>time-phased:</strong> reason – yes, as the player has set themselves the time scale of by the end of the season, which is easy to identify;</li></ul>",
+                hint: "Read the wording carefully—who set the target? That is the big clue for 'Agreed'!",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 3,
+                question: "Goals should be measurable, realistic and exciting.<br><br>Suggest, using a named physical activity, how each of these goal-setting principles can be applied.",
+                markScheme: "<em>No mark for naming the physical activity. Max. 1 mark per goal-setting principle applied.</em><br><br>for example, in basketball:<ul><li><strong>measurable:</strong> in a training session count how many baskets are scored out of 10, this can be compared to the number scored in the previous session to see if there has been an improvement;</li><li><strong>realistic:</strong> set a target that the performer has the ability to achieve, such as a novice performer scoring 2 out of 10 free throws / a performer at a higher level might have a target of 6;</li><li><strong>exciting:</strong> the target should motivate a performer, a basketball player may have a target to better the points scored from a previous game to achieve the MVP award;</li></ul>",
+                hint: "Pick one syllabus sport (like basketball, swimming, or football) and give a concrete sporting example for each of the three principles—don't just define them.",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 3,
+                question: "A sprinter is preparing for the athletics season.<br><br>Suggest how the sprinter could apply the following principles of SMARTER goal-setting:<br>• Measurable<br>• Realistic<br>• Time-phased",
+                markScheme: "<em>1 mark for each suggestion made. Examples must relate to a sprinter. General description of the SMARTER targets should not be given credit.</em><br><br>examples could include:<ul><li><strong>measurable:</strong> the sprinter should have training times and competition times recorded to be able to compare the progress being made;</li><li><strong>realistic:</strong> set a target that is achievable, if the performer has a time of 14 seconds then a new target of 12 seconds would be inappropriate but a target of 13.5 seconds may be more realistic;</li><li><strong>time-phased:</strong> the completion of the target time may be achieved by the end of the athletics season as the athletics season is generally quite short;</li></ul>",
+                hint: "Make sure every point mentions sprinting (times, seconds, athletics season)—generic definitions won't get credit here.",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 3,
+                question: "(a) SMARTER goals should be measurable. Name two other goal-setting principles. (2)<br>(b) Give an example of a measurable goal in a named physical activity. (1)",
+                markScheme: "<strong>15(a) (2 marks):</strong> <em>1 mark for each relevant goal-setting principle named.</em><ul><li>specific;</li><li>agreed;</li><li>realistic;</li><li>time-phased;</li><li>exciting;</li><li>recorded;</li></ul><strong>15(b) (1 mark):</strong> <em>1 mark for describing a measurable goal related to an appropriate named physical activity.</em><br>for example:<ul><li><strong>basketball:</strong> to score an average of 12 points in a game throughout the season;</li><li><strong>sprinting:</strong> to reduce a personal best in the 100 metres by 0.5 seconds;</li><li><strong>football:</strong> to score 20 goals in a season;</li><li><strong>cricket:</strong> to score a century once during the season;</li></ul><em>Accept other examples.</em>",
+                hint: "S-M-A-R-T-E-R: pick any two letters other than M for part (a), then include a clear number/time/score in part (b).",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 6,
+                question: "A performer decides to set the following target: <em>Improving their 100-metre time.</em><br><br>Identify three principles of SMARTER goal-setting that are not met by this target. Justify each of your answers.",
+                markScheme: "<em>1 mark for each principle named (3 marks max).<br>1 mark for each justification (3 marks max).</em><ul><li><strong>measurable:</strong> the target does not describe how the improvement will be measured;</li><li><strong>agreed:</strong> the target has not been agreed with a coach or other performers which may lead to conflict with a coach;</li><li><strong>realistic:</strong> the sprinter may be an elite performer so improvements will be much smaller than for a novice so the target may be unachievable / the target may be set for a novice and be too easily achieved;</li><li><strong>time(-phased):</strong> there has been no time limit set to complete the target so the performer might become demotivated if it takes too long to achieve / demotivated if the target is too easy;</li><li><strong>exciting:</strong> the target does not give any indication that there will be variety in training to make progress towards the target interesting;</li><li><strong>recordable / recorded:</strong> the target does not show how or who will record the results so the performer will not know if they have achieved their target;</li></ul>",
+                hint: "The target is 'Specific' (100 metres), so avoid S! Pick any three from M, A, R, T, E, R and explain what is missing.",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 6,
+                question: "Describe, using examples from a named physical activity, how three named principles of SMARTER goal setting might be used by a coach to improve an individual's performance.",
+                markScheme: "<em>1 mark for each named principle (3 marks max. for principles).<br>1 mark for each example of use (3 marks max. for examples).</em><br><br>for example in football:<ul><li><strong>specific:</strong> by making the target specific to the activity, a performer would be able to focus on one thing, e.g. improving the accuracy of passing;</li><li><strong>measurable:</strong> by giving a target that can be measured the performer / coach can compare to either previous performances or performances of others and progress can motivate a performer to continue to train, e.g. count how many successful passes are on target;</li><li><strong>agreed:</strong> both the coach and performer agree the target, this allows a performer to not feel out of control of their training, e.g. coach and player agree to work on passing accuracy in training;</li><li><strong>realistic:</strong> the target needs to be something that the performer is capable of doing, e.g. a beginner's target may be 5 out of 10 accurate passes rather than 10 out of 10 at a set distance;</li><li><strong>time-phased:</strong> time should be set for the target to be completed, e.g. a target to achieve 8 out of 10 accurate passes in two months;</li><li><strong>exciting:</strong> coach will ensure target is exciting / challenging, e.g. increasing difficulty of passing drills;</li><li><strong>recorded:</strong> the targets need to be recorded so that a record of progress is maintained, e.g. keep a diary of passing statistics from training sessions / matches;</li></ul>",
+                hint: "Name 3 SMARTER principles (3 marks) and link each one to a concrete coaching example in one sport (3 marks).",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 2,
+                question: "Suggest how goal-setting can be used as a means to control anxiety before a performance.",
+                markScheme: "<em>2 marks from (by setting realistic targets which have been agreed with the coach):</em><ul><li>increases confidence;</li><li>increases motivation;</li><li>feels more in control of situation;</li><li>increases focus;</li><li>improves performance;</li></ul>",
+                hint: "Think about how having clear, realistic, coach-agreed targets makes a nervous athlete feel mentally before a big event.",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 3,
+                question: "Explain why a swimming coach should use each of the following principles of SMARTER goal setting when teaching a performer:<br>• Measurable<br>• Realistic<br>• Exciting",
+                markScheme: "<em>1 mark for each suitable explanation, for example:</em><ul><li><strong>measurable:</strong> the coach will be able to compare the swimmer's previous performances to show their progress;</li><li><strong>realistic:</strong> the coach must ensure the goal set is within the capabilities of the swimmer to maintain motivation / or swimmer may give up / become injured;</li><li><strong>exciting:</strong> the coach provides the performer with drills that are interesting / fun to maintain interest / prevent tedium;</li></ul>",
+                hint: "Focus on WHY each principle matters for the swimmer: tracking progress, avoiding giving up/injury, and preventing boredom (tedium).",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 6,
+                question: "(a) One benefit of goal setting is that it can be used to motivate a performer. Describe one other benefit of using goal setting for a performer. (1)<br>(b) A 400-metre runner has discussed with their coach and written down the following goal: 'improve my personal best for the 400 metres by 0.8 seconds by the end of the season'. Explain whether this goal has met each of the following principles of goal setting: Specific, Measurable, Agreed, Time-phased, Recorded. (5)",
+                markScheme: "<strong>13(a) (1 mark):</strong> <em>1 from:</em><ul><li>helps control anxiety / helps increase confidence / helps achieve optimal performance / identifies strengths or weaknesses / helps to create appropriate training programme / know what they are aiming for / checking progress or improvement / provides focus or direction / avoid wasting time / take own responsibility;</li></ul><strong>13(b) (5 marks):</strong> <em>1 mark for each explanation.</em><ul><li><strong>specific:</strong> yes AND because it relates to the 400 metres;</li><li><strong>measurable:</strong> yes AND because the run can be timed;</li><li><strong>agreed:</strong> yes AND because the runner has discussed with their coach;</li><li><strong>time-phased:</strong> yes AND because they have said by the end of the season;</li><li><strong>recorded:</strong> yes AND because they have written it down;</li></ul>",
+                hint: "For part (b), make sure you state YES/NO and quote the exact detail from the scenario that proves it for all five principles.",
+                isOfficial: true
+            },
+            {
+                section: "Goal setting",
+                marks: 2,
+                question: "A sprinter has set themselves the following goal: 'To improve my personal best time for 100 metres by 0.2 seconds by the end of the season.'<br><br>Identify a goal-setting principle that has not been applied in setting this goal. Suggest how not applying the named principle could cause the sprinter not to achieve their stated goal.",
+                markScheme: "<em>1 mark for principle. 1 mark for cause.</em><ul><li><strong>principle: agreed;</strong><br><strong>cause:</strong> the coach and athlete may not be working together / there may be disagreement over the target / coach may feel the target is too easy / too difficult / the performer may feel isolated and not supported;</li><li><strong>principle: recorded;</strong><br><strong>cause:</strong> can't see progress / times may be forgotten if not recorded / sprinter may become demotivated by not knowing the details of their performance;</li></ul>",
+                hint: "Look closely at what the sprinter did NOT mention doing: did they talk to a coach, or did they write anything down?",
+                isOfficial: true
+            },
+
+            // ==========================================
+            // 2. Motivation (9 Questions)
+            // ==========================================
+            {
+                section: "Motivation",
+                marks: 4,
+                question: "(a) Describe what is meant by the following terms: Intrinsic motivation and Extrinsic motivation. (2)<br>(b) Suggest the disadvantages for a performer of high levels of extrinsic motivation. (2)",
+                markScheme: "<strong>14(a) (2 marks):</strong> <em>1 mark for each description.</em><ul><li><strong>intrinsic motivation:</strong> motivation that comes from within you / self-motivation / from doing the activity for fun / for its own sake / for pride;</li><li><strong>extrinsic motivation:</strong> motivation that comes from outside the person / from external influences;</li></ul><strong>14(b) (2 marks):</strong> <em>1 mark for each appropriate disadvantage, for example:</em><ul><li>needs rewards to be motivated to want to play;</li><li>rewards will need to get bigger to maintain interest over time;</li><li>increase in pressure to win;</li><li>as the prize becomes more important than the game / performance / less focus on the performance compared to the result;</li><li>if the reward is too easy / too difficult it can demotivate the performer;</li><li>may cause the performer to develop a win-at-all costs attitude;</li><li>may cause the performer to cheat / take drugs, etc.;</li><li>may reduce / negatively affect intrinsic motivation;</li></ul><em>Accept other examples.</em>",
+                hint: "Intrinsic = inside (for fun/pride); Extrinsic = outside (rewards/praise). For part (b), what happens when the trophies or prize money stop?",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 2,
+                question: "As part of their education, school children may receive different forms of extrinsic motivation to encourage participation in physical activity.<br><br>Suggest two examples of this type of motivation that schools may provide.",
+                markScheme: "<em>1 mark for each example.</em><ul><li>certificates;</li><li>stickers / merits / house points;</li><li>medals / trophies;</li><li>performer of the week awards;</li><li>performers featured in school newsletter / school web page / recognition;</li><li>letters home;</li><li>opportunities to play in interclass / house / school sports fixtures;</li><li>visits to watch professional matches / competitions;</li><li>governing body award schemes;</li><li>encouragement / praise from teachers etc.;</li><li>visiting (motivational) coaches / speakers;</li></ul><em>Accept other examples.</em>",
+                hint: "Think about tangible rewards (certificates, trophies, house points) and intangible rewards (praise, newsletter recognition) used in school PE.",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 5,
+                question: "(a) Describe what is meant by motivation. (1)<br>(b) Give examples of two named types of motivation. (4)",
+                markScheme: "<strong>9(a) (1 mark):</strong><ul><li>a drive / influence that causes someone to do something / the act or process of giving someone a reason for doing something / the desire to be successful / determines how much effort a person makes;</li></ul><em>Accept alternative wording.</em><br><br><strong>9(b) (4 marks):</strong> <em>2 marks for types:</em><ul><li>intrinsic;</li><li>extrinsic;</li></ul><em>2 marks for examples:</em><ul><li><strong>(intrinsic)</strong> desire to do the sport or activity for its own sake / feelings of satisfaction from doing the activity;</li><li><strong>(extrinsic)</strong> praise from friends / family / coach / crowd / rewards / money / prizes / medals / trophies / fame / publicity;</li></ul><em>Accept other appropriate examples.</em>",
+                hint: "Define motivation as a 'drive' or 'desire to succeed', then name both types (2 marks) and give an example of each (2 marks).",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 2,
+                question: "Suggest two reasons why extrinsic motivation is important for a performer.",
+                markScheme: "<em>2 from:</em><ul><li>increases confidence / willingness to try new things;</li><li>encourage participation to win rewards / money / trophies;</li><li>encourage participation to achieve greater recognition / praise;</li><li>encourages performer to work harder / towards a goal;</li><li>encourage people to take part in sports over time;</li></ul>",
+                hint: "Even though intrinsic motivation is great long-term, how can praise, medals, or recognition help push a performer?",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 5,
+                question: "(a) Success in sport requires performers to have high levels of motivation. Define the term motivation. (1)<br>(b) Explain how two named types of motivation can affect a performer's training. (4)",
+                markScheme: "<strong>7(a) (1 mark):</strong><ul><li>the desire required to be successful / a driving force that makes you do something / decide how much effort to put in;</li></ul><em>Accept equivalent wording.</em><br><br><strong>7(b) (4 marks):</strong> <em>1 mark for correctly naming each type of motivation (2 marks max). 1 mark for each explanation (2 marks max).</em><ul><li><strong>intrinsic:</strong> performer will work hard to get feelings of satisfaction from doing the training / will train to improve fitness / will train to get social rewards when training with others / will work hard to achieve their training goal;</li><li><strong>extrinsic:</strong> performer will train to get rewards / praise / reach a target;</li></ul><em>Accept alternative explanations.</em>",
+                hint: "Link both intrinsic and extrinsic motivation specifically to how they affect a performer's effort and behaviour during TRAINING.",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 4,
+                question: "Identify the two main types of motivation. Give a practical example of how each type of motivation can be used by a swimmer during a training programme.",
+                markScheme: "<em>1 mark for each type of motivation (2 marks max.) and 1 mark for practical example of how each is used (2 marks max.):</em><ul><li><strong>intrinsic:</strong> the swimmer attends practice for participation for own sake / self-satisfaction / feeling good after the swim / health and fitness benefits / improved technique (front crawl) / to achieve personal goals;</li><li><strong>extrinsic:</strong> the swimmer attends training to receive praise from coach / certificates / rewards / medals / trophies / fame / money for winning races / swimming certain distances;</li></ul>",
+                hint: "Name both types and make sure both examples are clearly applied to a swimmer in a training programme.",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 4,
+                question: "The Multi-Stage Fitness Test is often used to measure a performer's cardiovascular endurance.<br><br>Explain how two different types of motivation may influence the results of the Multi-Stage Fitness Test.",
+                markScheme: "<em>1 mark for each type of motivation. 1 mark for each explanation.</em><ul><li><strong>intrinsic:</strong> want to achieve / beat their personal best for their own satisfaction so push further for a better result;</li><li><strong>extrinsic:</strong> encouragement from coach / other spectators / want to do better than peers so push harder for a better result;</li></ul><em>Accept other appropriate explanations. Allow reverse arguments.</em>",
+                hint: "Think about running the beep test: what makes you keep going when your legs burn—personal pride (intrinsic) or people cheering/beating friends (extrinsic)?",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 4,
+                question: "(i) Describe two examples of extrinsic motivation that could encourage a sprinter. (2)<br>(ii) Describe two positive effects of intrinsic motivation for a sprinter. (2)",
+                markScheme: "<strong>3(c)(i) (2 marks):</strong> <em>1 mark for each description. 2 from:</em><ul><li>winning a trophy;</li><li>medals;</li><li>certificates / badges;</li><li>rewards;</li><li>winning prize money;</li><li>praise from a coach / family / peers / opponents / recognition that comes from winning / publicity;</li><li>gaining sponsorship;</li></ul><strong>3(c)(ii) (2 marks):</strong> <em>1 mark for each description. 2 from:</em><ul><li>not reliant on extrinsic rewards;</li><li>less pressure;</li><li>enjoyment from racing / sprinting / less importance placed on winning;</li><li>the performer is not reliant on other people;</li><li>the performer has greater control of situations / sets their own goals;</li><li>able to overcome setbacks with greater ease;</li><li>may train harder / try harder / wants to improve performance;</li><li>develops confidence / self-belief;</li></ul><em>Accept other appropriate descriptions.</em>",
+                hint: "Part (i) asks for external rewards/praise for a sprinter; part (ii) asks why being self-motivated is a big advantage for them.",
+                isOfficial: true
+            },
+            {
+                section: "Motivation",
+                marks: 3,
+                question: "Explain why a coach should aim to develop intrinsic motivation rather than relying solely on extrinsic motivation for long-term participation in a named physical activity.",
+                markScheme: "<em>No mark for naming the physical activity. 1 mark for each valid explanation (max. 3 marks), for example in swimming / football:</em><ul><li>intrinsic motivation leads to longer-lasting participation because the performer enjoys the activity for its own sake rather than stopping once rewards are removed;</li><li>relying solely on extrinsic motivation means rewards often have to get bigger over time to maintain interest;</li><li>intrinsic motivation reduces pressure / focus on winning at all costs and lowers the risk of cheating or dropping out after a setback;</li><li>over-reliance on extrinsic rewards can negatively affect / reduce a performer's natural intrinsic motivation;</li></ul><em>Accept other appropriate explanations.</em>",
+                hint: "Compare what happens over the long term when someone plays purely for medals/money versus playing because they genuinely love the sport.",
+                isOfficial: false
+            },
+
+            // ==========================================
+            // 3. Arousal (11 Questions)
+            // ==========================================
+            {
+                section: "Arousal",
+                marks: 4,
+                question: "(a) Define the term arousal. (1)<br>(b) Explain, using examples, how the optimal level of arousal varies for different skills. (3)",
+                markScheme: "<strong>8(a) (1 mark):</strong><ul><li>a state of excitement / alertness / mentally / physically ready to perform a task;</li></ul><em>Accept alternative wording.</em><br><br><strong>8(b) (3 marks):</strong><ul><li><em>1 mark for an example of a skill requiring a high level of arousal:</em> for example, tackling in rugby;</li><li><em>1 mark for an example of a skill requiring a low level of arousal:</em> for example, putting in golf;</li><li><em>1 mark for explanation of why the level of arousal varies:</em> for example, low arousal: fine skill / requires precision / stay calm; <strong>OR</strong> high arousal: gross skill / requires all-out effort;</li></ul><em>Explanation must relate to examples given.</em>",
+                hint: "Give one example of a gross/power skill (high arousal) and one example of a fine/precision skill (low arousal), then explain why.",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 4,
+                question: "Using a named physical activity, explain why the optimal level of arousal varies for different skills.",
+                markScheme: "<em>No mark for naming a physical activity.</em><br><br>for example in Rugby:<ul><li><em>1 mark for an example of a skill requiring a high level of arousal:</em> for example, tackling in Rugby;</li><li><em>1 mark for an example of a skill from the same physical activity requiring a low level of arousal:</em> for example, taking a penalty kick in Rugby;</li><li><em>1 mark for explanation of why optimal level of arousal is low:</em> for example, low arousal: fine skill / requires precision / stay calm;</li><li><em>1 mark for explanation of why optimal level of arousal is high:</em> for example, high arousal: gross skill / requires all-out effort / controlled aggression;</li></ul>",
+                hint: "Notice the trap: BOTH skills must come from the SAME named physical activity (e.g. tackling vs penalty kick in rugby, or rebounding vs free throw in basketball).",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 5,
+                question: "(a) Define the term arousal. (1)<br>(b) Explain why optimal arousal varies for two different skills in a named physical activity. (4)",
+                markScheme: "<strong>14(a) (1 mark):</strong><ul><li>the state of excitement / alertness / mentally / physically ready to perform a task;</li></ul><em>Accept alternative wording.</em><br><br><strong>14(b) (4 marks):</strong> for example in basketball:<ul><li><em>1 mark for an example of a relevant skill identified as requiring a high level of arousal:</em> jumping to rebound the ball requires a high level of arousal;</li><li><em>1 mark for explanation of why optimal level of arousal is high:</em> gross skill / requires all-out effort / controlled aggression;</li><li><em>1 mark for an example of a relevant skill from the same physical activity identified as requiring a low level of arousal:</em> taking a free throw requires a low level of arousal;</li><li><em>1 mark for explanation of why optimal level of arousal is low:</em> fine skill / requires precision / stay calm / high level of concentration;</li></ul>",
+                hint: "Define arousal (1 mark), then pick ONE sport and contrast a high-arousal gross skill with a low-arousal fine skill (4 marks).",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 2,
+                question: "Suggest, using examples, two negative effects of over-arousal on the performance of a games player.",
+                markScheme: "<em>1 mark for each negative effect. Answers must relate to games activities.</em><br><br>for example:<ul><li><strong>over aggression:</strong> performers can become too aggressive and be too physical, e.g. when tackling a player and be penalised / fighting occurs;</li><li><strong>balance:</strong> can be lost and result in players falling, e.g. they are too anxious to get to the ball;</li><li><strong>coordination:</strong> performers may be unable to complete simple tasks that they usually complete, e.g. missing simple catches;</li><li><strong>focus:</strong> a lack of concentration may result in missing key cues, e.g. so they may not be in the correct position to receive the ball;</li><li><strong>rhythm:</strong> the player loses the rhythm of the movement, e.g. so they incorrectly travel with the ball;</li><li><strong>decision making:</strong> a player may make poor decisions in the game, e.g. such as shooting rather than passing the ball to a player in a better position;</li><li><strong>speed:</strong> a player may lose control when moving too fast, e.g. leave the ball behind when dribbling;</li><li><strong>muscle tension:</strong> too tense when receiving a ball, e.g. the ball rebounds off the foot;</li></ul><em>Accept other examples.</em>",
+                hint: "Make sure you include a GAMES example (football, rugby, netball, basketball, hockey) for each negative effect!",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 4,
+                question: "Explain, using practical examples from a named physical activity, how a named theory links the level of arousal with the quality of performance.",
+                markScheme: "<em>1 mark for naming the theory. 1 mark for each explanation that links to the named activity (3 marks max).</em><br><br><strong>theory:</strong> Inverted-U theory / Yerkes-Dodson law;<br><strong>physical activity example:</strong> rugby<ul><li><strong>under arousal:</strong> explanation should demonstrate that when arousal levels are low the performer is bored / makes mistakes / lacks concentration / lack of interest, e.g. a rugby player misses a tackle due to a lack of effort in contact with an opponent;</li><li><strong>optimal arousal levels:</strong> explanation should demonstrate that when the performer is at optimal levels they will perform well, e.g. a rugby player completes a very high percentage of passes / has very few passes intercepted / drops few passes;</li><li><strong>over arousal:</strong> explanation should demonstrate that when a performer is over-aroused, they will make poor judgements / nervous / anxious / stress / makes mistakes, e.g. a rugby player will over throw the ball into a line out and miss the player they were trying to throw the ball to and lose possession of the ball;</li></ul>",
+                hint: "Don't forget the 1st mark: NAME the theory (Inverted-U theory / Yerkes-Dodson law), then explain under, optimal, and overarousal with examples from one sport.",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 3,
+                question: "Identify three physiological responses to overarousal.",
+                markScheme: "<em>3 from:</em><ul><li>release of adrenaline;</li><li>dry mouth;</li><li>increased breathing rate / depth;</li><li>increased heart rate;</li><li>increased blood pressure;</li><li>nausea / butterflies in stomach;</li><li>sweaty (palms) / sweating;</li><li>muscle tremors;</li><li>hair standing on end;</li></ul>",
+                hint: "Physiological = physical changes happening inside the body (heart rate, adrenaline, breathing, sweating, etc.).",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 3,
+                question: "Explain, using different examples from a named games activity, how each of the following levels of arousal may affect performance:<br>• Underarousal<br>• Optimal arousal<br>• Overarousal",
+                markScheme: "<em>1 mark for example from each level in an appropriate named physical activity. Examples must be different.</em><br><br>for example:<ul><li><strong>underarousal:</strong> a tennis player may not be focused on their serve so may serve double faults / a rugby player may not be psyched up and as a result fails to stop an opponent when tackling / a badminton player may not make the effort to run as a shuttle drops close to the line so they do not return it;</li><li><strong>optimal arousal:</strong> a hockey player has good levels of awareness and knows where teammates are positioned to pass the ball to / a netball player has a fast reaction time so can intercept an opponent's pass / a batsman in cricket makes the correct decision to play a hook shot from a bouncing ball;</li><li><strong>overarousal:</strong> a rugby player tackles a player before they receive the ball due to being too excited / a football player hits the ball over the bar when taking a penalty as they are anxious about the importance of the game / a basketball player shoots the ball from too far out due to poor decision making;</li></ul><em>Accept other appropriate examples in one appropriate named physical activity.</em>",
+                hint: "Keep all three examples inside ONE named games activity, and make sure each example clearly shows a different action/effect.",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 5,
+                question: "The diagram shows the inverted-U theory of arousal.<div class='my-3 flex justify-center'><svg viewBox='0 0 340 190' class='w-full max-w-sm bg-gray-50 rounded-lg border border-gray-200 p-2'><line x1='55' y1='20' x2='55' y2='155' stroke='#004587' stroke-width='2'/><line x1='55' y1='155' x2='315' y2='155' stroke='#004587' stroke-width='2'/><path d='M 65 150 Q 110 145 140 85 Q 185 10 230 85 Q 260 145 305 150' fill='none' stroke='#004587' stroke-width='3'/><text x='10' y='92' font-size='12' fill='#004587' font-weight='bold'>perf.</text><text x='22' y='28' font-size='11' fill='#4b5563'>high</text><text x='25' y='152' font-size='11' fill='#4b5563'>low</text><text x='58' y='172' font-size='11' fill='#4b5563'>low</text><text x='288' y='172' font-size='11' fill='#4b5563'>high</text><text x='165' y='182' font-size='12' fill='#004587' font-weight='bold'>arousal</text><circle cx='98' cy='135' r='4' fill='#E73037'/><text x='80' y='128' font-size='14' fill='#E73037' font-weight='bold'>A</text><circle cx='272' cy='135' r='4' fill='#E73037'/><text x='280' y='128' font-size='14' fill='#E73037' font-weight='bold'>B</text></svg></div>(a) State the other recognised name for the inverted-U theory of arousal. (1)<br>(b) Explain, using a different sporting example for each, why performance is low at point A and why performance is low at point B on the diagram. (4)",
+                markScheme: "<strong>11(a) (1 mark):</strong><ul><li>Yerkes-Dodson (law);</li></ul><strong>11(b) (4 marks):</strong> <em>2 marks max. for explanation. 2 marks max. for practical examples.</em><ul><li><strong>(point A):</strong> performer is distracted / taking in too many cues / paying attention to irrelevant cues / stimuli or player is tired / bored / lacks motivation;<br><em>example:</em> a football player not focusing on the ball;</li><li><strong>(point B):</strong> performer experiencing perceptual narrowing / miss relevant cues or player is anxious / too aggressive / poor decision making / too much muscle tension;<br><em>example:</em> a netball player performing too many fouls in a game;</li></ul>",
+                hint: "Point A = underarousal (left side); Point B = overarousal (right side). Give an explanation AND a different sporting example for each.",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 4,
+                question: "(a) The arousal level of a performer can affect how well they can perform skills. Describe what is meant by arousal. (1)<br>(b) Using a named physical activity, explain how each of the following levels of arousal may affect the performance of a named skill: Underarousal, Optimal arousal, Overarousal. (3)",
+                markScheme: "<strong>2(a) (1 mark):</strong><ul><li>level of mental excitement and alertness / the state of being excited, keen and mentally and physically ready to perform a task;</li></ul><em>Accept alternative wording.</em><br><br><strong>2(b) (3 marks):</strong> <em>1 mark for each explanation that is appropriate to the skill in an appropriate physical activity.</em><br>for example, passing a ball in netball:<ul><li><strong>(underarousal):</strong> can cause the player to lack focus / determination AND result in making a weak / slow pass which is easily intercepted;</li><li><strong>(optimal arousal):</strong> gives the player the right amount of drive / focus AND makes an accurate pass;</li><li><strong>(overarousal):</strong> increased aggression / overconfident AND causes the player to pass the ball too hard / fast which is difficult to control;</li></ul>",
+                hint: "Notice the question asks about ONE named skill in ONE physical activity (e.g. passing in netball) across all three arousal levels!",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 7,
+                question: "(a) Optimal level of arousal varies for different skills. Explain why two skills from a named physical activity require different optimal levels of arousal. (4)<br>(b) Suggest three effects of overarousal on performance. (3)",
+                markScheme: "<strong>13(a) (4 marks):</strong> <em>1 mark for identifying an appropriate skill (2 marks max). 1 mark for each explanation (2 marks max).</em><ul><li><strong>skills with low level of arousal:</strong> spin bowling in cricket / kicking a penalty in rugby / taking a free throw in basketball / shooting in netball / putting in golf;<br><em>explanation:</em> skills that have lower levels of arousal usually require high levels of precision / accuracy / concentration / control / need to remain calm;</li><li><strong>skills with high level of arousal:</strong> fast bowling in cricket / tackling in rugby / jumping to rebound the ball in basketball / driving the ball in golf;<br><em>explanation:</em> skills that have higher levels of arousal usually require strength / speed / power / are physically demanding;</li></ul><strong>13(b) (3 marks):</strong> <em>1 mark for each effect. 3 from:</em><ul><li>decrease in performance / increase in the number of errors;</li><li>loss of control / increase in muscle tension / judgement becomes less effective;</li><li>over aggressive;</li><li>poor decision making / loss of concentration;</li><li>greater levels of emotion;</li><li>increase in reaction time;</li></ul><em>Accept other appropriate effects.</em>",
+                hint: "Part (a): pick one sport and contrast a precision skill with a power/effort skill. Part (b): list 3 distinct negative impacts on performance.",
+                isOfficial: true
+            },
+            {
+                section: "Arousal",
+                marks: 8,
+                question: "The diagram shows a representation of the Inverted-U theory.<div class='my-3 flex justify-center'><svg viewBox='0 0 340 190' class='w-full max-w-sm bg-gray-50 rounded-lg border border-gray-200 p-2'><line x1='55' y1='20' x2='55' y2='155' stroke='#004587' stroke-width='2'/><line x1='55' y1='155' x2='315' y2='155' stroke='#004587' stroke-width='2'/><path d='M 65 150 Q 110 145 140 85 Q 185 15 230 85 Q 260 145 305 150' fill='none' stroke='#004587' stroke-width='3'/><text x='24' y='92' font-size='16' fill='#E73037' font-weight='bold'>A</text><text x='180' y='178' font-size='16' fill='#E73037' font-weight='bold'>B</text><text x='86' y='132' font-size='15' fill='#004587' font-weight='bold'>X</text><text x='180' y='28' font-size='15' fill='#004587' font-weight='bold'>Y</text><text x='280' y='132' font-size='15' fill='#004587' font-weight='bold'>Z</text></svg></div>(a) Identify the axis labelled A and the axis labelled B. (2)<br>(b) Identify the parts of the Inverted-U labelled X, Y and Z. (3)<br>(c) Using specific examples from a named physical activity, explain why performance would differ at points X, Y and Z on the curve. (3)",
+                markScheme: "<strong>10(a) (2 marks):</strong><ul><li><strong>(A)</strong> (level of) performance;</li><li><strong>(B)</strong> (level of) arousal;</li></ul><strong>10(b) (3 marks):</strong><ul><li><strong>(X)</strong> underarousal;</li><li><strong>(Y)</strong> optimal arousal;</li><li><strong>(Z)</strong> overarousal;</li></ul><strong>10(c) (3 marks):</strong> <em>No mark for naming activity. 1 mark for each explanation and example, for example in hockey:</em><ul><li><strong>(X: underarousal):</strong> performer bored and lacking interest so performance lacks concentration / effort / energy / mistakes are made AND e.g. hockey player does not chase back when beaten by an opponent;</li><li><strong>(Y: optimal arousal):</strong> performer has good levels of awareness / reaction times are good / makes considered judgements and decisions / performs at the highest levels AND e.g. hockey player can react quickly to stop a ball hit towards them from a short distance away;</li><li><strong>(Z: overarousal):</strong> become too aggressive causing possible injuries to themselves and others / poor decision making / lost concentration / reaction time reduced due to muscle tension / greater levels of emotion AND e.g. player is more likely to dispute decisions such as arguing with an umpire in hockey;</li></ul>",
+                hint: "Remember which axis is vertical (Performance) and which is horizontal (Arousal). In part (c), every point needs BOTH an explanation AND a specific sporting example.",
+                isOfficial: true
+            },
+
+            // ==========================================
+            // 4. Anxiety (10 Questions)
+            // ==========================================
+            {
+                section: "Anxiety",
+                marks: 3,
+                question: "Suggest possible causes of anxiety when performing in physical activity.",
+                markScheme: "<em>1 mark for each cause, for example:</em><ul><li>people watching / crowd;</li><li>media coverage;</li><li>bright lights;</li><li>importance of the occasion / match;</li><li>quality of opposition / fear of getting injured;</li><li>not being fit / training not being completed well / being injured / not fully prepared;</li><li>fear of failure / fear of performing badly;</li><li>some personality types are more likely to feel anxiety;</li><li>playing in an unusual surrounding;</li><li>unfamiliar conditions, e.g. weather / playing surface;</li><li>too much focus on the outcome / result rather than the performance;</li><li>pressure from teammates / coaches / sponsors;</li></ul>",
+                hint: "Think about what makes athletes nervous before or during a big game: crowds, opposition, fitness/injury, expectations, or fear of failure.",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 2,
+                question: "Describe, using examples from physical activities, two different causes of anxiety.",
+                markScheme: "<em>1 mark for each description linked to physical activity, for example:</em><ul><li>increase in number of people watching event / crowd;</li><li>increase in media coverage at event;</li><li>bright lights / novel environment / performing in unusual surroundings;</li><li>importance of the occasion / match;</li><li>perceived high quality of opposition at event;</li><li>not being fit / training not being completed well before event / being injured / not fully prepared for event;</li><li>fear of failure / fear of performing badly at event;</li><li>introverts may be more anxious in a team game / extroverts may be more anxious in an individual activity;</li><li>unfamiliar environmental conditions, e.g. weather / playing surface;</li><li>too much focus on the outcome / result of event rather than the performance during event;</li><li>pressure to perform from external source, e.g. teammates / coaches / sponsors / social media;</li><li>pre-performance anxiety, e.g. in call room / standing waiting to go out;</li></ul><em>Accept other appropriate descriptions.</em>",
+                hint: "Don't just write single words—describe two different causes and link them clearly to a sporting context.",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 4,
+                question: "(i) Describe what is meant by the following terms: Cognitive anxiety and Somatic anxiety. (2)<br>(ii) Suggest two different causes of anxiety during performance. (2)",
+                markScheme: "<strong>11(a)(i) (2 marks):</strong> <em>1 mark for description of each term.</em><ul><li><strong>cognitive anxiety:</strong> the psychological / mental anxiety that a performer feels / fear / worry / doubt;</li><li><strong>somatic anxiety:</strong> the physiological / physical changes in the body due to anxiety;</li></ul><strong>11(a)(ii) (2 marks):</strong> <em>1 mark for each suggestion linked to performance. Any 2 of:</em><ul><li>increase in number of people watching performance / crowd;</li><li>increase in media coverage of performance;</li><li>bright lights / novel environment / performing in unusual surroundings;</li><li>importance of the occasion / match / performance;</li><li>perceived high quality of opposition at event / during performance;</li><li>not being fit / being injured / not fully prepared for performance;</li><li>fear of failure / fear of performing badly during performance;</li><li>unfamiliar environmental conditions, e.g. weather / playing surface;</li><li>too much focus on the outcome / result rather than the performance;</li><li>pressure to perform from external source, e.g. teammates / coaches / sponsors / social media;</li></ul><em>Accept other appropriate suggestions.</em>",
+                hint: "Cognitive = in the mind (thoughts, worry, doubt); Somatic = in the body (physical symptoms).",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 6,
+                question: "(a) Name and describe two types of anxiety. (4)<br>(b) Describe two possible causes of anxiety during a named physical activity. (2)",
+                markScheme: "<strong>14(a) (4 marks):</strong> <em>max 2 marks for naming types of anxiety; max 2 marks for descriptions.</em><ul><li><strong>cognitive (anxiety):</strong> the mental symptoms that a performer feels, such as fear, worry and doubt (that can occur if the performer is in a state of under arousal or over arousal);</li><li><strong>somatic (anxiety):</strong> the physical signs / symptoms of anxiety e.g. 'butterflies in the stomach';</li></ul><strong>14(b) (2 marks):</strong> <em>example – football. 2 from:</em><ul><li>people watching / crowd – a larger crowd than usual watching the match / noise made by the crowd;</li><li>media coverage: media reporting / showing the game;</li><li>bright lights: playing a game under floodlights can create a different atmosphere;</li><li>importance of the game: playing in an important game (cup final) / anxiety increases as the game progresses;</li><li>quality of opposition / fear of injury: playing against opponents who are unbeaten / have lost heavily to opponents before;</li><li>not being fit / returning from long-term injury / unable to keep up with other players;</li><li>fear of failure / concerned about losing their place in the team / anxiety increases when opponents score;</li><li>playing in an unusual surrounding / unfamiliar conditions e.g. artificial surface;</li><li>pressure: worrying about missing a penalty / shouting from the coach;</li></ul>",
+                hint: "Name both types (2), describe both (2), then name ONE sport and give two causes linked to that sport (2).",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 2,
+                question: "A games player is preparing to play a match.<br><br>Suggest two causes of cognitive anxiety for a games player before starting a match.",
+                markScheme: "<em>max 1 mark for each suggestion. 2 from (e.g. football):</em><ul><li>people watching / crowd – a larger crowd than usual watching the match / noise made by the crowd;</li><li>media coverage: knowing that the media are reporting / showing the game on television;</li><li>bright lights: playing a game under floodlights can create a different atmosphere;</li><li>importance of the game: playing in an important game (cup final);</li><li>quality of opposition / fear of injury: playing against unbeaten opponents / physically intimidated by opponents;</li><li>not being fit / first game back after a long period of injury;</li><li>fear of failure / concerned about losing their place in the team if the result is poor;</li><li>playing in unusual surroundings / unfamiliar playing surface;</li><li>uncertainty: playing in a team for the first time and not knowing the ability of teammates;</li><li>pressure: worrying about missing a penalty / coach telling players the importance of winning;</li></ul>",
+                hint: "Focus on what happens BEFORE kick-off that triggers mental worry or doubt for a games player.",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 2,
+                question: "Suggest two different causes of anxiety for a sprinter waiting to start an Olympic final.",
+                markScheme: "<em>2 from:</em><ul><li>large crowd in the stadium / high level of noise in the stadium / world-wide audience;</li><li>high level of media interest in the build up to the race;</li><li>floodlights / flashing lights from cameras;</li><li>importance of the Olympic Games;</li><li>competing against world class competition / reputation of other performers / intimidated by opponents;</li><li>lack of preparation / tiredness from earlier heats to reach the final;</li><li>fear of failure / performing badly in front of a large audience / fear of letting people down;</li><li>some people are more prone to anxiety;</li><li>competing in a large stadium / unusual surroundings / change in weather conditions;</li><li>anxiety caused when representing their country;</li><li>pressure from coaches / sponsors / audience / crowd / peers / opponents;</li><li>total focus on winning an Olympic medal / money rather than the performance;</li><li>waiting in the call room / waiting to go out onto the track / waiting for the starting gun to go;</li></ul>",
+                hint: "Picture standing in the Olympic call room or kneeling in the blocks—what specifically makes that moment high-pressure?",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 4,
+                question: "Describe, using examples from a named physical activity, how cognitive anxiety and somatic anxiety differ.",
+                markScheme: "<em>1 mark for a feature from each type of anxiety. 1 mark for an appropriate description/example for each.</em><ul><li><strong>cognitive anxiety</strong> – the mental symptoms that a performer feels;<br><em>for example in netball</em> – such as fear of missing a shot / doubt about being able to mark an opponent tightly enough;</li><li><strong>somatic anxiety</strong> – the physical signs and symptoms;<br><em>for example in netball</em> – 'butterflies' in the stomach leads to feeling nauseous (before the start of the game) / sweaty hands cause difficulties catching the ball;</li></ul><em>Accept other appropriate examples.</em>",
+                hint: "You need 4 things: define cognitive, give a sporting example of cognitive, define somatic, and give a sporting example of somatic.",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 4,
+                question: "Before a competition, performers may suffer from anxiety and need to relax to control their arousal.<br><br>State two types of anxiety. Suggest an example of each type of anxiety.",
+                markScheme: "<em>1 mark for type of anxiety (2 marks max) and 1 mark for example (2 marks max):</em><ul><li><strong>cognitive:</strong> (example) fear / worry / doubt / difficulties concentrating / anticipating the worst outcomes / mind often going blank / irrational fears and dread / uncontrollable or obsessive thoughts;</li><li><strong>somatic:</strong> (example) butterflies (in stomach) / dry mouth / increased breathing or heart rate / sweaty palms / nausea or sickness / shaking;</li></ul><em>Accept other relevant examples.</em>",
+                hint: "State the two technical names (Cognitive and Somatic) and match each one to a symptom (mental vs physical).",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 2,
+                question: "Identify each type of anxiety described:<br>1. The performer sweats, has a nervous feeling in their stomach and an increase in heart rate.<br>2. The performer suffers fear, worry, doubt or negative thoughts.",
+                markScheme: "<em>1 mark for each:</em><ul><li><strong>1:</strong> somatic;</li><li><strong>2:</strong> cognitive;</li></ul>",
+                hint: "Match physical body responses to one term and mental thoughts to the other.",
+                isOfficial: true
+            },
+            {
+                section: "Anxiety",
+                marks: 6,
+                question: "(a) Sprinters are getting ready to start a 100-metre race. Suggest how warming up may help reduce cognitive anxiety for a sprinter. (3)<br>(b) Other than not warming up, suggest three sporting factors that could cause cognitive anxiety for a sprinter while waiting to start the race. (3)",
+                markScheme: "<strong>3(a) (3 marks):</strong> <em>1 mark for each suggestion. 3 from:</em><ul><li>able to mentally rehearse skills needed;</li><li>be mentally prepared / know they are ready for the race;</li><li>can visualise performing well;</li><li>increase focus / block out distractions;</li><li>block out other thoughts / negative thoughts / fear of injury / fear of losing;</li><li>feel motivated;</li><li>more confident;</li><li>keeping calm / mentally relaxed;</li></ul><strong>3(b) (3 marks):</strong> <em>1 mark for each suggestion. 3 from:</em><ul><li>the importance of the race / running in a final;</li><li>knowing that others are faster than you / competing against others who you know have a good start;</li><li>knowing the importance of a good start;</li><li>not being fully fit / prepared for the race / not being well trained;</li><li>fear of losing / running badly / not achieving their best time / not being selected for future events / having false started before;</li><li>spectators watching / noise from the crowd / race being reported by media;</li><li>pressure to perform well;</li></ul><em>Accept other appropriate suggestions.</em>",
+                hint: "Part (a) is specifically about PSYCHOLOGICAL benefits of a warm-up (focus, mental rehearsal, confidence, blocking negative thoughts).",
+                isOfficial: true
+            },
+
+            // ==========================================
+            // 5. Relaxation techniques (9 Questions)
+            // ==========================================
+            {
+                section: "Relaxation techniques",
+                marks: 2,
+                question: "Describe relaxation techniques that a performer might use during a warm up to control levels of arousal and anxiety.",
+                markScheme: "<em>1 mark for each technique described, for example:</em><ul><li><strong>mental rehearsal:</strong> running through the skill / sequence / event in your mind;</li><li><strong>visualisation:</strong> imagining the best positive outcome for the skills or techniques that you are about to perform / picturing success;</li><li><strong>deep breathing:</strong> taking slow / deep breaths / focusing on the rhythm of breathing;</li></ul><em>Accept description of other relevant techniques.</em>",
+                hint: "Name AND describe two of the three core syllabus techniques: mental rehearsal, visualisation, or deep breathing.",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 2,
+                question: "Describe two ways that a performer may try to control their anxiety during a named physical activity.",
+                markScheme: "<em>1 mark for each appropriate description, for example:</em><ul><li><strong>in golf:</strong> visualise the action, e.g. a golfer preparing to drive the ball off the tee imagines where the ball will go; focus / concentrate, e.g. a golfer may ask for quiet as they focus on a shot;</li><li><strong>in athletics:</strong> high jumper may get the crowd to clap when they start their run up to create a positive / motivational atmosphere; a high jumper may mentally rehearse the run up to the bar;</li><li><strong>in football:</strong> deep breathing before taking a penalty, e.g. the penalty taker tries to calm themselves; goalkeeper facing a penalty concentrates and focuses on the player taking the penalty rather than worrying about the score;</li></ul>",
+                hint: "Apply two techniques to moments DURING a named sport (such as before a penalty kick, free throw, or golf putt).",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 6,
+                question: "Describe examples of how a games player could use three different named relaxation techniques to control arousal and anxiety during a match.",
+                markScheme: "<em>max 3 marks for each relaxation technique named; max 3 marks for descriptions linked to named technique:</em><ul><li><strong>mental rehearsal:</strong> taking a penalty in football / rugby / hockey a performer will run through the skills that will be required when striking the ball / imagine the power needed to strike the ball;</li><li><strong>visualisation:</strong> taking a penalty in football / rugby / hockey a performer will visualise where to hit the ball to get the best outcome and score the penalty / recall instances when they have taken a penalty previously and been successful;</li><li><strong>deep breathing:</strong> when waiting to take a penalty in football / rugby / hockey a performer will pause and breathe deeply to lower the heart rate / lower the amount of adrenaline being released / block out external factors and concentrate on the breathing action;</li><li><strong>positive self-talk:</strong> when waiting to take a penalty in football / rugby / hockey the performer can talk to themselves to give themselves a positive view of the outcome which helps motivation and self-confidence;</li></ul>",
+                hint: "Remember the difference between mental rehearsal (running through the steps of the skill) and visualisation (picturing the successful outcome)!",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 2,
+                question: "Explain how one named relaxation technique may be used to reduce a performer's anxiety.",
+                markScheme: "<em>1 mark for naming. 1 mark for explanation.</em><ul><li><strong>mental rehearsal:</strong> the player will mentally rehearse their role / skill in the activity so they are clear in what they expect to do in the game;</li><li><strong>visualisation:</strong> visualise a successful outcome / picture themselves winning the match so they are confident that they can achieve the required outcome;</li><li><strong>deep / controlled breathing:</strong> breathe deeply to help reduce heart rate and remain calm / help focus on the match to avoid being distracted / help reduce muscle tension;</li></ul>",
+                hint: "1 mark for the name of the technique, 1 mark for explaining HOW it actually lowers anxiety.",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 3,
+                question: "(i) Visualisation is one relaxation technique that a performer can use to control their level of arousal before a competition. State the name of one other relaxation technique. (1)<br>(ii) Suggest one physiological effect and one psychological effect of using relaxation techniques. (2)",
+                markScheme: "<strong>4(b)(i) (1 mark):</strong><ul><li>mental rehearsal / deep breathing;</li></ul><em>Accept other suitable named relaxation techniques.</em><br><br><strong>4(b)(ii) (2 marks):</strong><ul><li><strong>physiological:</strong> reduce heart rate / lowers rate of adrenaline production / increase oxygen intake / remove tension from muscles / control breathing / reduce blood pressure;</li><li><strong>psychological:</strong> increase concentration / focus / positive thoughts / control emotions;</li></ul>",
+                hint: "In part (ii), keep them distinct: Physiological = body (heart rate, breathing, muscles); Psychological = mind (focus, concentration, emotions).",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 4,
+                question: "Visualisation is one relaxation technique that can be used by a performer to control anxiety.<br><br>Describe two other named relaxation techniques.",
+                markScheme: "<em>1 mark for each named technique. 1 mark for each description.</em><ul><li><strong>mental rehearsal:</strong> running through a skill, sequence or event in your mind to prepare for performance;</li><li><strong>deep breathing:</strong> taking long, deep, controlled breaths to reduce heart rate / stay calm / stay focused;</li></ul>",
+                hint: "You can't use Visualisation! Name and describe Mental Rehearsal and Deep Breathing.",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 3,
+                question: "(i) State a relaxation technique that a performer may use before a competition. (1)<br>(ii) Describe how relaxation techniques can help control arousal and anxiety. (2)",
+                markScheme: "<strong>13(b)(i) (1 mark):</strong><ul><li>mental rehearsal / visualisation / deep breathing;</li></ul><em>Accept other relevant relaxation techniques.</em><br><br><strong>13(b)(ii) (2 marks):</strong> <em>2 of:</em><ul><li>reduce heart rate / lower heart rate;</li><li>help control breathing / lower breathing rate;</li><li>control aggression;</li><li>part of the build-up to match readiness;</li><li>increased or improved concentration or selective attention / focuses mind on exercise / helps prepare mentally for competition;</li></ul>",
+                hint: "Think of the three syllabus outcomes of relaxation techniques: increased concentration, controlled breathing, and reduced heart rate.",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 4,
+                question: "Deep breathing is a relaxation technique that can be used to control arousal levels.<br><br>Describe two other named relaxation techniques that a performer can use to control arousal levels.",
+                markScheme: "<em>1 mark for each relaxation technique named. 1 mark for each description.</em><ul><li><strong>mental rehearsal:</strong> running through a skill / sequence / event in your mind (in detail);</li><li><strong>visualisation:</strong> picturing in your mind the best positive outcome for the skill / technique you are about to perform;</li></ul><em>Accept other appropriate examples, e.g. positive self-talk: praising yourself for each successful performance.</em>",
+                hint: "Deep breathing is already given—name and clearly distinguish between Mental Rehearsal and Visualisation.",
+                isOfficial: true
+            },
+            {
+                section: "Relaxation techniques",
+                marks: 3,
+                question: "Explain why a performer may need to combine different relaxation techniques to control arousal and anxiety before an important competition.",
+                markScheme: "<em>1 mark for each valid explanation (max. 3 marks):</em><ul><li>anxiety has both somatic (physical) and cognitive (mental) symptoms, so one technique alone may not address both;</li><li>deep breathing controls somatic symptoms by controlling breathing and reducing heart rate / muscle tension;</li><li>visualisation or mental rehearsal controls cognitive symptoms by increasing concentration / blocking negative thoughts / building confidence;</li><li>combining techniques helps the performer reach their optimal level of arousal both physically and mentally;</li></ul><em>Accept other appropriate explanations.</em>",
+                hint: "Think about the two types of anxiety (somatic and cognitive)—why might deep breathing alone not be enough, and what does adding visualisation or mental rehearsal do?",
+                isOfficial: false
+            },
+
+            // ==========================================
+            // 6. Personality types (7 Questions)
+            // ==========================================
+            {
+                section: "Personality types",
+                marks: 4,
+                question: "(a) Describe two typical characteristics of an extrovert personality type. (2)<br>(b) Suggest a physical activity that is typically performed by introverts. Give a reason for your answer. (2)",
+                markScheme: "<strong>15(a) (2 marks):</strong> <em>1 mark for each characteristic described, for example:</em><ul><li>outgoing / enjoys the company of others / play team sports;</li><li>loud / happy to speak in company / talk over others;</li><li>has energy / is lively / displays high levels of energy;</li><li>confident / needs little persuasion to try new skills / willing to take risks;</li><li>lacks concentration / becomes bored quickly;</li><li>may get frustrated easily / may lack patience when performing fine skills;</li></ul><strong>15(b) (2 marks):</strong> <em>1 mark for naming an appropriate activity. 1 mark for an appropriate reason.</em><ul><li><strong>activity:</strong> cross-country running / orienteering / weight training for fitness / other individual activities;</li><li><strong>reason:</strong> does not need to have high levels of interaction with others / activities have routines / require concentration / require accuracy / usually use fine skills / generally non-contact / prefers to perform alone / does not require a high level of arousal / low tolerance of pain;</li></ul>",
+                hint: "Extroverts thrive on high arousal, team energy, and social interaction; introverts prefer individual, focused, lower-arousal activities.",
+                isOfficial: true
+            },
+            {
+                section: "Personality types",
+                marks: 4,
+                question: "State two personality types. Suggest a different physical activity usually performed by each personality type. Justify your answers.",
+                markScheme: "<em>1 mark for naming each personality type (2 marks max.). 1 mark for justifying an appropriate physical activity for each (2 marks max.).</em><ul><li><strong>personality type: introvert;</strong><br><em>for example:</em> long distance running / cross country running / swimming / (road) cycling / other mainly individual activities;<br><em>justification:</em> able to train / perform on their own / does not require support from others / arousal levels are low / requires high level of concentration / enjoys activities with little social interaction / not usually involved in team games / mainly an individual activity;</li><li><strong>personality type: extrovert;</strong><br><em>for example:</em> football / basketball / netball / other mainly team activities;<br><em>justification:</em> able to mix with others / enjoys interaction with others / enjoys contact sports / enjoys sports which are very active or played at a fast pace / working with others / enjoys communicating with others / mainly team activity;</li></ul>",
+                hint: "Name both types (Introvert and Extrovert), match each to a syllabus-approved sport, and link the sport's demands to their traits.",
+                isOfficial: true
+            },
+            {
+                section: "Personality types",
+                marks: 2,
+                question: "Suggest a physical activity usually associated with a performer with an introvert personality type. Justify your choice.",
+                markScheme: "<em>1 mark for suggesting an activity. 1 mark for the justification.</em><ul><li><strong>activity:</strong> swimming / cross-country running / hill walking / orienteering / sailing / cycling;</li><li><strong>justification:</strong> can be performed without the need for other people / activities that do not have a contact element / require low arousal levels / require high concentration / require fine movement / limited communication;</li></ul><em>Accept other appropriate activities and justifications.</em>",
+                hint: "Pick an individual, non-contact sport (like cross-country running, swimming, or archery/golf/table tennis singles) and explain why it suits an introvert.",
+                isOfficial: true
+            },
+            {
+                section: "Personality types",
+                marks: 2,
+                question: "Identify the personality type that is associated with being shy. Other than being shy, describe a characteristic of this personality type.",
+                markScheme: "<em>1 mark for personality type and 1 mark for characteristic:</em><ul><li><strong>personality type:</strong> introvert;</li><li><strong>description:</strong> quiet / reserved / crowd tends to tire performer / preferring a small group of close friends / enjoying solitude / high self-awareness / learning by watching / stimulation leaves you distracted and/or unfocused / prefer own company or to be alone / tend to prefer low level of arousal / often better at fine skills;</li></ul><em>Accept other relevant characteristics.</em>",
+                hint: "Watch the wording: 'Other than being shy'—don't repeat 'shy' for your second mark!",
+                isOfficial: true
+            },
+            {
+                section: "Personality types",
+                marks: 6,
+                question: "Identify the two main personality types. Describe two different characteristics of each personality type.",
+                markScheme: "<em>1 mark for each personality type (max. 2 marks). 1 mark for each characteristic (max. 4 marks).</em><ul><li><strong>introvert</strong> (2 marks from): quiet; shy / reserved; prefer working by themselves / enjoy their own company; prefer individual sports; prefer activities that need high levels of concentration; prefer activities requiring accuracy / fine skills; dislike contact sports / low pain tolerance; high self-awareness; tend to learn by watching; tend to prefer low levels of arousal; crowd tends to tire performer;</li><li><strong>extrovert</strong> (2 marks from): sociable / enjoy interacting with others; talkative / outgoing; prefer team sports; get bored if on own; prefer activities that need lower levels of concentration; get frustrated by intricate movements / prefer gross skills; enjoy contact sports / higher pain tolerance; tend to learn by doing; tend to prefer high levels of arousal; crowd tends to energise performer;</li></ul><em>Accept other relevant characteristics.</em>",
+                hint: "Think in opposite pairs: social preference, arousal preference, fine vs gross skills, contact vs non-contact, and concentration.",
+                isOfficial: true
+            },
+            {
+                section: "Personality types",
+                marks: 3,
+                question: "Suggest one physical activity that might typically be played by a performer who has an introverted personality type. Give two different justifications for the activity suggested.",
+                markScheme: "<em>1 mark for an appropriate activity. 1 mark for each justification (2 marks max).</em><ul><li><strong>activities could include:</strong> long-distance running / road cycling / swimming / table tennis (singles);</li><li><strong>justifications (2 from):</strong> are able to train on their own / like to be on their own; has no form of physical contact during a match; requires a high level of concentration and accuracy; low pain threshold; low levels of arousal;</li></ul><em>Accept other appropriate justifications.</em>",
+                hint: "Give ONE individual activity and TWO distinct reasons why it matches an introvert's traits.",
+                isOfficial: true
+            },
+            {
+                section: "Personality types",
+                marks: 3,
+                question: "Suggest one physical activity that might typically be played by a performer who has an extroverted personality type. Give two different justifications for the activity suggested.",
+                markScheme: "<em>1 mark for an appropriate activity. 1 mark for each justification (2 marks max).</em><ul><li><strong>activities could include:</strong> rugby / association football / basketball / netball / hockey;</li><li><strong>justifications (2 from):</strong> it is a team sport allowing social interaction and communication with others; involves high levels of arousal / fast pace / high energy; uses gross motor skills rather than intricate fine movements; involves physical contact / suits a higher tolerance to pain; crowd / spectators tend to energise the performer;</li></ul><em>Accept other appropriate justifications.</em>",
+                hint: "Pick a fast-paced team/contact sport (e.g. rugby, football, or basketball) and give two distinct reasons linked to extrovert traits.",
+                isOfficial: false
+            }
+        ];
+
+        // Conversational reflection prompts
+        const reflectionPrompts = [
+            "How did you do? Be honest with yourself—how many marks out of the total would you give your answer?",
+            "Did anything in the mark scheme surprise you?",
+            "If you dropped any marks here, what's your plan to make sure you nail it next time?",
+            "Did you use the exact terminology? Often, close isn't quite enough in the exam.",
+            "How could you have improved your answer to guarantee full marks?",
+            "What was the trickiest part of this question for you?",
+            "Which part of the mark scheme did you completely forget to include?",
+            "How did you do? Are you confident to move on, or do you need to revisit this topic?"
+        ];
+
+        let currentQuestion = null;
+        let recentQuestions = []; // Anti-repeat session tracker
+        let bypassActive = false;
+
+        // DOM Elements
+        const sectionSelect = document.getElementById('section-select');
+        const btnRandom = document.getElementById('btn-random');
+        const questionContainer = document.getElementById('question-container');
+        const displayQuestion = document.getElementById('display-question');
+        const displayMarks = document.getElementById('display-marks');
+        const userAnswer = document.getElementById('user-answer');
+        const btnReveal = document.getElementById('btn-reveal');
+        const btnHint = document.getElementById('btn-hint');
+        const hintBox = document.getElementById('hint-box');
+        const displayHint = document.getElementById('display-hint');
+        const markSchemeContainer = document.getElementById('mark-scheme-container');
+        const displayMarkScheme = document.getElementById('display-mark-scheme');
+        const displayReflection = document.getElementById('display-reflection');
+        const btnNext = document.getElementById('btn-next');
+        
+        // Traffic Light Elements
+        const trafficBanner = document.getElementById('traffic-light-banner');
+        const trafficDot = document.getElementById('traffic-light-dot');
+        const trafficText = document.getElementById('traffic-light-text');
+
+        // Modal Elements
+        const customModal = document.getElementById('custom-modal');
+        const modalTitle = document.getElementById('modal-title');
+        const modalMessage = document.getElementById('modal-message');
+        const modalBtnPrimary = document.getElementById('modal-btn-primary');
+        const modalBtnSecondary = document.getElementById('modal-btn-secondary');
+
+        // Functions
+        function showModal(title, message, primaryText, secondaryText, onPrimaryClick, onSecondaryClick) {
+            modalTitle.textContent = title;
+            modalMessage.innerHTML = message;
+            
+            modalBtnPrimary.textContent = primaryText;
+            modalBtnPrimary.onclick = () => {
+                hideModal();
+                if (onPrimaryClick) onPrimaryClick();
+            };
+            
+            if (secondaryText) {
+                modalBtnSecondary.textContent = secondaryText;
+                modalBtnSecondary.classList.remove('hidden');
+                modalBtnSecondary.onclick = () => {
+                    hideModal();
+                    if (onSecondaryClick) onSecondaryClick();
+                };
+            } else {
+                modalBtnSecondary.classList.add('hidden');
+            }
+            
+            customModal.classList.remove('hidden');
+        }
+        
+        function hideModal() {
+            customModal.classList.add('hidden');
+        }
+
+        function loadQuestion() {
+            const selectedSection = sectionSelect.value;
+            let filteredQuestions = questions;
+            
+            if (selectedSection !== 'all') {
+                filteredQuestions = questions.filter(q => q.section === selectedSection);
+            }
+            
+            if (filteredQuestions.length === 0) {
+                showModal("Oops!", "No questions found for this section.", "OK");
+                return;
+            }
+
+            // Filter out recently asked questions to avoid immediate repeats
+            let availableQuestions = filteredQuestions.filter(q => !recentQuestions.includes(q));
+            
+            // If all questions in this category have been shown recently, reset history
+            if (availableQuestions.length === 0) {
+                recentQuestions = [];
+                availableQuestions = filteredQuestions;
+            }
+
+            const randomIndex = Math.floor(Math.random() * availableQuestions.length);
+            currentQuestion = availableQuestions[randomIndex];
+
+            // Track recent questions (store up to 4 recent picks)
+            recentQuestions.push(currentQuestion);
+            if (recentQuestions.length > 4) {
+                recentQuestions.shift();
+            }
+
+            // Setup Traffic Light UI
+            trafficBanner.classList.remove('bg-green-100', 'border-green-300', 'bg-amber-100', 'border-amber-300');
+            trafficDot.classList.remove('bg-green-500', 'bg-amber-500');
+            
+            if (currentQuestion.isOfficial) {
+                trafficBanner.classList.add('bg-green-100', 'border-green-300');
+                trafficDot.classList.add('bg-green-500');
+                trafficText.innerHTML = "Official Cambridge Mark Scheme. Highly reliable.";
+            } else {
+                trafficBanner.classList.add('bg-amber-100', 'border-amber-300');
+                trafficDot.classList.add('bg-amber-500');
+                trafficText.innerHTML = "Syllabus-aligned but AI-generated. Be extra sceptical at times—always check against course material and ask each other and Coach Jamie if you have doubts.";
+            }
+
+            // Reset UI
+            displayQuestion.innerHTML = currentQuestion.question;
+            displayMarks.textContent = `[${currentQuestion.marks} mark${currentQuestion.marks > 1 ? 's' : ''}]`;
+            userAnswer.value = '';
+            userAnswer.disabled = false;
+            questionContainer.classList.remove('hidden');
+            markSchemeContainer.classList.add('hidden');
+            hintBox.classList.add('hidden');
+            bypassActive = false;
+        }
+
+        function revealMarkScheme() {
+            const answer = userAnswer.value.trim();
+            
+            // Check for empty box
+            if (answer === '') {
+                showModal(
+                    "Hold up!", 
+                    "Oh no you don't! You have to write <em>something</em> before I show you the answer.<br><br>If that something is 'I don't know', that's fine, but take note: this is obviously an area you need to revisit again later.", 
+                    "Try again"
+                );
+                return;
+            }
+
+            // Check for "I don't know" variants
+            const idkVariants = ["i don't know", "idk", "i dunno", "no idea", "pass"];
+            const isIdk = idkVariants.some(variant => answer.toLowerCase().includes(variant));
+            
+            if (isIdk) {
+                processReveal();
+                return;
+            }
+
+            // Word count validation (scales reasonably with question marks even when full mark schemes are long)
+            const tempDiv = document.createElement("div");
+            tempDiv.innerHTML = currentQuestion.markScheme;
+            const markSchemeText = tempDiv.textContent || tempDiv.innerText || "";
+            
+            const msWordCount = markSchemeText.split(/\s+/).filter(word => word.length > 0).length;
+            const answerWordCount = answer.split(/\s+/).filter(word => word.length > 0).length;
+            const expectedMinWords = Math.min(currentQuestion.marks * 7, msWordCount * 0.4);
+
+            if (!bypassActive && (answerWordCount < expectedMinWords)) {
+                showModal(
+                    "Are you sure?", 
+                    "Your answer looks a bit brief compared to what the examiner is looking for. <br><br>Have you given it your best shot?", 
+                    "Sorry Coach, that's all I've got. Show me the mark scheme; I'll be honest with myself and come back better!", 
+                    "Let me back in Coach, I've got more to say",
+                    () => {
+                        bypassActive = true;
+                        processReveal();
+                    },
+                    () => {
+                        userAnswer.focus();
+                    }
+                );
+                return;
+            }
+
+            processReveal();
+        }
+
+        function processReveal() {
+            displayMarkScheme.innerHTML = currentQuestion.markScheme;
+            
+            // Generate Random Reflection Prompt
+            const randomPrompt = reflectionPrompts[Math.floor(Math.random() * reflectionPrompts.length)];
+            displayReflection.textContent = randomPrompt;
+
+            userAnswer.disabled = true;
+            markSchemeContainer.classList.remove('hidden');
+            
+            // Scroll to mark scheme smoothly
+            markSchemeContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // Event Listeners
+        btnRandom.addEventListener('click', loadQuestion);
+        
+        btnHint.addEventListener('click', () => {
+            if (currentQuestion && currentQuestion.hint) {
+                displayHint.textContent = currentQuestion.hint;
+                hintBox.classList.remove('hidden');
+            }
+        });
+
+        btnReveal.addEventListener('click', revealMarkScheme);
+        btnNext.addEventListener('click', loadQuestion);
+
+        // Close modal if clicking outside the box
+        customModal.addEventListener('click', (e) => {
+            if (e.target === customModal) {
+                hideModal();
+            }
+        });
+
+    </script>
+</body>
+</html>
