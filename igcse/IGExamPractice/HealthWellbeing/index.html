@@ -45,6 +45,67 @@
             letter-spacing: 0.05em;
         }
 
+        /* Exam-style sub-question layout */
+        .q-part {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1.25rem;
+            margin-bottom: 0.85rem;
+        }
+        .q-part:last-child {
+            margin-bottom: 0;
+        }
+        .q-part-text {
+            flex: 1;
+        }
+        .q-part-marks {
+            flex-shrink: 0;
+            font-weight: 700;
+            color: #004587;
+            white-space: nowrap;
+            text-align: right;
+        }
+        .q-skip {
+            color: #9ca3af;
+            letter-spacing: 0.3em;
+            margin: 0.25rem 0 0.85rem 0;
+            font-weight: 700;
+            font-size: 1rem;
+            line-height: 1;
+        }
+
+        .q-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0.75rem 0;
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #1f2937;
+            background-color: #ffffff;
+        }
+        .q-table th, .q-table td {
+            border: 1px solid #cbd5e1;
+            padding: 0.55rem 0.75rem;
+            text-align: left;
+            vertical-align: top;
+        }
+        .q-table th {
+            background-color: #f1f5f9;
+            color: #004587;
+            font-weight: 700;
+        }
+
+        #display-mark-scheme ul {
+            list-style-type: disc;
+            padding-left: 1.5rem;
+            margin-top: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+        #display-mark-scheme li {
+            margin-bottom: 0.35rem;
+        }
+
         select {
             color: #111827 !important; 
             background-color: #ffffff !important;
@@ -81,7 +142,7 @@
                 </a>
             </div>
             <h1 class="text-3xl font-light text-cdlBlue mb-1">IGCSE <span class="highlight-text font-bold">Physical Education</span></h1>
-            <h2 class="text-lg font-bold text-gray-500">Topic 2: (2.1 & 2.2) Health, Well-being, Diet and Energy Sources</h2>
+            <h2 class="text-lg font-bold text-gray-500">Topic 2: (2.1 &amp; 2.2) Health, Well-being, Diet and Energy Sources</h2>
         </div>
         <div class="hidden sm:block flex-shrink-0">
             <img src="../../images/athletics-logo.png" alt="Collège du Léman Athletics" class="h-16 w-auto object-contain">
@@ -96,15 +157,17 @@
             <div class="w-full sm:w-2/3">
                 <label for="section-select" class="block text-sm font-bold text-cdlBlue mb-2">Select Syllabus Section:</label>
                 <select id="section-select" class="w-full h-12 px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-cdlBrightBlue text-base cursor-pointer">
-                    <option value="all">All Sections (Random - 50 Questions)</option>
-                    <optgroup label="(2.1) Health, Well-being & Fitness">
-                        <option value="Health and well-being">&nbsp;&nbsp;&nbsp;&nbsp;Health and well-being (The 3-Legged Stool)</option>
-                        <option value="Fitness">&nbsp;&nbsp;&nbsp;&nbsp;Fitness & The Relationship with Health</option>
+                    <option value="all">All Revision Sections (Random - 39 Official Questions)</option>
+                    <optgroup label="📝 Summative Check (Sequential Mode)">
+                        <option value="Summative Check">&nbsp;&nbsp;&nbsp;&nbsp;Summative Check (Questions 1–8 in Order)</option>
                     </optgroup>
-                    <optgroup label="(2.2) Diet & Energy Sources">
-                        <option value="Nutrients and food sources">&nbsp;&nbsp;&nbsp;&nbsp;Nutrients, Water & Food Sources</option>
-                        <option value="Energy balance and needs">&nbsp;&nbsp;&nbsp;&nbsp;Energy Balance & Different Energy Needs</option>
-                        <option value="Energy storage and respiration">&nbsp;&nbsp;&nbsp;&nbsp;The Bank of Energy (Storage & Respiration)</option>
+                    <optgroup label="(2.1) Health, Well-being &amp; Fitness">
+                        <option value="Health and well-being">&nbsp;&nbsp;&nbsp;&nbsp;Health and well-being</option>
+                        <option value="Fitness">&nbsp;&nbsp;&nbsp;&nbsp;Fitness &amp; The Relationship with Health</option>
+                    </optgroup>
+                    <optgroup label="(2.2) Diet &amp; Energy Sources">
+                        <option value="Nutrients and food sources">&nbsp;&nbsp;&nbsp;&nbsp;Nutrients, Water &amp; Food Sources</option>
+                        <option value="Energy balance and storage">&nbsp;&nbsp;&nbsp;&nbsp;Energy Balance, Needs &amp; Storage</option>
                     </optgroup>
                 </select>
             </div>
@@ -124,9 +187,13 @@
                 <div id="traffic-light-text" class="text-gray-700 leading-tight"></div>
             </div>
 
-            <div class="flex justify-between items-start pt-2">
-                <h3 class="text-xl font-bold text-cdlBlue leading-snug" id="display-question">Question goes here</h3>
-                <span id="display-marks" class="bg-cdlRed text-white text-sm font-bold px-3 py-1 rounded-full whitespace-nowrap ml-4"></span>
+            <div class="flex justify-between items-center pt-1">
+                <span id="question-label" class="text-xs font-bold uppercase tracking-wider text-gray-400">Question</span>
+                <span id="display-marks" class="bg-cdlRed text-white text-sm font-bold px-3 py-1 rounded-full whitespace-nowrap"></span>
+            </div>
+
+            <div class="w-full">
+                <h3 class="text-xl font-bold text-cdlBlue leading-snug w-full" id="display-question">Question goes here</h3>
             </div>
             
             <div class="flex flex-col space-y-2">
@@ -173,7 +240,7 @@
             
             <div class="mt-6 flex justify-end">
                 <button id="btn-next" class="btn-blue px-6 py-3 rounded-md font-bold shadow-md flex items-center">
-                    Next Question
+                    <span id="btn-next-label">Next Question</span>
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 ml-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
@@ -197,423 +264,399 @@
 
     <script>
         const questions = [
-            // ==========================================
-            // 1. Health and well-being (10 Questions)
-            // ==========================================
+            // =========================================================================
+            // SUMMATIVE CHECK (Sequential 1–8) — Verbatim from 2.1 Health & 2.2 Diet Test (2021) (MS)
+            // =========================================================================
             {
-                section: "Health and well-being",
-                marks: 2,
-                question: "Identify the missing words in the following World Health Organization (WHO) definition of health:<br>'a state of complete physical, .......................................... and social well-being and not merely the absence of .......................................... or infirmity'.",
-                markScheme: "<em>1 mark for each correct word:</em><ul><li><strong>mental</strong> (1 mark)</li><li><strong>disease</strong> (1 mark)</li></ul>",
-                hint: "Think of the 3-legged stool from your workbook (💪 Physical, 🧠 ________, 🤝 Social) and what health is NOT merely the absence of!",
-                isOfficial: true
+                section: "Summative Check",
+                marks: 1,
+                question: "1) Describe mental well being.",
+                markScheme: "<ul><li>You are able to cope with stress</li><li>You are able to control your emotions</li><li>You have good self esteem / positive about yourself</li><li>Have a positive outlook</li><li>Motivated to train</li><li>A sense of your own value / self-esteem</li></ul>",
+                hint: "Think about stress, emotions, and how you feel about yourself.",
+                isSummativeCheck: true
             },
             {
+                section: "Summative Check",
+                marks: 3,
+                question: "2) Using an example, explain all the ways a long-term knee injury might affect an athletes overall health.",
+                markScheme: "<p><em>It must be clear from the answer that the candidate knows the definition of each of the components of health.</em></p><strong>Physical well-being</strong><ul><li>Athlete cannot have physical well-being as not all the body systems function well</li><li>Athlete is not free from illness / injury</li></ul><strong>Social well-being</strong><ul><li>Athlete might lose feeling of value in society</li><li>May find it hard to mix with others / lead to self-isolation</li><li>Lose friendship groups and support network</li></ul><strong>Mental well-being</strong><ul><li>May become frustrated with the situation and lose the ability to cope with stress / control emotions / motivation to train</li><li>Athlete may no longer have good self-esteem / feel positive about themselves / have a positive outlook</li></ul><p><em>In order to score full marks the components must also be linked and clear ways one affects the other identified.</em><br><strong>Eg:</strong> If you get injured (physical well-being) you can't participate in activities. This makes you depressed (mental well-being) — you are not fun to be with. You feel less confident to go out to work or meet your friends (social well-being).</p>",
+                hint: "Cover all three components (Physical, Mental, Social) AND show how one component triggers a knock-on effect on the others.",
+                isSummativeCheck: true
+            },
+            {
+                section: "Summative Check",
+                marks: 3,
+                question: "3) As a result of a stroke Stephanie, an ex-Olympic gymnast, has been admitted to a care facility where she receives nursing support. Decide if she can still be considered fit and healthy and justify your decision.",
+                markScheme: "<ul><li>Stephanie could be considered <strong>neither fit nor healthy</strong>.</li><li><strong>Health:</strong> Physical well-being that makes up health requires the person to be free from illness. The stroke is evidence that she is not free from illness.</li><li><strong>Fitness:</strong> Fitness is the ability to meet the demands of the environment / if you can carry out all your tasks and activities without getting too tired and still have energy left over for emergencies. The fact that she requires nursing support would imply that she cannot meet the requirements of her environment.</li></ul>",
+                hint: "State your decision clearly, then justify it using BOTH the definition of health (free from illness) AND the definition of fitness (demands of the environment).",
+                isSummativeCheck: true
+            },
+            {
+                section: "Summative Check",
+                marks: 6,
+                question: "4) Complete the following table.<table class='q-table'><thead><tr><th>Nutrient</th><th>Major role in the body</th><th>Examples in diet</th></tr></thead><tbody><tr><td>Fats</td><td></td><td></td></tr><tr><td>Fibre</td><td></td><td></td></tr><tr><td>Vitamins</td><td></td><td></td></tr></tbody></table>",
+                markScheme: "<table class='q-table'><thead><tr><th>Nutrient</th><th>Major role in the body</th><th>Examples in diet</th></tr></thead><tbody><tr><td><strong>Fats</strong></td><td>Energy store<br>Insulation<br>Impact resistance / protection</td><td>Oils, cheese, butter, whole milk, eggs, cream, fish, meat, avocado, chocolate.</td></tr><tr><td><strong>Fibre</strong></td><td>Helps maintain a healthy digestive system.</td><td>Fruits, vegetables, wholegrain cereals.</td></tr><tr><td><strong>Vitamins</strong></td><td>Vitamin A – helps form and maintain healthy teeth, bones, soft tissue, mucus membranes, and skin.<br>Vitamin C – also called ascorbic acid, is an antioxidant that promotes healthy teeth and gums.<br>Vitamin D – helps the body absorb calcium. You need calcium for the normal development and maintenance of healthy teeth and bones.<br><em>(Do not accept 'energy' or 'provides energy'.)</em></td><td>Fruit, vegetables, oils, fats, milk and dairy.</td></tr></tbody></table>",
+                hint: "Remember: vitamins do NOT provide energy! Give a major role and dietary example for each of the three rows.",
+                isSummativeCheck: true
+            },
+            {
+                section: "Summative Check",
+                marks: 2,
+                question: "5) List two things we can do to stay healthy.",
+                markScheme: "<ul><li>Healthy lifestyle</li><li>Balanced diet</li><li>Regular exercise</li><li>Medical check up</li><li>Avoid drugs and pollution</li></ul>",
+                hint: "Think about diet, exercise, and lifestyle habits.",
+                isSummativeCheck: true
+            },
+            {
+                section: "Summative Check",
+                marks: 2,
+                question: "6) Explain the factors that affect the amount of energy someone needs?",
+                markScheme: "<ul><li><strong>Age</strong> – as you grow up and your body gets larger, it requires more energy. However, after the age of about 40, your metabolism slows down and you don't need to eat as much.</li><li><strong>Size</strong> – larger people require more energy to keep their bodies functioning to feed the increased number of cells and to move their greater size around.</li><li><strong>Sex</strong> – males usually require more energy than females because they tend to be more heavily built (see size reasons), also have a higher percentage of muscle which is 'active' working cells, and males have faster metabolism (generally).</li><li><strong>Lifestyle</strong> – the more activity you do, the more energy you will burn to power movement.</li></ul>",
+                hint: "Don't just list Age, Size, Sex, and Lifestyle—explain *why* each one changes daily energy requirements.",
+                isSummativeCheck: true
+            },
+            {
+                section: "Summative Check",
+                marks: 3,
+                question: "7) Outline how the macronutrient requirement of an athlete might differ from that of a sedentary person.",
+                markScheme: "<ul><li>The athlete would require more of all the macronutrients and more calories overall.</li><li>Increased <strong>carbohydrate</strong> requirement to supply energy to the body to sustain the additional exercise done.</li><li>Increased <strong>fat</strong> (slightly, depending on sport) to also supply energy to power the exercise. (Possibly less fats if weight is important, e.g. Gymnastics.)</li><li>Increased <strong>proteins</strong> to support the recovery and development of muscle tissue damaged in exercise.</li><li>Increased <strong>water</strong> intake to remain hydrated and allow thermoregulation (esp. in hot weather) during exercise.</li></ul>",
+                hint: "Cover carbohydrates (fuel), proteins (muscle repair/growth), fats (energy/weight considerations), and water (hydration/thermoregulation).",
+                isSummativeCheck: true
+            },
+            {
+                section: "Summative Check",
+                marks: 3,
+                question: "8) Explain the process of carbo-loading and the benefits of such a process to an athlete.",
+                markScheme: "<ul><li>4–5 days before, reduce carbohydrate intake to deplete carbohydrate stores whilst maintaining exercise levels.</li><li>1–2 days before exercise, consume large quantities of carbohydrates (carbo loading).</li><li>This results in an 'overcompensation' of the body.</li></ul><p><em>Must include one benefit to get full marks, e.g.:</em></p><ul><li>Results in storing increased carbohydrates than normal.</li><li>Increases endurance capacity.</li></ul><p><em>Award 1 mark for a suitable diagram.</em></p>",
+                hint: "Walk through the depletion phase (4–5 days out), the loading phase (1–2 days out), overcompensation, and make sure you include at least one benefit!",
+                isSummativeCheck: true
+            },
+
+            // =========================================================================
+            // 1. Health and well-being (13 Official Verbatim Questions)
+            // =========================================================================
+            {
                 section: "Health and well-being",
                 marks: 2,
-                question: "State the World Health Organization (WHO) definition of health.",
-                markScheme: "<ul><li>A state of complete physical, mental and social well-being (1 mark)</li><li>and not merely the absence of disease or infirmity. (1 mark)</li></ul>",
-                hint: "Include all three legs of the 3-legged stool (💪 🧠 🤝) for the first mark, and the 'not merely the absence of...' phrase for the second mark.",
+                question: "Describe two possible benefits of joining an extracurricular club for a performer's social health and well-being.",
+                markScheme: "<em>Any 2 of:</em><ul><li>have essential needs met, e.g. clothing / equipment / facilities;</li><li>friendship and support / make friends / spend time with friends;</li><li>have value within society / become an important part of the team / club;</li><li>develop the ability to mix with others / improves team skills;</li></ul>",
+                hint: "Think of the four syllabus pillars of social health: essential needs, friendship/support, value in society, and mixing with others.",
                 isOfficial: true
             },
             {
                 section: "Health and well-being",
                 marks: 2,
                 question: "Describe two requirements for good social health and well-being.",
-                markScheme: "<em>1 mark for each description.<br>Any 2 of:</em><ul><li>essential human needs are met;</li><li>friendship and support;</li><li>having value within society;</li><li>ability to mix with other people;</li></ul>",
-                hint: "This was the 'Retrieval' question in our slides! Think of the 🤝 Social leg of the stool: friends, mixing with others, feeling valued, and basic needs.",
+                markScheme: "<em>1 mark for each description. Any 2 of:</em><ul><li>essential human needs are met;</li><li>friendship and support;</li><li>having value within society;</li><li>ability to mix with others;</li></ul>",
+                hint: "Recall the exact four syllabus bullet points for social health and well-being.",
                 isOfficial: true
             },
             {
                 section: "Health and well-being",
                 marks: 3,
-                question: "Describe three characteristics of a person with good physical health and well-being.",
-                markScheme: "<em>1 mark for each characteristic:</em><ul><li>all body systems working well / properly;</li><li>free from illness / injury / disease;</li><li>able to carry out everyday tasks;</li></ul>",
-                hint: "Look at the 💪 Physical leg of the 3-legged stool in your workbook: body systems, illness/injury, and daily tasks.",
+                question: "Describe a positive effect of regular exercise on a performer for each of the following:<br>• Physical health and well-being<br>• Mental health and well-being<br>• Social health and well-being",
+                markScheme: "<em>1 mark awarded for a correct description from each area. Max. 1 mark per area.</em><ul><li><strong>physical health and well-being:</strong> enables all body systems to work well / maintains good mobility / reduces the frequency of illness / injury / disease / able to carry out everyday tasks (accept examples such as reduces obesity);</li><li><strong>mental health and well-being:</strong> able to cope with the stress / able to control emotions / feeling good / have good self-esteem / eq. / gives performers confidence;</li><li><strong>social health and well-being:</strong> meets essential human needs / has friendship / support / feels that they can make a positive contribution / has value within society / has the ability to mix with others / teammates / opponents;</li></ul>",
+                hint: "Give one clear syllabus-aligned benefit for each of the three legs of health.",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 4,
+                question: "Name two features of mental health and well-being and describe how each feature helps when participating in physical activity.",
+                markScheme: "<em>max 2 marks for features (1 mark for each feature); max 2 marks for each description:</em><ul><li><strong>able to cope with stress:</strong> when participating in physical activities a performer is able to cope with the pressures of an important game (cup final) / able to play in a big game and perform well / able to cope with responsibility, e.g. taking a penalty in a game;</li><li><strong>can control emotions:</strong> when decisions go against them a performer does not react badly to officials / if a performer makes a mistake, they do not allow their performance to suffer / can accept winning and losing without an extreme response;</li><li><strong>feeling good / (good) self-esteem / confidence / motivation:</strong> a player's self-esteem increases when they play well / feels that they are an important part of a team / can find positives in a performance even when they lose / wants to do well;</li></ul>",
+                hint: "Name two mental health features (2 marks) and apply each one to a real sporting situation (2 marks).",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 4,
+                question: "One feature of social health and well-being is that essential human needs are met.<br><br>Name two other features of a person's social health and well-being and describe how each feature can benefit a performer.",
+                markScheme: "<em>max 2 marks for features; max 2 marks for each benefit linked to a feature:</em><ul><li><strong>friendship and support:</strong> develop friendship / in team activities people are supported by others and fear of failure may reduce;</li><li><strong>having value in society:</strong> taking a role within a club, e.g. being a club secretary and feeling that you contribute to the club;</li><li><strong>ability to mix with other people:</strong> when playing in a club they will meet others who have similar interests / develop greater confidence;</li></ul>",
+                hint: "Do NOT repeat 'essential human needs are met'—use two of the other three social health features and explain how they benefit a performer.",
                 isOfficial: true
             },
             {
                 section: "Health and well-being",
                 marks: 3,
-                question: "Describe three characteristics of a person with good mental health and well-being.",
-                markScheme: "<em>1 mark for each characteristic:</em><ul><li>able to cope with stress;</li><li>can control emotions;</li><li>feeling good / positive self-esteem;</li></ul>",
-                hint: "Look at the 🧠 Mental leg of the 3-legged stool in your workbook: stress, emotions, and self-esteem.",
+                question: "State three features of mental health and well-being.",
+                markScheme: "<ul><li>able to cope with stress;</li><li>can control emotions;</li><li>feeling good / having (good) self-esteem / confidence / be motivated;</li></ul>",
+                hint: "Stress, emotions, and feeling good / self-esteem.",
                 isOfficial: true
-            },
-            {
-                section: "Health and well-being",
-                marks: 3,
-                question: "Explain one physical, one mental and one social benefit of regular exercise.",
-                markScheme: "<em>Award 1 mark for each correctly explained benefit:</em><ul><li><strong>Physical:</strong> improved cardiovascular fitness / stronger body systems / maintaining a healthy body mass / reduced risk of illness or disease; (1 mark)</li><li><strong>Mental:</strong> reduced stress or anxiety / increased self-esteem and confidence / improved emotional control / release of endorphins (feeling good); (1 mark)</li><li><strong>Social:</strong> making friendships / building support networks / mixing with others in a team or club / feeling valued within a group; (1 mark)</li></ul>",
-                hint: "This was the 'Still here? True champion!' question at the end of our slides. Give one clear benefit for each leg of the 3-legged stool!",
-                isOfficial: true
-            },
-            {
-                section: "Health and well-being",
-                marks: 3,
-                question: "A student joins an after-school basketball club. Suggest how taking part in this club could improve their physical, mental, and social health and well-being.",
-                markScheme: "<ul><li><strong>Physical (1 mark):</strong> improves cardiovascular endurance/stamina, muscular strength, or helps maintain a healthy weight so everyday tasks are easier;</li><li><strong>Mental (1 mark):</strong> relieves school exam stress, boosts self-esteem when learning new skills, or helps them control emotions when winning/losing;</li><li><strong>Social (1 mark):</strong> allows them to mix with other students, make new friends, and feel valued as part of a team;</li></ul>",
-                hint: "Apply the three legs of the health stool (💪 Physical, 🧠 Mental, 🤝 Social) directly to playing in a school basketball team.",
-                isOfficial: false
-            },
-            {
-                section: "Health and well-being",
-                marks: 3,
-                question: "Categorise the following three statements into Physical, Mental, or Social health and well-being:<br>1. Able to control emotions during a close match.<br>2. All body systems working well.<br>3. Having a strong support network and friendships.",
-                markScheme: "<ul><li><strong>1:</strong> Mental health and well-being (1 mark)</li><li><strong>2:</strong> Physical health and well-being (1 mark)</li><li><strong>3:</strong> Social health and well-being (1 mark)</li></ul>",
-                hint: "Match each statement to the correct leg of the 3-legged stool from page 1 of your workbook!",
-                isOfficial: false
             },
             {
                 section: "Health and well-being",
                 marks: 2,
-                question: "Explain how suffering from a serious long-term injury could negatively affect both a performer's mental health and their social health.",
-                markScheme: "<ul><li><strong>Mental health (1 mark):</strong> The performer may suffer from high stress, anxiety, or low self-esteem because they cannot compete or play the sport they enjoy.</li><li><strong>Social health (1 mark):</strong> Being side-lined prevents them from training and mixing with teammates, leading to isolation and feeling less valued within the team.</li></ul>",
-                hint: "Remember: if you remove the Physical leg of the 3-legged stool (injury), how does it make the Mental and Social legs wobble?",
-                isOfficial: false
+                question: "Describe, using two examples, how taking part in regular physical activity can improve a person's social health and well-being.",
+                markScheme: "<em>1 mark for each described example:</em><ul><li><strong>(ability to mix with other people):</strong> by joining a sports team mixing with other people on a regular basis / playing sports can develop cooperation / teamwork / leadership skills;</li><li><strong>(friendship and support):</strong> can meet with other people who have similar interests by joining a weekly fitness class and establish friendship and support;</li><li><strong>(having value within society):</strong> taking responsibility at a sports club and becoming the club secretary;</li><li><strong>(essential human needs are met):</strong> being involved in a sports team allows a person to have fun and interact with teammates and opponents;</li></ul><em>Accept other examples.</em>",
+                hint: "Make sure you include concrete sporting examples (e.g. joining a team, taking a club role, attending a fitness class).",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 4,
+                question: "Describe two requirements for each of the following:<br>• Good mental health and well-being<br>• Good social health and well-being",
+                markScheme: "<em>1 mark for each requirement of good mental health and well-being (2 marks max). 1 mark for each requirement of social health and well-being (2 marks max).</em><br><br><strong>good mental health and well-being:</strong><ul><li>able to cope with stress;</li><li>can control emotions;</li><li>feeling good / improves self-esteem;</li></ul><strong>good social health and well-being:</strong><ul><li>essential human needs are met;</li><li>friendship and support;</li><li>having value in society;</li><li>able to mix with other people;</li></ul>",
+                hint: "Two syllabus bullet points for mental, two for social.",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 4,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Mental well-being is one part of the World Health Organization's definition of health. Identify one other part of the definition.</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) Describe how participating in physical activity can benefit a person's mental health and well-being.</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>5(a) (1 mark):</strong> <em>1 from:</em><ul><li>physical (well-being);</li><li>social (well-being);</li><li>not merely the absence of disease / infirmity;</li></ul><strong>5(b) (3 marks):</strong> <em>3 from:</em><ul><li>able to cope with stress / able to relax;</li><li>can control emotions / provide a distraction;</li><li>high self-esteem / feel good about self;</li><li>feel motivated;</li><li>releases chemicals in the brain / endorphins / feel happy / fight depression;</li></ul>",
+                hint: "In part (b), think stress relief, emotional control, self-esteem, and endorphins.",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 4,
+                question: "Physical health and well-being is one component included in the World Health Organization's (WHO) definition of health.<br><br>Identify one other component from the definition and describe three aspects of that component.",
+                markScheme: "<em>1 mark for identification of component. 3 marks for aspects of the named component.</em><ul><li><strong>mental health and well-being:</strong> (3 from) able to cope with stress; can control emotions; feeling good / self-esteem / confidence; make rational decisions;</li><li><strong>OR social health and well-being:</strong> (3 from) essential human needs are met; friendship / support; having value within society; ability to mix with other people;</li></ul>",
+                hint: "Pick either Mental OR Social (not Physical) and give three distinct syllabus characteristics for that one component.",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 2,
+                question: "Identify the missing words in the following World Health Organization (WHO) definition of health:<br>'a state of complete physical, .......................................... and social well-being and not merely the absence of .......................................... or infirmity'.",
+                markScheme: "<em>1 mark each for:</em><ul><li><strong>mental;</strong></li><li><strong>disease;</strong></li></ul>",
+                hint: "Recall the exact WHO definition word for word.",
+                isOfficial: true
             },
             {
                 section: "Health and well-being",
                 marks: 3,
-                question: "State three lifestyle choices a person should make to help maintain good health and well-being.",
-                markScheme: "<em>1 mark for each syllabus point:</em><ul><li>live a healthy, active lifestyle (avoiding a sedentary lifestyle / smoking / alcohol);</li><li>eat a balanced diet;</li><li>maintain a level of fitness to help maintain health (and get sufficient sleep/hydration);</li></ul>",
-                hint: "Think of the 'Exit Ticket' from our slides: what are the 3 core things the syllabus says we need to do to maintain health?",
-                isOfficial: false
+                question: "Describe three mental health benefits a performer might gain from playing in a sports team.",
+                markScheme: "<em>3 from:</em><ul><li>increases the ability to cope with stress (as playing in a team provides opportunity to share experiences with others);</li><li>increases the ability to control emotions (as the player has to deal with the setbacks that occur in sport whilst being supported by team members);</li><li>improves self-esteem / self-confidence (when the team play well / poor performances by a team may not focus on an individual);</li><li>mixing with others / making friends prevents a sense of isolation;</li><li>increases motivation (as team members can encourage / support a person);</li></ul>",
+                hint: "Link mental health benefits specifically to playing in a TEAM (shared pressure, team support, confidence, motivation).",
+                isOfficial: true
+            },
+            {
+                section: "Health and well-being",
+                marks: 5,
+                question: "<div class='q-part'><div class='q-part-text'>(a) The World Health Organization (WHO) defines health as 'a state of complete X, mental and Y well-being and not merely the absence of disease or infirmity'. Identify the missing words labelled X and Y.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(b) Describe aspects of positive mental health and well-being.</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>10(a) (2 marks):</strong> <em>1 mark for each in either order:</em><ul><li>physical;</li><li>social;</li></ul><strong>10(b) (3 marks):</strong> <em>1 mark for each description, for example:</em><ul><li>lifts self-esteem / confidence / feeling good;</li><li>control emotions;</li><li>exercise can build resilience;</li><li>improves moods / the release of endorphins which can make a person feel happier;</li><li>lowers risk of depression;</li><li>reduced stress / able to cope with stress / anxiety / distracts helping to reduce anger / worry / fear;</li><li>feel motivated;</li></ul>",
+                hint: "Part (a) = the other two legs of the WHO definition; part (b) = 3 distinct aspects of positive mental well-being.",
+                isOfficial: true
             },
 
-            // ==========================================
-            // 2. Fitness (10 Questions)
-            // ==========================================
+            // =========================================================================
+            // 2. Fitness & The Relationship with Health (6 Official Verbatim Questions)
+            // =========================================================================
             {
                 section: "Fitness",
-                marks: 1,
-                question: "Define the term 'fitness'.",
-                markScheme: "<ul><li>The ability to cope with (or meet) the demands of the environment; (1 mark)</li></ul>",
-                hint: "Remember the slide 'Which is the best car to take my bike to the race?' 🚴‍♂️🚗🏎️ It's all about meeting the demands of your...",
+                marks: 6,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Define the term fitness.</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain the relationship between health and fitness.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(c) Describe requirements for good mental health and well-being.</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>2(a) (1 mark):</strong><ul><li>the ability to cope with / meet the demands of the environment; <em>Accept alternative wording.</em></li></ul><strong>2(b) (2 marks):</strong> <em>1 mark for each explanation. Any 2 of:</em><ul><li>a decrease in fitness because of ill-health / unable to train (lowers fitness);</li><li>an increase in fitness because of good health / able to train (increases fitness);</li><li>increase in fitness despite ill-health / unhealthy but still able to train and keep fit;</li><li>exercise and fitness can have positive effects on physical / mental / social health;</li></ul><strong>2(c) (3 marks):</strong> <em>1 mark for each description:</em><ul><li>able to cope with stress;</li><li>can control emotions;</li><li>feel good / self-esteem / confidence / be motivated;</li></ul>",
+                hint: "Remember the two key syllabus points on health & fitness: decreased fitness because of ill health, AND increased fitness despite ill health.",
                 isOfficial: true
             },
             {
                 section: "Fitness",
-                marks: 2,
-                question: "Explain how health can affect fitness levels.",
-                markScheme: "<em>1 mark for each explanation (Any 2 of):</em><ul><li>good health means a performer can train regularly and harder, so fitness increases;</li><li>ill health / injury means a performer is unable to train (or trains at a lower intensity), so fitness decreases;</li><li>some illnesses / disabilities still allow training to happen, so fitness may still increase despite ill health;</li><li>smoking damages the lungs so cardiovascular fitness decreases;</li><li>obesity makes it harder to train so fitness decreases;</li><li>poor diet may not provide enough energy for training so fitness decreases;</li><li>good mental health may increase motivation to train so fitness increases;</li></ul>",
-                hint: "This was the 'Final Boss!' question in our slides! Use the workbook clue: think about illness, training, and motivation.",
+                marks: 7,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Define the term fitness.</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) Suggest two lifestyle choices that can benefit health and fitness.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(c) Explain how exercise and fitness can have two positive effects on each of the following:<br>• Physical health and well-being<br>• Mental health and well-being</div><div class='q-part-marks'>[4]</div></div>",
+                markScheme: "<strong>4(a) (1 mark):</strong><ul><li>the ability to cope with (or meet) the demands of the environment;</li></ul><strong>4(b) (2 marks):</strong> <em>1 mark for each description:</em><ul><li>eat a balanced diet / eat a healthy diet;</li><li>maintain good levels of hydration;</li><li>maintain a level of fitness to help maintain health;</li><li>lead an active lifestyle / chooses to spend time training / keeping fit / exercising regularly;</li><li>chooses not to smoke / limit or not consume alcohol / not take drugs;</li><li>ensure good sleeping patterns / amount of sleep;</li><li>chooses to mix with others;</li></ul><strong>4(c) (4 marks):</strong> <em>2 marks max. for physical; 2 marks max. for mental:</em><ul><li><strong>physical health:</strong> exercise improves respiration and circulation, supporting body systems to reduce heart diseases and breathing problems / boosts immune system so less likely to suffer from minor illness or disease / maintains components of fitness to carry out everyday tasks without being too tired;</li><li><strong>mental health:</strong> releases chemicals in the brain / makes performer feel happier so reduces levels of stress / provides distraction helping control emotions / achieving targets makes performer feel positive / confident / improves self-esteem;</li></ul>",
+                hint: "In part (c), make sure you *explain* how exercise leads to each benefit (not just one-word answers).",
                 isOfficial: true
             },
             {
                 section: "Fitness",
-                marks: 2,
-                question: "Explain the relationship between health and fitness.",
-                markScheme: "<em>1 mark for each point (Max 2):</em><ul><li>Decreased fitness because of ill health: e.g. ill health or injury can lead to an inability to train, which lowers fitness;</li><li>Increased fitness despite ill health: e.g. a person can be unhealthy (such as having a physical impairment, asthma, or mental/social ill health) but still be able to train and increase their fitness;</li><li>Maintaining a good level of fitness through regular exercise helps maintain physical, mental, and social health;</li></ul>",
-                hint: "Think of Benji on the racing trike from our slides ('Is Benji fit? Is Benji healthy?'). Can you be fit without having complete health? What happens to fitness when you get ill?",
+                marks: 4,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Define fitness.</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) Describe requirements for good social health and well-being.</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>11(a) (1 mark):</strong><ul><li>the ability to cope with (or meet) the demands of the environment; <em>Accept alternative wording.</em></li></ul><strong>11(b) (3 marks):</strong> <em>3 from:</em><ul><li>essential human needs are met;</li><li>friendship / support;</li><li>having value within society;</li><li>ability to mix with others;</li></ul>",
+                hint: "Exact definition of fitness for (a), then 3 of the 4 social health requirements for (b).",
                 isOfficial: true
             },
             {
                 section: "Fitness",
-                marks: 2,
-                question: "Using an example, explain how a performer can have a high level of fitness despite experiencing ill health.",
-                markScheme: "<ul><li>A performer may have a chronic condition, physical disability, or mental/social health issue (meaning they do not have 'complete' WHO health). (1 mark)</li><li>However, if they are still able to train intensely (e.g. a Paralympic trike cyclist or an elite athlete with asthma), they can still meet the physical demands of their sport and have high fitness. (1 mark)</li></ul>",
-                hint: "Think of Benji on the racing trike! Why is he considered extremely fit even if one leg of the health stool is affected?",
-                isOfficial: false
+                marks: 6,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Describe the relationship between health and fitness.</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain how three different lifestyle choices may affect a person's physical health.</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(c) Explain two positive effects that exercise and fitness can have on a person's mental health.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>14(a) (1 mark):</strong> <em>1 from:</em><ul><li>decreased fitness because of ill health / increased fitness despite ill health;</li><li>improved fitness can improve all aspects of health;</li><li>could be fit but not healthy / could be fit and healthy / unlikely to be healthy and not fit;</li></ul><strong>14(b) (3 marks):</strong> <em>3 from:</em><ul><li>taking regular exercise reduces heart and respiratory diseases / improves mobility / reduces minor illnesses;</li><li>eat a balanced / healthy diet / stay hydrated / reduces sugar levels allowing body weight to remain in a healthy range / prevents becoming overweight;</li><li>drinking too much alcohol risks developing diabetes / liver problems / higher risk of cancer / heart disease;</li><li>avoid taking drugs as it reduces immune system efficiency / increases risk of heart disease / stroke / death;</li><li>get regular and adequate amount of sleep to allow the body to naturally recover;</li></ul><strong>14(c) (2 marks):</strong> <em>2 from:</em><ul><li>exercise can build resilience;</li><li>lifts self-esteem / confidence;</li><li>controls emotions;</li><li>improves moods / release of endorphins making a person feel happier;</li><li>lowers risk of depression;</li><li>reduces stress / distracts helping to release anger / worry / fear / anxiety;</li><li>feel motivated;</li></ul>",
+                hint: "In part (b), state the lifestyle choice AND explain its physical health consequence (positive or negative).",
+                isOfficial: true
             },
             {
                 section: "Fitness",
-                marks: 2,
-                question: "Using an example, explain how ill health can lead to decreased fitness.",
-                markScheme: "<ul><li>If a performer suffers from an illness (such as flu/infection) or a severe injury, or poor mental health (lack of motivation), they may be unable to train. (1 mark)</li><li>Stopping training leads to reversibility, causing their cardiovascular endurance and muscular strength (fitness) to decrease. (1 mark)</li></ul>",
-                hint: "Remember the slide 'Less of this (Health) -> Means less of this (Training) -> Means less of this (Fitness)'.",
-                isOfficial: false
+                marks: 5,
+                question: "<div class='q-part'><div class='q-part-text'>(a) There are three different aspects of health and well-being. Identify one aspect of health and well-being that may be difficult to improve while participating in an individual sport. Justify your answer.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(b) Complete the following definition of fitness:<br>The ability to cope with (or meet) the demands of the .................................</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(c) Explain how ill health can affect fitness.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>2(a) (2 marks):</strong> <em>1 mark for a type of health and 1 mark for relevant justification, for example:</em><ul><li><strong>social (health):</strong> it is harder to develop friendships / mix with other people / feel part of a team in individual activities;</li><li><strong>OR mental (health):</strong> due to loneliness / time away from family;</li><li><strong>OR physical (health):</strong> you have no one else to encourage / provide motivation to keep training or you stop playing that sport as no other person pushes you to attend;</li></ul><strong>2(b) (1 mark):</strong><ul><li>environment;</li></ul><strong>2(c) (2 marks):</strong><ul><li>inability to train / unable to train as hard or often due to ill health &rarr; decreased fitness;</li><li><strong>OR</strong> ill health but still able to train more / regularly / may wish to feel better &rarr; increased fitness;</li></ul>",
+                hint: "For part (c), you get 1 mark for linking ill health to training ability, and 1 mark for the resulting change in fitness.",
+                isOfficial: true
             },
             {
                 section: "Fitness",
-                marks: 2,
-                question: "Explain why the 'demands of the environment' mean that a marathon runner and a 100m sprinter both have high fitness, even though their physical abilities are very different.",
-                markScheme: "<ul><li>Fitness is the ability to cope with the specific demands of your environment. (1 mark)</li><li>The marathon runner's body is adapted to meet the demand of 42km of continuous aerobic running, while the sprinter's body is adapted to meet the demand of 10 seconds of explosive anaerobic power. (1 mark)</li></ul>",
-                hint: "Remember the Ferrari vs the family estate car slide: which car is 'best' depends entirely on whether your environment is a race track or carrying a bike!",
-                isOfficial: false
-            },
-            {
-                section: "Fitness",
-                marks: 2,
-                question: "Explain how poor mental health (such as high anxiety or low self-esteem) can negatively affect a performer's physical fitness.",
-                markScheme: "<ul><li>Poor mental health can reduce a performer's motivation and drive to attend training sessions or exert themselves fully. (1 mark)</li><li>Because they train less frequently or at a lower intensity, their physical fitness levels will decrease. (1 mark)</li></ul>",
-                hint: "Link the 🧠 Mental leg of the stool to motivation to train, and then to fitness levels.",
-                isOfficial: false
-            },
-            {
-                section: "Fitness",
-                marks: 2,
-                question: "Explain why an elite endurance athlete who overtrains and catches a respiratory infection may still be fitter than an average healthy person.",
-                markScheme: "<ul><li>The respiratory infection means the athlete currently has ill health, whereas the average person is healthy (free from disease). (1 mark)</li><li>However, due to years of training adaptations (like cardiac hypertrophy), the athlete's cardiovascular capacity is still much higher, so they can cope with higher physical demands than the average person. (1 mark)</li></ul>",
-                hint: "Health and fitness are linked, but they are NOT the same thing! Compare an elite athlete with a cold to a healthy couch potato.",
-                isOfficial: false
-            },
-            {
-                section: "Fitness",
-                marks: 2,
-                question: "State two ways that maintaining a high level of physical fitness helps to maintain good physical health.",
-                markScheme: "<em>Any 2 of (2 marks):</em><ul><li>Strengthens body systems (such as the cardiovascular and respiratory systems) so they work well;</li><li>Helps maintain a healthy body mass / prevents obesity and related diseases (such as heart disease or diabetes);</li><li>Makes carrying out everyday physical tasks easier without fatigue or injury;</li></ul>",
-                hint: "How does staying fit protect the 💪 Physical leg of your health stool?",
-                isOfficial: false
-            },
-            {
-                section: "Fitness",
-                marks: 2,
-                question: "Explain how a sedentary lifestyle affects both a person's fitness and their long-term health.",
-                markScheme: "<ul><li><strong>Effect on fitness (1 mark):</strong> Lack of physical activity reduces cardiovascular endurance and muscular strength, making it harder to cope with everyday physical demands.</li><li><strong>Effect on health (1 mark):</strong> Unused energy is stored as fat, increasing the risk of obesity, coronary heart disease, and poor mental well-being.</li></ul>",
-                hint: "What happens to your ability to cope with physical demands (fitness) and your body systems/weight (health) if you never exercise?",
-                isOfficial: false
+                marks: 5,
+                question: "<div class='q-part'><div class='q-part-text'>(a) The World Health Organization (WHO) has defined health using three aspects of well-being. Identify the three aspects of well-being.</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain how health can affect fitness levels.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>12(a) (3 marks):</strong><ul><li>physical (well-being);</li><li>mental (well-being);</li><li>social (well-being);</li></ul><strong>12(b) (2 marks):</strong> <em>1 mark for each explanation (2 from):</em><ul><li>good health means can train so fitness increases;</li><li>ill health means unable to train so fitness decreases;</li><li>some illnesses still allow training to happen so fitness may still increase;</li><li>smoking damages the lungs so cardiovascular fitness decreases;</li><li>obesity makes it harder to train so fitness decreases;</li><li>poor diet may not provide enough energy for training so fitness decreases;</li><li>good mental health may increase motivation to train so fitness increases;</li></ul>",
+                hint: "Always link health &rarr; ability/motivation to train &rarr; increase or decrease in fitness!",
+                isOfficial: true
             },
 
-            // ==========================================
-            // 3. Nutrients and food sources (10 Questions)
-            // ==========================================
+            // =========================================================================
+            // 3. Nutrients, Water & Food Sources (14 Official Verbatim Questions)
+            // =========================================================================
             {
                 section: "Nutrients and food sources",
-                marks: 3,
-                question: "Describe a different function of each of the following macronutrients:<br>1. Carbohydrates<br>2. Fats<br>3. Proteins",
-                markScheme: "<em>1 mark for each different function, for example:</em><ul><li><strong>Carbohydrates:</strong> provides the main / fast-release source of energy (for high-intensity and moderate exercise); (1 mark)</li><li><strong>Fats:</strong> provides insulation / slow-release source of energy (for low-intensity exercise) / energy storage / protects vital organs / provides fat-soluble vitamins; (1 mark)</li><li><strong>Proteins:</strong> for growth and repair of muscle tissues (and can provide a source of energy if carbohydrates and fats are depleted); (1 mark)</li></ul>",
-                hint: "Remember 'Fueling the Machine' from your workbook: 🍞🍝 Carbs = ⚡ Main energy source; 🥑🧈 Fats = 🔋 Energy storage & insulation; 🍗🥚 Proteins = 💪 Growth & repair!",
+                marks: 9,
+                question: "<div class='q-part'><div class='q-part-text'>(a) State a different food source that is rich in each of the following nutrients:<br>• Carbohydrates<br>• Proteins<br>• Fats</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(b) Suggest reasons why a shot putter and a long-distance runner may have different diets.</div><div class='q-part-marks'>[6]</div></div>",
+                markScheme: "<strong>10(a) (3 marks):</strong> <em>Food sources must be different, for example:</em><ul><li><strong>carbohydrates:</strong> bread / potatoes / pasta;</li><li><strong>protein:</strong> eggs / fish / pulses;</li><li><strong>fat:</strong> butter / oils / avocado;</li></ul><strong>10(b) (6 marks):</strong> <em>1 mark awarded for each suggested reason, for example:</em><ul><li>the runner may have a higher intake of carbohydrates as he needs a greater energy store than the shot putter;</li><li>the runner will need to perform for a longer duration so needs more energy sources / carbohydrates;</li><li>the runner may carboload on carbohydrates in the week before an event to increase glycogen stores in the muscle;</li><li>the shot putter may consume higher levels of protein to build muscle / increase power / power-based activity;</li><li>the explosive nature of training / performing for the shot putter causes a high level of muscle damage / need for more protein to aid repair;</li><li>the runner may need lower amounts of protein due to less damage / only needs protein for repair not growth;</li><li>the runner will need fats as an energy source when carbohydrates are used up;</li><li>the runner's diet may only contain small amounts of fat to prevent an increase in body weight / shot putter may use fats to increase body weight;</li><li>the runner may need to consume more water to maintain hydration during a longer performance / during the event (shot putter does not lose as much water through sweat);</li></ul>",
+                hint: "In part (b), systematically work through all four syllabus nutrients: Carbs, Protein, Fats, and Water!",
                 isOfficial: true
             },
             {
                 section: "Nutrients and food sources",
                 marks: 4,
-                question: "State one food source for each of the following nutrients:<br>1. Carbohydrates<br>2. Fats<br>3. Proteins",
-                markScheme: "<em>1 mark for each correct food source (3 marks) + 1 mark for naming a specific valid food for all three:</em><ul><li><strong>Carbohydrates:</strong> pasta / rice / bread / potatoes / cereals / bananas;</li><li><strong>Fats:</strong> butter / cheese / oils / nuts / avocado / fatty meats;</li><li><strong>Proteins:</strong> chicken / fish / eggs / red meat / beans / lentils / tofu / nuts;</li></ul>",
-                hint: "Picture the emoji food icons on our Nutrients slide: 🍞🍚🍝🥔 (Carbs), 🥑🥜🧈🫒 (Fats), and 🍗🥚🐟🫘 (Proteins).",
+                question: "Compare the nutrient requirements of an elite shot putter with the nutrient requirements of an elite long-distance runner.",
+                markScheme: "<em>1 mark for each correct comparison, for example:</em><ul><li>both the shot-putter and the long-distance runner will need carbohydrates / fats / protein / water;</li><li>the runner may have a higher intake of carbohydrates as he needs a greater energy store for long duration (endurance vs power activity);</li><li>the runner may carbo-load in the week before an event to increase glycogen stores whereas the shot putter would not;</li><li>the shot putter could consume higher levels of protein to build muscle / increase power / repair muscle damage from explosive training whereas the runner only needs protein for repair not growth;</li><li>the shot putter could consume more fat to increase body weight whereas the runner consumes small amounts to prevent weight gain (or uses fats as energy when carbs run out);</li><li>the runner needs to consume water to maintain hydration during a longer performance whereas the shot putter has a shorter performance;</li></ul><em>Accept reverse arguments and other correct comparisons.</em>",
+                hint: "Because it says 'Compare', mention BOTH athletes in your points (using words like 'whereas' or 'higher than').",
+                isOfficial: true
+            },
+            {
+                section: "Nutrients and food sources",
+                marks: 9,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Describe different benefits of two named nutrients, other than water, that enable an athlete completing a marathon race to meet the demands of the event. State a food source rich in each nutrient.</div><div class='q-part-marks'>[6]</div></div><div class='q-part'><div class='q-part-text'>(b) All performers need to drink water regularly when involved in physical activity. Suggest three physiological effects on the athlete of not drinking enough water during the race.</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>15(a) (6 marks):</strong> <em>max 2 marks for naming nutrient; max 2 marks for appropriate benefits; max 2 marks for appropriate food source:</em><ul><li><strong>carbohydrates:</strong> benefit: provides short-term / immediate energy that will be the main energy source during the race / increases store of glycogen in muscles; food source: pasta, rice, bread, potatoes, grains etc.;</li><li><strong>fat:</strong> benefit: provides long-term energy that becomes important when levels of carbohydrate run low / reduces amount of carbohydrates consumed; food source: red meat, butter, cooking oil, cheese, bacon;</li><li><strong>protein:</strong> benefit: builds muscle and repairs damage to muscles to aid recovery after training / can be used as a source of energy; food source: chicken, dairy, eggs, fish;</li></ul><strong>15(b) (3 marks):</strong> <em>3 from:</em><ul><li>dehydration;</li><li>muscle cramps, dizziness, and fatigue / reduces quality of performance;</li><li>dangers such as heat exhaustion and heat stroke;</li><li>body temperature increases / less control of body temperature;</li><li>fluid leaves the bloodstream raising the proportion of minerals in the blood;</li><li>the kidney struggles to regulate this balance of minerals in the blood;</li><li>heart rate increases as blood viscosity increases, causing the heart to work harder;</li></ul>",
+                hint: "In part (a), do NOT use water! Pick two from carbohydrates, fats, or protein, and include name + benefit + food source for each.",
+                isOfficial: true
+            },
+            {
+                section: "Nutrients and food sources",
+                marks: 7,
+                question: "<div class='q-part'><div class='q-part-text'>(a)(i) State a different food source rich in each of the following nutrients:<br>• Carbohydrates<br>• Proteins<br>• Fats</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(a)(ii) Suggest a physical activity that might require a performer to have a diet rich in protein. Describe three examples of how having extra protein can benefit performance in this activity.</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(b) State what happens to a performer when energy input exceeds energy output.</div><div class='q-part-marks'>[1]</div></div>",
+                markScheme: "<strong>9(a)(i) (3 marks):</strong> <em>1 mark for a different food source for each nutrient:</em><ul><li><strong>carbohydrate:</strong> bread / potatoes / pasta / rice;</li><li><strong>protein:</strong> eggs / fish / pulses / chicken;</li><li><strong>fats:</strong> butter / oils / avocado;</li></ul><strong>9(a)(ii) (3 marks):</strong> <em>1 mark for a description of each example. Examples must come from the same activity, e.g. sprinter or shot putter:</em><ul><li><strong>sprinter:</strong> aids building muscle to increase power to drive out of the blocks / allows sprinter to maintain speed during the race / aids repairing muscles between races;</li><li><strong>shot putter:</strong> aids building muscles to provide power to throw further / repairs muscle fibres to continue training / muscles recover quickly after heavy weight-training;</li></ul><strong>9(b) (1 mark):</strong><ul><li>gain weight / become overweight / obese / fat;</li></ul>",
+                hint: "In (a)(ii), keep all three protein benefits linked to ONE single activity (e.g. shot putter or sprinter).",
+                isOfficial: true
+            },
+            {
+                section: "Nutrients and food sources",
+                marks: 6,
+                question: "<div class='q-part'><div class='q-part-text'>(i) Carbohydrates are an important nutrient in a balanced diet. State two other nutrients and describe a different function of each nutrient.</div><div class='q-part-marks'>[4]</div></div><div class='q-part'><div class='q-part-text'>(ii) Explain why different people may have different energy needs.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>2(b)(i) (4 marks):</strong> <em>1 mark for stating each nutrient (2 marks max); 1 mark for describing each function (2 marks max). Functions must be different.</em><ul><li><strong>fats:</strong> provide protection for major organs / helps maintain body temperature (insulation) / acts as a long-term energy source / stores energy / store of vitamins;</li><li><strong>protein:</strong> aids development of muscle tissue / helps build muscle size (growth) / helps repair muscle tissue / can be used as an energy source;</li><li><strong>water:</strong> prevents dehydration or heatstroke / replaces lost water / reduces blood viscosity / allows body to control body temperature;</li></ul><strong>2(b)(ii) (2 marks):</strong> <em>2 from:</em><ul><li>males generally require more energy than females due to having bigger bodies;</li><li>teenagers generally require more energy than younger children as they are more active / growing at a faster rate;</li><li>active people require more energy than those with a sedentary lifestyle as more energy is required for physical activity;</li><li>performers with larger bodies require more energy than smaller bodies to keep warm / generally have bigger muscles;</li></ul>",
+                hint: "Watch the trap in (i): functions must be DIFFERENT—so don't write 'provides energy' for both fats and protein!",
                 isOfficial: true
             },
             {
                 section: "Nutrients and food sources",
                 marks: 3,
-                question: "Explain three reasons why water is an essential nutrient for a performer during physical activity.",
-                markScheme: "<em>1 mark for each reason (Max 3):</em><ul><li>Regulates / controls body temperature (by allowing sweating and evaporation to cool the body);</li><li>Replaces fluids lost through sweat during exercise to prevent dehydration;</li><li>Maintains normal body function / maintains blood volume and viscosity so oxygen and nutrients can be transported efficiently to working muscles;</li><li>Prevents muscle cramps, fatigue, nausea, and light-headedness;</li></ul>",
-                hint: "🚰 'Don't forget to hydrate!' Think of the 3 bullet points on our tap slide: 1. Regulates body temperature, 2. Replaces fluids lost through sweat, 3. Maintains normal body function.",
+                question: "<div class='q-part'><div class='q-part-text'>(b) Suggest why a protein-rich diet is important when weight training.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(c) Fats are another component of a performer's diet. Describe one function of fats.</div><div class='q-part-marks'>[1]</div></div>",
+                markScheme: "<strong>11(b) (2 marks):</strong> <em>1 mark for each suggestion:</em><ul><li>muscle repair;</li><li>builds muscle and lean tissue (growth);</li><li>strengthens bones;</li><li>a single session can last a long time / could get hungry;</li></ul><strong>11(c) (1 mark):</strong> <em>1 from:</em><ul><li>provides a source of energy / an energy store;</li><li>for insulation / to maintain body temperature;</li><li>protects internal organs;</li><li>contains / stores vitamins;</li><li>can provide buoyancy;</li></ul>",
+                hint: "Protein = growth AND repair of muscle tissue!",
                 isOfficial: true
             },
             {
                 section: "Nutrients and food sources",
-                marks: 2,
-                question: "Explain why a weightlifter or sprinter requires a diet rich in protein.",
-                markScheme: "<ul><li>Protein is required for the growth and repair of muscle tissue. (1 mark)</li><li>Heavy weightlifting and sprinting cause micro-tears in muscle fibres; protein repairs this damage and causes muscular hypertrophy, increasing strength and power. (1 mark)</li></ul>",
-                hint: "What does 🍗🥚 Protein do for muscles after heavy training, and how does that help a power athlete?",
+                marks: 5,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Describe the function of the following nutrients:<br>• Fat<br>• Protein<br>• Water</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain why energy balance must be suitable for a performer.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>12(a) (3 marks):</strong> <em>1 mark for each description:</em><ul><li><strong>fat:</strong> supplies a concentrated source of energy / provides energy during endurance activities / provides insulation / maintains body temperature / contributes to hormones and haemoglobin;</li><li><strong>protein:</strong> repairs cells and muscle tissues / helps body cells grow / provides a source of energy / allows chemical reactions / provides amino acids;</li><li><strong>water:</strong> transports nutrients to cells / assists in removing waste / helps maintain body temperature / prevents dehydration / improves cognitive functions / improves blood viscosity;</li></ul><strong>12(b) (2 marks):</strong> <em>1 mark for each explanation:</em><ul><li>intake matches expenditure &rarr; maintain body weight / good health / meet physical demands of activity / meet metabolic functions;</li><li>intake exceeds expenditure &rarr; leads to weight gain / obesity / loss of flexibility / reduction in performance / tiredness / demotivation;</li><li>expenditure exceeds intake &rarr; leads to weight loss / tiredness / loss of muscle mass or strength / prone to illness or injury;</li></ul>",
+                hint: "In part (b), explain what happens when intake matches expenditure vs when intake is too high or too low.",
                 isOfficial: true
             },
             {
                 section: "Nutrients and food sources",
-                marks: 2,
-                question: "Explain why a marathon runner will eat meals high in complex carbohydrates (carbohydrate loading) in the days leading up to a race.",
-                markScheme: "<ul><li>Carbohydrates are digested into glucose and stored as glycogen in the muscles and liver. (1 mark)</li><li>Topping up glycogen stores provides a large supply of slow-release energy for aerobic respiration, delaying fatigue ('hitting the wall') during the long race. (1 mark)</li></ul>",
-                hint: "Think of the 'Bank of Energy' slide: why does an endurance runner want to top up their 'Banked Savings' (glycogen) before a 42km race?",
+                marks: 7,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Identify two nutrients that can provide a performer with energy.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain the differences between the nutrient requirements of a marathon runner and the nutrient requirements of a 200-metre sprinter.</div><div class='q-part-marks'>[5]</div></div>",
+                markScheme: "<strong>5(a) (2 marks):</strong> <em>2 marks from:</em><ul><li>carbohydrate;</li><li>fat;</li><li>protein;</li></ul><strong>5(b) (5 marks):</strong> <em>1 mark awarded for each difference or how nutrients benefit each performer in different ways:</em><ul><li><strong>carbohydrates:</strong> marathon runner has higher intake than sprinter / needs more energy for longer distances or longer time / marathon runner will carbo-load in the week before an event to increase muscle glycogen stores whereas sprinter maintains a steady intake;</li><li><strong>proteins:</strong> sprinter consumes higher levels of protein than marathon runner / needs more protein to build muscle mass / repair muscle damage caused by explosive training;</li><li><strong>fats:</strong> marathon runner needs some fats as an energy source when carbs are used up / consumes small amounts to prevent weight gain; sprinters need some fats to help absorb vitamins / produce hormones;</li></ul>",
+                hint: "Remember: water does NOT provide energy! In part (b), contrast carbs, protein, and fats for endurance (marathon) vs power (200m sprint).",
                 isOfficial: true
             },
             {
                 section: "Nutrients and food sources",
-                marks: 3,
-                question: "Vitamins are important micronutrients in a balanced diet. State the main function and one food source for:<br>1. Vitamin A<br>2. Vitamin C<br>3. Vitamin D",
-                markScheme: "<ul><li><strong>Vitamin A:</strong> Healthy skin and eyesight (night vision) — found in carrots / dairy / oily fish. (1 mark)</li><li><strong>Vitamin C:</strong> Healthy gums, skin, and immune system (healing) — found in oranges / citrus fruits / broccoli. (1 mark)</li><li><strong>Vitamin D:</strong> Calcium absorption for healthy, strong bones — found in milk/dairy, oily fish, and sunlight. (1 mark)</li></ul>",
-                hint: "Decode the emoji trios from your workbook: 👀✨🥕 (Vitamin A), 😁🛡️🍊 (Vitamin C), and 🦴☀️🥛 (Vitamin D)!",
-                isOfficial: false
-            },
-            {
-                section: "Nutrients and food sources",
-                marks: 2,
-                question: "Explain how fats are used as an energy source differently from carbohydrates during exercise.",
-                markScheme: "<ul><li>Carbohydrates are the main energy source used for both moderate and high-intensity exercise because they release energy quickly. (1 mark)</li><li>Fats provide a slow-release, concentrated source of energy used mainly at rest and during low-intensity, long-duration aerobic exercise. (1 mark)</li></ul>",
-                hint: "Compare how fast energy is released from 🍞 Carbohydrates vs 🥑 Fats, and which exercise intensity uses each.",
-                isOfficial: false
-            },
-            {
-                section: "Nutrients and food sources",
-                marks: 2,
-                question: "Suggest two negative effects on performance if an athlete becomes dehydrated during a long match in hot weather.",
-                markScheme: "<em>Any 2 of (2 marks):</em><ul><li>Blood thickens (viscosity increases), slowing blood flow and oxygen delivery to working muscles;</li><li>Body temperature rises (overheating) because the performer cannot sweat effectively;</li><li>The performer experiences early fatigue, muscle cramps, nausea, or light-headedness / loss of concentration;</li></ul>",
-                hint: "What goes wrong in the body when you don't replace fluids lost through sweat?",
-                isOfficial: true
-            },
-            {
-                section: "Nutrients and food sources",
-                marks: 2,
-                question: "Other than providing energy, state two functions of fats in the body of a swimmer.",
-                markScheme: "<ul><li>Provides thermal insulation to help keep the body warm in cold water (and aids buoyancy). (1 mark)</li><li>Protects vital internal organs and provides fat-soluble vitamins (A, D, E, K). (1 mark)</li></ul>",
-                hint: "Think of a channel swimmer in cold water: besides energy storage, what else does a layer of fat do?",
-                isOfficial: false
-            },
-            {
-                section: "Nutrients and food sources",
-                marks: 2,
-                question: "Explain why a balanced diet is essential for an athlete in training.",
-                markScheme: "<ul><li>It provides the right proportions of carbohydrates and fats to meet the high energy demands of training. (1 mark)</li><li>It provides proteins for muscle repair/growth, vitamins/minerals to keep body systems healthy, and water for hydration. (1 mark)</li></ul>",
-                hint: "Combine the roles of fuel (carbs/fats), repair (protein), and hydration/health (water/vitamins).",
-                isOfficial: false
-            },
-
-            // ==========================================
-            // 4. Energy balance and needs (10 Questions)
-            // ==========================================
-            {
-                section: "Energy balance and needs",
-                marks: 3,
-                question: "Explain what is meant by the term 'energy balance' and state the effect of:<br>1. Positive energy balance<br>2. Negative energy balance",
-                markScheme: "<ul><li><strong>Energy balance (1 mark):</strong> The relationship between the energy consumed in food ('Energy In') and the energy expended through basal metabolic rate and physical activity ('Energy Out').</li><li><strong>Positive energy balance (1 mark):</strong> Energy In is greater than Energy Out (&gt;), resulting in unused energy being stored as fat and weight gain (which can lead to obesity).</li><li><strong>Negative energy balance (1 mark):</strong> Energy In is less than Energy Out (&lt;), resulting in the body using stored fat/glycogen and weight loss.</li></ul>",
-                hint: "Think of the seesaw scales in our slides: 📈 Positive (🍔 Energy In > 🏃 Energy Out), 📉 Negative (🍔 Energy In < 🏃 Energy Out), and ⚖️ Neutral (In = Out).",
-                isOfficial: true
-            },
-            {
-                section: "Energy balance and needs",
-                marks: 3,
-                question: "Explain why the daily energy requirements of a performer differ depending on:<br>1. Gender (males compared with females)<br>2. Age (teenagers compared with children)<br>3. Lifestyle (active compared with sedentary)",
-                markScheme: "<ul><li><strong>Males vs Females (1 mark):</strong> Males generally require more energy than females because they typically have a larger body mass and a higher proportion of muscle mass (higher basal metabolic rate).</li><li><strong>Teenagers vs Children (1 mark):</strong> Teenagers require more energy than young children because they are larger and undergoing rapid growth spurts and hormonal development.</li><li><strong>Active vs Sedentary (1 mark):</strong> Active lifestyles require more energy than sedentary lifestyles because skeletal muscles contract more frequently and intensely, burning more glucose.</li></ul>",
-                hint: "Use the 🎂 🚻 🏃 emoji hint from our slide ranking Ethan, Sofia, Lucas, and Mia!",
-                isOfficial: true
-            },
-            {
-                section: "Energy balance and needs",
                 marks: 4,
-                question: "Four individuals have different daily energy requirements:<br>• Lucas (Age 10, Male, Moderately active)<br>• Mia (Age 10, Female, Sedentary)<br>• Sofia (Age 15, Female, Very active)<br>• Ethan (Age 15, Male, Very active)<br>Rank them from MOST energy required to LEAST energy required, and justify your top and bottom choices.",
-                markScheme: "<ul><li><strong>Correct Ranking (2 marks):</strong> 1. Ethan &rarr; 2. Sofia &rarr; 3. Lucas &rarr; 4. Mia.</li><li><strong>Justification for Ethan (1 mark):</strong> Ethan needs the most energy because he is a teenager (growing), male (larger muscle mass), and has a very active lifestyle.</li><li><strong>Justification for Mia (1 mark):</strong> Mia needs the least energy because she is a young child (smaller), female, and has a sedentary (inactive) lifestyle.</li></ul>",
-                hint: "This is the exact ranking challenge from your workbook! Use 🎂 Age (15 vs 10), 🚻 Sex (Male vs Female), and 🏃 Activity level (Very active vs Sedentary).",
-                isOfficial: false
-            },
-            {
-                section: "Energy balance and needs",
-                marks: 2,
-                question: "Describe two factors, other than the type of physical activity, that affect the daily energy needs of a performer.",
-                markScheme: "<em>1 mark for each correct description (Any 2 of):</em><ul><li><strong>gender / sex:</strong> males generally need more energy than females (due to greater muscle mass / body size);</li><li><strong>age:</strong> teenagers need more energy than young children (for growth) / elderly people generally need less energy than young adults;</li><li><strong>lifestyle / occupation:</strong> an active lifestyle or physically demanding job requires more energy than a sedentary lifestyle or desk job;</li><li><strong>body size / basal metabolic rate (BMR):</strong> a taller, heavier, or more muscular person needs more energy at rest;</li></ul>",
-                hint: "Think of 🎂 Age, 🚻 Sex, and 🏃 Lifestyle/Occupation.",
+                question: "<div class='q-part'><div class='q-part-text'>(a) Identify a function of each of the following in maintaining performance during a long-distance race:<br>(i) Carbohydrates</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(ii) Water</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) State two carbohydrate-rich food sources.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>2(a)(i) (1 mark):</strong><ul><li>provide energy / stored in the body as glycogen / can be converted into glucose when the body needs more energy;</li></ul><strong>2(a)(ii) (1 mark):</strong><ul><li>maintain hydration / prevent dehydration / maintain body temperature / allow body to cool / maintain blood viscosity;</li></ul><strong>2(b) (2 marks):</strong> <em>2 from:</em><ul><li>bread;</li><li>pasta;</li><li>rice;</li><li>potatoes;</li></ul><em>Accept other examples.</em>",
+                hint: "Keep it crisp: Carbs = energy/glycogen; Water = hydration/cooling; Food sources = pasta, rice, bread, potatoes.",
                 isOfficial: true
             },
             {
-                section: "Energy balance and needs",
-                marks: 2,
-                question: "Explain what happens to unused energy when a person consistently maintains a positive energy balance, and state the condition this can cause.",
-                markScheme: "<ul><li>Unused energy (excess glucose) is converted and stored by the body as fat (adipose tissue). (1 mark)</li><li>Over time, this causes excessive weight gain and can lead to <strong>obesity</strong>. (1 mark)</li></ul>",
-                hint: "In our 'Bank of Energy' diagram, what happens when the glycogen bank in the liver and muscles is already full?",
-                isOfficial: true
-            },
-            {
-                section: "Energy balance and needs",
-                marks: 2,
-                question: "What is Basal Metabolic Rate (BMR), and approximately what percentage of a person's total daily 'Energy Out' does it account for?",
-                markScheme: "<ul><li><strong>Definition (1 mark):</strong> Basal Metabolic Rate (BMR) is the minimum energy your body uses at complete rest just to stay alive (for breathing, blood circulation, and basic cell work).</li><li><strong>Percentage (1 mark):</strong> Approximately <strong>70%</strong> of total daily energy expenditure (with ~20% from physical activity/exercise and ~10% from the thermic effect of digesting food).</li></ul>",
-                hint: "Think of the stacked bar chart on our 'Energy Out' slide: BMR is the biggest block at the bottom just keeping you alive!",
-                isOfficial: false
-            },
-            {
-                section: "Energy balance and needs",
-                marks: 2,
-                question: "Explain why a Tour de France cyclist needs to consume up to 6,000–8,000 calories per day during a race to maintain a neutral energy balance.",
-                markScheme: "<ul><li>To maintain a neutral energy balance (and stable body weight), 'Energy In' from food must equal 'Energy Out'. (1 mark)</li><li>Because cycling for 5 hours a day expends a massive amount of energy ('Energy Out'), they must consume an equally massive amount of food ('Energy In') so they do not enter a negative energy balance and lose muscle/fat stores. (1 mark)</li></ul>",
-                hint: "Use the Neutral Energy Balance equation: 🍔 Energy In = 🏃 Energy Out.",
-                isOfficial: false
-            },
-            {
-                section: "Energy balance and needs",
-                marks: 2,
-                question: "Suggest why a heavyweight boxer trying to 'make weight' for a lower weight category might intentionally use a negative energy balance during training.",
-                markScheme: "<ul><li>In a negative energy balance, 'Energy In' (calories eaten) is less than 'Energy Out' (calories burned in training). (1 mark)</li><li>This forces the body to break down stored fat for energy, resulting in weight loss so the boxer can qualify for the lighter weight division. (1 mark)</li></ul>",
-                hint: "What is the outcome of a 📉 Negative Energy Balance (🍔 Energy In < 🏃 Energy Out)?",
-                isOfficial: false
-            },
-            {
-                section: "Energy balance and needs",
+                section: "Nutrients and food sources",
                 marks: 3,
-                question: "Suggest three negative effects that obesity can have on a person's health and their ability to participate in physical activity.",
-                markScheme: "<em>1 mark for each effect (Max 3):</em><ul><li><strong>Physical health:</strong> Increases the risk of coronary heart disease, high blood pressure, diabetes, and places extra stress on joints (increasing injury risk);</li><li><strong>Physical fitness / performance:</strong> Extra body fat acts as dead weight, reducing cardiovascular endurance, speed, agility, and flexibility (making it harder to train);</li><li><strong>Mental / Social health:</strong> Can lower self-esteem/confidence and make a person feel self-conscious about mixing with others in sport;</li></ul>",
-                hint: "Think about how carrying excess body fat affects your heart/joints (Physical), your speed/stamina (Fitness), and your confidence (Mental/Social).",
+                question: "If a performer does not drink enough fluids, dehydration can occur. Describe three effects of dehydration on a performer.",
+                markScheme: "<em>3 from:</em><ul><li>muscle weakness / fatigue;</li><li>loss of balance;</li><li>dizziness / fainting / headache / cramp;</li><li>nausea;</li><li>loss of concentration / poor decision making / confusion / level of performance decreases / slower reaction time;</li><li>body less able to regulate temperature / reduction in sweating;</li><li>increase in blood pressure / heart rate / breathing rate;</li><li>increase in blood viscosity / thickness can cause kidney / liver / brain malfunction;</li></ul>",
+                hint: "Think about blood thickening (viscosity &rarr; higher HR), overheating, fatigue/cramps, and mental effects (loss of concentration/dizziness).",
                 isOfficial: true
             },
             {
-                section: "Energy balance and needs",
+                section: "Nutrients and food sources",
                 marks: 2,
-                question: "An elite athlete retires from competitive sport but continues to eat the exact same diet they ate while training. Explain what will happen to their body mass.",
-                markScheme: "<ul><li>Because they have stopped training, their 'Energy Out' decreases significantly while their 'Energy In' remains high, creating a positive energy balance. (1 mark)</li><li>The unused energy will be stored as fat, causing their body mass to increase (and potentially leading to obesity). (1 mark)</li></ul>",
-                hint: "What happens to the energy balance seesaw when 🏃 Energy Out drops but 🍔 Energy In stays high?",
+                question: "Carbohydrate is a nutrient that provides energy.<br><br>State another nutrient that provides energy. Identify a food source rich in that nutrient.",
+                markScheme: "<em>1 mark for an appropriate nutrient. 1 mark for a correct food source.</em><ul><li><strong>fats:</strong> (food source) red meats / butter / cooking oil / cheese / bacon / fish / nuts / avocado;</li><li><strong>OR protein:</strong> (food source) milk / lentils / eggs / baked beans / nuts / cottage cheese / meat / poultry;</li></ul><em>Accept other appropriate examples of a food source.</em>",
+                hint: "Pick either Fats or Protein (NOT water) and match it to a rich food source.",
+                isOfficial: true
+            },
+            {
+                section: "Nutrients and food sources",
+                marks: 3,
+                question: "Describe a different function of each of the following nutrients:<br>• carbohydrates<br>• fats<br>• proteins",
+                markScheme: "<em>1 mark for each different function. Must be different for credit, for example:</em><ul><li><strong>(carbohydrates):</strong> provides a source of energy;</li><li><strong>(fats):</strong> provides insulation / source of energy / provides vitamins;</li><li><strong>(proteins):</strong> for growth / repair / source of energy;</li></ul><em>Accept other relevant functions.</em>",
+                hint: "Don't repeat 'energy' across nutrients! Use Energy (carbs), Insulation (fats), and Growth & repair (proteins).",
+                isOfficial: true
+            },
+            {
+                section: "Nutrients and food sources",
+                marks: 9,
+                question: "<div class='q-part'><div class='q-part-text'>(a) For each type of performer, complete the table to identify a different food source rich in each nutrient and a different benefit that each nutrient may provide:<table class='q-table'><thead><tr><th>type of performer</th><th>nutrient</th><th>food source</th><th>benefit</th></tr></thead><tbody><tr><td>cross-country runner</td><td>fats</td><td></td><td></td></tr><tr><td>shot putter</td><td>protein</td><td></td><td></td></tr><tr><td>50-metre swimmer</td><td>carbohydrates</td><td></td><td></td></tr></tbody></table></div><div class='q-part-marks'>[6]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain why water is a vital part of a marathon runner's diet.</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>12(a) (6 marks):</strong> <em>1 mark for each correct food source (3 marks max). 1 mark for each benefit (3 marks max).</em><ul><li><strong>cross-country runner (fats):</strong> food source: red meats / butter / cooking oils / cheese / bacon; benefit: long-term energy supply;</li><li><strong>shot putter (protein):</strong> food source: low-fat meat (chicken) / dairy / beans / eggs / fish / red meat; benefit: increase in muscle repair / muscle mass;</li><li><strong>50-metre swimmer (carbohydrates):</strong> food source: fruits / bread / grains / starchy vegetables / sugars / pasta / rice; benefit: short-term energy source;</li></ul><strong>12(b) (3 marks):</strong> <em>1 mark for each correct answer (3 from):</em><ul><li>prevents dehydration;</li><li>regulates body temperature / reduces the possibility of heat exhaustion;</li><li>assists in removing waste products;</li><li>carries nutrients to muscles;</li><li>delays fatigue;</li><li>maintains mental alertness during the race / improves decision making;</li><li>essential to aid recovery / aids digestion;</li></ul>",
+                hint: "Notice the distinction in (a): fats = long-term energy supply, carbs = short-term energy source, protein = muscle repair/mass.",
+                isOfficial: true
+            },
+            {
+                section: "Nutrients and food sources",
+                marks: 3,
+                question: "Complete the table to identify each nutrient from the description of its function.<table class='q-table'><thead><tr><th>nutrient</th><th>function</th></tr></thead><tbody><tr><td><em>(1)</em></td><td>assists in transporting food and waste products from the body and maintains body temperature</td></tr><tr><td><em>(2)</em></td><td>repairs cells and muscle tissue, helps cells grow</td></tr><tr><td><em>(3)</em></td><td>provides long term energy supply</td></tr></tbody></table>",
+                markScheme: "<em>1 mark for each nutrient:</em><ul><li><strong>(1):</strong> water;</li><li><strong>(2):</strong> protein;</li><li><strong>(3):</strong> fat;</li></ul>",
+                hint: "Number your answers (1), (2), (3) to match the three rows.",
                 isOfficial: true
             },
 
-            // ==========================================
-            // 5. Energy storage and respiration (10 Questions)
-            // ==========================================
+            // =========================================================================
+            // 4. Energy Balance, Needs & Storage (6 Official Verbatim Questions)
+            // =========================================================================
             {
-                section: "Energy storage and respiration",
+                section: "Energy balance and storage",
                 marks: 2,
                 question: "Describe how and where glucose is stored in the body.",
-                markScheme: "<em>1 mark for how glucose is stored. 1 mark for where glucose is stored.</em><ul><li><strong>How:</strong> as glycogen (or excess glucose is stored as fat); (1 mark)</li><li><strong>Where:</strong> in the muscles and the liver; (1 mark)</li></ul>",
-                hint: "Think of 'The Bank of Energy: Cash vs. Savings' in your workbook! Glucose is converted into 'Banked Savings' called G_______, kept in two places: M______ and L____.",
+                markScheme: "<em>1 mark for how glucose is stored in the body. 1 mark for where glucose is stored in the body.</em><ul><li><strong>how (1 of):</strong> as glycogen / (excess glucose is stored) as fat;</li><li><strong>where (1 of):</strong> muscles / liver;</li></ul>",
+                hint: "Two separate marks: HOW (converted to what?) and WHERE (which two organs/tissues?).",
                 isOfficial: true
             },
             {
-                section: "Energy storage and respiration",
-                marks: 2,
-                question: "Define 'respiration' and explain why it is essential for physical activity.",
-                markScheme: "<ul><li><strong>Definition (1 mark):</strong> Respiration is the chemical process in muscle cells that releases usable energy from glucose.</li><li><strong>Importance (1 mark):</strong> Muscles require this energy to contract, enabling movement and exercise.</li></ul>",
-                hint: "Remember our slide title: '⚡ Respiration (not breathing!)'—what does it release from glucose, and why do muscles need it?",
-                isOfficial: false
+                section: "Energy balance and storage",
+                marks: 6,
+                question: "<div class='q-part'><div class='q-part-text'>(b) Describe two factors, other than the type of activity, that affect the energy needs of a performer.</div><div class='q-part-marks'>[2]</div></div><div class='q-part'><div class='q-part-text'>(c) Explain different ways energy from food sources can be stored or released by the body.</div><div class='q-part-marks'>[4]</div></div>",
+                markScheme: "<strong>10(b) (2 marks):</strong> <em>1 mark for each correct description of a factor:</em><ul><li><strong>gender:</strong> males generally need more energy than females;</li><li><strong>age:</strong> teenagers need more energy than young children / elderly generally need less energy than young adults;</li><li><strong>lifestyle:</strong> an active lifestyle requires more energy than a sedentary lifestyle;</li><li><strong>occupation:</strong> people who have physically demanding jobs need more energy than people who sit at a desk all day;</li><li><strong>climate:</strong> if people live in a cold climate they need more energy to maintain body temperature;</li></ul><strong>10(c) (4 marks):</strong> <em>1 mark for each correct explanation. Max. 3 marks from 1 area.</em><br><strong>released:</strong><ul><li>carbohydrates / glucose are the main source of energy (proteins and fats can also release energy);</li><li>muscle cells release energy from glucose during respiration;</li><li>this can be aerobic (using oxygen) or anaerobic (without oxygen / producing lactic acid);</li></ul><strong>stored:</strong><ul><li>glucose gets stored in the muscle as glycogen;</li><li>some glucose gets stored in the liver as glycogen;</li><li>glucose that is unused is stored as fat;</li><li>stored glycogen can be turned back into glucose;</li></ul>",
+                hint: "In part (c), make sure you cover BOTH how energy is *released* (respiration) AND how it is *stored* (glycogen in muscles/liver, unused as fat)!",
+                isOfficial: true
             },
             {
-                section: "Energy storage and respiration",
-                marks: 4,
-                question: "Using the 'Bank of Energy' pathway, fill in the cuatro missing stages of how the body processes carbohydrates:<br>1. Carbohydrates are digested and converted into .................... (for immediate use).<br>2. Excess is converted and stored as .................... .<br>3. This is stored in the .................... and .................... .<br>4. If the bank is full, excess energy is stored as fat, which can lead to .................... .",
-                markScheme: "<ul><li><strong>1:</strong> Glucose (1 mark)</li><li><strong>2:</strong> Glycogen (1 mark)</li><li><strong>3:</strong> Muscles and Liver (1 mark for both)</li><li><strong>4:</strong> Obesity (1 mark)</li></ul>",
-                hint: "This is the exact fill-in-the-blanks flowchart from your workbook and slides ('Is our body literally full of hamburgers and chips?')!",
-                isOfficial: false
-            },
-            {
-                section: "Energy storage and respiration",
+                section: "Energy balance and storage",
                 marks: 3,
-                question: "Identify the main type of respiration that releases energy throughout an endurance activity, and state the summary equation for this process.",
-                markScheme: "<ul><li><strong>Type of respiration:</strong> Aerobic respiration; (1 mark)</li><li><strong>Equation:</strong> glucose + oxygen &rarr; carbon dioxide + water (2 marks: 1 mark for left side, 1 mark for right side).</li></ul>",
-                hint: "🫁 Endurance activities use oxygen! Write out the full equation from your workbook table.",
+                question: "Explain three reasons why people may have different energy needs.",
+                markScheme: "<em>1 mark for each reason explained, for example:</em><ul><li><strong>age:</strong> energy requirements change with age, e.g. older people often have a lower energy need as they are less active / younger people are often active and their bodies may be growing;</li><li><strong>gender:</strong> males usually have a higher energy need than females as they usually have bigger bodies / bigger or more muscle;</li><li><strong>lifestyle:</strong> people who have an active lifestyle compared to a sedentary lifestyle require more energy;</li><li><strong>occupation:</strong> people who have physically demanding jobs need more energy than people who have sedentary occupations (desk job);</li><li><strong>climate:</strong> people in a cold climate need more energy to maintain body temperature;</li><li><strong>pregnancy / genetics:</strong> pregnant women need more energy for fetal growth / higher metabolic rate needs more energy;</li></ul>",
+                hint: "Stick to the core three from the syllabus: Age, Gender, and Lifestyle (and explain WHY each changes energy demand).",
                 isOfficial: true
             },
             {
-                section: "Energy storage and respiration",
-                marks: 2,
-                question: "Outline how energy is released during a 100-metre sprint, including the summary equation.",
-                markScheme: "<ul><li>Released via <strong>anaerobic respiration</strong> (without oxygen) for high-intensity, short-duration effort; (1 mark)</li><li><strong>Equation:</strong> glucose &rarr; lactic acid (+ energy); (1 mark)</li></ul>",
-                hint: "🔥 High intensity, short duration, no oxygen! What is the 2-part equation?",
-                isOfficial: true
-            },
-            {
-                section: "Energy storage and respiration",
-                marks: 2,
-                question: "Explain what happens to stored glycogen when a performer begins a long-distance run.",
-                markScheme: "<ul><li>As blood glucose is used up by working muscles, glycogen stored in the muscles and liver is broken back down into glucose. (1 mark)</li><li>This glucose is then used in aerobic respiration (with oxygen) to release energy for continued muscular contractions. (1 mark)</li></ul>",
-                hint: "When you spend all your 'Ready Cash' (glucose), how do you withdraw your 'Banked Savings' (glycogen)?",
-                isOfficial: false
-            },
-            {
-                section: "Energy storage and respiration",
-                marks: 4,
-                question: "Compare aerobic respiration and anaerobic respiration by stating whether each requires oxygen, the intensity and duration of exercise each supports, and one sporting example of each.",
-                markScheme: "<ul><li><strong>Requires Oxygen (1 mark):</strong> Aerobic requires oxygen <strong>WHEREAS</strong> anaerobic does not require oxygen.</li><li><strong>Intensity (1 mark):</strong> Aerobic supports low-to-moderate intensity <strong>WHEREAS</strong> anaerobic supports high-intensity exercise.</li><li><strong>Duration (1 mark):</strong> Aerobic can continue for a long duration <strong>WHEREAS</strong> anaerobic can only last for a short duration (due to lactic acid build-up).</li><li><strong>Sporting Examples (1 mark):</strong> Aerobic = marathon running / long-distance cycling; Anaerobic = 100m sprint / shot put.</li></ul>",
-                hint: "Picture the 2-column comparison table at the bottom of your workbook (🫁 Aerobic vs 🔥 Anaerobic)!",
-                isOfficial: true
-            },
-            {
-                section: "Energy storage and respiration",
-                marks: 2,
-                question: "Explain the difference between 'respiration' and 'breathing' (ventilation).",
-                markScheme: "<ul><li><strong>Breathing (ventilation):</strong> The physical/mechanical process of inhaling air (oxygen) into the lungs and exhaling carbon dioxide. (1 mark)</li><li><strong>Respiration:</strong> The chemical reaction inside muscle cells that releases energy from glucose (either aerobically with oxygen or anaerobically without oxygen). (1 mark)</li></ul>",
-                hint: "Why did our slide say '⚡ Respiration (not breathing!)'? One happens mechanically in the lungs; the other happens chemically in the muscle cells!",
-                isOfficial: false
-            },
-            {
-                section: "Energy storage and respiration",
-                marks: 2,
-                question: "During a netball or football match, a player uses both aerobic and anaerobic respiration. Give one example from the match of when they use each.",
-                markScheme: "<ul><li><strong>Aerobic (1 mark):</strong> Jogging steadily around the court/pitch to maintain positional space and recover between plays over the full match.</li><li><strong>Anaerobic (1 mark):</strong> Sprinting explosively into space to receive a pass or jumping high to intercept/rebound the ball.</li></ul>",
-                hint: "When in a team game is the intensity low/steady (🫁), and when is it an explosive all-out burst (🔥)?",
-                isOfficial: true
-            },
-            {
-                section: "Energy storage and respiration",
+                section: "Energy balance and storage",
                 marks: 3,
-                question: "Complete the following sentences about food, fuel, and respiration:<br>1. Muscle cells release energy from glucose in a process called ............................. .<br>2. Some glucose is converted to ............................. and stored in the muscles and liver.<br>3. Unused energy is stored as ............................. , which could cause obesity.",
-                markScheme: "<ul><li><strong>1:</strong> respiration (1 mark)</li><li><strong>2:</strong> glycogen (1 mark)</li><li><strong>3:</strong> fat (1 mark)</li></ul>",
-                hint: "These are the exact three bullet points from the Cambridge 2.2 syllabus box on Diet and Energy Sources!",
+                question: "<div class='q-part'><div class='q-part-text'>(a) A performer may adjust their diet to suit their physical activity. Compare the energy needs of teenagers with the energy needs of young children. Justify your answer.</div><div class='q-part-marks'>[1]</div></div><div class='q-part'><div class='q-part-text'>(b) Describe, using a named physical activity, two possible negative physical effects for a performer if they do not achieve a balanced diet.</div><div class='q-part-marks'>[2]</div></div>",
+                markScheme: "<strong>9(a) (1 mark):</strong> <em>1 mark for justification:</em><ul><li>teenagers need more energy because growth phases are frequent / have bigger bodies / more active / physical activities are often more intense / more demanding (or reverse for young children);</li></ul><strong>9(b) (2 marks):</strong> <em>2 from, for example in rugby:</em><ul><li>increase weight / have more body fat / obesity so tires more easily / cannot last a whole game;</li><li>loss of body mass so reduces the performer's ability to resist a force / being pushed by an opponent;</li><li>loss of mobility / range of movement so less able to sidestep to get past an opponent;</li><li>loss of muscle mass / strength so cannot hold onto the ball when tackled;</li><li>lack of energy so cannot sustain activity / cannot repeat runs to tackle a player;</li></ul>",
+                hint: "In part (b), pick ONE sport (e.g. rugby or football) and link poor diet/imbalance directly to physical performance drawbacks in that sport.",
+                isOfficial: true
+            },
+            {
+                section: "Energy balance and storage",
+                marks: 9,
+                question: "<div class='q-part'><div class='q-part-text'>(a) Identify three nutrients. Describe a different function of each nutrient.</div><div class='q-part-marks'>[6]</div></div><div class='q-part'><div class='q-part-text'>(b) Explain the different energy needs for:<br>• males compared with females<br>• teenagers compared with young children<br>• active lifestyles compared with sedentary lifestyles</div><div class='q-part-marks'>[3]</div></div>",
+                markScheme: "<strong>5(a) (6 marks):</strong> <em>1 mark for each nutrient. 1 mark for each different function, for example:</em><ul><li><strong>carbohydrates:</strong> provides a source of energy;</li><li><strong>protein:</strong> growth / repair / source of energy;</li><li><strong>fats:</strong> provides a source of energy / provides insulation;</li><li><strong>water:</strong> transports nutrients to cells / assists in removing waste / helps maintain body temperature / prevents dehydration / improves cognitive functions / improves blood viscosity;</li></ul><strong>5(b) (3 marks):</strong> <em>1 mark for each explanation:</em><ul><li><strong>males vs females:</strong> males generally need more energy than females because they often have an overall larger body (both height and weight) / greater muscle mass;</li><li><strong>teenagers vs young children:</strong> teenagers need more energy than children because they have bigger bodies / may be more active / growing;</li><li><strong>active vs sedentary:</strong> active lifestyle needs more energy than sedentary lifestyle because performing physical activity / exercise requires more energy;</li></ul>",
+                hint: "In part (a), remember to give THREE DIFFERENT functions (don't repeat 'source of energy' twice).",
+                isOfficial: true
+            },
+            {
+                section: "Energy balance and storage",
+                marks: 4,
+                question: "<div class='q-part'><div class='q-part-text'>(i) Complete the statement to explain how energy is derived from carbohydrates:<br>Carbohydrates are broken down into ................................., which releases energy. Some carbohydrates are converted into ................................. and stored in the ................................. .</div><div class='q-part-marks'>[3]</div></div><div class='q-part'><div class='q-part-text'>(ii) Suggest why the energy needs of males and females may differ.</div><div class='q-part-marks'>[1]</div></div>",
+                markScheme: "<strong>5(b)(i) (3 marks):</strong> <em>1 mark for each completed part:</em><ul><li>Carbohydrates are broken down into <strong>GLUCOSE</strong>, which releases energy.</li><li>Some carbohydrates are converted into <strong>GLYCOGEN</strong></li><li>and stored in <strong>MUSCLES / LIVER</strong>.</li></ul><strong>5(b)(ii) (1 mark):</strong><ul><li>males need more energy because males generally have greater muscle mass / generally have larger / bigger bodies; <em>Accept reverse answers.</em></li></ul>",
+                hint: "Glucose &rarr; Glycogen &rarr; Muscles and Liver!",
                 isOfficial: true
             }
         ];
@@ -627,17 +670,19 @@
             "How could you have improved your answer to guarantee full marks?",
             "What was the trickiest part of this question for you?",
             "Which part of the mark scheme did you completely forget to include?",
-            "How did you do? Give yourself an honest rating: 🤩 (Could teach it), 👍 (Mostly got it), or 📚 (Need to revise)!"
+            "How did you do? Are you confident to move on, or do you need to revisit this topic?"
         ];
 
         let currentQuestion = null;
-        let recentQuestions = []; // Anti-repeat session tracker
+        let recentQuestions = []; // Anti-repeat session tracker for random mode
+        let summativeIndex = 0;   // Sequential tracker for Summative Check
         let bypassActive = false;
 
         // DOM Elements
         const sectionSelect = document.getElementById('section-select');
         const btnRandom = document.getElementById('btn-random');
         const questionContainer = document.getElementById('question-container');
+        const questionLabel = document.getElementById('question-label');
         const displayQuestion = document.getElementById('display-question');
         const displayMarks = document.getElementById('display-marks');
         const userAnswer = document.getElementById('user-answer');
@@ -649,6 +694,7 @@
         const displayMarkScheme = document.getElementById('display-mark-scheme');
         const displayReflection = document.getElementById('display-reflection');
         const btnNext = document.getElementById('btn-next');
+        const btnNextLabel = document.getElementById('btn-next-label');
         
         // Traffic Light Elements
         const trafficBanner = document.getElementById('traffic-light-banner');
@@ -691,13 +737,97 @@
             customModal.classList.add('hidden');
         }
 
-        function loadQuestion() {
-            const selectedSection = sectionSelect.value;
-            let filteredQuestions = questions;
-            
-            if (selectedSection !== 'all') {
-                filteredQuestions = questions.filter(q => q.section === selectedSection);
+        function updateControlLabels() {
+            if (sectionSelect.value === 'Summative Check') {
+                btnRandom.textContent = 'Start Summative Check';
+            } else {
+                btnRandom.textContent = 'Load Question';
             }
+        }
+
+        function renderQuestion(q, seqPosition = null, seqTotal = null) {
+            currentQuestion = q;
+
+            // Setup Traffic Light UI
+            trafficBanner.classList.remove(
+                'bg-green-100', 'border-green-300',
+                'bg-amber-100', 'border-amber-300',
+                'bg-blue-100', 'border-blue-300'
+            );
+            trafficDot.classList.remove('bg-green-500', 'bg-amber-500', 'bg-blue-600');
+            
+            if (q.isSummativeCheck) {
+                trafficBanner.classList.add('bg-blue-100', 'border-blue-300');
+                trafficDot.classList.add('bg-blue-600');
+                trafficText.innerHTML = `CDL Summative Check (2.1 &amp; 2.2) — Sequential Mode: Question ${seqPosition} of ${seqTotal}.`;
+                questionLabel.textContent = `Summative Check • Question ${seqPosition} of ${seqTotal}`;
+                btnNextLabel.textContent = (seqPosition < seqTotal) ? `Next Question (${seqPosition + 1}/${seqTotal})` : 'Finish Summative Check';
+            } else if (q.isOfficial) {
+                trafficBanner.classList.add('bg-green-100', 'border-green-300');
+                trafficDot.classList.add('bg-green-500');
+                trafficText.innerHTML = "Official Cambridge Mark Scheme. Highly reliable.";
+                questionLabel.textContent = "Question";
+                btnNextLabel.textContent = "Next Question";
+            } else {
+                trafficBanner.classList.add('bg-amber-100', 'border-amber-300');
+                trafficDot.classList.add('bg-amber-500');
+                trafficText.innerHTML = "Syllabus-aligned but AI-generated. Be extra sceptical at times—always check against course material and ask each other and Coach Jamie if you have doubts.";
+                questionLabel.textContent = "Question";
+                btnNextLabel.textContent = "Next Question";
+            }
+
+            // Reset UI
+            displayQuestion.innerHTML = currentQuestion.question;
+            displayMarks.textContent = `[${currentQuestion.marks} mark${currentQuestion.marks > 1 ? 's' : ''}]`;
+            userAnswer.value = '';
+            userAnswer.disabled = false;
+            questionContainer.classList.remove('hidden');
+            markSchemeContainer.classList.add('hidden');
+            hintBox.classList.add('hidden');
+            bypassActive = false;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function loadQuestion(fromNextButton = false) {
+            const selectedSection = sectionSelect.value;
+
+            // Sequential mode for Summative Check
+            if (selectedSection === 'Summative Check') {
+                const summativeQuestions = questions.filter(q => q.section === 'Summative Check');
+                if (!fromNextButton) {
+                    summativeIndex = 0;
+                } else {
+                    summativeIndex++;
+                }
+
+                if (summativeIndex >= summativeQuestions.length) {
+                    showModal(
+                        "Summative Check Complete!",
+                        "Nice work—you've completed all 8 questions (23 marks total) of the 2.1 &amp; 2.2 Summative Check.<br><br>Count up your honest score and revisit any weak areas in random practice.",
+                        "Restart Summative Check",
+                        "Switch to Random Official Practice",
+                        () => {
+                            summativeIndex = 0;
+                            renderQuestion(summativeQuestions[0], 1, summativeQuestions.length);
+                        },
+                        () => {
+                            sectionSelect.value = 'all';
+                            updateControlLabels();
+                            loadQuestion(false);
+                        }
+                    );
+                    return;
+                }
+
+                renderQuestion(summativeQuestions[summativeIndex], summativeIndex + 1, summativeQuestions.length);
+                return;
+            }
+
+            // Random mode for official revision sections (excludes Summative Check from 'all')
+            let filteredQuestions = (selectedSection === 'all')
+                ? questions.filter(q => q.section !== 'Summative Check')
+                : questions.filter(q => q.section === selectedSection);
             
             if (filteredQuestions.length === 0) {
                 showModal("Oops!", "No questions found for this section.", "OK");
@@ -714,37 +844,15 @@
             }
 
             const randomIndex = Math.floor(Math.random() * availableQuestions.length);
-            currentQuestion = availableQuestions[randomIndex];
+            const picked = availableQuestions[randomIndex];
 
             // Track recent questions (store up to 4 recent picks)
-            recentQuestions.push(currentQuestion);
+            recentQuestions.push(picked);
             if (recentQuestions.length > 4) {
                 recentQuestions.shift();
             }
 
-            // Setup Traffic Light UI
-            trafficBanner.classList.remove('bg-green-100', 'border-green-300', 'bg-amber-100', 'border-amber-300');
-            trafficDot.classList.remove('bg-green-500', 'bg-amber-500');
-            
-            if (currentQuestion.isOfficial) {
-                trafficBanner.classList.add('bg-green-100', 'border-green-300');
-                trafficDot.classList.add('bg-green-500');
-                trafficText.innerHTML = "Official Cambridge Mark Scheme. Highly reliable.";
-            } else {
-                trafficBanner.classList.add('bg-amber-100', 'border-amber-300');
-                trafficDot.classList.add('bg-amber-500');
-                trafficText.innerHTML = "Syllabus-aligned & Workbook-matched. Always check against course material and ask each other and Coach Jamie if you have doubts.";
-            }
-
-            // Reset UI
-            displayQuestion.innerHTML = currentQuestion.question;
-            displayMarks.textContent = `[${currentQuestion.marks} mark${currentQuestion.marks > 1 ? 's' : ''}]`;
-            userAnswer.value = '';
-            userAnswer.disabled = false;
-            questionContainer.classList.remove('hidden');
-            markSchemeContainer.classList.add('hidden');
-            hintBox.classList.add('hidden');
-            bypassActive = false;
+            renderQuestion(picked);
         }
 
         function revealMarkScheme() {
@@ -776,7 +884,7 @@
             
             const msWordCount = markSchemeText.split(/\s+/).filter(word => word.length > 0).length;
             const answerWordCount = answer.split(/\s+/).filter(word => word.length > 0).length;
-            const expectedMinWords = Math.min(currentQuestion.marks * 6, msWordCount * 0.4);
+            const expectedMinWords = Math.min(currentQuestion.marks * 7, msWordCount * 0.4);
 
             if (!bypassActive && (answerWordCount < expectedMinWords)) {
                 showModal(
@@ -813,7 +921,8 @@
         }
 
         // Event Listeners
-        btnRandom.addEventListener('click', loadQuestion);
+        sectionSelect.addEventListener('change', updateControlLabels);
+        btnRandom.addEventListener('click', () => loadQuestion(false));
         
         btnHint.addEventListener('click', () => {
             if (currentQuestion && currentQuestion.hint) {
@@ -823,7 +932,7 @@
         });
 
         btnReveal.addEventListener('click', revealMarkScheme);
-        btnNext.addEventListener('click', loadQuestion);
+        btnNext.addEventListener('click', () => loadQuestion(true));
 
         // Close modal if clicking outside the box
         customModal.addEventListener('click', (e) => {
@@ -831,7 +940,6 @@
                 hideModal();
             }
         });
-
     </script>
 </body>
 </html>
