@@ -6,158 +6,66 @@
   <title>(3.1 &amp; 3.2) Skill Acquisition &amp; Learning — Conditioned Game | Collège du Léman</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* CDL Primary & Secondary Brand Colors */
-    :root {
-      --cdl-blue: #004587;
-      --cdl-bright-blue: #1EB9DC;
-      --cdl-bright-red: #EF8162;
-      --cdl-red: #E73037;
-      --cdl-gold: #FBBA07;
-    }
-
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
-      margin: 0;
-      padding: 0;
-      background-color: #f8f9fa;
-      color: var(--cdl-blue);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .cdl-header {
-      background-color: #ffffff;
-      border-bottom: 4px solid var(--cdl-red);
-      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
-      position: sticky;
-      top: 0;
-      z-index: 30;
-    }
-
-    .cdl-card {
-      background-color: #ffffff;
-      border-radius: 18px;
-      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
-      border: 1px solid #eaeef3;
-    }
-
-    .btn-tactile {
-      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-    .btn-tactile:active:not(:disabled) {
-      transform: translateY(2px);
-    }
-
-    @keyframes popIn {
-      0% { transform: scale(0.95); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    .animate-pop {
-      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20% { transform: translateX(-6px); }
-      40% { transform: translateX(6px); }
-      60% { transform: translateX(-4px); }
-      80% { transform: translateX(4px); }
-    }
-    .animate-shake {
-      animation: shake 0.35s ease-in-out;
-    }
-
-    @keyframes goldGlow {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
-      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
-    }
-    .animate-gold-glow {
-      animation: goldGlow 1.8s infinite;
-    }
-
-    #timer-bar {
-      transition: width 0.1s linear, background-color 0.25s ease;
-    }
-
-    #toast {
-      transition: opacity 0.25s ease, transform 0.25s ease;
-    }
+    :root { --cdl-blue:#004587; --cdl-bright-blue:#1EB9DC; --cdl-red:#E73037; --cdl-gold:#FBBA07; }
+    * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+    body { font-family:'Gotham','Helvetica','Arial',sans-serif; margin:0; background:#f8f9fa; color:var(--cdl-blue); min-height:100vh; display:flex; flex-direction:column; }
+    .cdl-header { background:#fff; border-bottom:4px solid var(--cdl-red); box-shadow:0 4px 24px rgba(0,69,135,.06); position:sticky; top:0; z-index:30; }
+    .cdl-card { background:#fff; border-radius:18px; box-shadow:0 6px 24px rgba(0,69,135,.06); border:1px solid #eaeef3; }
+    .btn-tactile { transition:transform .12s ease, box-shadow .15s ease, background-color .15s ease, border-color .15s ease; }
+    .btn-tactile:active:not(:disabled) { transform:translateY(2px); }
+    @keyframes popIn { 0%{transform:scale(.95);opacity:0} 100%{transform:scale(1);opacity:1} }
+    .animate-pop { animation:popIn .22s cubic-bezier(.16,1,.3,1) forwards; }
+    @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 50%{transform:translateX(6px)} 75%{transform:translateX(-4px)} }
+    .animate-shake { animation:shake .35s ease-in-out; }
+    @keyframes goldGlow { 0%,100%{box-shadow:0 0 0 0 rgba(251,186,7,.55)} 50%{box-shadow:0 0 0 10px rgba(251,186,7,0)} }
+    .animate-gold-glow { animation:goldGlow 1.8s infinite; }
+    #timer-bar { transition:width .1s linear, background-color .25s ease; }
+    #toast { transition:opacity .25s ease, transform .25s ease; }
   </style>
 </head>
 <body>
 
-  <!-- ==================== TOP CDL HEADER BAR ==================== -->
+  <!-- TOP CDL HEADER -->
   <header class="cdl-header w-full">
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
-          <span>←</span>
-          <span class="hidden sm:inline">Back to Conditioned Games</span>
-          <span class="sm:hidden">Back</span>
+        <a href="../index.html" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span><span class="hidden sm:inline">Back to Conditioned Games</span><span class="sm:hidden">Back</span>
         </a>
         <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
         <button id="brand-home-btn" class="text-left focus:outline-none">
-          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
-            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
-          </div>
-          <div class="text-[11px] text-slate-500 font-medium leading-tight">
-            Topics 3.1 &amp; 3.2 • Skill Acquisition &amp; Learning
-          </div>
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">IGCSE <span class="text-[#1EB9DC]">Physical Education</span></div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">Topics 3.1 &amp; 3.2 • Skill Acquisition &amp; Learning</div>
         </button>
       </div>
-
       <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
-        <span id="sound-icon">🔊</span>
-        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+        <span id="sound-icon">🔊</span><span id="sound-label" class="hidden sm:inline">Sound On</span>
       </button>
     </div>
   </header>
 
-  <!-- ==================== MAIN CONTENT ==================== -->
   <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
 
-    <!-- ==================== 1. START SCREEN ==================== -->
+    <!-- 1. START SCREEN -->
     <section id="screen-start" class="animate-pop space-y-5">
-
-      <!-- Buddy Challenge Banner -->
       <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
         <div class="flex items-center gap-3">
           <div class="text-3xl">🏆</div>
           <div>
             <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
-            <div class="text-xs sm:text-sm font-semibold">
-              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
-              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
-            </div>
+            <div class="text-xs sm:text-sm font-semibold">Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span><span id="challenge-topic-note" class="ml-1 opacity-90"></span></div>
           </div>
         </div>
-        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">
-          Exit
-        </button>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
       </div>
 
-      <!-- Hero Card -->
       <div class="cdl-card p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
-              🎮 Step 2 • 12-Question Rapid-Fire Sprint
-            </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
-              (3.1 &amp; 3.2) Skill Acquisition &amp; Learning
-            </h1>
-            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              100 Cambridge 0413 questions. 20 seconds per question. Master skill continua, information processing, memory, stages of learning, feedback, and guidance.
-            </p>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">🎮 Step 2 • 12-Question Rapid-Fire Sprint</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">(3.1 &amp; 3.2) Skill Acquisition &amp; Learning</h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">100 Cambridge 0413 questions. 20 seconds per question. Master skill continua, information processing, memory, stages of learning, feedback, and guidance.</p>
           </div>
-
-          <!-- Local Rank Card -->
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
             <div id="start-rank-icon" class="text-3xl">🌱</div>
             <div>
@@ -167,87 +75,47 @@
           </div>
         </div>
 
-        <!-- Local Progress Stats -->
         <div class="grid grid-cols-3 gap-3 mb-6">
-          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
-            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
-            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
-            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
-          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div><div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div></div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div><div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div></div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80"><div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div><div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div></div>
         </div>
 
-        <!-- Sub-Topic Filter Chips -->
         <div class="mb-6">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
-            Choose Your Sub-Topic Filter
-          </div>
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Sub-Topic Filter</div>
           <div id="topic-pills" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- Primary Start CTA -->
         <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
-          <span>START 12-QUESTION SPRINT</span>
-          <span class="text-[#FBBA07] text-xl">→</span>
+          <span>START 12-QUESTION SPRINT</span><span class="text-[#FBBA07] text-xl">→</span>
         </button>
       </div>
 
-      <!-- Tactical Power-Ups Preview Strip -->
       <div class="cdl-card p-5">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
-          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span><span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
-          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
-            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
-            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
-            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
-            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
-            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
-            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
-          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70"><div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div><div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div></div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70"><div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div><div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div></div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70"><div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div><div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div></div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70"><div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div><div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <!-- 2. ACTIVE QUIZ SCREEN -->
     <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
-
-      <!-- Top HUD -->
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">
-              1 / 12
-            </span>
-            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">
-              ♻️ Redemption (50% pts)
-            </span>
-            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">
-              Topic
-            </span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Topic</span>
           </div>
-
           <div class="flex items-center gap-3">
             <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
-              <span>🔥</span>
-              <span id="hud-streak">0</span>
-              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+              <span>🔥</span><span id="hud-streak">0</span><span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
             </div>
             <div class="text-right">
               <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
@@ -256,50 +124,32 @@
           </div>
         </div>
 
-        <!-- 20-Second Countdown Bar -->
         <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
-          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
-          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">
-            ❄️ CLOCK FROZEN
-          </div>
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width:100%"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
         </div>
 
-        <!-- Buddy Ghost Score Bar -->
         <div id="ghost-bar-container" class="hidden pt-1">
           <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
             <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
             <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
           </div>
-          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
-          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden"><div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width:0%"></div></div>
         </div>
       </div>
 
-      <!-- Question Card -->
       <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
         <div>
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">
-              Multiple Choice
-            </span>
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
             <div id="active-buffs" class="flex items-center gap-1.5"></div>
           </div>
-
-          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">
-            Loading question...
-          </h2>
-
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
           <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
-
-          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
-            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
-          </div>
-
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5"><span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!</div>
           <div id="q-options" class="grid gap-3"></div>
         </div>
 
-        <!-- Instant Feedback Banner -->
         <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="space-y-1">
@@ -310,181 +160,123 @@
               </div>
               <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
             </div>
-            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">
-              Next →
-            </button>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
           </div>
         </div>
       </div>
 
-      <!-- Tactical Power-Ups Tray -->
       <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">
-          ⚡ Tactical Power-Ups
-        </div>
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
         <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
       </div>
     </section>
 
-    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <!-- 3. RESULTS SCREEN -->
     <section id="screen-results" class="hidden animate-pop space-y-5">
-
       <div class="cdl-card p-6 sm:p-8 text-center">
         <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
-
         <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
         <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
         <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
-        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">
-          Elite Coach Rank
-        </div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Elite Coach Rank</div>
 
-        <!-- Metrics -->
         <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
-          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
-            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
-            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
-          </div>
-          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
-          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80"><div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div><div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div></div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80"><div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div><div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div></div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80"><div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div><div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div></div>
         </div>
 
-        <!-- Primary & Secondary Replay Loop -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
-          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">
-            🔄 Play Again Immediately
-          </button>
-          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">
-            🧘 20s Active Reset
-          </button>
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
         </div>
 
-        <!-- Buddy Challenge & Step 3 Bridge -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
-          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
-            <span>🔗 Challenge a Buddy</span>
-          </button>
-          <a id="step3-link" href="../../IGExamPractice/3132/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
-            <span>📝 Ready for Step 3? Launch 3.1 &amp; 3.2 Past Papers →</span>
-          </a>
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2"><span>🔗 Challenge a Buddy</span></button>
+          <a id="step3-link" href="../../IGExamPractice/3132/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2"><span>📝 Launch 3.1 &amp; 3.2 Past Papers →</span></a>
         </div>
-
-        <div class="mt-4">
-          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">
-            Change Sub-Topic Filter
-          </button>
-        </div>
+        <div class="mt-4"><button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Sub-Topic Filter</button></div>
       </div>
 
-      <!-- Sub-Topic Accuracy Breakdown -->
       <div class="cdl-card p-6">
-        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0">
-          <span>📊</span> Accuracy Breakdown by Sub-Topic
-        </h3>
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Sub-Topic</h3>
         <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
       </div>
     </section>
-
   </main>
 
-  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <!-- 20s ACTIVE RESET MODAL -->
   <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
-      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">
-        ⚡ 20s Active Coordination Reset
-      </div>
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Active Coordination Reset</div>
       <div id="reset-emoji" class="text-5xl my-2">🤹</div>
-      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Invisible Ball Juggle</h3>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
       <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
-
-      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
-        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
-      </div>
-
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner"><span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span></div>
       <div class="flex gap-3">
-        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
-          Close
-        </button>
-        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">
-          Start New Sprint →
-        </button>
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST NOTIFICATION ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
-    <span id="toast-msg">Notification</span>
-  </div>
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40"><span id="toast-msg">Notification</span></div>
 
-  <!-- ==================== APPLICATION SCRIPT ==================== -->
   <script>
-    /**
-     * =========================================================================
-     * 1. 100 AUTHENTIC IGCSE PE (0413) TOPICS 3.1 & 3.2 QUESTIONS (20 EACH)
-     * Topics: 'skill_ability' | 'continua' | 'ipm_memory' | 'stages' | 'feedback_guidance'
-     * Types:  'mcq' | 'binary' | 'taptwo' | 'trap'
-     * =========================================================================
-     */
+    // 1. 100 SYLLABUS-ALIGNED QUESTIONS (20 PER SUB-TOPIC, PARALLEL LENGTHS, ZERO SPOILERS)
     const QUESTIONS = [
-      // ===================== 1. SKILL & ABILITY (20) =====================
+      // SKILL & ABILITY (20)
       { id:'sa01', topic:'skill_ability', type:'mcq', badge:'Skill vs Ability', prompt:'Which statement best defines a SKILL in physical education?', options:['Learned, practised, and sport-specific','Innate, genetic, and hard to change','General, enduring, and inherited','Fixed, physical, and unchangeable'], answer:0, tip:'Skills are learned, practised, sport-specific, and adaptable—unlike innate abilities.', svg:null },
       { id:'sa02', topic:'skill_ability', type:'mcq', badge:'Skill vs Ability', prompt:'Which statement best describes an ABILITY?', options:['Innate, enduring, and general qualities','Learned, practised, and sport-specific','Easily adapted through daily coaching','Tactical plans memorised before games'], answer:0, tip:'Abilities are inherited/innate, enduring, and underpin many different sports skills.', svg:null },
       { id:'sa03', topic:'skill_ability', type:'binary', badge:'Binary Blitz', prompt:'Shooting a free throw in basketball: SKILL or ABILITY?', options:['Skill','Ability'], answer:0, tip:'Shooting a basketball is learned and sport-specific, making it a skill.', svg:null },
       { id:'sa04', topic:'skill_ability', type:'binary', badge:'Binary Blitz', prompt:'Natural hand-eye coordination or reaction speed you are born with: ABILITY or SKILL?', options:['Ability','Skill'], answer:0, tip:'Abilities are innate traits you are born with that support learning specific skills.', svg:null },
       { id:'sa05', topic:'skill_ability', type:'binary', badge:'Binary Blitz', prompt:'Which is MORE EASILY ADAPTED and changed through practice: SKILL or ABILITY?', options:['Skill','Ability'], answer:0, tip:'Skills can be adapted and refined with practice; abilities are enduring and harder to change.', svg:null },
-      { id:'sa06', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A netball player catches a pass, lands, and pivots immediately without hesitation. Which characteristic of a skilled performance is this?', options:['Fluent','Goal-directed','Aesthetically pleasing','Consistent'], answer:0, tip:'Fluent = smooth, flowing movements linked together without hesitation.', svg:null },
+      { id:'sa06', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A netball player catches a pass, lands, and pivots immediately without hesitation. Which characteristic is this?', options:['Fluent','Goal-directed','Aesthetically pleasing','Consistent'], answer:0, tip:'Fluent = smooth, flowing movements linked together without hesitation.', svg:null },
       { id:'sa07', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A gymnast performs a twisting vault that looks effortless and scores high marks from judges. Which characteristic is shown?', options:['Aesthetically pleasing','Goal-directed','Accurate','Consistent'], answer:0, tip:'Aesthetically pleasing = looks good to spectators and judges, appearing effortless.', svg:null },
       { id:'sa08', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A tennis player lands a high proportion of first serves in across an entire tournament. Which characteristic is shown?', options:['Consistent','Aesthetically pleasing','Fluent','Goal-directed'], answer:0, tip:'Consistent = able to repeat a high standard of performance reliably over and over.', svg:null },
-      { id:'sa09', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A rugby kicker sends a penalty kick right between the posts, or a footballer passes directly to a teammate\'s feet. Which characteristic is this?', options:['Accurate','Aesthetically pleasing','Goal-directed','Fluent'], answer:0, tip:'Accurate = precise execution, hitting the exact target without error.', svg:null },
+      { id:'sa09', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A rugby kicker sends a penalty kick right between the posts, or a footballer passes directly to a teammate. Which characteristic?', options:['Accurate','Aesthetically pleasing','Goal-directed','Fluent'], answer:0, tip:'Accurate = precise execution, hitting the exact target without error.', svg:null },
       { id:'sa10', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A tennis player deliberately targets their opponent\'s weaker backhand to win the match. Which characteristic is this?', options:['Goal-directed','Aesthetically pleasing','Fluent','Coordinated'], answer:0, tip:'Goal-directed = focused and determined to achieve a specific target or game plan.', svg:null },
       { id:'sa11', topic:'skill_ability', type:'mcq', badge:'Skilled Performance', prompt:'A basketball player changes hands while dribbling at full speed without losing control. Which characteristic is this?', options:['Coordinated','Goal-directed','Aesthetically pleasing','Accurate'], answer:0, tip:'Coordinated = moving different body parts together efficiently and under control.', svg:null },
       { id:'sa12', topic:'skill_ability', type:'mcq', badge:'Factors Affecting Skill', prompt:'A performer lives in a mountainous country with heavy winter snowfall, so they develop strong skiing skills. Which factor is this?', options:['Environment','Arousal conditions','Anxiety','Age and maturity'], answer:0, tip:'Environment (climate/geography) strongly influences which sports skills people can practise regularly.', svg:null },
-      { id:'sa13', topic:'skill_ability', type:'mcq', badge:'Factors Affecting Skill', prompt:'In some countries, cricket or football has huge national exposure and family tradition, leading to higher skill levels. Which factor is this?', options:['Culture','Facilities','Anxiety','Arousal conditions'], answer:0, tip:'Culture shapes which sports are popular, traditional, or accessible in a community.', svg:null },
+      { id:'sa13', topic:'skill_ability', type:'mcq', badge:'Factors Affecting Skill', prompt:'In some countries, cricket or football has huge national exposure and family tradition, leading to higher skill levels. Which factor?', options:['Culture','Facilities','Anxiety','Arousal conditions'], answer:0, tip:'Culture shapes which sports are popular, traditional, or accessible in a community.', svg:null },
       { id:'sa14', topic:'skill_ability', type:'mcq', badge:'Factors Affecting Skill', prompt:'Why can AGE AND MATURITY cause variations in skill level between two performers?', options:['Younger players lack experience; older lose coordination','Younger players lack LTM; older have no STM','Younger players do open skills; older do closed','Younger players lack abilities; older lack skills'], answer:0, tip:'Age & maturity affect physical strength, coordination, experience, and age-group access.', svg:null },
       { id:'sa15', topic:'skill_ability', type:'mcq', badge:'Factors Affecting Skill', prompt:'How does HIGH ANXIETY typically affect a performer\'s skill level?', options:['Fear of mistakes lowers confidence and causes errors','High worry always improves fine motor control','High stress expands long-term memory capacity','Nervousness turns basic skills into gross skills'], answer:0, tip:'Anxious performers fear failure or being watched, leading to tentative play and errors.', svg:null },
       { id:'sa16', topic:'skill_ability', type:'mcq', badge:'Factors Affecting Skill', prompt:'How do AROUSAL CONDITIONS affect skill level?', options:['Underarousal or overarousal lowers focus and skill','Maximum arousal always produces the best fine skills','High arousal only affects cognitive-stage beginners','Arousal levels have zero effect on concentration'], answer:0, tip:'Fine skills need lower arousal; gross skills tolerate higher arousal, but overarousal causes mistakes.', svg:null },
       { id:'sa17', topic:'skill_ability', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO of the six syllabus characteristics of a SKILLED PERFORMANCE.', options:['Fluent','Aesthetically pleasing','Innate','Unpredictable'], answer:[0,1], tip:'The 6 syllabus characteristics: Fluent, Aesthetically pleasing, Consistent, Accurate, Goal-directed, Coordinated.', svg:null },
       { id:'sa18', topic:'skill_ability', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors from the syllabus that cause variations in skill level.', options:['Teaching and coaching','Access to facilities','Resting blood pressure','Lung residual volume'], answer:[0,1], tip:'Syllabus factors: age/maturity, culture, motivation, anxiety, arousal, facilities, environment, teaching/coaching.', svg:null },
       { id:'sa19', topic:'skill_ability', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO true features of ABILITIES (as opposed to skills).', options:['Innate (born with them)','Enduring / hard to change','Learned through coaching','Specific to one sport'], answer:[0,1], tip:'Abilities are innate, general, and enduring; skills are learned, practised, and sport-specific.', svg:null },
-      { id:'sa20', topic:'skill_ability', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which of the following is NOT one of the 6 official syllabus characteristics of a skilled performance?', options:['Aggressive','Fluent','Consistent','Coordinated'], answer:0, tip:'Never write "aggressive" or "fast"—stick to Fluent, Aesthetically pleasing, Consistent, Accurate, Goal-directed, Coordinated.', svg:null },
+      { id:'sa20', topic:'skill_ability', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which of the following is NOT one of the 6 official syllabus characteristics of a skilled performance?', options:['Aggressive','Fluent','Consistent','Coordinated'], answer:0, tip:'Stick to the 6 official terms: Fluent, Aesthetically pleasing, Consistent, Accurate, Goal-directed, Coordinated.', svg:null },
 
-      // ===================== 2. SKILL CONTINUA (20) =====================
+      // SKILL CONTINUA (20)
       { id:'sc01', topic:'continua', type:'mcq', badge:'Skill Continua', prompt:'What are the THREE official skill classification continua in the Cambridge 0413 syllabus?', options:['Open–Closed, Basic–Complex, Fine–Gross','Open–Closed, Fast–Slow, Easy–Hard','Fine–Gross, Aerobic–Anaerobic, Basic–Complex','Simple–Hard, Team–Solo, Open–Closed'], answer:0, tip:'The 3 syllabus continua are: Open & Closed, Basic & Complex, and Fine & Gross.', svg:null },
-      { id:'sc02', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is taking a BASKETBALL FREE THROW classified as a CLOSED skill?', options:['Same spot, no defenders, self-paced timing','Uses large leg muscles for maximum power','Requires very little focus or coordination','Changes constantly due to moving defenders'], answer:0, tip:'Closed skills occur in a stable, predictable environment with no interference from opponents.', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'right', label:'Free Throw' } },
-      { id:'sc03', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is DRIBBLING past a defender in basketball or hockey classified as an OPEN skill?', options:['Must adapt speed and direction to defenders','Always performed indoors on a flat court','Uses only small muscle groups in fingers','Repeated in the exact same way every time'], answer:0, tip:'Open skills are affected by a changing environment (opponents, teammates, ball bounce).', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'left', label:'Dribbling' } },
-      { id:'sc04', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is a TENNIS SERVE classified as a CLOSED skill?', options:['Same spot, fixed net, player controls pace','Played outdoors in changing wind conditions','Requires high coordination of arms and legs','Opponent always hits the ball back quickly'], answer:0, tip:'Even though tennis is a game, the serve itself is self-paced and repeated the same way each time.', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'right', label:'Tennis Serve' } },
-      { id:'sc05', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is SWIMMING FRONT CRAWL in a pool lane classified as a CLOSED skill?', options:['Stable pool lane with minimal interference','Uses both arms and legs at the same time','Requires rhythmic breathing control to race','Relies mainly on aerobic endurance energy'], answer:0, tip:'A pool lane is a predictable, stable environment where the stroke is repeated without adaptation.', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'right', label:'Front Crawl' } },
-      { id:'sc06', topic:'continua', type:'mcq', badge:'Fine vs Gross', prompt:'Look at the Fine–Gross continuum. Place: (A) Basketball chest pass, (B) Shot put, (C) Short golf putt from LEFT (Fine) to RIGHT (Gross).', options:['C → A → B','B → A → C','A → C → B','C → B → A'], answer:0, tip:'From past paper 0413/11: Short golf putt (C, finest) → Chest pass (A, middle) → Shot put (B, grossest).', svg:{ type:'continuum', left:'Fine', right:'Gross', hl:'all', label:'C — A — B ?' } },
-      { id:'sc07', topic:'continua', type:'mcq', badge:'Fine vs Gross', prompt:'Why is a SHORT PUTT IN GOLF classified as a FINE skill?', options:['Small muscle groups with high precision','Large leg muscles for maximum power','Stable environment with no defenders','Very little focus or technique needed'], answer:0, tip:'Fine skills involve small muscle groups, precision, and high accuracy.', svg:{ type:'continuum', left:'Fine', right:'Gross', hl:'left', label:'Golf Putt' } },
-      { id:'sc08', topic:'continua', type:'mcq', badge:'Fine vs Gross', prompt:'Why is a SHOT PUT THROW or RUGBY TACKLE classified as a GROSS skill?', options:['Large muscle groups and powerful movements','Small wrist flicks with high precision','Simple choices with no decision-making','Quiet environment with zero interference'], answer:0, tip:'Gross skills use major muscle groups (legs, core, shoulders) to generate large/powerful movements.', svg:{ type:'continuum', left:'Fine', right:'Gross', hl:'right', label:'Shot Put' } },
-      { id:'sc09', topic:'continua', type:'mcq', badge:'Basic vs Complex', prompt:'Why is a TENNIS SERVE or VOLLEYBALL SERVE classified as a COMPLEX skill?', options:['Combines multiple parts with high coordination','Mastered immediately by any new beginner','Uses only one small muscle in the wrist','Requires zero practice or concentration'], answer:0, tip:'Complex skills combine multiple parts (e.g. ball toss + jump + swing) and require high coordination.', svg:{ type:'continuum', left:'Basic', right:'Complex', hl:'right', label:'Tennis Serve' } },
-      { id:'sc10', topic:'continua', type:'mcq', badge:'Basic vs Complex', prompt:'In rugby, compare (A) Throwing into a lineout vs (B) Running with the ball on the Basic–Complex continuum.', options:['B is Basic (left) • A is Complex (right)','A is Basic (left) • B is Complex (right)','Both skills are purely Basic (left)','Both skills are purely Complex (right)'], answer:0, tip:'Running is a basic, transferable skill; a lineout throw is rugby-specific, planned, and needs high accuracy.', svg:{ type:'continuum', left:'Basic', right:'Complex', hl:'all', label:'Rugby A vs B' } },
+      { id:'sc02', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is taking a BASKETBALL FREE THROW classified as a CLOSED skill?', options:['Same spot, no defenders, self-paced timing','Uses large leg muscles for maximum power','Requires very little focus or coordination','Changes constantly due to moving defenders'], answer:0, tip:'Closed skills occur in a stable, predictable environment with no interference from opponents.', svg:{ type:'continuum', left:'Open', right:'Closed', label:'Free Throw' } },
+      { id:'sc03', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is DRIBBLING past a defender in basketball or hockey classified as an OPEN skill?', options:['Must adapt speed and direction to defenders','Always performed indoors on a flat court','Uses only small muscle groups in fingers','Repeated in the exact same way every time'], answer:0, tip:'Open skills are affected by a changing environment (opponents, teammates, ball bounce).', svg:{ type:'continuum', left:'Open', right:'Closed', label:'Dribbling' } },
+      { id:'sc04', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is a TENNIS SERVE classified as a CLOSED skill?', options:['Same spot, fixed net, player controls pace','Played outdoors in changing wind conditions','Requires high coordination of arms and legs','Opponent always hits the ball back quickly'], answer:0, tip:'Even though tennis is a game, the serve itself is self-paced and repeated the same way each time.', svg:{ type:'continuum', left:'Open', right:'Closed', label:'Tennis Serve' } },
+      { id:'sc05', topic:'continua', type:'mcq', badge:'Open vs Closed', prompt:'Why is SWIMMING FRONT CRAWL in a pool lane classified as a CLOSED skill?', options:['Stable pool lane with minimal interference','Uses both arms and legs at the same time','Requires rhythmic breathing control to race','Relies mainly on aerobic endurance energy'], answer:0, tip:'A pool lane is a predictable, stable environment where the stroke is repeated without adaptation.', svg:{ type:'continuum', left:'Open', right:'Closed', label:'Front Crawl' } },
+      { id:'sc06', topic:'continua', type:'mcq', badge:'Fine vs Gross', prompt:'On the Fine–Gross continuum, order (1) Basketball chest pass, (2) Shot put, and (3) Short golf putt from LEFT (Fine) to RIGHT (Gross).', options:['3 → 1 → 2','2 → 1 → 3','1 → 3 → 2','3 → 2 → 1'], answer:0, tip:'Short golf putt (3, finest) → Chest pass (1, middle) → Shot put (2, grossest).', svg:{ type:'continuum', left:'Fine', right:'Gross', label:'Order 1, 2, 3' } },
+      { id:'sc07', topic:'continua', type:'mcq', badge:'Fine vs Gross', prompt:'Why is a SHORT PUTT IN GOLF classified as a FINE skill?', options:['Small muscle groups with high precision','Large leg muscles for maximum power','Stable environment with no defenders','Very little focus or technique needed'], answer:0, tip:'Fine skills involve small muscle groups, precision, and high accuracy.', svg:{ type:'continuum', left:'Fine', right:'Gross', label:'Golf Putt' } },
+      { id:'sc08', topic:'continua', type:'mcq', badge:'Fine vs Gross', prompt:'Why is a SHOT PUT THROW or RUGBY TACKLE classified as a GROSS skill?', options:['Large muscle groups and powerful movements','Small wrist flicks with high precision','Simple choices with no decision-making','Quiet environment with zero interference'], answer:0, tip:'Gross skills use major muscle groups (legs, core, shoulders) to generate large/powerful movements.', svg:{ type:'continuum', left:'Fine', right:'Gross', label:'Shot Put' } },
+      { id:'sc09', topic:'continua', type:'mcq', badge:'Basic vs Complex', prompt:'Why is a TENNIS SERVE or VOLLEYBALL SERVE classified as a COMPLEX skill?', options:['Combines multiple parts with high coordination','Mastered immediately by any new beginner','Uses only one small muscle in the wrist','Requires zero practice or concentration'], answer:0, tip:'Complex skills combine multiple parts (e.g. ball toss + jump + swing) and require high coordination.', svg:{ type:'continuum', left:'Basic', right:'Complex', label:'Tennis Serve' } },
+      { id:'sc10', topic:'continua', type:'mcq', badge:'Basic vs Complex', prompt:'In rugby, compare (1) Throwing into a lineout vs (2) Running with the ball on the Basic–Complex continuum.', options:['2 is Basic (left) • 1 is Complex (right)','1 is Basic (left) • 2 is Complex (right)','Both skills are purely Basic (left)','Both skills are purely Complex (right)'], answer:0, tip:'Running (2) is a basic, transferable skill; a lineout throw (1) is rugby-specific, planned, and needs high accuracy.', svg:{ type:'continuum', left:'Basic', right:'Complex', label:'Rugby: 1 vs 2' } },
       { id:'sc11', topic:'continua', type:'mcq', badge:'Applied Continua', prompt:'Why can a GOLF DRIVE (full swing) be classified as both GROSS and CLOSED?', options:['Large muscles (gross) • predictable swing (closed)','Small muscles (gross) • moving defenders (closed)','No practice (gross) • indoor court only (closed)','Team skill (gross) • changes every time (closed)'], answer:0, tip:'A full golf swing recruits major body muscles (gross) to hit a stationary ball (closed).', svg:null },
       { id:'sc12', topic:'continua', type:'mcq', badge:'Applied Continua', prompt:'In wheelchair basketball, why can shooting be justified as a FINE skill at the release phase?', options:['Precise wrist and finger flick on release','Large shoulder muscles for maximum power','Moving defenders trying to block the shot','Pushing the wheelchair down the court'], answer:0, tip:'Cambridge accepts fine OR gross for wheelchair basketball shooting—as long as your justification matches!', svg:null },
-      { id:'sc13', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'A goalkeeper diving to save a deflected shot in football: OPEN or CLOSED skill?', options:['Open skill','Closed skill'], answer:0, tip:'The goalkeeper must react to unpredictable ball speed, direction, and spin—classic open skill.', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'left', label:'GK Save' } },
-      { id:'sc14', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'Rowing (sculling) in a straight lane using large leg/back/arm muscles: GROSS or FINE skill?', options:['Gross skill','Fine skill'], answer:0, tip:'Rowing uses major muscle groups across the legs, back, and arms—clearly a gross skill.', svg:{ type:'continuum', left:'Fine', right:'Gross', hl:'right', label:'Rowing' } },
-      { id:'sc15', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'Taking a penalty kick in football (stationary ball, set spot): CLOSED or OPEN skill?', options:['Closed skill','Open skill'], answer:0, tip:'In 0413 mark schemes, a football penalty kick is a classic closed skill (same spot, self-paced).', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'right', label:'Penalty Kick' } },
-      { id:'sc16', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'Running in a straight line (transferable across many sports, low decision-making): BASIC or COMPLEX?', options:['Basic skill','Complex skill'], answer:0, tip:'Basic skills (running, jumping, catching) are simple foundations used across many sports.', svg:{ type:'continuum', left:'Basic', right:'Complex', hl:'left', label:'Running' } },
-      { id:'sc17', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'A lay-up shot during a live basketball match with defenders closing in: OPEN or CLOSED?', options:['Open skill','Closed skill'], answer:0, tip:'A match lay-up must be adapted to defender positions and court spacing—an open skill.', svg:{ type:'continuum', left:'Open', right:'Closed', hl:'left', label:'Match Lay-up' } },
+      { id:'sc13', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'A goalkeeper diving to save a deflected shot in football: OPEN or CLOSED skill?', options:['Open skill','Closed skill'], answer:0, tip:'The goalkeeper must react to unpredictable ball speed, direction, and spin—classic open skill.', svg:{ type:'continuum', left:'Open', right:'Closed', label:'GK Save' } },
+      { id:'sc14', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'Rowing (sculling) in a straight lane using large leg/back/arm muscles: GROSS or FINE skill?', options:['Gross skill','Fine skill'], answer:0, tip:'Rowing uses major muscle groups across the legs, back, and arms—clearly a gross skill.', svg:{ type:'continuum', left:'Fine', right:'Gross', label:'Rowing' } },
+      { id:'sc15', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'Taking a penalty kick in football (stationary ball, set spot): CLOSED or OPEN skill?', options:['Closed skill','Open skill'], answer:0, tip:'In 0413 mark schemes, a football penalty kick is a classic closed skill (same spot, self-paced).', svg:{ type:'continuum', left:'Open', right:'Closed', label:'Penalty Kick' } },
+      { id:'sc16', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'Running in a straight line (transferable across many sports, low decision-making): BASIC or COMPLEX?', options:['Basic skill','Complex skill'], answer:0, tip:'Basic skills (running, jumping, catching) are simple foundations used across many sports.', svg:{ type:'continuum', left:'Basic', right:'Complex', label:'Running' } },
+      { id:'sc17', topic:'continua', type:'binary', badge:'Binary Blitz', prompt:'A lay-up shot during a live basketball match with defenders closing in: OPEN or CLOSED?', options:['Open skill','Closed skill'], answer:0, tip:'A match lay-up must be adapted to defender positions and court spacing—an open skill.', svg:{ type:'continuum', left:'Open', right:'Closed', label:'Match Lay-up' } },
       { id:'sc18', topic:'continua', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO skills typically classified as COMPLEX skills in IGCSE PE.', options:['Overhead kick in football','Volleyball jump serve','Running in a straight line','Simple two-hand catch'], answer:[0,1], tip:'Complex skills combine multiple subroutines and demand high coordination and practice.', svg:null },
       { id:'sc19', topic:'continua', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why a skill is classified as a FINE skill.', options:['Uses small muscle groups','Needs high precision / accuracy','Uses powerful whole-body moves','Affected by moving defenders'], answer:[0,1], tip:'Fine skills = small muscle movements, precision, accuracy, and hand-eye coordination.', svg:null },
       { id:'sc20', topic:'continua', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which justification is INCORRECT for classifying passing in basketball as an OPEN skill?', options:['Always performed the exact same way','Must account for moving defenders','Must check teammate court positions','Must adapt pass speed and type'], answer:0, tip:'Repeating a skill the exact same way every time describes a CLOSED skill, not an open skill!', svg:null },
 
-      // ===================== 3. INFO PROCESSING & MEMORY (20) =====================
-      { id:'im01', topic:'ipm_memory', type:'mcq', badge:'IPM Flowchart', prompt:'In the basic information processing model diagram, what are the missing stages A and D?', options:['A: Input • D: Feedback','A: Feedback • D: Input','A: Memory • D: Output','A: Stimulus • D: Output'], answer:0, tip:'The 4-stage loop is always: Input → Decision-making → Output → Feedback (looping back to Input).', svg:{ type:'ipm', a:'A ?', b:'Decision-making', c:'Output', d:'D ?', hl:'ad' } },
-      { id:'im02', topic:'ipm_memory', type:'mcq', badge:'IPM Flowchart', prompt:'In the basic information processing model diagram, what is stage B (between Input and Output)?', options:['Decision-making','Feedback','Long-term memory','Visual guidance'], answer:0, tip:'Decision-making analyses sensory input and selects the best response from memory.', svg:{ type:'ipm', a:'Input', b:'B ?', c:'Output', d:'Feedback', hl:'b' } },
-      { id:'im03', topic:'ipm_memory', type:'mcq', badge:'IPM Flowchart', prompt:'In the basic information processing model diagram, what is stage C (acting on the decision)?', options:['Output','Input','Feedback','Memory'], answer:0, tip:'Output is the brain sending impulses to the muscles to physically execute the chosen skill.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'C ?', d:'Feedback', hl:'c' } },
-      { id:'im04', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A cricket batter sees the speed, spin, and direction of the bowled ball. Which IPM stage is this?', options:['Input','Decision-making','Output','Feedback'], answer:0, tip:'Input = receiving external information/stimuli through the senses (eyes, ears, touch).', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'a' } },
-      { id:'im05', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A tennis receiver analyses the incoming serve and chooses to play a forehand return. Which IPM stage is this?', options:['Decision-making','Input','Output','Feedback'], answer:0, tip:'Decision-making = analysing input using stored memory to select the appropriate response.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'b' } },
-      { id:'im06', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A footballer strikes the ball to complete a penalty kick. Which IPM stage is this?', options:['Output','Decision-making','Input','Feedback'], answer:0, tip:'Output = carrying out / executing the chosen movement.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'c' } },
-      { id:'im07', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A badminton player hears the umpire call their shot "out" and decides to use less power next time. Which IPM stage is this?', options:['Feedback','Input','Output','Decision-making'], answer:0, tip:'Feedback = information from the output used to repeat a successful action or adjust an unsuccessful one.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'d' } },
+      // INFO PROCESSING & MEMORY (20)
+      { id:'im01', topic:'ipm_memory', type:'mcq', badge:'IPM Flowchart', prompt:'In the basic information processing model diagram, what are the two missing stages (marked ?1 and ?2)?', options:['?1: Input • ?2: Feedback','?1: Feedback • ?2: Input','?1: Memory • ?2: Output','?1: Stimulus • ?2: Output'], answer:0, tip:'The 4-stage loop is always: Input → Decision-making → Output → Feedback (looping back to Input).', svg:{ type:'ipm', a:'?1', b:'Decision-making', c:'Output', d:'?2', hl:'ad' } },
+      { id:'im02', topic:'ipm_memory', type:'mcq', badge:'IPM Flowchart', prompt:'In the basic information processing model diagram, what is the missing stage (marked ?) between Input and Output?', options:['Decision-making','Feedback','Long-term memory','Visual guidance'], answer:0, tip:'Decision-making analyses sensory input and selects the best response from memory.', svg:{ type:'ipm', a:'Input', b:'?', c:'Output', d:'Feedback', hl:'b' } },
+      { id:'im03', topic:'ipm_memory', type:'mcq', badge:'IPM Flowchart', prompt:'In the basic information processing model diagram, what is the missing stage (marked ?) where the decision is acted upon?', options:['Output','Input','Feedback','Memory'], answer:0, tip:'Output is the brain sending impulses to the muscles to physically execute the chosen skill.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'?', d:'Feedback', hl:'c' } },
+      { id:'im04', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A cricket batter sees the speed, spin, and direction of the bowled ball. Which IPM stage is this?', options:['Input','Decision-making','Output','Feedback'], answer:0, tip:'Input = receiving external information/stimuli through the senses (eyes, ears, touch).', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'' } },
+      { id:'im05', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A tennis receiver analyses the incoming serve and chooses to play a forehand return. Which IPM stage is this?', options:['Decision-making','Input','Output','Feedback'], answer:0, tip:'Decision-making = analysing input using stored memory to select the appropriate response.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'' } },
+      { id:'im06', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A footballer strikes the ball to complete a penalty kick. Which IPM stage is this?', options:['Output','Decision-making','Input','Feedback'], answer:0, tip:'Output = carrying out / executing the chosen movement.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'' } },
+      { id:'im07', topic:'ipm_memory', type:'mcq', badge:'Applied IPM', prompt:'A badminton player hears the umpire call their shot "out" and decides to use less power next time. Which IPM stage is this?', options:['Feedback','Input','Output','Decision-making'], answer:0, tip:'Feedback = information from the output used to repeat a successful action or adjust an unsuccessful one.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'Feedback', hl:'' } },
       { id:'im08', topic:'ipm_memory', type:'mcq', badge:'Memory', prompt:'Where does ALL new sensory information go FIRST before it can be stored permanently?', options:['Short-term memory (STM)','Long-term memory (LTM)','Directly into the muscles','Straight to the output'], answer:0, tip:'All new information enters Short-Term Memory first—it cannot jump straight into Long-Term Memory.', svg:{ type:'memory' } },
       { id:'im09', topic:'ipm_memory', type:'mcq', badge:'Memory', prompt:'How does information about a new skill move from Short-Term Memory into Long-Term Memory?', options:['Regular practice and repetition','Automatically after five seconds','Watching once without trying','Feeling high match anxiety'], answer:0, tip:'If a new skill is not practised, it is lost from STM; practice transfers it into LTM.', svg:{ type:'memory' } },
       { id:'im10', topic:'ipm_memory', type:'mcq', badge:'Memory', prompt:'During decision-making, where does an experienced basketball player retrieve a practised jump-shot technique from?', options:['Long-term memory','Short-term memory only','Extrinsic feedback','Mechanical guidance'], answer:0, tip:'Long-term memory stores motor programmes and past experiences for vast/limitless periods.', svg:{ type:'memory' } },
@@ -499,997 +291,461 @@
       { id:'im19', topic:'ipm_memory', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO effects of INFORMATION OVERLOAD (exceeding limited channel capacity).', options:['Confusion and mistakes made','Slower reaction time','Instant mastery of the skill','Expanded LTM capacity'], answer:[0,1], tip:'Too many stimuli at once cause confusion, mistakes, and delayed responses.', svg:null },
       { id:'im20', topic:'ipm_memory', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about LONG-TERM MEMORY (LTM) is FALSE?', options:['New info goes straight into LTM','LTM has a limitless storage capacity','LTM stores practised motor programmes','LTM retains info for long periods'], answer:0, tip:'Trap! Information CANNOT go directly into LTM—it must always pass through STM first.', svg:{ type:'memory' } },
 
-      // ===================== 4. STAGES OF LEARNING (20) =====================
-      { id:'st01', topic:'stages', type:'mcq', badge:'Stages of Learning', prompt:'What is the correct order of the THREE stages of learning from beginner to expert?', options:['Cognitive → Associative → Autonomous','Associative → Cognitive → Autonomous','Autonomous → Associative → Cognitive','Cognitive → Autonomous → Associative'], answer:0, tip:'1st = Cognitive (beginner), 2nd = Associative (practising), 3rd = Autonomous (expert/automatic).', svg:{ type:'stages', hl:'all' } },
-      { id:'st02', topic:'stages', type:'mcq', badge:'Cognitive Stage', prompt:'Which description best fits a performer at the COGNITIVE (first) stage of learning?', options:['Many mistakes, slow, needs lots of guidance','Automatic skills, fluent, little conscious thought','Focuses mainly on advanced match tactics','Relies mostly on internal intrinsic feedback'], answer:0, tip:'Cognitive learners are beginners using trial and error who need clear demonstrations and support.', svg:{ type:'stages', hl:'1' } },
-      { id:'st03', topic:'stages', type:'mcq', badge:'Associative Stage', prompt:'Which description best fits a performer at the ASSOCIATIVE (second) stage of learning?', options:['Links subroutines, fewer errors, more consistent','Never tried the skill, constant trial and error','Makes zero mistakes and needs no coaching','Cannot understand or use verbal feedback'], answer:0, tip:'The associative stage is the practice stage—subroutines link together and consistency improves.', svg:{ type:'stages', hl:'2' } },
-      { id:'st04', topic:'stages', type:'mcq', badge:'Autonomous Stage', prompt:'Which description best fits a performer at the AUTONOMOUS (final) stage of learning?', options:['Automatic execution, fluent, focuses on tactics','Needs skills broken down into tiny parts','Relies mainly on hands-on manual guidance','Frequently misses simple passes and shots'], answer:0, tip:'Autonomous performers execute skills fluently and consistently, freeing attention for strategy.', svg:{ type:'stages', hl:'3' } },
-      { id:'st05', topic:'stages', type:'mcq', badge:'Applied Sport', prompt:'A beginner tennis player frequently hits the ball into the net, misses the ball, and pauses to think about grip. Which stage are they in?', options:['Cognitive stage','Associative stage','Autonomous stage','Elite stage'], answer:0, tip:'High error rate, slow movements, and heavy conscious thought = Cognitive stage.', svg:{ type:'stages', hl:'1' } },
-      { id:'st06', topic:'stages', type:'mcq', badge:'Applied Sport', prompt:'A tennis player can now maintain a forehand rally, move their feet into position, and begin adding spin. Which stage are they in?', options:['Associative stage','Cognitive stage','Autonomous stage','Foundation stage'], answer:0, tip:'Improving accuracy, linking footwork with strokes, and trying more advanced techniques = Associative.', svg:{ type:'stages', hl:'2' } },
-      { id:'st07', topic:'stages', type:'mcq', badge:'Applied Sport', prompt:'A pro basketball player rebounds, lands, pivots, and starts a fast break in one smooth motion while reading the defence. Which stage?', options:['Autonomous stage','Associative stage','Cognitive stage','Beginner stage'], answer:0, tip:'Linking skills at pace without conscious thought while reading tactics = Autonomous stage.', svg:{ type:'stages', hl:'3' } },
-      { id:'st08', topic:'stages', type:'mcq', badge:'Stage Transitions', prompt:'How can a swimming coach tell a learner has moved from the COGNITIVE to the ASSOCIATIVE stage?', options:['Fewer errors, linked subroutines, longer focus','No longer needs any practice or training','Never makes a single mistake in the pool','Refuses to listen to any extrinsic feedback'], answer:0, tip:'Moving into Associative shows fewer errors, smoother technique, and emerging intrinsic feedback.', svg:{ type:'stages', hl:'2' } },
-      { id:'st09', topic:'stages', type:'mcq', badge:'Feedback & Stages', prompt:'Which types of feedback are MOST appropriate for a performer at the COGNITIVE stage?', options:['Extrinsic feedback and Knowledge of Results','Intrinsic feedback and self-analysis only','Complex negative technical critique only','Delayed tactical feedback after matches'], answer:0, tip:'Beginners cannot yet "feel" errors, so they need coach-led extrinsic feedback and clear KR.', svg:{ type:'stages', hl:'1' } },
-      { id:'st10', topic:'stages', type:'mcq', badge:'Feedback & Stages', prompt:'Which types of feedback can an AUTONOMOUS performer use most effectively?', options:['Intrinsic feedback and Knowledge of Performance','Basic Knowledge of Results from a coach only','Simple praise without any technical detail','Hands-on manual guidance during matches'], answer:0, tip:'Autonomous performers can feel their own errors (intrinsic) and analyse detailed technique (KP).', svg:{ type:'stages', hl:'3' } },
-      { id:'st11', topic:'stages', type:'mcq', badge:'Guidance & Stages', prompt:'Why is VISUAL GUIDANCE (demonstrations) especially valuable at the COGNITIVE stage?', options:['Builds a clear mental picture to copy','Removes the need for repeated practice','Only works for autonomous elite athletes','Prevents all risk of physical injury'], answer:0, tip:'Cognitive learners do not yet have a mental image of the skill—demonstrations build that picture.', svg:{ type:'guidance', label:'Visual → Cognitive' } },
-      { id:'st12', topic:'stages', type:'mcq', badge:'Guidance & Stages', prompt:'Why do coaches mainly use VERBAL GUIDANCE with AUTONOMOUS performers?', options:['Understands technical terms and tactical tweaks','Cannot see or follow coach demonstrations','Needs physical support to keep their balance','Verbal is the only legal guidance in games'], answer:0, tip:'Autonomous athletes can discuss detailed tactical/technical tweaks verbally—even during half-time.', svg:{ type:'guidance', label:'Verbal → Autonomous' } },
+      // STAGES OF LEARNING (20)
+      { id:'st01', topic:'stages', type:'mcq', badge:'Stages of Learning', prompt:'What is the correct order of the THREE stages of learning from beginner to expert?', options:['Cognitive → Associative → Autonomous','Associative → Cognitive → Autonomous','Autonomous → Associative → Cognitive','Cognitive → Autonomous → Associative'], answer:0, tip:'1st = Cognitive (beginner), 2nd = Associative (practising), 3rd = Autonomous (expert/automatic).', svg:{ type:'stages', masked:true } },
+      { id:'st02', topic:'stages', type:'mcq', badge:'Cognitive Stage', prompt:'Which description best fits a performer at the COGNITIVE (first) stage of learning?', options:['Many mistakes, slow, needs lots of guidance','Automatic skills, fluent, little conscious thought','Focuses mainly on advanced match tactics','Relies mostly on internal intrinsic feedback'], answer:0, tip:'Cognitive learners are beginners using trial and error who need clear demonstrations and support.', svg:{ type:'stages' } },
+      { id:'st03', topic:'stages', type:'mcq', badge:'Associative Stage', prompt:'Which description best fits a performer at the ASSOCIATIVE (second) stage of learning?', options:['Links subroutines, fewer errors, more consistent','Never tried the skill, constant trial and error','Makes zero mistakes and needs no coaching','Cannot understand or use verbal feedback'], answer:0, tip:'The associative stage is the practice stage—subroutines link together and consistency improves.', svg:{ type:'stages' } },
+      { id:'st04', topic:'stages', type:'mcq', badge:'Autonomous Stage', prompt:'Which description best fits a performer at the AUTONOMOUS (final) stage of learning?', options:['Automatic execution, fluent, focuses on tactics','Needs skills broken down into tiny parts','Relies mainly on hands-on manual guidance','Frequently misses simple passes and shots'], answer:0, tip:'Autonomous performers execute skills fluently and consistently, freeing attention for strategy.', svg:{ type:'stages' } },
+      { id:'st05', topic:'stages', type:'mcq', badge:'Applied Sport', prompt:'A beginner tennis player frequently hits the ball into the net, misses the ball, and pauses to think about grip. Which stage?', options:['Cognitive stage','Associative stage','Autonomous stage','Elite stage'], answer:0, tip:'High error rate, slow movements, and heavy conscious thought = Cognitive stage.', svg:{ type:'stages' } },
+      { id:'st06', topic:'stages', type:'mcq', badge:'Applied Sport', prompt:'A tennis player can now maintain a forehand rally, move their feet into position, and begin adding spin. Which stage?', options:['Associative stage','Cognitive stage','Autonomous stage','Foundation stage'], answer:0, tip:'Improving accuracy, linking footwork with strokes, and trying more advanced techniques = Associative.', svg:{ type:'stages' } },
+      { id:'st07', topic:'stages', type:'mcq', badge:'Applied Sport', prompt:'A pro basketball player rebounds, lands, pivots, and starts a fast break in one smooth motion while reading the defence. Which stage?', options:['Autonomous stage','Associative stage','Cognitive stage','Beginner stage'], answer:0, tip:'Linking skills at pace without conscious thought while reading tactics = Autonomous stage.', svg:{ type:'stages' } },
+      { id:'st08', topic:'stages', type:'mcq', badge:'Stage Transitions', prompt:'How can a swimming coach tell a learner has moved from the COGNITIVE to the ASSOCIATIVE stage?', options:['Fewer errors, linked subroutines, longer focus','No longer needs any practice or training','Never makes a single mistake in the pool','Refuses to listen to any extrinsic feedback'], answer:0, tip:'Moving into Associative shows fewer errors, smoother technique, and emerging intrinsic feedback.', svg:{ type:'stages' } },
+      { id:'st09', topic:'stages', type:'mcq', badge:'Feedback & Stages', prompt:'Which types of feedback are MOST appropriate for a performer at the COGNITIVE stage?', options:['Extrinsic feedback and Knowledge of Results','Intrinsic feedback and self-analysis only','Complex negative technical critique only','Delayed tactical feedback after matches'], answer:0, tip:'Beginners cannot yet "feel" errors, so they need coach-led extrinsic feedback and clear KR.', svg:{ type:'stages' } },
+      { id:'st10', topic:'stages', type:'mcq', badge:'Feedback & Stages', prompt:'Which types of feedback can an AUTONOMOUS performer use most effectively?', options:['Intrinsic feedback and Knowledge of Performance','Basic Knowledge of Results from a coach only','Simple praise without any technical detail','Hands-on manual guidance during matches'], answer:0, tip:'Autonomous performers can feel their own errors (intrinsic) and analyse detailed technique (KP).', svg:{ type:'stages' } },
+      { id:'st11', topic:'stages', type:'mcq', badge:'Guidance & Stages', prompt:'Why is VISUAL GUIDANCE (demonstrations) especially valuable at the COGNITIVE stage?', options:['Builds a clear mental picture to copy','Removes the need for repeated practice','Only works for autonomous elite athletes','Prevents all risk of physical injury'], answer:0, tip:'Cognitive learners do not yet have a mental image of the skill—demonstrations build that picture.', svg:{ type:'guidance', label:'Guidance Scenario' } },
+      { id:'st12', topic:'stages', type:'mcq', badge:'Guidance & Stages', prompt:'Why do coaches mainly use VERBAL GUIDANCE with AUTONOMOUS performers?', options:['Understands technical terms and tactical tweaks','Cannot see or follow coach demonstrations','Needs physical support to keep their balance','Verbal is the only legal guidance in games'], answer:0, tip:'Autonomous athletes can discuss detailed tactical/technical tweaks verbally—even during half-time.', svg:{ type:'guidance', label:'Guidance Scenario' } },
       { id:'st13', topic:'stages', type:'mcq', badge:'Coaching Difference', prompt:'How should a coach\'s feedback DIFFER between a Cognitive learner and an Autonomous performer?', options:['Cognitive: brief & positive • Autonomous: detailed & technical','Cognitive: long & technical • Autonomous: brief & simple','Cognitive: negative only • Autonomous: positive only','Cognitive: delayed only • Autonomous: immediate only'], answer:0, tip:'Keep cognitive feedback short, positive, and simple; autonomous athletes handle detailed critique.', svg:null },
-      { id:'st14', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Needs skills broken down into subroutines and learns by trial and error: COGNITIVE or AUTONOMOUS?', options:['Cognitive','Autonomous'], answer:0, tip:'Breaking complex skills into subroutines prevents overloading a cognitive beginner.', svg:{ type:'stages', hl:'1' } },
-      { id:'st15', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Can detect and correct their own mistakes during a match without a coach: AUTONOMOUS or COGNITIVE?', options:['Autonomous','Cognitive'], answer:0, tip:'Self-correction via intrinsic feedback is a hallmark of the autonomous stage.', svg:{ type:'stages', hl:'3' } },
-      { id:'st16', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Performer STILL needs some extrinsic feedback while starting to develop intrinsic feedback: ASSOCIATIVE or COGNITIVE?', options:['Associative','Cognitive'], answer:0, tip:'The associative stage bridges extrinsic reliance and developing intrinsic feel.', svg:{ type:'stages', hl:'2' } },
-      { id:'st17', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Must an AUTONOMOUS performer continue to practise to stay in the autonomous stage?', options:['Yes — practice maintains the stage','No — once reached, it is permanent'], answer:0, tip:'Even autonomous performers must keep practising, or their skill level can slip back to associative!', svg:{ type:'stages', hl:'3' } },
-      { id:'st18', topic:'stages', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of a performer at the COGNITIVE stage of learning.', options:['Large number of mistakes','Conscious thought about moves','Automatic fluent execution','Focuses on match tactics'], answer:[0,1], tip:'Cognitive learners think consciously about every part of the movement and make frequent errors.', svg:{ type:'stages', hl:'1' } },
-      { id:'st19', topic:'stages', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of a performer at the AUTONOMOUS stage of learning.', options:['Automatic without conscious thought','Focuses on strategies and tactics','Lacks a mental image of the skill','Slow, uncoordinated movements'], answer:[0,1], tip:'Autonomous = automatic, fluent, consistent, self-correcting, and tactically focused.', svg:{ type:'stages', hl:'3' } },
-      { id:'st20', topic:'stages', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the ASSOCIATIVE stage of learning is INCORRECT?', options:['Automatic execution with zero mistakes','Subroutines linked together smoothly','Performance becomes more consistent','Responds better to verbal feedback'], answer:0, tip:'Automatic execution with very few mistakes belongs to the AUTONOMOUS stage, not associative.', svg:{ type:'stages', hl:'2' } },
+      { id:'st14', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Needs skills broken down into subroutines and learns by trial and error: COGNITIVE or AUTONOMOUS?', options:['Cognitive','Autonomous'], answer:0, tip:'Breaking complex skills into subroutines prevents overloading a cognitive beginner.', svg:{ type:'stages' } },
+      { id:'st15', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Can detect and correct their own mistakes during a match without a coach: AUTONOMOUS or COGNITIVE?', options:['Autonomous','Cognitive'], answer:0, tip:'Self-correction via intrinsic feedback is a hallmark of the autonomous stage.', svg:{ type:'stages' } },
+      { id:'st16', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Performer STILL needs some extrinsic feedback while starting to develop intrinsic feedback: ASSOCIATIVE or COGNITIVE?', options:['Associative','Cognitive'], answer:0, tip:'The associative stage bridges extrinsic reliance and developing intrinsic feel.', svg:{ type:'stages' } },
+      { id:'st17', topic:'stages', type:'binary', badge:'Binary Blitz', prompt:'Must an AUTONOMOUS performer continue to practise to stay in the autonomous stage?', options:['Yes — practice maintains the stage','No — once reached, it is permanent'], answer:0, tip:'Even autonomous performers must keep practising, or their skill level can slip back to associative!', svg:{ type:'stages' } },
+      { id:'st18', topic:'stages', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of a performer at the COGNITIVE stage of learning.', options:['Large number of mistakes','Conscious thought about moves','Automatic fluent execution','Focuses on match tactics'], answer:[0,1], tip:'Cognitive learners think consciously about every part of the movement and make frequent errors.', svg:{ type:'stages' } },
+      { id:'st19', topic:'stages', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of a performer at the AUTONOMOUS stage of learning.', options:['Automatic without conscious thought','Focuses on strategies and tactics','Lacks a mental image of the skill','Slow, uncoordinated movements'], answer:[0,1], tip:'Autonomous = automatic, fluent, consistent, self-correcting, and tactically focused.', svg:{ type:'stages' } },
+      { id:'st20', topic:'stages', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the ASSOCIATIVE stage of learning is INCORRECT?', options:['Automatic execution with zero mistakes','Subroutines linked together smoothly','Performance becomes more consistent','Responds better to verbal feedback'], answer:0, tip:'Automatic execution with very few mistakes belongs to the AUTONOMOUS stage, not associative.', svg:{ type:'stages' } },
 
-      // ===================== 5. FEEDBACK & GUIDANCE (20) =====================
-      { id:'fg01', topic:'feedback_guidance', type:'mcq', badge:'Feedback Types', prompt:'What is INTRINSIC feedback?', options:['Internal feel from muscles and thoughts','Advice shouted by a coach on the sideline','Checking the scoreboard after a shot','Watching a slow-motion video replay'], answer:0, tip:'Intrinsic = internal "feel" (kinaesthetic sense) of whether a movement felt right or wrong.', svg:{ type:'guidance', label:'Feedback Loop' } },
-      { id:'fg02', topic:'feedback_guidance', type:'mcq', badge:'Feedback Types', prompt:'What is EXTRINSIC feedback?', options:['External info from a coach or video','Internal feel of balance in a handstand','Muscle tension felt during a movement','Recalling a motor programme from LTM'], answer:0, tip:'Extrinsic = external feedback coming from outside the performer.', svg:{ type:'guidance', label:'Feedback Loop' } },
+      // FEEDBACK & GUIDANCE (20)
+      { id:'fg01', topic:'feedback_guidance', type:'mcq', badge:'Feedback Types', prompt:'What is INTRINSIC feedback?', options:['Internal feel from muscles and thoughts','Advice shouted by a coach on the sideline','Checking the scoreboard after a shot','Watching a slow-motion video replay'], answer:0, tip:'Intrinsic = internal "feel" (kinaesthetic sense) of whether a movement felt right or wrong.', svg:{ type:'guidance', label:'Feedback Scenario' } },
+      { id:'fg02', topic:'feedback_guidance', type:'mcq', badge:'Feedback Types', prompt:'What is EXTRINSIC feedback?', options:['External info from a coach or video','Internal feel of balance in a handstand','Muscle tension felt during a movement','Recalling a motor programme from LTM'], answer:0, tip:'Extrinsic = external feedback coming from outside the performer.', svg:{ type:'guidance', label:'Feedback Scenario' } },
       { id:'fg03', topic:'feedback_guidance', type:'mcq', badge:'Feedback Types', prompt:'What is KNOWLEDGE OF PERFORMANCE (KP)?', options:['Analysis of technique and movement quality','Knowing your final score, time, or distance','Internal feel of how a movement went','Using a safety harness in gymnastics'], answer:0, tip:'KP = HOW you performed (technique/form); KR = WHAT happened (outcome/score).', svg:null },
       { id:'fg04', topic:'feedback_guidance', type:'mcq', badge:'Feedback Types', prompt:'What is KNOWLEDGE OF RESULTS (KR)?', options:['Knowing the outcome, score, time, or distance','A coach analysing your elbow technique','Feeling your foot strike the football','Studying a technique poster on the wall'], answer:0, tip:'KR = objective outcome (goal/miss, 100m time, jump distance, match score).', svg:null },
       { id:'fg05', topic:'feedback_guidance', type:'mcq', badge:'Feedback Pros/Cons', prompt:'What is a key DISADVANTAGE of relying ONLY on Knowledge of Results (KR) for a beginner?', options:['Does not explain how to fix poor technique','Requires an expensive coach to be present','Never gives immediate outcome information','Cannot be used to set future targets'], answer:0, tip:'Knowing you missed (KR) doesn\'t tell a beginner WHY they missed or how to fix their technique.', svg:null },
       { id:'fg06', topic:'feedback_guidance', type:'mcq', badge:'Feedback Pros/Cons', prompt:'What is a major negative effect of receiving LIMITED EXTRINSIC FEEDBACK as a learner?', options:['Bad habits form and learning slows down','Performer reaches autonomous stage faster','Significantly reduces the risk of injury','Immediately develops strong intrinsic feel'], answer:0, tip:'Without extrinsic feedback, beginners waste time practising incorrect technique and may feel isolated.', svg:null },
       { id:'fg07', topic:'feedback_guidance', type:'mcq', badge:'Feedback Pros/Cons', prompt:'What is a key benefit of INTRINSIC FEEDBACK for an experienced performer?', options:['Instant mid-game fixes without a coach','Always easier for beginners to interpret','Replaces the need for rules or tactics','Guarantees winning every single match'], answer:0, tip:'Intrinsic feedback allows independent practice and instant mid-performance adjustments.', svg:null },
-      { id:'fg08', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach shows a slow-motion video of a vault and places cones on the court as targets. Which type of guidance is this?', options:['Visual guidance','Verbal guidance','Manual guidance','Mechanical guidance'], answer:0, tip:'Visual guidance includes demonstrations, videos, posters/charts, and visual cues like cones/markers.', svg:{ type:'guidance', label:'Visual Guidance' } },
-      { id:'fg09', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach explains tactics at half-time and asks questions to check understanding. Which type of guidance is this?', options:['Verbal guidance','Visual guidance','Manual guidance','Mechanical guidance'], answer:0, tip:'Verbal guidance = spoken instructions, descriptions, tactical reminders, and questioning.', svg:{ type:'guidance', label:'Verbal Guidance' } },
-      { id:'fg10', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach physically holds a gymnast\'s legs in a handstand or moves a tennis player\'s arm through a forehand. Which guidance is this?', options:['Manual guidance','Mechanical guidance','Visual guidance','Verbal guidance'], answer:0, tip:'Manual = hands-on physical support or manipulation by a person (coach).', svg:{ type:'guidance', label:'Manual Guidance' } },
-      { id:'fg11', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach uses a trampolining harness, swimming float, or tennis ball machine. Which type of guidance is this?', options:['Mechanical guidance','Manual guidance','Visual guidance','Verbal guidance'], answer:0, tip:'Mechanical = using physical equipment/apparatus (harness, float, ball machine) to support or guide.', svg:{ type:'guidance', label:'Mechanical Guidance' } },
+      { id:'fg08', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach shows a slow-motion video of a vault and places cones on the court as targets. Which type of guidance is this?', options:['Visual guidance','Verbal guidance','Manual guidance','Mechanical guidance'], answer:0, tip:'Visual guidance includes demonstrations, videos, posters/charts, and visual cues like cones/markers.', svg:{ type:'guidance', label:'Guidance Scenario' } },
+      { id:'fg09', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach explains tactics at half-time and asks questions to check understanding. Which type of guidance is this?', options:['Verbal guidance','Visual guidance','Manual guidance','Mechanical guidance'], answer:0, tip:'Verbal guidance = spoken instructions, descriptions, tactical reminders, and questioning.', svg:{ type:'guidance', label:'Guidance Scenario' } },
+      { id:'fg10', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach physically holds a gymnast\'s legs in a handstand or moves a tennis player\'s arm through a forehand. Which guidance is this?', options:['Manual guidance','Mechanical guidance','Visual guidance','Verbal guidance'], answer:0, tip:'Manual = hands-on physical support or manipulation by a person (coach).', svg:{ type:'guidance', label:'Guidance Scenario' } },
+      { id:'fg11', topic:'feedback_guidance', type:'mcq', badge:'Guidance Types', prompt:'A coach uses a trampolining harness, swimming float, or tennis ball machine. Which type of guidance is this?', options:['Mechanical guidance','Manual guidance','Visual guidance','Verbal guidance'], answer:0, tip:'Mechanical = using physical equipment/apparatus (harness, float, ball machine) to support or guide.', svg:{ type:'guidance', label:'Guidance Scenario' } },
       { id:'fg12', topic:'feedback_guidance', type:'mcq', badge:'Guidance Pros/Cons', prompt:'What is a key DISADVANTAGE of VISUAL GUIDANCE (demonstrations)?', options:['Poor demos confuse and large groups miss it','Demonstrations can never be repeated again','Too dangerous for any cognitive beginner','Only works for autonomous elite athletes'], answer:0, tip:'Other visual drawbacks: hard for left-handers if not mirrored, and unsuitable for visually impaired learners.', svg:null },
       { id:'fg13', topic:'feedback_guidance', type:'mcq', badge:'Guidance Pros/Cons', prompt:'What is a key ADVANTAGE of MECHANICAL GUIDANCE (e.g. a somersault harness)?', options:['Increases safety and builds learner confidence','Requires zero equipment or setup time','Can be used during official match play','Removes the need for a qualified coach'], answer:0, tip:'Mechanical aids build confidence and safety when learning complex or dangerous skills.', svg:null },
-      { id:'fg14', topic:'feedback_guidance', type:'binary', badge:'Binary Blitz', prompt:'A coach physically guiding a golfer\'s grip with their hands: MANUAL or MECHANICAL guidance?', options:['Manual guidance','Mechanical guidance'], answer:0, tip:'Manual = human hands; Mechanical = equipment/apparatus (harnesses, floats, machines).', svg:{ type:'guidance', label:'Manual vs Mechanical' } },
-      { id:'fg15', topic:'feedback_guidance', type:'binary', badge:'Binary Blitz', prompt:'Using a swimming float to isolate leg-kick technique: MECHANICAL or MANUAL guidance?', options:['Mechanical guidance','Manual guidance'], answer:0, tip:'A float is a piece of equipment, so it is mechanical guidance.', svg:{ type:'guidance', label:'Manual vs Mechanical' } },
+      { id:'fg14', topic:'feedback_guidance', type:'binary', badge:'Binary Blitz', prompt:'A coach physically guiding a golfer\'s grip with their hands: MANUAL or MECHANICAL guidance?', options:['Manual guidance','Mechanical guidance'], answer:0, tip:'Manual = human hands; Mechanical = equipment/apparatus (harnesses, floats, machines).', svg:{ type:'guidance', label:'Guidance Scenario' } },
+      { id:'fg15', topic:'feedback_guidance', type:'binary', badge:'Binary Blitz', prompt:'Using a swimming float to isolate leg-kick technique: MECHANICAL or MANUAL guidance?', options:['Mechanical guidance','Manual guidance'], answer:0, tip:'A float is a piece of equipment, so it is mechanical guidance.', svg:{ type:'guidance', label:'Guidance Scenario' } },
       { id:'fg16', topic:'feedback_guidance', type:'binary', badge:'Binary Blitz', prompt:'A coach tells a sprinter their 100m time was 11.8 seconds: KNOWLEDGE OF RESULTS or KNOWLEDGE OF PERFORMANCE?', options:['Knowledge of Results (KR)','Knowledge of Performance (KP)'], answer:0, tip:'A time, distance, or score is an outcome = Knowledge of Results (KR).', svg:null },
       { id:'fg17', topic:'feedback_guidance', type:'binary', badge:'Binary Blitz', prompt:'A coach tells a basketball player "keep your shooting elbow tucked in": KNOWLEDGE OF PERFORMANCE or KNOWLEDGE OF RESULTS?', options:['Knowledge of Performance (KP)','Knowledge of Results (KR)'], answer:0, tip:'Analysing technique/form (elbow position) = Knowledge of Performance (KP).', svg:null },
       { id:'fg18', topic:'feedback_guidance', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why receiving FEEDBACK is important when learning a skill.', options:['Identifies strengths and weaknesses','Stops bad habits from forming','Guarantees winning every match','Replaces the need for warm-ups'], answer:[0,1], tip:'Feedback motivates, measures progress, corrects errors early, and prevents wasted training time.', svg:null },
-      { id:'fg19', topic:'feedback_guidance', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO valid examples of VISUAL GUIDANCE.', options:['Coach demonstrating a badminton smash','Floor markers for lay-up footwork','Using a trampolining safety harness','Holding a gymnast\'s hips steady'], answer:[0,1], tip:'Demonstrations, videos, posters, and court markers/cones are all visual guidance.', svg:{ type:'guidance', label:'Visual Guidance' } },
+      { id:'fg19', topic:'feedback_guidance', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO valid examples of VISUAL GUIDANCE.', options:['Coach demonstrating a badminton smash','Floor markers for lay-up footwork','Using a trampolining safety harness','Holding a gymnast\'s hips steady'], answer:[0,1], tip:'Demonstrations, videos, posters, and court markers/cones are all visual guidance.', svg:{ type:'guidance', label:'Guidance Scenario' } },
       { id:'fg20', topic:'feedback_guidance', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which of the following is NOT one of the four official types of guidance in the 0413 syllabus?', options:['Intrinsic guidance','Visual guidance','Verbal guidance','Mechanical guidance'], answer:0, tip:'Don\'t mix up Feedback and Guidance! Intrinsic is a type of FEEDBACK; Guidance is Visual, Verbal, Manual, Mechanical.', svg:null }
     ];
 
-    /**
-     * =========================================================================
-     * 2. ACTIVE RESET MICRO-BREAKS (20s Coordination & Skill Drills)
-     * =========================================================================
-     */
+    // 2. ACTIVE RESET MICRO-BREAKS
     const ACTIVE_RESETS = [
-      { emoji:'🤹', title:'Invisible Ball Juggle', prompt:'Stand up and mime juggling 3 invisible balls for 15 seconds! Notice how your brain links INPUT, DECISION-MAKING, and OUTPUT smoothly.' },
-      { emoji:'🤏', title:'Fine Motor Finger Taps', prompt:'Tap your thumb to each finger (index → pinky → index) as fast and accurately as you can with both hands. Pure FINE skill coordination!' },
-      { emoji:'🦩', title:'Closed-Skill Stork Balance', prompt:'Stand on one leg with eyes fixed on one spot for 15 seconds. Use INTRINSIC feedback from your ankle muscles to stay balanced!' },
-      { emoji:'🎾', title:'Shadow Tennis Swing', prompt:'Do 5 slow-motion shadow forehands. Imagine being at the AUTONOMOUS stage—fluent, coordinated, and aesthetically pleasing!' }
+      { emoji:'🤹', title:'Invisible Ball Juggle', prompt:'Stand up and mimic juggling 3 balls for 15 seconds. Notice how your brain processes visual INPUT and coordinates motor OUTPUT!' },
+      { emoji:'🦩', title:'Eyes-Closed Stork Balance', prompt:'Balance on one leg and close your eyes for 10 seconds. Without visual input, feel your muscles relying on INTRINSIC feedback!' },
+      { emoji:'🏀', title:'Mental Rehearsal Free Throw', prompt:'Close your eyes and visualise 3 perfect basketball free throws (a CLOSED skill) from the exact same spot.' },
+      { emoji:'✋', title:'Opposite-Hand Figure 8s', prompt:'Draw a smooth figure-8 in the air with your non-dominant hand—feel what it is like to drop back to the COGNITIVE stage!' }
     ];
 
-    /**
-     * =========================================================================
-     * 3. INLINE SVG DIAGRAM GENERATORS (5 Dynamic Visuals)
-     * =========================================================================
-     */
-    function renderSVG(spec) {
-      if (!spec || !spec.type) return '';
-
-      if (spec.type === 'ipm') {
-        const hl = spec.hl || '';
-        const boxFill = (id) => hl.includes(id) ? '#FBBA07' : '#FFFFFF';
-        const boxText = (id) => hl.includes(id) ? '#004587' : '#004587';
-        const boxStroke = (id) => hl.includes(id) ? '#D99B00' : '#004587';
-        return `
-          <svg viewBox="0 0 360 145" class="w-full max-w-[340px] h-auto" aria-label="Basic Information Processing Model">
-            <!-- Arrows -->
-            <line x1="96" y1="36" x2="122" y2="36" stroke="#1EB9DC" stroke-width="3"/>
-            <polygon points="128,36 118,30 118,42" fill="#1EB9DC"/>
-            <line x1="232" y1="36" x2="258" y2="36" stroke="#1EB9DC" stroke-width="3"/>
-            <polygon points="264,36 254,30 254,42" fill="#1EB9DC"/>
-            <!-- Feedback Loop -->
-            <path d="M 308 58 L 308 110 L 238 110" fill="none" stroke="#E73037" stroke-width="2.5"/>
-            <polygon points="232,110 242,104 242,116" fill="#E73037"/>
-            <path d="M 128 110 L 52 110 L 52 64" fill="none" stroke="#E73037" stroke-width="2.5"/>
-            <polygon points="52,58 46,68 58,68" fill="#E73037"/>
-
-            <!-- Box A (Input) -->
-            <rect x="8" y="14" width="88" height="44" rx="10" fill="${boxFill('a')}" stroke="${boxStroke('a')}" stroke-width="2.5"/>
-            <text x="52" y="40" text-anchor="middle" fill="${boxText('a')}" font-weight="bold" font-size="11">${spec.a}</text>
-
-            <!-- Box B (Decision-making) -->
-            <rect x="128" y="14" width="104" height="44" rx="10" fill="${boxFill('b')}" stroke="${boxStroke('b')}" stroke-width="2.5"/>
-            <text x="180" y="40" text-anchor="middle" fill="${boxText('b')}" font-weight="bold" font-size="10.5">${spec.b}</text>
-
-            <!-- Box C (Output) -->
-            <rect x="264" y="14" width="88" height="44" rx="10" fill="${boxFill('c')}" stroke="${boxStroke('c')}" stroke-width="2.5"/>
-            <text x="308" y="40" text-anchor="middle" fill="${boxText('c')}" font-weight="bold" font-size="11">${spec.c}</text>
-
-            <!-- Box D (Feedback) -->
-            <rect x="128" y="88" width="104" height="44" rx="10" fill="${boxFill('d')}" stroke="${boxStroke('d')}" stroke-width="2.5"/>
-            <text x="180" y="114" text-anchor="middle" fill="${boxText('d')}" font-weight="bold" font-size="11">${spec.d}</text>
-          </svg>`;
+    // 3. SPOILER-FREE INLINE SVG GENERATORS
+    function renderSVG(cfg) {
+      if (!cfg) return '';
+      if (cfg.type === 'ipm') {
+        const hl = cfg.hl || '';
+        const box = (x, y, txt, isHl) => `
+          <rect x="${x}" y="${y}" width="84" height="36" rx="9" fill="${isHl ? '#FBBA07' : '#FFFFFF'}" stroke="${isHl ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+          <text x="${x+42}" y="${y+22}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">${txt}</text>`;
+        return `<svg viewBox="0 0 340 132" class="w-full max-w-[330px] h-auto" aria-label="Information Processing Model">
+          ${box(12,14,cfg.a,hl.includes('a'))}
+          <path d="M 96 32 L 122 32" stroke="#1EB9DC" stroke-width="3"/><polygon points="127,32 119,27 119,37" fill="#1EB9DC"/>
+          ${box(128,14,cfg.b,hl.includes('b'))}
+          <path d="M 212 32 L 238 32" stroke="#1EB9DC" stroke-width="3"/><polygon points="243,32 235,27 235,37" fill="#1EB9DC"/>
+          ${box(244,14,cfg.c,hl.includes('c'))}
+          <path d="M 286 50 L 286 98 L 218 98" fill="none" stroke="#E73037" stroke-width="2.5"/><polygon points="212,98 220,93 220,103" fill="#E73037"/>
+          ${box(128,80,cfg.d,hl.includes('d'))}
+          <path d="M 128 98 L 54 98 L 54 56" fill="none" stroke="#E73037" stroke-width="2.5"/><polygon points="54,50 49,58 59,58" fill="#E73037"/>
+        </svg>`;
       }
-
-      if (spec.type === 'continuum') {
-        const hl = spec.hl || '';
-        const fillL = (hl === 'left' || hl === 'all') ? '#FBBA07' : '#FFFFFF';
-        const fillM = (hl === 'mid' || hl === 'all') ? '#1EB9DC' : '#FFFFFF';
-        const fillR = (hl === 'right' || hl === 'all') ? '#FBBA07' : '#FFFFFF';
-        return `
-          <svg viewBox="0 0 340 110" class="w-full max-w-[320px] h-auto" aria-label="Skill Classification Continuum">
-            <text x="170" y="18" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">SKILL CLASSIFICATION CONTINUUM</text>
-            <!-- Double-headed arrow -->
-            <line x1="68" y1="42" x2="272" y2="42" stroke="#004587" stroke-width="3.5"/>
-            <polygon points="58,42 70,35 70,49" fill="#004587"/>
-            <polygon points="282,42 270,35 270,49" fill="#004587"/>
-            <text x="52" y="46" text-anchor="end" fill="#004587" font-weight="bold" font-size="12">${spec.left}</text>
-            <text x="288" y="46" text-anchor="start" fill="#004587" font-weight="bold" font-size="12">${spec.right}</text>
-            <!-- 3 Position Boxes -->
-            <rect x="64" y="60" width="52" height="32" rx="8" fill="${fillL}" stroke="#004587" stroke-width="2"/>
-            <rect x="144" y="60" width="52" height="32" rx="8" fill="${fillM}" stroke="#004587" stroke-width="2"/>
-            <rect x="224" y="60" width="52" height="32" rx="8" fill="${fillR}" stroke="#004587" stroke-width="2"/>
-            <text x="170" y="106" text-anchor="middle" fill="#E73037" font-weight="bold" font-size="10.5">${spec.label || ''}</text>
-          </svg>`;
+      if (cfg.type === 'continuum') {
+        return `<svg viewBox="0 0 340 92" class="w-full max-w-[320px] h-auto" aria-label="Skill Classification Continuum">
+          <text x="170" y="20" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10.5">${(cfg.label||'SKILL CONTINUUM').toUpperCase()}</text>
+          <line x1="36" y1="52" x2="304" y2="52" stroke="#004587" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="26,52 38,45 38,59" fill="#004587"/><polygon points="314,52 302,45 302,59" fill="#004587"/>
+          <circle cx="170" cy="52" r="13" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
+          <text x="170" y="56" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">?</text>
+          <text x="26" y="80" text-anchor="start" fill="#004587" font-weight="bold" font-size="12">${cfg.left}</text>
+          <text x="314" y="80" text-anchor="end" fill="#004587" font-weight="bold" font-size="12">${cfg.right}</text>
+        </svg>`;
       }
-
-      if (spec.type === 'memory') {
-        return `
-          <svg viewBox="0 0 340 115" class="w-full max-w-[320px] h-auto" aria-label="Short-Term vs Long-Term Memory">
-            <!-- STM Box -->
-            <rect x="12" y="14" width="136" height="86" rx="14" fill="#E0F2FE" stroke="#1EB9DC" stroke-width="2.5"/>
-            <text x="80" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">SHORT-TERM (STM)</text>
-            <text x="80" y="58" text-anchor="middle" fill="#475569" font-size="10">• Limited capacity</text>
-            <text x="80" y="74" text-anchor="middle" fill="#475569" font-size="10">• Short duration</text>
-            <text x="80" y="90" text-anchor="middle" fill="#475569" font-size="10">• New info enters here</text>
-            <!-- Practice Arrow -->
-            <line x1="154" y1="57" x2="182" y2="57" stroke="#E73037" stroke-width="3"/>
-            <polygon points="188,57 178,51 178,63" fill="#E73037"/>
-            <text x="170" y="45" text-anchor="middle" fill="#E73037" font-weight="bold" font-size="8.5">PRACTICE</text>
-            <!-- LTM Box -->
-            <rect x="192" y="14" width="136" height="86" rx="14" fill="#FEF3C7" stroke="#FBBA07" stroke-width="2.5"/>
-            <text x="260" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">LONG-TERM (LTM)</text>
-            <text x="260" y="58" text-anchor="middle" fill="#475569" font-size="10">• Limitless capacity</text>
-            <text x="260" y="74" text-anchor="middle" fill="#475569" font-size="10">• Permanent storage</text>
-            <text x="260" y="90" text-anchor="middle" fill="#475569" font-size="10">• Stores motor progs</text>
-          </svg>`;
+      if (cfg.type === 'memory') {
+        return `<svg viewBox="0 0 340 96" class="w-full max-w-[320px] h-auto" aria-label="STM and LTM Diagram">
+          <rect x="14" y="18" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="78" y="45" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">Short-Term</text>
+          <text x="78" y="61" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">(STM)</text>
+          <path d="M 146 48 L 190 48" stroke="#1EB9DC" stroke-width="3"/><polygon points="196,48 188,43 188,53" fill="#1EB9DC"/>
+          <rect x="198" y="18" width="128" height="60" rx="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="262" y="45" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">Long-Term</text>
+          <text x="262" y="61" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">(LTM)</text>
+        </svg>`;
       }
-
-      if (spec.type === 'stages') {
-        const hl = spec.hl || 'all';
-        const c1 = (hl === '1' || hl === 'all') ? '#FBBA07' : '#E2E8F0';
-        const c2 = (hl === '2' || hl === 'all') ? '#1EB9DC' : '#E2E8F0';
-        const c3 = (hl === '3' || hl === 'all') ? '#004587' : '#E2E8F0';
-        const t3 = (hl === '3' || hl === 'all') ? '#FFFFFF' : '#004587';
-        return `
-          <svg viewBox="0 0 340 125" class="w-full max-w-[320px] h-auto" aria-label="Stages of Learning Staircase">
-            <!-- Step 1 -->
-            <rect x="18" y="72" width="94" height="40" rx="10" fill="${c1}" stroke="#004587" stroke-width="2"/>
-            <text x="65" y="90" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">1. Cognitive</text>
-            <text x="65" y="104" text-anchor="middle" fill="#334155" font-size="9">Beginner</text>
-            <!-- Step 2 -->
-            <rect x="123" y="44" width="94" height="68" rx="10" fill="${c2}" stroke="#004587" stroke-width="2"/>
-            <text x="170" y="66" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">2. Associative</text>
-            <text x="170" y="80" text-anchor="middle" fill="#0F172A" font-size="9">Practising</text>
-            <!-- Step 3 -->
-            <rect x="228" y="16" width="94" height="96" rx="10" fill="${c3}" stroke="#004587" stroke-width="2"/>
-            <text x="275" y="42" text-anchor="middle" fill="${t3}" font-weight="bold" font-size="11">3. Autonomous</text>
-            <text x="275" y="56" text-anchor="middle" fill="${t3}" font-size="9">Automatic</text>
-          </svg>`;
+      if (cfg.type === 'stages') {
+        const m = !!cfg.masked;
+        const t1 = m ? '1. ?' : '1. Cognitive', t2 = m ? '2. ?' : '2. Associative', t3 = m ? '3. ?' : '3. Autonomous';
+        return `<svg viewBox="0 0 340 112" class="w-full max-w-[320px] h-auto" aria-label="Stages of Learning">
+          <rect x="12" y="66" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="60" y="87" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t1}</text>
+          <rect x="122" y="40" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="170" y="61" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t2}</text>
+          <rect x="232" y="14" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="280" y="35" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t3}</text>
+          <path d="M 108 78 L 122 62 M 218 52 L 232 36" stroke="#1EB9DC" stroke-width="2.5" stroke-dasharray="3 2"/>
+        </svg>`;
       }
-
-      if (spec.type === 'guidance') {
-        return `
-          <svg viewBox="0 0 320 82" class="w-full max-w-[300px] h-auto" aria-label="Guidance & Feedback">
-            <rect x="10" y="10" width="300" height="62" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-            <circle cx="48" cy="41" r="18" fill="#004587"/>
-            <text x="48" y="47" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="16">🎯</text>
-            <text x="82" y="34" fill="#64748B" font-weight="bold" font-size="9.5">COACHING FOCUS</text>
-            <text x="82" y="53" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Guidance & Feedback'}</text>
-          </svg>`;
+      if (cfg.type === 'guidance') {
+        const lbl = (cfg.label || 'COACHING SCENARIO').toUpperCase();
+        return `<svg viewBox="0 0 300 72" class="w-full max-w-[270px] h-auto" aria-label="${lbl}">
+          <rect x="10" y="10" width="280" height="52" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <circle cx="42" cy="36" r="14" fill="#1EB9DC" opacity="0.2"/><text x="42" y="41" text-anchor="middle" font-size="15">🎯</text>
+          <text x="68" y="32" fill="#64748B" font-weight="bold" font-size="9.5">APPLIED COACHING</text>
+          <text x="68" y="48" fill="#004587" font-weight="bold" font-size="12">${lbl}</text>
+        </svg>`;
       }
-
       return '';
     }
 
-    /**
-     * =========================================================================
-     * 4. WEB AUDIO API SYNTHESIZER
-     * =========================================================================
-     */
+    // 4. WEB AUDIO API SYNTHESIZER
     const SFX = {
-      enabled: true,
-      ctx: null,
-      init() {
-        if (!this.ctx) {
-          const AC = window.AudioContext || window.webkitAudioContext;
-          if (AC) this.ctx = new AC();
-        }
-        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-      },
-      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+      enabled: true, ctx: null,
+      init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
+      tone(f, d, type='sine', v=0.13, dl=0) {
         if (!this.enabled) return;
-        try {
-          this.init();
-          if (!this.ctx) return;
-          const osc = this.ctx.createOscillator();
-          const gain = this.ctx.createGain();
-          osc.type = type;
-          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
-          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
-          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
-          osc.connect(gain);
-          gain.connect(this.ctx.destination);
-          osc.start(this.ctx.currentTime + delay);
-          osc.stop(this.ctx.currentTime + delay + dur);
-        } catch {}
+        try { this.init(); if (!this.ctx) return; const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, this.ctx.currentTime+dl); g.gain.setValueAtTime(v, this.ctx.currentTime+dl); g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime+dl+d); o.connect(g); g.connect(this.ctx.destination); o.start(this.ctx.currentTime+dl); o.stop(this.ctx.currentTime+dl+d); } catch {}
       },
-      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
-      correct(streak) {
-        const base = 520 + Math.min(streak, 10) * 40;
-        this.tone(base, 0.11, 'triangle', 0.14, 0);
-        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
-      },
-      wrong() {
-        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
-        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
-      },
-      powerup() {
-        this.tone(620, 0.08, 'sine', 0.13, 0);
-        this.tone(840, 0.14, 'sine', 0.13, 0.06);
-      },
-      fanfare() {
-        this.tone(523, 0.1, 'triangle', 0.14, 0);
-        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
-        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
-        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
-      }
+      snap() { this.tone(480, 0.05, 'sine', 0.08); },
+      correct(s) { const b = 520 + Math.min(s, 10)*40; this.tone(b, 0.11, 'triangle', 0.14); this.tone(b*1.25, 0.16, 'triangle', 0.14, 0.07); },
+      wrong() { this.tone(200, 0.16, 'sawtooth', 0.09); this.tone(160, 0.22, 'sawtooth', 0.09, 0.11); },
+      powerup() { this.tone(620, 0.08, 'sine', 0.13); this.tone(840, 0.14, 'sine', 0.13, 0.06); },
+      fanfare() { [523,659,784,1046].forEach((n,i) => this.tone(n, i===3?0.28:0.1, 'triangle', 0.14, i*0.09)); }
     };
 
-    /**
-     * =========================================================================
-     * 5. SEEDED PRNG (Mulberry32) FOR BUDDY CHALLENGES
-     * =========================================================================
-     */
-    function mulberry32(a) {
-      return function () {
-        let t = (a += 0x6d2b79f5);
-        t = Math.imul(t ^ (t >>> 15), t | 1);
-        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-      };
-    }
+    // 5. SEEDED PRNG FOR BUDDY CHALLENGES
+    function mulberry32(a) { return () => { let t = (a += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+    function seededShuffle(arr, rng) { const c = arr.slice(); for (let i = c.length-1; i > 0; i--) { const j = Math.floor(rng()*(i+1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
 
-    function seededShuffle(arr, rng) {
-      const copy = arr.slice();
-      for (let i = copy.length - 1; i > 0; i--) {
-        const j = Math.floor(rng() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
-      }
-      return copy;
-    }
-
-    /**
-     * =========================================================================
-     * 6. STATE, CONFIG & LOCAL STORAGE
-     * =========================================================================
-     */
+    // 6. STATE & CONFIG
+    const QUESTION_TIME = 20.0;
     const TOPIC_META = [
-      { key: 'all',               label: 'All Topics (100 Qs)' },
-      { key: 'skill_ability',     label: 'Skill & Ability (20)' },
-      { key: 'continua',          label: 'Skill Continua (20)' },
-      { key: 'ipm_memory',        label: 'Info Processing & Memory (20)' },
-      { key: 'stages',            label: 'Stages of Learning (20)' },
-      { key: 'feedback_guidance', label: 'Feedback & Guidance (20)' }
+      { key:'all', label:'All 3.1 & 3.2 (100 Qs)' },
+      { key:'skill_ability', label:'Skill & Ability (20)' },
+      { key:'continua', label:'Skill Continua (20)' },
+      { key:'ipm_memory', label:'Info Processing & Memory (20)' },
+      { key:'stages', label:'Stages of Learning (20)' },
+      { key:'feedback_guidance', label:'Feedback & Guidance (20)' }
     ];
-
-    const TOPIC_NAMES = {
-      skill_ability: 'Skill & Ability',
-      continua: 'Skill Continua',
-      ipm_memory: 'Info Processing & Memory',
-      stages: 'Stages of Learning',
-      feedback_guidance: 'Feedback & Guidance'
-    };
-
+    const TOPIC_NAMES = { skill_ability:'Skill & Ability', continua:'Skill Continua', ipm_memory:'Info Processing & Memory', stages:'Stages of Learning', feedback_guidance:'Feedback & Guidance' };
     const POWERUP_META = {
-      fifty:  { key: 'fifty',  icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
-      freeze: { key: 'freeze', icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
-      shield: { key: 'shield', icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
-      double: { key: 'double', icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+      fifty:  { icon:'✂️', name:'50/50',   costText:'-250', cost:250 },
+      freeze: { icon:'❄️', name:'Freeze',  costText:'-150', cost:150 },
+      shield: { icon:'🛡️', name:'Shield',  costText:'-200', cost:200 },
+      double: { icon:'⚡', name:'2x Boost', costText:'FREE', cost:0 }
     };
-
     const state = {
-      selectedTopic: 'all',
-      seed: null,
-      challengeTarget: null,
-
-      questions: [],
-      currentIndex: 0,
-      isRedemption: false,
-      missedQuestions: [],
-      score: 0,
-      streak: 0,
-      maxStreak: 0,
-      correctCount: 0,
-      totalMain: 12,
-      topicStats: {},
-
-      answered: false,
-      tapTwoPicks: [],
-      timerRemaining: 20.0,
-      timerInterval: null,
-      frozenUntil: 0,
-
-      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
-      activeDouble: false,
-      activeShield: false,
-      usedFiftyThisQ: false,
-
-      resetInterval: null
+      selectedTopic:'all', seed:null, challengeTarget:null,
+      questions:[], currentIndex:0, isRedemption:false, missedQuestions:[],
+      score:0, streak:0, maxStreak:0, correctCount:0, totalMain:12, topicStats:{},
+      answered:false, tapTwoPicks:[], timerRemaining:QUESTION_TIME, timerInterval:null, frozenUntil:0,
+      inv:{ fifty:1, freeze:1, shield:1, double:1 }, activeDouble:false, activeShield:false, usedFiftyThisQ:false, resetInterval:null
     };
 
-    function getStats() {
-      try {
-        return JSON.parse(localStorage.getItem('cdl_igcse_3132_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
-      } catch {
-        return { highScore: 0, bestStreak: 0, runs: 0 };
-      }
-    }
+    const getStats = () => { try { return JSON.parse(localStorage.getItem('cdl_igcse_3132_sprint')) || { highScore:0, bestStreak:0, runs:0 }; } catch { return { highScore:0, bestStreak:0, runs:0 }; } };
+    const saveStats = (sc, st) => { const s = getStats(); s.highScore = Math.max(s.highScore, sc); s.bestStreak = Math.max(s.bestStreak, st); s.runs += 1; try { localStorage.setItem('cdl_igcse_3132_sprint', JSON.stringify(s)); } catch {} };
+    const getRank = (sc) => sc >= 16000 ? { name:'Elite Coach', icon:'🏆' } : sc >= 11000 ? { name:'Autonomous', icon:'🥇' } : sc >= 6000 ? { name:'Associative', icon:'🥈' } : { name:'Cognitive', icon:'🌱' };
+    const getStreakMult = (st) => st >= 8 ? 3 : st >= 5 ? 2 : st >= 3 ? 1.5 : 1;
 
-    function saveStats(score, maxStreak) {
-      const s = getStats();
-      s.highScore = Math.max(s.highScore, score);
-      s.bestStreak = Math.max(s.bestStreak, maxStreak);
-      s.runs += 1;
-      try { localStorage.setItem('cdl_igcse_3132_sprint', JSON.stringify(s)); } catch {}
-      return s;
-    }
+    const $ = id => document.getElementById(id);
+    const screens = { start:$('screen-start'), quiz:$('screen-quiz'), results:$('screen-results') };
+    const showScreen = name => { Object.values(screens).forEach(el => el.classList.add('hidden')); screens[name].classList.remove('hidden'); window.scrollTo({ top:0, behavior:'smooth' }); };
+    const showToast = msg => { const t = $('toast'); $('toast-msg').textContent = msg; t.classList.remove('opacity-0','translate-y-4'); t.classList.add('opacity-100','translate-y-0'); setTimeout(() => { t.classList.add('opacity-0','translate-y-4'); t.classList.remove('opacity-100','translate-y-0'); }, 2500); };
 
-    function getRank(score) {
-      if (score >= 16000) return { name: 'Elite Coach', icon: '🏆' };
-      if (score >= 11000) return { name: 'Autonomous', icon: '🥇' };
-      if (score >= 6000)  return { name: 'Associative', icon: '🥈' };
-      return { name: 'Cognitive', icon: '🌱' };
-    }
-
-    function getStreakMult(streak) {
-      if (streak >= 8) return 3;
-      if (streak >= 5) return 2;
-      if (streak >= 3) return 1.5;
-      return 1;
-    }
-
-    /**
-     * =========================================================================
-     * 7. UI HELPERS & START SCREEN
-     * =========================================================================
-     */
-    const screens = {
-      start: document.getElementById('screen-start'),
-      quiz: document.getElementById('screen-quiz'),
-      results: document.getElementById('screen-results')
-    };
-
-    function showScreen(name) {
-      Object.values(screens).forEach(el => el.classList.add('hidden'));
-      screens[name].classList.remove('hidden');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-msg').textContent = msg;
-      toast.classList.remove('opacity-0', 'translate-y-4');
-      toast.classList.add('opacity-100', 'translate-y-0');
-      setTimeout(() => {
-        toast.classList.add('opacity-0', 'translate-y-4');
-        toast.classList.remove('opacity-100', 'translate-y-0');
-      }, 2600);
-    }
-
+    // 7. START SCREEN & URL PARAMS
     function renderStartScreen() {
-      const stats = getStats();
-      const rank = getRank(stats.highScore);
-      document.getElementById('stat-highscore').textContent = stats.highScore.toLocaleString();
-      document.getElementById('stat-beststreak').textContent = `${stats.bestStreak} 🔥`;
-      document.getElementById('stat-runs').textContent = stats.runs;
-      document.getElementById('start-rank-icon').textContent = rank.icon;
-      document.getElementById('start-rank-name').textContent = rank.name;
+      const s = getStats(), r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
 
-      const pillsBox = document.getElementById('topic-pills');
-      pillsBox.innerHTML = '';
+      const box = $('topic-pills'); box.innerHTML = '';
       TOPIC_META.forEach(t => {
         const active = state.selectedTopic === t.key;
-        const btn = document.createElement('button');
-        btn.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
-          active
-            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
-            : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
-        }`;
-        btn.textContent = t.label;
-        btn.onclick = () => {
-          SFX.snap();
-          state.selectedTopic = t.key;
-          renderStartScreen();
-        };
-        pillsBox.appendChild(btn);
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'}`;
+        b.textContent = t.label;
+        b.onclick = () => { SFX.snap(); state.selectedTopic = t.key; renderStartScreen(); };
+        box.appendChild(b);
       });
 
-      const banner = document.getElementById('challenge-banner');
       if (state.challengeTarget !== null) {
-        banner.classList.remove('hidden');
-        document.getElementById('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
         const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
-        document.getElementById('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
-      } else {
-        banner.classList.add('hidden');
-      }
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else $('challenge-banner').classList.add('hidden');
     }
 
     function checkURLParams() {
-      const params = new URLSearchParams(window.location.search);
-      const seed = parseInt(params.get('seed'), 10);
-      const beat = parseInt(params.get('beat'), 10);
-      const topic = params.get('topic');
-      if (!isNaN(seed) && !isNaN(beat)) {
-        state.seed = seed;
-        state.challengeTarget = beat;
-        if (topic && TOPIC_META.some(t => t.key === topic)) {
-          state.selectedTopic = topic;
-        }
-      }
+      const p = new URLSearchParams(window.location.search);
+      const seed = parseInt(p.get('seed'), 10), beat = parseInt(p.get('beat'), 10), topic = p.get('topic');
+      if (!isNaN(seed) && !isNaN(beat)) { state.seed = seed; state.challengeTarget = beat; if (topic && TOPIC_META.some(t => t.key === topic)) state.selectedTopic = topic; }
     }
 
-    /**
-     * =========================================================================
-     * 8. QUIZ ENGINE
-     * =========================================================================
-     */
+    // 8. QUIZ ENGINE
     function startQuiz(reuseSeed = false) {
-      SFX.init();
-      SFX.snap();
-
-      if (!reuseSeed && state.challengeTarget === null) {
-        state.seed = Math.floor(1000 + Math.random() * 9000);
-      }
+      SFX.init(); SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) state.seed = Math.floor(1000 + Math.random()*9000);
       const rng = mulberry32(state.seed || 2026);
-
-      const pool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
-
+      const pool = state.selectedTopic === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.topic === state.selectedTopic);
       const chosen = seededShuffle(pool, rng).slice(0, 12);
 
       state.questions = chosen.map(q => {
-        const indexed = q.options.map((text, idx) => ({ text, origIdx: idx }));
-        const mixed = seededShuffle(indexed, rng);
-        const newOptions = mixed.map(item => item.text);
-        const newAnswer = Array.isArray(q.answer)
-          ? q.answer.map(a => mixed.findIndex(item => item.origIdx === a))
-          : mixed.findIndex(item => item.origIdx === q.answer);
-        return { ...q, options: newOptions, answer: newAnswer };
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer) ? q.answer.map(a => mix.findIndex(x => x.origIdx === a)) : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
       });
 
-      state.currentIndex = 0;
-      state.isRedemption = false;
-      state.missedQuestions = [];
-      state.score = 0;
-      state.streak = 0;
-      state.maxStreak = 0;
-      state.correctCount = 0;
-      state.totalMain = state.questions.length;
-      state.topicStats = {};
-      state.inv = { fifty: 1, freeze: 1, shield: 1, double: 1 };
-      state.activeDouble = false;
-      state.activeShield = false;
-
-      const ghostBox = document.getElementById('ghost-bar-container');
-      if (state.challengeTarget !== null) {
-        ghostBox.classList.remove('hidden');
-        document.getElementById('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
-        updateGhostBar();
-      } else {
-        ghostBox.classList.add('hidden');
-      }
-
+      Object.assign(state, { currentIndex:0, isRedemption:false, missedQuestions:[], score:0, streak:0, maxStreak:0, correctCount:0, totalMain:state.questions.length, topicStats:{}, inv:{ fifty:1, freeze:1, shield:1, double:1 }, activeDouble:false, activeShield:false });
+      if (state.challengeTarget !== null) { $('ghost-bar-container').classList.remove('hidden'); $('ghost-target-val').textContent = state.challengeTarget.toLocaleString(); updateGhostBar(); }
+      else $('ghost-bar-container').classList.add('hidden');
       showScreen('quiz');
       loadQuestion();
     }
 
     function updateHUD() {
-      document.getElementById('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
-      document.getElementById('hud-score').textContent = state.score.toLocaleString();
-      document.getElementById('hud-streak').textContent = state.streak;
-
-      const mult = getStreakMult(state.streak);
-      document.getElementById('hud-mult').textContent = `${mult}x`;
-
-      const pill = document.getElementById('hud-streak-pill');
-      if (state.streak >= 3) {
-        pill.className = 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all';
-      } else {
-        pill.className = 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
-      }
-
-      document.getElementById('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
-      document.getElementById('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      $('hud-counter').textContent = `${state.currentIndex+1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
       updateGhostBar();
-      renderActiveBuffs();
+      $('active-buffs').innerHTML = (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') + (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
       renderPowerupTray();
     }
 
     function updateGhostBar() {
       if (state.challengeTarget === null) return;
-      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
-      document.getElementById('ghost-progress-bar').style.width = `${pct}%`;
-      const status = document.getElementById('ghost-status-text');
-      if (state.score > state.challengeTarget) {
-        status.textContent = '🔥 Ahead of Buddy!';
-        status.className = 'text-emerald-600 font-extrabold';
-      } else {
-        status.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
-        status.className = 'text-amber-600 font-bold';
-      }
-    }
-
-    function renderActiveBuffs() {
-      const box = document.getElementById('active-buffs');
-      box.innerHTML = '';
-      if (state.activeDouble) {
-        box.innerHTML += `<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>`;
-      }
-      if (state.activeShield) {
-        box.innerHTML += `<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>`;
-      }
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget))*100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) { st.textContent = '🔥 Ahead of Buddy!'; st.className = 'text-emerald-600 font-extrabold'; }
+      else { st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`; st.className = 'text-amber-600 font-bold'; }
     }
 
     function renderPowerupTray() {
-      const tray = document.getElementById('powerup-tray');
-      tray.innerHTML = '';
+      const tray = $('powerup-tray'); tray.innerHTML = '';
       const q = state.questions[state.currentIndex];
-
-      ['fifty', 'freeze', 'shield', 'double'].forEach(key => {
-        const meta = POWERUP_META[key];
-        const count = state.inv[key];
-        const invalidFormat = key === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ);
-        const alreadyActive = (key === 'double' && state.activeDouble) || (key === 'shield' && state.activeShield);
-        const disabled = state.answered || state.isRedemption || count <= 0 || invalidFormat || alreadyActive;
-
-        const btn = document.createElement('button');
-        btn.disabled = disabled;
-        btn.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 transition-all ${
-          disabled
-            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
-            : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
-        }`;
-        btn.innerHTML = `
-          <span>${meta.icon} ${meta.name}</span>
-          <span class="text-[10px] px-1.5 py-0.5 rounded-full ${key === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${meta.costText}</span>
-          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${count}</span>
-        `;
-        btn.onclick = () => activatePowerup(key);
-        tray.appendChild(btn);
+      ['fifty','freeze','shield','double'].forEach(k => {
+        const m = POWERUP_META[k], cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 || (k==='fifty' && (q.type==='binary'||q.type==='taptwo'||state.usedFiftyThisQ)) || (k==='double'&&state.activeDouble) || (k==='shield'&&state.activeShield);
+        const b = document.createElement('button'); b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'}`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k==='double'?'bg-emerald-100 text-emerald-700':'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
       });
     }
 
-    function activatePowerup(key) {
-      if (state.answered || state.isRedemption || state.inv[key] <= 0) return;
-      const q = state.questions[state.currentIndex];
-      const meta = POWERUP_META[key];
-
-      if (key === 'fifty') {
-        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
-        const buttons = Array.from(document.querySelectorAll('.option-btn'));
-        const wrongBtns = buttons.filter((_, i) => i !== q.answer);
-        wrongBtns.slice(0, 2).forEach(b => {
-          b.disabled = true;
-          b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
-        });
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex], m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type==='binary'||q.type==='taptwo'||state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn')).filter((_, i) => i !== q.answer).slice(0, 2).forEach(b => { b.disabled = true; b.classList.add('opacity-25','line-through','pointer-events-none'); });
         state.usedFiftyThisQ = true;
-      } else if (key === 'freeze') {
-        state.frozenUntil = Date.now() + 8000;
-        document.getElementById('timer-freeze-overlay').classList.remove('hidden');
-      } else if (key === 'shield') {
-        state.activeShield = true;
-      } else if (key === 'double') {
-        state.activeDouble = true;
-      }
-
-      state.inv[key] -= 1;
-      if (meta.cost > 0) {
-        state.score = Math.max(0, state.score - meta.cost);
-      }
-
-      SFX.powerup();
-      updateHUD();
+      } else if (k === 'freeze') { state.frozenUntil = Date.now() + 8000; $('timer-freeze-overlay').classList.remove('hidden'); }
+      else if (k === 'shield') state.activeShield = true;
+      else if (k === 'double') state.activeDouble = true;
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup(); updateHUD();
     }
 
     function loadQuestion() {
       const q = state.questions[state.currentIndex];
-      state.answered = false;
-      state.tapTwoPicks = [];
-      state.frozenUntil = 0;
-      state.usedFiftyThisQ = false;
+      Object.assign(state, { answered:false, tapTwoPicks:[], frozenUntil:0, usedFiftyThisQ:false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
 
-      document.getElementById('feedback-drawer').classList.add('hidden');
-      document.getElementById('timer-freeze-overlay').classList.add('hidden');
-      document.getElementById('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+      const styles = { mcq:'bg-[#004587]/10 text-[#004587]', binary:'bg-[#FBBA07]/25 text-[#004587]', taptwo:'bg-[#1EB9DC]/20 text-[#004587]', trap:'bg-[#E73037]/15 text-[#E73037]' };
+      const badge = $('q-format-badge'); badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
 
-      const badge = document.getElementById('q-format-badge');
-      const styleMap = {
-        mcq:    'bg-[#004587]/10 text-[#004587]',
-        binary: 'bg-[#FBBA07]/25 text-[#004587]',
-        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
-        trap:   'bg-[#E73037]/15 text-[#E73037]'
-      };
-      badge.textContent = q.badge;
-      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styleMap[q.type]}`;
+      const vis = $('q-visual');
+      if (q.svg) { vis.innerHTML = renderSVG(q.svg); vis.classList.remove('hidden'); } else { vis.innerHTML = ''; vis.classList.add('hidden'); }
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
 
-      document.getElementById('q-prompt').textContent = q.prompt;
-
-      const visBox = document.getElementById('q-visual');
-      if (q.svg) {
-        visBox.innerHTML = renderSVG(q.svg);
-        visBox.classList.remove('hidden');
-      } else {
-        visBox.innerHTML = '';
-        visBox.classList.add('hidden');
-      }
-
-      document.getElementById('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
-
-      const optBox = document.getElementById('q-options');
-      optBox.innerHTML = '';
+      const optBox = $('q-options'); optBox.innerHTML = '';
       optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
-
-      const letters = ['A', 'B', 'C', 'D'];
-      q.options.forEach((optText, idx) => {
-        const btn = document.createElement('button');
-        btn.className = q.type === 'binary'
+      const letters = ['A','B','C','D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
           ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
           : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
-
-        if (q.type === 'binary') {
-          btn.textContent = optText;
-        } else {
-          btn.innerHTML = `
-            <span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span>
-            <span class="leading-snug">${optText}</span>
-          `;
-        }
-        btn.onclick = () => handleOptionClick(idx, btn);
-        optBox.appendChild(btn);
+        b.innerHTML = q.type === 'binary' ? txt : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
       });
 
-      const card = document.getElementById('question-card');
-      card.classList.remove('animate-pop');
-      void card.offsetWidth;
-      card.classList.add('animate-pop');
-
-      updateHUD();
-      startTimer();
+      const card = $('question-card'); card.classList.remove('animate-pop'); void card.offsetWidth; card.classList.add('animate-pop');
+      updateHUD(); startTimer();
     }
 
     function startTimer() {
       clearInterval(state.timerInterval);
-      state.timerRemaining = 20.0;
-      const bar = document.getElementById('timer-bar');
-      bar.style.width = '100%';
-      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
-
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar'); bar.style.width = '100%'; bar.className = 'h-full bg-[#1EB9DC] rounded-full';
       state.timerInterval = setInterval(() => {
-        if (state.answered) {
-          clearInterval(state.timerInterval);
-          return;
-        }
+        if (state.answered) return clearInterval(state.timerInterval);
         if (Date.now() < state.frozenUntil) return;
-        document.getElementById('timer-freeze-overlay').classList.add('hidden');
-
+        $('timer-freeze-overlay').classList.add('hidden');
         state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
-        const pct = (state.timerRemaining / 20) * 100;
+        const pct = (state.timerRemaining / QUESTION_TIME)*100;
         bar.style.width = `${pct}%`;
-
-        if (pct < 30) bar.className = 'h-full bg-[#E73037] rounded-full';
-        else if (pct < 60) bar.className = 'h-full bg-[#FBBA07] rounded-full';
-        else bar.className = 'h-full bg-[#1EB9DC] rounded-full';
-
-        if (state.timerRemaining <= 0) {
-          clearInterval(state.timerInterval);
-          evaluateAnswer(null, true);
-        }
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) { clearInterval(state.timerInterval); evaluateAnswer(null, true); }
       }, 100);
     }
 
     function handleOptionClick(idx, btn) {
       if (state.answered) return;
       const q = state.questions[state.currentIndex];
-
       if (q.type === 'taptwo') {
         const pos = state.tapTwoPicks.indexOf(idx);
-        if (pos !== -1) {
-          state.tapTwoPicks.splice(pos, 1);
-          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
-          SFX.snap();
-          return;
-        }
-        state.tapTwoPicks.push(idx);
-        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
-        SFX.snap();
-
-        if (state.tapTwoPicks.length === 2) {
-          evaluateAnswer(state.tapTwoPicks, false);
-        }
-      } else {
-        evaluateAnswer(idx, false);
-      }
+        if (pos !== -1) { state.tapTwoPicks.splice(pos, 1); btn.classList.remove('border-[#004587]','bg-[#004587]/10','ring-2','ring-[#1EB9DC]'); return SFX.snap(); }
+        state.tapTwoPicks.push(idx); btn.classList.add('border-[#004587]','bg-[#004587]/10','ring-2','ring-[#1EB9DC]'); SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else evaluateAnswer(idx, false);
     }
 
-    function evaluateAnswer(selection, timedOut) {
-      state.answered = true;
-      clearInterval(state.timerInterval);
-
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true; clearInterval(state.timerInterval);
       const q = state.questions[state.currentIndex];
-      let isCorrect = false;
-
-      if (!timedOut) {
-        if (q.type === 'taptwo') {
-          isCorrect = selection.slice().sort().join(',') === q.answer.slice().sort().join(',');
-        } else {
-          isCorrect = selection === q.answer;
-        }
-      }
+      const ok = !timedOut && (q.type === 'taptwo' ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',') : sel === q.answer);
 
       if (!state.isRedemption) {
-        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct:0, total:0 };
         state.topicStats[q.topic].total += 1;
-        if (isCorrect) state.topicStats[q.topic].correct += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
       }
 
-      const buttons = Array.from(document.querySelectorAll('.option-btn'));
-      buttons.forEach((b, i) => {
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
         b.disabled = true;
-        const isRight = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
-        const isPicked = Array.isArray(selection) ? selection.includes(i) : selection === i;
-        if (isRight) {
-          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
-          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
-        } else if (isPicked && !isRight) {
-          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
-          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
-        } else {
-          b.classList.add('opacity-45');
-        }
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) { b.classList.remove('border-slate-200','bg-white','bg-[#f8f9fa]'); b.classList.add('border-emerald-500','bg-emerald-50','text-emerald-900'); }
+        else if (isP) { b.classList.remove('border-slate-200','bg-white','bg-[#f8f9fa]'); b.classList.add('border-[#E73037]','bg-red-50','text-red-900'); }
+        else b.classList.add('opacity-45');
       });
 
-      let ptsDelta = 0;
-      if (isCorrect) {
-        if (!state.isRedemption) {
-          state.correctCount += 1;
-          state.streak += 1;
-          state.maxStreak = Math.max(state.maxStreak, state.streak);
-        }
-        const basePts = Math.round(400 + (state.timerRemaining / 20) * 600);
-        const mult = state.isRedemption ? 0.5 : getStreakMult(state.streak);
-        const doubleMult = state.activeDouble ? 2 : 1;
-        ptsDelta = Math.round(basePts * mult * doubleMult);
-        state.score += ptsDelta;
-
-        SFX.correct(state.streak);
-
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) { state.correctCount += 1; state.streak += 1; state.maxStreak = Math.max(state.maxStreak, state.streak); }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME)*600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta; SFX.correct(state.streak);
         if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
-          const usedKeys = ['fifty', 'freeze', 'shield', 'double'].filter(k => state.inv[k] === 0);
-          const pool = usedKeys.length > 0 ? usedKeys : ['fifty', 'freeze', 'shield', 'double'];
-          const pick = pool[Math.floor(Math.random() * pool.length)];
-          state.inv[pick] += 1;
-          SFX.fanfare();
+          const keys = ['fifty','freeze','shield','double'], pick = keys[Math.floor(Math.random()*keys.length)];
+          state.inv[pick] += 1; SFX.fanfare();
           showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
         }
       } else {
-        SFX.wrong();
-        document.getElementById('question-card').classList.add('animate-shake');
-        setTimeout(() => document.getElementById('question-card').classList.remove('animate-shake'), 380);
-
-        if (state.activeDouble) {
-          ptsDelta = -300;
-          state.score = Math.max(0, state.score - 300);
-        }
-
-        if (!state.isRedemption) {
-          state.missedQuestions.push(q);
-          if (state.activeShield) {
-            showToast('🛡️ Streak Shield protected your multiplier!');
-          } else {
-            state.streak = 0;
-          }
-        }
+        SFX.wrong(); $('question-card').classList.add('animate-shake'); setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) { delta = -300; state.score = Math.max(0, state.score - 300); }
+        if (!state.isRedemption) { state.missedQuestions.push(q); if (state.activeShield) showToast('🛡️ Streak Shield protected your multiplier!'); else state.streak = 0; }
       }
+      state.activeDouble = false; state.activeShield = false;
 
-      state.activeDouble = false;
-      state.activeShield = false;
-
-      const drawer = document.getElementById('feedback-drawer');
-      drawer.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-red-50', 'border-[#E73037]', 'text-red-950');
-      if (isCorrect) {
-        drawer.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
-        document.getElementById('fb-status-icon').textContent = '✅';
-        document.getElementById('fb-status-title').textContent = state.isRedemption ? 'Redeemed!' : 'Spot On!';
-        document.getElementById('fb-points-earned').textContent = `+${ptsDelta.toLocaleString()} pts`;
-      } else {
-        drawer.classList.add('bg-red-50', 'border-[#E73037]', 'text-red-950');
-        document.getElementById('fb-status-icon').textContent = timedOut ? '⏱️' : '❌';
-        document.getElementById('fb-status-title').textContent = timedOut ? "Time's Up!" : 'Missed It!';
-        document.getElementById('fb-points-earned').textContent = ptsDelta < 0 ? `${ptsDelta} pts (2x Risk)` : '+0 pts';
-      }
-      document.getElementById('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
-
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'}`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
       updateHUD();
     }
 
     function nextQuestion() {
       if (!state.answered) return;
       SFX.snap();
-
-      if (state.currentIndex + 1 < state.questions.length) {
-        state.currentIndex += 1;
-        loadQuestion();
-      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
-        state.isRedemption = true;
-        state.questions = state.missedQuestions.slice(0, 2);
-        state.currentIndex = 0;
-        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
-        loadQuestion();
-      } else {
-        finishQuiz();
-      }
+      if (state.currentIndex + 1 < state.questions.length) { state.currentIndex += 1; loadQuestion(); }
+      else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true; state.questions = state.missedQuestions.slice(0, 2); state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.'); loadQuestion();
+      } else finishQuiz();
     }
 
-    /**
-     * =========================================================================
-     * 9. RESULTS SCREEN, BUDDY CHALLENGE & ACTIVE RESET
-     * =========================================================================
-     */
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
     function finishQuiz() {
-      clearInterval(state.timerInterval);
-      SFX.fanfare();
-      saveStats(state.score, state.maxStreak);
+      clearInterval(state.timerInterval); SFX.fanfare(); saveStats(state.score, state.maxStreak);
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain))*100), r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon; $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`; $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`; $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
-      const accuracy = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
-      const rank = getRank(state.score);
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
 
-      document.getElementById('res-rank-icon').textContent = rank.icon;
-      document.getElementById('res-score').textContent = state.score.toLocaleString();
-      document.getElementById('res-rank-label').textContent = `${rank.name} Rank`;
-      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
-      document.getElementById('res-streak').textContent = `${state.maxStreak} 🔥`;
-      document.getElementById('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
-
-      const step3 = document.getElementById('step3-link');
-      if (accuracy >= 80) {
-        step3.className = 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow';
-      } else {
-        step3.className = 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
-      }
-
-      const chBanner = document.getElementById('res-challenge-banner');
+      const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
-        chBanner.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
-        if (state.score > state.challengeTarget) {
-          chBanner.classList.add('bg-emerald-100', 'text-emerald-900');
-          chBanner.textContent = `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`;
-        } else {
-          chBanner.classList.add('bg-amber-100', 'text-amber-900');
-          chBanner.textContent = `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
-        }
-      } else {
-        chBanner.classList.add('hidden');
-      }
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!` : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else cb.classList.add('hidden');
 
-      const breakdown = document.getElementById('res-topic-breakdown');
-      breakdown.innerHTML = '';
-      Object.entries(state.topicStats).forEach(([key, data]) => {
-        const pct = Math.round((data.correct / data.total) * 100);
-        const barCol = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        breakdown.innerHTML += `
-          <div>
-            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-              <span class="text-slate-700">${TOPIC_NAMES[key] || key}</span>
-              <span class="text-[#004587]">${data.correct}/${data.total} (${pct}%)</span>
-            </div>
-            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-              <div class="h-full ${barCol} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
-            </div>
-          </div>`;
-      });
-
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct/d.total)*100), c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div><div class="flex justify-between text-xs sm:text-sm font-bold mb-1"><span class="text-slate-700">${TOPIC_NAMES[k]||k}</span><span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span></div><div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div></div></div>`;
+      }).join('');
       showScreen('results');
     }
 
     function copyChallengeLink() {
-      const baseUrl = window.location.origin + window.location.pathname;
-      const params = new URLSearchParams({
-        seed: state.seed,
-        beat: state.score,
-        topic: state.selectedTopic
-      });
-      const url = `${baseUrl}?${params.toString()}`;
-
-      const ta = document.createElement('textarea');
-      ta.value = url;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast('🔗 Challenge link copied! Send it to a buddy.');
-      } catch {
-        showToast('Could not copy automatically — copy URL from bar.');
-      }
+      const url = `${window.location.origin}${window.location.pathname}?${new URLSearchParams({ seed:state.seed, beat:state.score, topic:state.selectedTopic })}`;
+      const ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('🔗 Challenge link copied! Send it to a buddy.'); } catch { showToast('Copy URL from address bar.'); }
       document.body.removeChild(ta);
     }
 
     function openActiveReset() {
       SFX.snap();
-      const pick = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
-      document.getElementById('reset-emoji').textContent = pick.emoji;
-      document.getElementById('reset-title').textContent = pick.title;
-      document.getElementById('reset-prompt').textContent = pick.prompt;
-
-      let secs = 20;
-      const display = document.getElementById('reset-timer-display');
-      display.textContent = secs;
-      document.getElementById('reset-modal').classList.remove('hidden');
-
+      const p = ACTIVE_RESETS[Math.floor(Math.random()*ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji; $('reset-title').textContent = p.title; $('reset-prompt').textContent = p.prompt;
+      let secs = 20; $('reset-timer-display').textContent = secs; $('reset-modal').classList.remove('hidden');
       clearInterval(state.resetInterval);
-      state.resetInterval = setInterval(() => {
-        secs -= 1;
-        display.textContent = secs;
-        if (secs <= 0) {
-          clearInterval(state.resetInterval);
-          SFX.fanfare();
-          display.textContent = '✓';
-        }
-      }, 1000);
+      state.resetInterval = setInterval(() => { secs -= 1; $('reset-timer-display').textContent = secs > 0 ? secs : '✓'; if (secs <= 0) { clearInterval(state.resetInterval); SFX.fanfare(); } }, 1000);
     }
 
-    function closeActiveReset(startNew = false) {
-      clearInterval(state.resetInterval);
-      document.getElementById('reset-modal').classList.add('hidden');
-      if (startNew) startQuiz(false);
-    }
+    function closeActiveReset(startNew = false) { clearInterval(state.resetInterval); $('reset-modal').classList.add('hidden'); if (startNew) startQuiz(false); }
 
-    /**
-     * =========================================================================
-     * 10. EVENT LISTENERS & BOOT
-     * =========================================================================
-     */
-    document.getElementById('sound-toggle-btn').onclick = () => {
-      SFX.enabled = !SFX.enabled;
-      document.getElementById('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
-      document.getElementById('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
-      if (SFX.enabled) SFX.snap();
-    };
-
-    document.getElementById('brand-home-btn').onclick = () => {
-      clearInterval(state.timerInterval);
-      renderStartScreen();
-      showScreen('start');
-    };
-
-    document.getElementById('clear-challenge-btn').onclick = () => {
-      state.challengeTarget = null;
-      state.seed = null;
-      window.history.replaceState({}, '', window.location.pathname);
-      renderStartScreen();
-    };
-
-    document.getElementById('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
-    document.getElementById('next-q-btn').onclick = nextQuestion;
-    document.getElementById('play-again-btn').onclick = () => startQuiz(false);
-    document.getElementById('active-reset-btn').onclick = openActiveReset;
-    document.getElementById('reset-skip-btn').onclick = () => closeActiveReset(false);
-    document.getElementById('reset-done-btn').onclick = () => closeActiveReset(true);
-    document.getElementById('challenge-buddy-btn').onclick = copyChallengeLink;
-    document.getElementById('back-home-btn').onclick = () => {
-      renderStartScreen();
-      showScreen('start');
-    };
-
-    document.addEventListener('keydown', (e) => {
-      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
-        e.preventDefault();
-        nextQuestion();
-      }
-    });
+    // 10. EVENT LISTENERS & BOOT
+    $('sound-toggle-btn').onclick = () => { SFX.enabled = !SFX.enabled; $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇'; $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted'; if (SFX.enabled) SFX.snap(); };
+    $('brand-home-btn').onclick = () => { clearInterval(state.timerInterval); renderStartScreen(); showScreen('start'); };
+    $('clear-challenge-btn').onclick = () => { state.challengeTarget = null; state.seed = null; window.history.replaceState({}, '', window.location.pathname); renderStartScreen(); };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => { renderStartScreen(); showScreen('start'); };
+    document.addEventListener('keydown', e => { if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) { e.preventDefault(); nextQuestion(); } });
 
     checkURLParams();
     renderStartScreen();
