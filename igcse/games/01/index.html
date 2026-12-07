@@ -1,0 +1,1509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(1.1) Skeletal &amp; Muscular System — Rapid-Fire Sprint | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Primary & Secondary Brand Colors */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* CDL Header Bar */
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+
+    /* Arcade Tactile Buttons */
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== TOP CDL HEADER BAR ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../index.html" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline">
+          <span>←</span>
+          <span>Back to Sprints</span>
+        </a>
+        <div class="hidden sm:block h-6 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span> — 1.1 Sprint
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium hidden sm:block">
+            Collège du Léman • Skeletal &amp; Muscular System (0413)
+          </div>
+        </button>
+      </div>
+
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner (Visible when ?seed=&beat= in URL) -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">
+          Exit
+        </button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              ⚡ Step 2 • 12-Question Rapid-Fire Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (1.1) Skeletal &amp; Muscular System
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              100 Cambridge 0413 questions. 15 seconds per question. Use tactical power-ups, build streaks, and beat your buddy's score.
+            </p>
+          </div>
+
+          <!-- Local Rank Card -->
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🥉</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Benchwarmer</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Personal Best</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Longest Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Pills -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">
+            Choose Your Sub-Topic Filter
+          </div>
+          <div id="topic-pills" class="flex flex-wrap gap-2">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Primary Start CTA -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex items-center justify-between">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+
+      <!-- Top HUD -->
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">
+              1 / 12
+            </span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">
+              ♻️ Redemption (50% pts)
+            </span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">
+              Topic
+            </span>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15-Second Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">
+            ❄️ CLOCK FROZEN
+          </div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar (Challenge Mode Only) -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <!-- Format Badge & Active Buffs -->
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">
+              Multiple Choice
+            </span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+
+          <!-- Question Prompt -->
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">
+            Loading question...
+          </h2>
+
+          <!-- Inline SVG or Optional Custom Image -->
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+
+          <!-- Tap-Two Helper -->
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+
+          <!-- Options Grid -->
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Banner -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">
+              Next →
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">
+          ⚡ Tactical Power-Ups
+        </div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2">
+          <!-- 4 tactical buttons injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <!-- Buddy Challenge Outcome -->
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">
+          All-Star Rank
+        </div>
+
+        <!-- Metrics -->
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <!-- Primary & Secondary Replay Loop -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">
+            🔄 Play Again Immediately
+          </button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">
+            🧘 20s Active Reset
+          </button>
+        </div>
+
+        <!-- Buddy Challenge & Step 3 Bridge -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/11/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch 1.1 Past Papers →</span>
+          </a>
+        </div>
+
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">
+            Change Sub-Topic Filter
+          </button>
+        </div>
+      </div>
+
+      <!-- Sub-Topic Accuracy Breakdown -->
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0">
+          <span>📊</span> Accuracy Breakdown by Sub-Topic
+        </h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">
+        ⚡ 20s Active PE Micro-Break
+      </div>
+      <div id="reset-emoji" class="text-5xl my-2">🧱</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Isometric Wall Sit</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">
+          Close
+        </button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">
+          Start New Sprint →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- ==================== APPLICATION SCRIPT ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. 100 AUTHENTIC IGCSE PE (0413) CHAPTER 1 QUESTIONS (20 PER SUB-TOPIC)
+     * Topics: 'bones' | 'joints' | 'movements' | 'contractions' | 'fibres'
+     * Types:  'mcq' | 'binary' | 'taptwo' | 'trap'
+     * =========================================================================
+     */
+    const QUESTIONS = [
+      // ===================== BONES & SKELETON (20) =====================
+      { id:'b01', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'Which long bone forms the upper arm between the shoulder and the elbow?', options:['Humerus','Radius','Ulna','Clavicle'], answer:0, tip:'The humerus is the single long bone of the upper arm; radius and ulna are in the forearm.', svg:'skeleton_arm', imageUrl:null },
+      { id:'b02', topic:'bones', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO bones located in the forearm.', options:['Radius','Ulna','Humerus','Tibia'], answer:[0,1], tip:'Radius (thumb side) and ulna (little-finger side) form the forearm.', svg:'skeleton_arm', imageUrl:null },
+      { id:'b03', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'Which bone is the longest and strongest bone in the human body, located in the upper leg?', options:['Femur','Tibia','Fibula','Pelvis'], answer:0, tip:'The femur runs from the hip joint down to the knee joint.', svg:'skeleton_leg', imageUrl:null },
+      { id:'b04', topic:'bones', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO bones located in the lower leg between the knee and the ankle.', options:['Tibia','Fibula','Femur','Patella'], answer:[0,1], tip:'The tibia (shin bone) and thinner fibula make up the lower leg.', svg:'skeleton_leg', imageUrl:null },
+      { id:'b05', topic:'bones', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO main bones that articulate to form the knee joint.', options:['Femur','Tibia','Fibula','Radius'], answer:[0,1], tip:'Cambridge trap: the fibula does NOT form the knee joint—only the femur and tibia (plus patella).', svg:'skeleton_leg', imageUrl:null },
+      { id:'b06', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'What is the anatomical name for the kneecap?', options:['Patella','Scapula','Sternum','Tarsal'], answer:0, tip:'The patella protects the front of the knee joint and aids quadriceps leverage.', svg:'skeleton_leg', imageUrl:null },
+      { id:'b07', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'Which bone classification describes the SCAPULA (shoulder blade)?', options:['Flat bone','Long bone','Short bone','Irregular bone'], answer:0, tip:'Flat bones (scapula, cranium, sternum, ribs) protect organs and give large muscle attachment areas.', svg:null, imageUrl:null },
+      { id:'b08', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'How are the CARPALS (wrist) and TARSALS (ankle) classified?', options:['Short bones','Long bones','Flat bones','Irregular bones'], answer:0, tip:'Carpals and tarsals are short bones—small, cube-shaped, and ideal for fine movement and shock absorption.', svg:null, imageUrl:null },
+      { id:'b09', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'The same anatomical name is given to the bones in both the fingers and the toes. What is it?', options:['Phalanges','Carpals','Tarsals','Metacarpals'], answer:0, tip:'Phalanges are the small long bones of the fingers and toes.', svg:null, imageUrl:null },
+      { id:'b10', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'Which flat bone sits at the front centre of the chest and protects the heart?', options:['Sternum','Scapula','Pelvis','Clavicle'], answer:0, tip:'The sternum (breastbone) joins the ribs at the front to protect the heart and lungs.', svg:null, imageUrl:null },
+      { id:'b11', topic:'bones', type:'binary', badge:'Binary Blitz', prompt:'Is the FEMUR classified as a LONG bone or a FLAT bone?', options:['Long bone','Flat bone'], answer:0, tip:'Long bones (femur, humerus, tibia, radius) act as levers to generate speed and power.', svg:'skeleton_leg', imageUrl:null },
+      { id:'b12', topic:'bones', type:'binary', badge:'Binary Blitz', prompt:'Is the CRANIUM classified as a FLAT bone or a SHORT bone?', options:['Flat bone','Short bone'], answer:0, tip:'The cranium is made of flat bones fused together to protect the brain.', svg:null, imageUrl:null },
+      { id:'b13', topic:'bones', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO official IGCSE PE functions of the human skeleton.', options:['Protection of vital organs','Red blood cell production','Producing synovial fluid','Creating anaerobic energy'], answer:[0,1], tip:'The 4 core functions: Shape/support, Movement/muscle attachment, Protection, and Blood cell production.', svg:null, imageUrl:null },
+      { id:'b14', topic:'bones', type:'mcq', badge:'Applied Anatomy', prompt:'When a footballer heads the ball, which bone protects the brain from impact?', options:['Cranium','Sternum','Vertebrae','Scapula'], answer:0, tip:'The cranium provides vital protection for the brain during heading in football or tackles in rugby.', svg:null, imageUrl:null },
+      { id:'b15', topic:'bones', type:'mcq', badge:'Applied Anatomy', prompt:'When a footballer chests the ball down, which bones protect the heart and lungs?', options:['Rib cage & sternum','Pelvis & femur','Scapula & humerus','Tarsals & tibia'], answer:0, tip:'The rib cage and sternum shield the heart and lungs from impacts in contact and ball sports.', svg:null, imageUrl:null },
+      { id:'b16', topic:'bones', type:'mcq', badge:'Applied Anatomy', prompt:'How does red blood cell production in bone marrow benefit a cross-country runner?', options:['Increases oxygen transport to working muscles','Makes bones heavier for balance','Produces synovial fluid in the knee','Increases fast-twitch fibre size'], answer:0, tip:'Red blood cells carry oxygen to muscles aerobically, helping endurance athletes keep going longer.', svg:null, imageUrl:null },
+      { id:'b17', topic:'bones', type:'mcq', badge:'Applied Anatomy', prompt:'In combat sports (e.g. judo/taekwondo), how does the skeleton\'s "shape & support" function help?', options:['Maintains posture and gives physical reach','Prevents lactic acid build-up','Directly contracts to punch','Produces adrenaline'], answer:0, tip:'Shape and support provide a rigid framework for posture, balance, and reach.', svg:null, imageUrl:null },
+      { id:'b18', topic:'bones', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which of these bones is NOT classified as a LONG bone?', options:['Scapula','Humerus','Femur','Radius'], answer:0, tip:'Scapula is a flat bone; humerus, femur, radius, ulna, tibia, and fibula are all long bones.', svg:null, imageUrl:null },
+      { id:'b19', topic:'bones', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which bone does NOT articulate at the elbow joint?', options:['Clavicle','Humerus','Radius','Ulna'], answer:0, tip:'The elbow joint is formed by the humerus, radius, and ulna—not the clavicle.', svg:'skeleton_arm', imageUrl:null },
+      { id:'b20', topic:'bones', type:'mcq', badge:'Bones & Skeleton', prompt:'Which bones form the ankle joint alongside the tarsals (talus)?', options:['Tibia and fibula','Femur and patella','Radius and ulna','Pelvis and femur'], answer:0, tip:'The lower ends of the tibia and fibula meet the tarsals to form the ankle hinge joint.', svg:'skeleton_leg', imageUrl:null },
+
+      // ===================== JOINTS & SYNOVIAL (20) =====================
+      { id:'j01', topic:'joints', type:'mcq', badge:'Synovial Joint', prompt:'In the synovial joint diagram, identify component A filling the joint cavity.', options:['Synovial fluid','Articular cartilage','Synovial membrane','Ligament'], answer:0, tip:'Synovial fluid fills the cavity to lubricate the joint and reduce friction.', svg:'synovial', imageUrl:null },
+      { id:'j02', topic:'joints', type:'mcq', badge:'Synovial Joint', prompt:'In the synovial joint diagram, identify component B lining the capsule.', options:['Synovial membrane','Cartilage','Tendon','Compact bone'], answer:0, tip:'The synovial membrane lines the joint cavity and secretes synovial fluid.', svg:'synovial', imageUrl:null },
+      { id:'j03', topic:'joints', type:'mcq', badge:'Synovial Joint', prompt:'In the synovial joint diagram, identify component C covering the bone ends.', options:['Articular cartilage','Synovial fluid','Joint capsule','Ligament'], answer:0, tip:'Cartilage acts as a smooth cushion/shock absorber and stops bones rubbing together.', svg:'synovial', imageUrl:null },
+      { id:'j04', topic:'joints', type:'mcq', badge:'Joint Types', prompt:'What type of joint is found between the plates of the CRANIUM (skull)?', options:['Fixed (immovable / fibrous)','Slightly movable (cartilaginous)','Freely movable (synovial)','Ball and socket'], answer:0, tip:'The cranium has fixed/fibrous joints that allow no movement, maximising brain protection.', svg:null, imageUrl:null },
+      { id:'j05', topic:'joints', type:'mcq', badge:'Joint Types', prompt:'What type of joint is found between the VERTEBRAE of the spine?', options:['Slightly movable (cartilaginous)','Fixed (fibrous)','Hinge synovial','Ball and socket'], answer:0, tip:'Vertebrae are separated by cartilage discs, forming slightly movable (cartilaginous) joints.', svg:null, imageUrl:null },
+      { id:'j06', topic:'joints', type:'mcq', badge:'Joint Types', prompt:'Which type of synovial joint is located at both the KNEE and the ELBOW?', options:['Hinge joint','Ball and socket joint','Fixed joint','Cartilaginous joint'], answer:0, tip:'Knee and elbow are hinge joints, allowing movement in only one plane (flexion & extension).', svg:null, imageUrl:null },
+      { id:'j07', topic:'joints', type:'mcq', badge:'Joint Types', prompt:'Which type of synovial joint is located at both the HIP and the SHOULDER?', options:['Ball and socket joint','Hinge joint','Cartilaginous joint','Fixed joint'], answer:0, tip:'Hip and shoulder are ball and socket joints, allowing the widest range of movement.', svg:null, imageUrl:null },
+      { id:'j08', topic:'joints', type:'mcq', badge:'Synovial Structure', prompt:'What is the primary function of SYNOVIAL FLUID?', options:['Lubricates the joint to reduce friction','Connects muscle to bone','Holds bones tightly together','Produces red blood cells'], answer:0, tip:'Synovial fluid lubricates the joint, allows smoother movement, and reduces wear and tear.', svg:'synovial', imageUrl:null },
+      { id:'j09', topic:'joints', type:'mcq', badge:'Synovial Structure', prompt:'What is the main function of the SYNOVIAL MEMBRANE?', options:['Produces synovial fluid and lines the cavity','Cushions the ends of bones','Pulls on bones during contraction','Stores calcium'], answer:0, tip:'The synovial membrane secretes synovial fluid into the joint space.', svg:'synovial', imageUrl:null },
+      { id:'j10', topic:'joints', type:'mcq', badge:'Synovial Structure', prompt:'What is the main role of the JOINT (FIBROUS) CAPSULE?', options:['Surrounds, encloses, and protects the joint','Lubricates the bone ends','Connects muscle to bone','Generates force for movement'], answer:0, tip:'The tough fibrous capsule encloses the entire synovial joint and helps hold it together.', svg:'synovial', imageUrl:null },
+      { id:'j11', topic:'joints', type:'mcq', badge:'Synovial Structure', prompt:'What is the main function of LIGAMENTS in a synovial joint?', options:['Hold bones together and keep them in place','Connect muscle to bone','Secrete synovial fluid','Act as a soft fluid lubricant'], answer:0, tip:'Ligaments connect BONE to BONE, giving the joint stability and preventing dislocation.', svg:null, imageUrl:null },
+      { id:'j12', topic:'joints', type:'mcq', badge:'Synovial Structure', prompt:'How does ARTICULAR CARTILAGE help a long jumper when landing?', options:['Absorbs shock and stops bones knocking together','Contracts to extend the knee','Produces synovial fluid','Attaches the quadriceps to the tibia'], answer:0, tip:'Cartilage cushions impact forces on landing and prevents bone-on-bone friction.', svg:'synovial', imageUrl:null },
+      { id:'j13', topic:'joints', type:'binary', badge:'Binary Blitz', prompt:'Which joint is MORE STABLE: the elbow joint or the shoulder joint?', options:['Elbow joint','Shoulder joint'], answer:0, tip:'The elbow is a deeper, tighter hinge joint; the shoulder has a shallow socket so it dislocates more easily.', svg:null, imageUrl:null },
+      { id:'j14', topic:'joints', type:'binary', badge:'Binary Blitz', prompt:'Which joint has a GREATER RANGE OF MOVEMENT: the knee or the hip?', options:['Hip joint','Knee joint'], answer:0, tip:'The hip (ball and socket) moves in multiple planes; the knee (hinge) only flexes and extends.', svg:null, imageUrl:null },
+      { id:'j15', topic:'joints', type:'binary', badge:'Binary Blitz', prompt:'Which joint is MORE STABLE: the knee joint or the hip joint?', options:['Knee joint','Hip joint'], answer:0, tip:'In Cambridge 0413 mark schemes, hinge joints (knee/elbow) are more stable than ball-and-socket joints.', svg:null, imageUrl:null },
+      { id:'j16', topic:'joints', type:'mcq', badge:'Stability vs ROM', prompt:'Why is the shoulder joint LESS stable than the elbow joint?', options:['Shallow socket and more planes of movement','It has no ligaments','It is a fixed joint','It has no cartilage'], answer:0, tip:'Greater mobility trades off stability: the shoulder\'s shallow cup and wide ROM make it less stable.', svg:null, imageUrl:null },
+      { id:'j17', topic:'joints', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO correct alternative names for a FIXED joint.', options:['Immovable joint','Fibrous joint','Cartilaginous joint','Synovial joint'], answer:[0,1], tip:'Cambridge accepts fixed, immovable, or fibrous for joints like the cranium.', svg:null, imageUrl:null },
+      { id:'j18', topic:'joints', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components of a synovial joint that directly reduce friction.', options:['Synovial fluid','Articular cartilage','Ligaments','Tendons'], answer:[0,1], tip:'Smooth cartilage covers bone ends while synovial fluid lubricates the space between them.', svg:'synovial', imageUrl:null },
+      { id:'j19', topic:'joints', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement is NOT a function of LIGAMENTS?', options:['Connects muscle to bone','Holds bones together','Stabilises the joint','Keeps articulating bones in place'], answer:0, tip:'Classic exam trap! TENDONS connect muscle to bone; LIGAMENTS connect bone to bone.', svg:null, imageUrl:null },
+      { id:'j20', topic:'joints', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which movement CANNOT occur at the knee joint?', options:['Abduction','Flexion','Extension','Straightening the leg'], answer:0, tip:'As a hinge joint, the knee only allows flexion and extension—never abduction, adduction, or rotation.', svg:null, imageUrl:null },
+
+      // ===================== MOVEMENTS & PAIRS (20) =====================
+      { id:'m01', topic:'movements', type:'mcq', badge:'Movement Analysis', prompt:'The arrow shows the forearm moving up toward the shoulder. Name the agonist and antagonist.', options:['Agonist: Biceps • Antagonist: Triceps','Agonist: Triceps • Antagonist: Biceps','Agonist: Deltoid • Antagonist: Biceps','Agonist: Quadriceps • Antagonist: Hamstrings'], answer:0, tip:'Elbow flexion: biceps contract (agonist/prime mover) while triceps relax (antagonist).', svg:'elbow', imageUrl:null },
+      { id:'m02', topic:'movements', type:'mcq', badge:'Movement Analysis', prompt:'A footballer kicks a ball from Stage A to Stage B. What movement and agonist occur at the knee?', options:['Extension • Quadriceps','Flexion • Hamstrings','Extension • Hamstrings','Flexion • Quadriceps'], answer:0, tip:'Straightening the kicking leg is knee extension, driven by the quadriceps contracting.', svg:'knee', imageUrl:null },
+      { id:'m03', topic:'movements', type:'mcq', badge:'Movement Analysis', prompt:'As a footballer pulls their kicking leg BACK (bending the knee), which muscle is the agonist?', options:['Hamstrings','Quadriceps','Gastrocnemius','Gluteals'], answer:0, tip:'Bending the knee is flexion: hamstrings contract (agonist) and quadriceps relax (antagonist).', svg:'knee', imageUrl:null },
+      { id:'m04', topic:'movements', type:'mcq', badge:'Movement Analysis', prompt:'A diver rises onto their tiptoes on the diving board. Name the ankle movement and agonist.', options:['Plantar flexion • Gastrocnemius','Dorsiflexion • Tibialis anterior','Extension • Quadriceps','Flexion • Hamstrings'], answer:0, tip:'Pointing toes / rising onto tiptoes = plantar flexion, powered by the gastrocnemius.', svg:'ankle', imageUrl:null },
+      { id:'m05', topic:'movements', type:'mcq', badge:'Movement Analysis', prompt:'When pulling the toes UP toward the shin (e.g. a sprinter in the blocks), what movement occurs at the ankle?', options:['Dorsiflexion','Plantar flexion','Abduction','Rotation'], answer:0, tip:'Dorsiflexion decreases the angle between the foot and shin, with tibialis anterior as the agonist.', svg:'ankle', imageUrl:null },
+      { id:'m06', topic:'movements', type:'mcq', badge:'Movement Analysis', prompt:'During plantar flexion at the ankle, which muscle acts as the ANTAGONIST (relaxing)?', options:['Tibialis anterior','Gastrocnemius','Quadriceps','Hamstrings'], answer:0, tip:'Gastrocnemius and tibialis anterior are the antagonistic pair at the ankle.', svg:'ankle', imageUrl:null },
+      { id:'m07', topic:'movements', type:'mcq', badge:'Basketball Shot', prompt:'When shooting a basketball (releasing the ball overhead), what movement occurs at the ELBOW?', options:['Extension','Flexion','Abduction','Adduction'], answer:0, tip:'Straightening the arm during a basketball or netball shot is elbow extension.', svg:null, imageUrl:null },
+      { id:'m08', topic:'movements', type:'mcq', badge:'Basketball Shot', prompt:'During elbow EXTENSION in a basketball shot, which muscle contracts as the agonist?', options:['Triceps','Biceps','Deltoid','Pectorals'], answer:0, tip:'Triceps contract/shorten to pull on the ulna and straighten the arm; biceps relax.', svg:null, imageUrl:null },
+      { id:'m09', topic:'movements', type:'mcq', badge:'Basketball Shot', prompt:'Raising the arms forward and upward during a basketball jump shot causes what movement at the SHOULDER?', options:['Flexion','Extension','Adduction','Plantar flexion'], answer:0, tip:'Raising the arm forward/upward at the shoulder is flexion, with the deltoid as a main agonist.', svg:null, imageUrl:null },
+      { id:'m10', topic:'movements', type:'mcq', badge:'Movement Definitions', prompt:'What is the exact definition of ABDUCTION?', options:['Movement of a limb AWAY from the midline of the body','Movement of a limb TOWARD the midline','Decreasing the angle at a joint','Increasing the angle at a joint'], answer:0, tip:'Think "abduct = take away": moving an arm or leg out to the side away from the midline.', svg:null, imageUrl:null },
+      { id:'m11', topic:'movements', type:'mcq', badge:'Movement Definitions', prompt:'What is the exact definition of ADDUCTION?', options:['Movement of a limb TOWARD the midline of the body','Movement of a limb AWAY from the midline','Rotating a limb in a circle','Pointing the toes downward'], answer:0, tip:'Think "add = bring back": bringing the arms or legs back in toward the body\'s midline.', svg:null, imageUrl:null },
+      { id:'m12', topic:'movements', type:'binary', badge:'Binary Blitz', prompt:'Raising your arm out to the side to block a pass in basketball: ABDUCTION or ADDUCTION?', options:['Abduction','Adduction'], answer:0, tip:'Moving the arm out to the side away from the midline is shoulder abduction.', svg:null, imageUrl:null },
+      { id:'m13', topic:'movements', type:'binary', badge:'Binary Blitz', prompt:'Decreasing the angle at a joint (bending): FLEXION or EXTENSION?', options:['Flexion','Extension'], answer:0, tip:'Flexion = decreasing the angle at a joint; Extension = increasing the angle (straightening).', svg:null, imageUrl:null },
+      { id:'m14', topic:'movements', type:'mcq', badge:'Applied Sport', prompt:'In rowing (sculling), straightening the legs to push off the footplate causes what movement at the knee?', options:['Extension','Flexion','Rotation','Dorsiflexion'], answer:0, tip:'Pushing back in the rowing drive phase extends the knees (quadriceps agonist, hamstrings antagonist).', svg:null, imageUrl:null },
+      { id:'m15', topic:'movements', type:'mcq', badge:'Applied Sport', prompt:'In a volleyball block, jumping off the floor uses which movement at the ANKLE?', options:['Plantar flexion','Dorsiflexion','Abduction','Rotation'], answer:0, tip:'Pushing off the toes to jump requires plantar flexion at the ankle (gastrocnemius).', svg:'ankle', imageUrl:null },
+      { id:'m16', topic:'movements', type:'mcq', badge:'Applied Sport', prompt:'In a tennis serve, straightening the racket arm to strike the ball causes what movement at the right elbow?', options:['Extension','Flexion','Adduction','Circumduction'], answer:0, tip:'Straightening the elbow to hit the serve is extension (triceps contracting, biceps relaxing).', svg:null, imageUrl:null },
+      { id:'m17', topic:'movements', type:'mcq', badge:'Tendons', prompt:'What is the primary role of TENDONS during movement?', options:['Connect muscle to bone and pull on bone when muscles contract','Connect bone to bone to stabilise joints','Produce synovial fluid','Cushion bones from impact'], answer:0, tip:'Tendons attach muscle to bone, transferring the pulling force of contraction to move the bone.', svg:null, imageUrl:null },
+      { id:'m18', topic:'movements', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO movements that can occur at the HIP joint OTHER than flexion and extension.', options:['Abduction','Adduction','Plantar flexion','Dorsiflexion'], answer:[0,1], tip:'The hip (ball and socket) allows flexion, extension, abduction, adduction, rotation, and circumduction.', svg:null, imageUrl:null },
+      { id:'m19', topic:'movements', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO muscles that work as an antagonistic pair at the HIP joint.', options:['Hip flexors','Gluteals','Biceps','Tibialis anterior'], answer:[0,1], tip:'Hip flexors flex the hip; gluteals extend the hip (e.g. driving up in a vertical jump).', svg:null, imageUrl:null },
+      { id:'m20', topic:'movements', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: In an antagonistic pair, what does the ANTAGONIST muscle do?', options:['Relaxes and lengthens to allow movement','Contracts and shortens to cause movement','Pushes the bone back into place','Freezes the joint completely'], answer:0, tip:'Muscles only pull—the agonist contracts/shortens while the antagonist relaxes/lengthens.', svg:null, imageUrl:null },
+
+      // ===================== MUSCLE CONTRACTIONS (20) =====================
+      { id:'c01', topic:'contractions', type:'mcq', badge:'Contractions', prompt:'A gymnast holds a stationary L-sit / crucifix on the rings. Name the contraction type.', options:['Isometric','Concentric','Eccentric','Isokinetic'], answer:0, tip:'Isometric = muscles contract and stay the SAME length with NO movement (holding a static position).', svg:null, imageUrl:null },
+      { id:'c02', topic:'contractions', type:'mcq', badge:'Contractions', prompt:'A performer holds a static wall-sit position. What contraction is happening in the quadriceps?', options:['Isometric','Concentric','Eccentric','Relaxed'], answer:0, tip:'The quadriceps generate force to oppose gravity without changing length—classic isometric contraction.', svg:null, imageUrl:null },
+      { id:'c03', topic:'contractions', type:'mcq', badge:'Contractions', prompt:'A sprinter holds the "Set" position in the starting blocks before the gun. Which contraction maintains this posture?', options:['Isometric','Concentric','Eccentric','Isotonic'], answer:0, tip:'Holding any static sporting posture (sprint set, rugby scrum hold, handstand) is isometric.', svg:null, imageUrl:null },
+      { id:'c04', topic:'contractions', type:'mcq', badge:'Contractions', prompt:'In a bicep curl, what type of isotonic contraction occurs in the biceps when LIFTING the weight up?', options:['Concentric','Eccentric','Isometric','Static'], answer:0, tip:'Concentric contraction: the muscle SHORTENS under tension as it lifts the dumbbell.', svg:'elbow', imageUrl:null },
+      { id:'c05', topic:'contractions', type:'mcq', badge:'Contractions', prompt:'In a bicep curl, what type of isotonic contraction occurs in the biceps when slowly LOWERING the weight?', options:['Eccentric','Concentric','Isometric','Passive'], answer:0, tip:'Eccentric contraction: the biceps LENGTHEN under tension to control the weight against gravity.', svg:'elbow', imageUrl:null },
+      { id:'c06', topic:'contractions', type:'mcq', badge:'Contractions', prompt:'In a bicep curl, the performer pauses and HOLDS the dumbbell halfway up. What contraction is this?', options:['Isometric','Concentric','Eccentric','Ballistic'], answer:0, tip:'Pausing stationary with a weight = isometric (muscle contracts, no change in length).', svg:null, imageUrl:null },
+      { id:'c07', topic:'contractions', type:'mcq', badge:'Applied Gym', prompt:'During the DOWNWARD phase of a squat, what contraction occurs in the quadriceps?', options:['Eccentric','Concentric','Isometric','No contraction'], answer:0, tip:'Lowering into a squat requires the quadriceps to lengthen under load (eccentric) to control descent.', svg:null, imageUrl:null },
+      { id:'c08', topic:'contractions', type:'mcq', badge:'Applied Gym', prompt:'During the UPWARD phase of a squat (standing back up), what contraction occurs in the quadriceps?', options:['Concentric','Eccentric','Isometric','Relaxation'], answer:0, tip:'Extending the knees to stand up shortens the quadriceps under tension—concentric contraction.', svg:null, imageUrl:null },
+      { id:'c09', topic:'contractions', type:'mcq', badge:'Applied Gym', prompt:'During the DOWNWARD phase of a parallel bar dip, what contraction occurs in the TRICEPS?', options:['Eccentric','Concentric','Isometric','Static'], answer:0, tip:'As the elbows bend lowering the body, the triceps lengthen under tension (eccentric).', svg:null, imageUrl:null },
+      { id:'c10', topic:'contractions', type:'mcq', badge:'Applied Gym', prompt:'During a box jump take-off (extending the knees upward), what contraction occurs in the quadriceps?', options:['Concentric','Eccentric','Isometric','Passive'], answer:0, tip:'Explosive upward take-off shortens the quadriceps rapidly—concentric contraction.', svg:null, imageUrl:null },
+      { id:'c11', topic:'contractions', type:'mcq', badge:'Applied Gym', prompt:'On a seated leg-extension machine, lifting the pad upward uses which contraction in the quadriceps?', options:['Concentric','Eccentric','Isometric','Static'], answer:0, tip:'Straightening the knee against resistance shortens the quadriceps (concentric).', svg:'knee', imageUrl:null },
+      { id:'c12', topic:'contractions', type:'mcq', badge:'Definitions', prompt:'What is the key difference between ISOTONIC and ISOMETRIC contractions?', options:['Isotonic changes muscle length (movement); isometric stays the same length','Isotonic uses oxygen; isometric does not','Isometric only happens in the legs','Isotonic never produces force'], answer:0, tip:'Isotonic = muscle changes length (concentric or eccentric). Isometric = stays same length.', svg:null, imageUrl:null },
+      { id:'c13', topic:'contractions', type:'binary', badge:'Binary Blitz', prompt:'Muscle SHORTENS while contracting: CONCENTRIC or ECCENTRIC?', options:['Concentric','Eccentric'], answer:0, tip:'Concentric = contracting + shortening; Eccentric = contracting + lengthening.', svg:null, imageUrl:null },
+      { id:'c14', topic:'contractions', type:'binary', badge:'Binary Blitz', prompt:'Muscle LENGTHENS while contracting under load: CONCENTRIC or ECCENTRIC?', options:['Eccentric','Concentric'], answer:0, tip:'Eccentric contractions act like brakes, lengthening under tension to control movement.', svg:null, imageUrl:null },
+      { id:'c15', topic:'contractions', type:'binary', badge:'Binary Blitz', prompt:'A rugby pack engaging and holding a stationary scrum before the push: ISOMETRIC or ISOTONIC?', options:['Isometric','Isotonic'], answer:0, tip:'Holding a stationary scrum against equal opposing force is a textbook isometric contraction.', svg:null, imageUrl:null },
+      { id:'c16', topic:'contractions', type:'binary', badge:'Binary Blitz', prompt:'A sprinter driving out of the blocks and starting to run: ISOTONIC or ISOMETRIC?', options:['Isotonic','Isometric'], answer:0, tip:'Once movement begins and muscles change length, the contractions are isotonic.', svg:null, imageUrl:null },
+      { id:'c17', topic:'contractions', type:'binary', badge:'Binary Blitz', prompt:'In a vertical jump test, the gluteals drive the hips into extension on take-off: CONCENTRIC or ECCENTRIC?', options:['Concentric','Eccentric'], answer:0, tip:'Gluteals shorten forcefully to extend the hip on take-off—concentric contraction.', svg:null, imageUrl:null },
+      { id:'c18', topic:'contractions', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO types of ISOTONIC muscle contraction.', options:['Concentric','Eccentric','Isometric','Static'], answer:[0,1], tip:'Isotonic contractions involve movement and split into concentric (shortening) and eccentric (lengthening).', svg:null, imageUrl:null },
+      { id:'c19', topic:'contractions', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sporting examples of an ISOMETRIC contraction.', options:['Holding a handstand in gymnastics','Holding a wall sit','Lifting a dumbbell in a bicep curl','Kicking a football'], answer:[0,1], tip:'Any static hold without joint movement is isometric.', svg:null, imageUrl:null },
+      { id:'c20', topic:'contractions', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about ECCENTRIC contractions is FALSE?', options:['The muscle shortens as it contracts','The muscle lengthens under tension','It helps control downward movements','It is a type of isotonic contraction'], answer:0, tip:'Eccentric = lengthening under tension. Shortening is concentric!', svg:null, imageUrl:null },
+
+      // ===================== MUSCLE FIBRES (20) =====================
+      { id:'f01', topic:'fibres', type:'mcq', badge:'Muscle Fibres', prompt:'Which main muscle fibre type is used by a 100m sprinter?', options:['Fast-twitch (Type II)','Slow-twitch (Type I)','Cardiac fibres','Smooth fibres'], answer:0, tip:'Fast-twitch (Type II) fibres contract rapidly and generate high force for sprinting.', svg:null, imageUrl:null },
+      { id:'f02', topic:'fibres', type:'mcq', badge:'Muscle Fibres', prompt:'Which main muscle fibre type is used by a marathon or cross-country runner?', options:['Slow-twitch (Type I)','Fast-twitch (Type II)','White fibres','Anaerobic fibres'], answer:0, tip:'Slow-twitch (Type I) fibres work aerobically and resist fatigue over long distances.', svg:null, imageUrl:null },
+      { id:'f03', topic:'fibres', type:'mcq', badge:'Athlete Scouting', prompt:'This performer has 75% fast-twitch and 25% slow-twitch fibres. Which event suits them best?', options:['100m / 200m sprinting','Cross-country running','Marathon','Long-distance swimming'], answer:0, tip:'75% fast-twitch gives explosive power and speed for short sprint events.', svg:'fibres_75_25', imageUrl:null },
+      { id:'f04', topic:'fibres', type:'mcq', badge:'Athlete Scouting', prompt:'This performer has 80% slow-twitch and 20% fast-twitch fibres. Which event suits them best?', options:['Cross-country running','Shot put','High jump','100m sprint'], answer:0, tip:'80% slow-twitch provides high fatigue tolerance and aerobic endurance for steady-pace distance racing.', svg:'fibres_80_20', imageUrl:null },
+      { id:'f05', topic:'fibres', type:'mcq', badge:'Athlete Scouting', prompt:'This performer has 45% fast-twitch and 55% slow-twitch fibres. Which activity suits them best?', options:['Tennis (or team games)','100m sprint','Shot put','Ultra-marathon'], answer:0, tip:'A near 50/50 split suits games needing both aerobic stamina and anaerobic sprints/powerful shots.', svg:'fibres_45_55', imageUrl:null },
+      { id:'f06', topic:'fibres', type:'mcq', badge:'Applied Sport', prompt:'Why does a long-distance cyclist still benefit from having ~20% FAST-TWITCH fibres?', options:['For a sprint finish or climbing/holding off a challenge','To stay red in colour','To supply aerobic oxygen','To slow down muscle contractions'], answer:0, tip:'Cambridge favourite! Endurance athletes use their fast-twitch fibres for a sprint finish or steep surge.', svg:'fibres_80_20', imageUrl:null },
+      { id:'f07', topic:'fibres', type:'mcq', badge:'Applied Sport', prompt:'Why does a 200m sprinter still benefit from having ~25% SLOW-TWITCH fibres?', options:['Speed endurance late in the race & aerobic recovery','To generate maximum explosive force','To make muscles paler','To avoid using oxygen'], answer:0, tip:'Slow-twitch fibres help maintain speed endurance at the end of a 200m and aid recovery/cool-down.', svg:'fibres_75_25', imageUrl:null },
+      { id:'f08', topic:'fibres', type:'mcq', badge:'Applied Sport', prompt:'Which muscle fibre type is dominant during a HIGH JUMP or LONG JUMP take-off?', options:['Fast-twitch (Type II)','Slow-twitch (Type I)','Red aerobic fibres','Endurance fibres'], answer:0, tip:'Jumping requires fast leg speed on the run-up and explosive anaerobic power at take-off.', svg:null, imageUrl:null },
+      { id:'f09', topic:'fibres', type:'mcq', badge:'Applied Sport', prompt:'A shot putter needs maximum explosive force in 2 seconds. Which fibre type dominates?', options:['Fast-twitch (Type II)','Slow-twitch (Type I)','High-capillary fibres','Aerobic fibres'], answer:0, tip:'Throwing events (shot put, javelin) rely on fast-twitch fibres for high force and power.', svg:null, imageUrl:null },
+      { id:'f10', topic:'fibres', type:'mcq', badge:'Characteristics', prompt:'How do fast-twitch fibres supply energy compared to slow-twitch fibres?', options:['Fast-twitch: anaerobic • Slow-twitch: aerobic','Fast-twitch: aerobic • Slow-twitch: anaerobic','Both are strictly anaerobic','Both are strictly aerobic'], answer:0, tip:'Fast-twitch = anaerobic (no oxygen needed, quick bursts); Slow-twitch = aerobic (requires oxygen).', svg:null, imageUrl:null },
+      { id:'f11', topic:'fibres', type:'mcq', badge:'Characteristics', prompt:'Why are SLOW-TWITCH muscle fibres RED in colour?', options:['High myoglobin content and rich capillarisation (blood supply)','Low oxygen supply','They produce lactic acid','They contract faster'], answer:0, tip:'More capillaries and oxygen-carrying myoglobin give slow-twitch fibres their red appearance.', svg:null, imageUrl:null },
+      { id:'f12', topic:'fibres', type:'binary', badge:'Binary Blitz', prompt:'HIGH fatigue tolerance (do not tire quickly): FAST-TWITCH or SLOW-TWITCH?', options:['Slow-Twitch','Fast-Twitch'], answer:0, tip:'Slow-twitch fibres have high fatigue tolerance, letting athletes work for long periods.', svg:null, imageUrl:null },
+      { id:'f13', topic:'fibres', type:'binary', badge:'Binary Blitz', prompt:'Generates LARGE force / explosive power: FAST-TWITCH or SLOW-TWITCH?', options:['Fast-Twitch','Slow-Twitch'], answer:0, tip:'Fast-twitch fibres generate much greater force than slow-twitch fibres.', svg:null, imageUrl:null },
+      { id:'f14', topic:'fibres', type:'binary', badge:'Binary Blitz', prompt:'WHITE / PALE in colour with lower capillarisation: FAST-TWITCH or SLOW-TWITCH?', options:['Fast-Twitch','Slow-Twitch'], answer:0, tip:'Fast-twitch fibres are white/pale because they have less myoglobin and fewer capillaries.', svg:null, imageUrl:null },
+      { id:'f15', topic:'fibres', type:'binary', badge:'Binary Blitz', prompt:'Contracts SLOWLY with lower force: FAST-TWITCH or SLOW-TWITCH?', options:['Slow-Twitch','Fast-Twitch'], answer:0, tip:'Slow-twitch fibres contract more slowly and produce less force, ideal for steady pacing.', svg:null, imageUrl:null },
+      { id:'f16', topic:'fibres', type:'binary', badge:'Binary Blitz', prompt:'Tires quickly (LOW fatigue tolerance): FAST-TWITCH or SLOW-TWITCH?', options:['Fast-Twitch','Slow-Twitch'], answer:0, tip:'Fast-twitch fibres can only sustain maximum anaerobic effort for a short period of time.', svg:null, imageUrl:null },
+      { id:'f17', topic:'fibres', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of FAST-TWITCH muscle fibres.', options:['Contract quickly','Anaerobic energy supply','Red in colour','High fatigue tolerance'], answer:[0,1], tip:'Fast-twitch = quick contraction, large force, anaerobic, white/pale, low fatigue tolerance.', svg:null, imageUrl:null },
+      { id:'f18', topic:'fibres', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of SLOW-TWITCH muscle fibres.', options:['Aerobic energy supply','High fatigue tolerance','White/pale in colour','Large explosive force'], answer:[0,1], tip:'Slow-twitch = slow contraction, low force, aerobic, red colour, high fatigue tolerance.', svg:null, imageUrl:null },
+      { id:'f19', topic:'fibres', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sports where a HIGH proportion of FAST-TWITCH fibres is most beneficial.', options:['100m sprinting','Shot put','Cross-country running','Road cycling (Tour stage)'], answer:[0,1], tip:'Short, explosive power/speed events favour fast-twitch; long endurance events favour slow-twitch.', svg:null, imageUrl:null },
+      { id:'f20', topic:'fibres', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about FAST-TWITCH fibres is INCORRECT?', options:['They have a high fatigue tolerance','They contract rapidly','They are white/pale in colour','They produce large amounts of force'], answer:0, tip:'Fast-twitch fibres have LOW fatigue tolerance—they tire quickly during all-out effort.', svg:null, imageUrl:null }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. ACTIVE RESET MICRO-BREAKS (20s Optional PE Brain Breaks)
+     * =========================================================================
+     */
+    const ACTIVE_RESETS = [
+      { emoji:'🧱', title:'Isometric Wall Sit', prompt:'Find a wall and hold a 15-second squat! Feel your quadriceps contracting ISOMETRICALLY—working hard without changing length.' },
+      { emoji:'🩰', title:'Plantar Flexion Calf Raises', prompt:'Stand up and rise onto your tiptoes 8 times. That is PLANTAR FLEXION at the ankle, with your gastrocnemius as the agonist!' },
+      { emoji:'💪', title:'Concentric / Eccentric Air Curls', prompt:'Do 8 slow air bicep curls. Up = CONCENTRIC (biceps shorten). Down = ECCENTRIC (biceps lengthen under control).' },
+      { emoji:'🦅', title:'Scapula Squeezes', prompt:'Pull your shoulder blades (flat bones!) back and together for 10 seconds to open your chest and reset your posture.' }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. INLINE SVG DIAGRAM GENERATORS (Zero Broken Images)
+     * =========================================================================
+     */
+    function renderSVG(key) {
+      if (key === 'synovial') {
+        return `
+          <svg viewBox="0 0 320 185" class="w-full max-w-[290px] h-auto" aria-label="Synovial Joint">
+            <path d="M 105 12 C 65 52, 65 132, 105 172 L 215 172 C 255 132, 255 52, 215 12 Z" fill="#E2E8F0" stroke="#64748B" stroke-width="2.5"/>
+            <path d="M 112 20 C 78 58, 78 126, 112 164 L 208 164 C 242 126, 242 58, 208 20 Z" fill="#BAE6FD" stroke="#1EB9DC" stroke-width="2.5"/>
+            <path d="M 122 8 L 122 63 C 122 80, 198 80, 198 63 L 198 8 Z" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+            <path d="M 122 62 C 122 81, 198 81, 198 62 C 198 72, 122 72, 122 62 Z" fill="#FBBA07" stroke="#B45309" stroke-width="1.5"/>
+            <path d="M 122 177 L 122 122 C 122 105, 198 105, 198 122 L 198 177 Z" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+            <path d="M 122 123 C 122 104, 198 104, 198 123 C 198 113, 122 113, 122 123 Z" fill="#FBBA07" stroke="#B45309" stroke-width="1.5"/>
+            <line x1="48" y1="92" x2="145" y2="92" stroke="#004587" stroke-width="2.5"/>
+            <circle cx="145" cy="92" r="3.5" fill="#004587"/>
+            <circle cx="32" cy="92" r="14" fill="#004587"/>
+            <text x="32" y="97" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="14">A</text>
+            <line x1="272" y1="58" x2="228" y2="82" stroke="#E73037" stroke-width="2.5"/>
+            <circle cx="228" cy="82" r="3.5" fill="#E73037"/>
+            <circle cx="288" cy="58" r="14" fill="#E73037"/>
+            <text x="288" y="63" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="14">B</text>
+            <line x1="272" y1="126" x2="185" y2="115" stroke="#004587" stroke-width="2.5"/>
+            <circle cx="185" cy="115" r="3.5" fill="#004587"/>
+            <circle cx="288" cy="126" r="14" fill="#004587"/>
+            <text x="288" y="131" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="14">C</text>
+          </svg>`;
+      }
+      if (key === 'elbow') {
+        return `
+          <svg viewBox="0 0 300 160" class="w-full max-w-[270px] h-auto" aria-label="Elbow Flexion">
+            <path d="M 55 15 L 55 118 C 55 138, 95 138, 95 118 L 95 15 Z" fill="#E2E8F0" stroke="#004587" stroke-width="2.5"/>
+            <path d="M 95 40 C 115 58, 115 90, 95 105" fill="#FBBA07" fill-opacity="0.5" stroke="#D99B00" stroke-width="2"/>
+            <path d="M 85 108 L 225 94 C 242 92, 245 118, 228 122 L 88 136 C 68 138, 65 110, 85 108 Z" fill="#E2E8F0" stroke="#004587" stroke-width="2.5"/>
+            <circle cx="78" cy="122" r="7" fill="#004587"/>
+            <path d="M 215 84 C 205 38, 155 22, 118 32" fill="none" stroke="#E73037" stroke-width="5" stroke-linecap="round"/>
+            <polygon points="108,35 126,22 124,42" fill="#E73037"/>
+            <text x="195" y="30" fill="#004587" font-weight="bold" font-size="12">MOVEMENT</text>
+          </svg>`;
+      }
+      if (key === 'knee') {
+        return `
+          <svg viewBox="0 0 340 155" class="w-full max-w-[310px] h-auto" aria-label="Knee Extension A to B">
+            <g transform="translate(20, 8)">
+              <rect x="0" y="0" width="120" height="138" rx="14" fill="#FFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <text x="60" y="128" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">STAGE A</text>
+              <line x1="65" y1="22" x2="65" y2="70" stroke="#004587" stroke-width="11" stroke-linecap="round"/>
+              <line x1="65" y1="70" x2="28" y2="96" stroke="#004587" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="65" cy="70" r="6.5" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+              <circle cx="96" cy="102" r="10" fill="#f8f9fa" stroke="#004587" stroke-width="2"/>
+            </g>
+            <path d="M 152 75 L 184 75" stroke="#1EB9DC" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="190,75 178,67 178,83" fill="#1EB9DC"/>
+            <g transform="translate(200, 8)">
+              <rect x="0" y="0" width="120" height="138" rx="14" fill="#FFF" stroke="#CBD5E1" stroke-width="1.5"/>
+              <text x="60" y="128" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">STAGE B</text>
+              <line x1="45" y1="22" x2="65" y2="68" stroke="#004587" stroke-width="11" stroke-linecap="round"/>
+              <line x1="65" y1="68" x2="102" y2="96" stroke="#E73037" stroke-width="9" stroke-linecap="round"/>
+              <circle cx="65" cy="68" r="6.5" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+            </g>
+          </svg>`;
+      }
+      if (key === 'ankle') {
+        return `
+          <svg viewBox="0 0 280 155" class="w-full max-w-[250px] h-auto" aria-label="Ankle Plantar Flexion">
+            <rect x="20" y="128" width="145" height="14" rx="4" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/>
+            <path d="M 170 140 Q 195 132, 220 140 T 270 140" fill="none" stroke="#1EB9DC" stroke-width="3" stroke-linecap="round"/>
+            <path d="M 95 12 L 118 80 C 122 91, 132 97, 138 107 L 150 126 L 126 126 L 106 100 L 75 12 Z" fill="#E2E8F0" stroke="#004587" stroke-width="2.5"/>
+            <path d="M 78 24 C 66 46, 72 68, 92 80" fill="none" stroke="#E73037" stroke-width="5" stroke-linecap="round"/>
+            <circle cx="115" cy="91" r="6" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+            <path d="M 178 110 L 178 60" stroke="#004587" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="178,50 170,64 186,64" fill="#004587"/>
+            <text x="190" y="88" fill="#004587" font-weight="bold" font-size="11">HEEL UP</text>
+          </svg>`;
+      }
+      if (key && key.startsWith('fibres_')) {
+        const parts = key.split('_');
+        const fast = parseInt(parts[1], 10);
+        const slow = parseInt(parts[2], 10);
+        const fastW = Math.round((fast / 100) * 260);
+        const slowW = 260 - fastW;
+        return `
+          <svg viewBox="0 0 320 105" class="w-full max-w-[300px] h-auto" aria-label="Muscle Fibre Split">
+            <text x="30" y="22" fill="#004587" font-weight="bold" font-size="12">ATHLETE MUSCLE FIBRE PROFILE</text>
+            <rect x="30" y="34" width="${fastW}" height="32" rx="6" fill="#FBBA07"/>
+            <rect x="${30 + fastW}" y="34" width="${slowW}" height="32" rx="6" fill="#E73037"/>
+            <text x="30" y="86" fill="#B45309" font-weight="bold" font-size="12">⚡ Fast-Twitch: ${fast}%</text>
+            <text x="290" y="86" text-anchor="end" fill="#E73037" font-weight="bold" font-size="12">🔴 Slow-Twitch: ${slow}%</text>
+          </svg>`;
+      }
+      if (key === 'skeleton_leg' || key === 'skeleton_arm') {
+        const label = key === 'skeleton_leg' ? 'LOWER LIMB ANATOMY' : 'UPPER LIMB ANATOMY';
+        return `
+          <svg viewBox="0 0 300 100" class="w-full max-w-[270px] h-auto" aria-label="${label}">
+            <rect x="8" y="8" width="284" height="84" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+            <g transform="translate(32, 34)">
+              <circle cx="10" cy="8" r="8" fill="#004587"/>
+              <circle cx="10" cy="22" r="8" fill="#004587"/>
+              <rect x="12" y="9" width="52" height="12" fill="#004587"/>
+              <circle cx="66" cy="8" r="8" fill="#004587"/>
+              <circle cx="66" cy="22" r="8" fill="#004587"/>
+            </g>
+            <text x="126" y="42" fill="#64748B" font-weight="bold" font-size="10">SKELETAL FOCUS</text>
+            <text x="126" y="62" fill="#004587" font-weight="bold" font-size="13">${label}</text>
+            <rect x="126" y="70" width="120" height="5" rx="2.5" fill="#FBBA07"/>
+          </svg>`;
+      }
+      return '';
+    }
+
+    /**
+     * =========================================================================
+     * 4. WEB AUDIO API SYNTHESIZER
+     * =========================================================================
+     */
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      refill() {
+        this.tone(587, 0.09, 'triangle', 0.15, 0);
+        this.tone(740, 0.09, 'triangle', 0.15, 0.08);
+        this.tone(880, 0.09, 'triangle', 0.15, 0.16);
+        this.tone(1175, 0.22, 'triangle', 0.15, 0.24);
+      }
+    };
+
+    /**
+     * =========================================================================
+     * 5. SEEDED PRNG (Mulberry32) FOR BUDDY CHALLENGES
+     * =========================================================================
+     */
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const copy = arr.slice();
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    /**
+     * =========================================================================
+     * 6. STATE, CONFIG & LOCAL STORAGE
+     * =========================================================================
+     */
+    const TOPIC_META = [
+      { key: 'all',          label: 'All Chapter 1 (100)' },
+      { key: 'bones',        label: 'Bones & Skeleton (20)' },
+      { key: 'joints',       label: 'Joints & Synovial (20)' },
+      { key: 'movements',    label: 'Movements & Pairs (20)' },
+      { key: 'contractions', label: 'Contractions (20)' },
+      { key: 'fibres',       label: 'Muscle Fibres (20)' }
+    ];
+
+    const TOPIC_NAMES = {
+      bones: 'Bones & Skeleton',
+      joints: 'Joints & Synovial',
+      movements: 'Movements & Pairs',
+      contractions: 'Contractions',
+      fibres: 'Muscle Fibres'
+    };
+
+    const POWERUP_META = {
+      fifty:  { key: 'fifty',  icon: '✂️', name: '50/50',  costText: '-250', cost: 250 },
+      freeze: { key: 'freeze', icon: '❄️', name: 'Freeze', costText: '-150', cost: 150 },
+      shield: { key: 'shield', icon: '🛡️', name: 'Shield', costText: '-200', cost: 200 },
+      double: { key: 'double', icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: 15.0,
+      timerInterval: null,
+      frozenUntil: 0,
+
+      // Tactical Power-Up Inventory (1 of each at start)
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+
+      resetInterval: null
+    };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_11_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(score, maxStreak) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, score);
+      s.bestStreak = Math.max(s.bestStreak, maxStreak);
+      s.runs += 1;
+      try { localStorage.setItem('cdl_igcse_11_sprint', JSON.stringify(s)); } catch {}
+      return s;
+    }
+
+    function getRank(score) {
+      if (score >= 16000) return { name: 'All-Star', icon: '🏆' };
+      if (score >= 11000) return { name: 'Captain', icon: '🥇' };
+      if (score >= 6000)  return { name: 'Starter', icon: '🥈' };
+      return { name: 'Benchwarmer', icon: '🥉' };
+    }
+
+    function getStreakMult(streak) {
+      if (streak >= 8) return 3;
+      if (streak >= 5) return 2;
+      if (streak >= 3) return 1.5;
+      return 1;
+    }
+
+    /**
+     * =========================================================================
+     * 7. UI HELPERS & START SCREEN
+     * =========================================================================
+     */
+    const screens = {
+      start: document.getElementById('screen-start'),
+      quiz: document.getElementById('screen-quiz'),
+      results: document.getElementById('screen-results')
+    };
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function renderStartScreen() {
+      const stats = getStats();
+      const rank = getRank(stats.highScore);
+      document.getElementById('stat-highscore').textContent = stats.highScore.toLocaleString();
+      document.getElementById('stat-beststreak').textContent = `${stats.bestStreak} 🔥`;
+      document.getElementById('stat-runs').textContent = stats.runs;
+      document.getElementById('start-rank-icon').textContent = rank.icon;
+      document.getElementById('start-rank-name').textContent = rank.name;
+
+      const pillsBox = document.getElementById('topic-pills');
+      pillsBox.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const btn = document.createElement('button');
+        btn.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        btn.textContent = t.label;
+        btn.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        pillsBox.appendChild(btn);
+      });
+
+      const banner = document.getElementById('challenge-banner');
+      if (state.challengeTarget !== null) {
+        banner.classList.remove('hidden');
+        document.getElementById('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        document.getElementById('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        banner.classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      const params = new URLSearchParams(window.location.search);
+      const seed = parseInt(params.get('seed'), 10);
+      const beat = parseInt(params.get('beat'), 10);
+      const topic = params.get('topic');
+      if (!isNaN(seed) && !isNaN(beat)) {
+        state.seed = seed;
+        state.challengeTarget = beat;
+        if (topic && TOPIC_META.some(t => t.key === topic)) {
+          state.selectedTopic = topic;
+        }
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 8. QUIZ ENGINE
+     * =========================================================================
+     */
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+
+      const pool = state.selectedTopic === 'all'
+        ? QUESTIONS.slice()
+        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+
+      const chosen = seededShuffle(pool, rng).slice(0, 12);
+
+      // Shuffle options deterministically
+      state.questions = chosen.map(q => {
+        const indexed = q.options.map((text, idx) => ({ text, origIdx: idx }));
+        const mixed = seededShuffle(indexed, rng);
+        const newOptions = mixed.map(item => item.text);
+        const newAnswer = Array.isArray(q.answer)
+          ? q.answer.map(a => mixed.findIndex(item => item.origIdx === a))
+          : mixed.findIndex(item => item.origIdx === q.answer);
+        return { ...q, options: newOptions, answer: newAnswer };
+      });
+
+      state.currentIndex = 0;
+      state.isRedemption = false;
+      state.missedQuestions = [];
+      state.score = 0;
+      state.streak = 0;
+      state.maxStreak = 0;
+      state.correctCount = 0;
+      state.totalMain = state.questions.length;
+      state.topicStats = {};
+      state.inv = { fifty: 1, freeze: 1, shield: 1, double: 1 };
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const ghostBox = document.getElementById('ghost-bar-container');
+      if (state.challengeTarget !== null) {
+        ghostBox.classList.remove('hidden');
+        document.getElementById('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        ghostBox.classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      document.getElementById('hud-score').textContent = state.score.toLocaleString();
+      document.getElementById('hud-streak').textContent = state.streak;
+
+      const mult = getStreakMult(state.streak);
+      document.getElementById('hud-mult').textContent = `${mult}x`;
+
+      const pill = document.getElementById('hud-streak-pill');
+      if (state.streak >= 3) {
+        pill.className = 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all';
+      } else {
+        pill.className = 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+      }
+
+      document.getElementById('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      document.getElementById('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+      renderActiveBuffs();
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      document.getElementById('ghost-progress-bar').style.width = `${pct}%`;
+      const status = document.getElementById('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        status.textContent = '🔥 Ahead of Buddy!';
+        status.className = 'text-emerald-600 font-extrabold';
+      } else {
+        status.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        status.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderActiveBuffs() {
+      const box = document.getElementById('active-buffs');
+      box.innerHTML = '';
+      if (state.activeDouble) {
+        box.innerHTML += `<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>`;
+      }
+      if (state.activeShield) {
+        box.innerHTML += `<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>`;
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = document.getElementById('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+
+      ['fifty', 'freeze', 'shield', 'double'].forEach(key => {
+        const meta = POWERUP_META[key];
+        const count = state.inv[key];
+        const invalidFormat = key === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ);
+        const alreadyActive = (key === 'double' && state.activeDouble) || (key === 'shield' && state.activeShield);
+        const disabled = state.answered || state.isRedemption || count <= 0 || invalidFormat || alreadyActive;
+
+        const btn = document.createElement('button');
+        btn.disabled = disabled;
+        btn.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 transition-all ${
+          disabled
+            ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed'
+            : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        btn.innerHTML = `
+          <span>${meta.icon} ${meta.name}</span>
+          <span class="text-[10px] px-1.5 py-0.5 rounded-full ${key === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${meta.costText}</span>
+          <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${count}</span>
+        `;
+        btn.onclick = () => activatePowerup(key);
+        tray.appendChild(btn);
+      });
+    }
+
+    function activatePowerup(key) {
+      if (state.answered || state.isRedemption || state.inv[key] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const meta = POWERUP_META[key];
+
+      if (key === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        const buttons = Array.from(document.querySelectorAll('.option-btn'));
+        const wrongBtns = buttons.filter((_, i) => i !== q.answer);
+        wrongBtns.slice(0, 2).forEach(b => {
+          b.disabled = true;
+          b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+        });
+        state.usedFiftyThisQ = true;
+      } else if (key === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        document.getElementById('timer-freeze-overlay').classList.remove('hidden');
+      } else if (key === 'shield') {
+        state.activeShield = true;
+      } else if (key === 'double') {
+        state.activeDouble = true;
+      }
+
+      state.inv[key] -= 1;
+      if (meta.cost > 0) {
+        state.score = Math.max(0, state.score - meta.cost);
+      }
+
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      state.answered = false;
+      state.tapTwoPicks = [];
+      state.frozenUntil = 0;
+      state.usedFiftyThisQ = false;
+
+      document.getElementById('feedback-drawer').classList.add('hidden');
+      document.getElementById('timer-freeze-overlay').classList.add('hidden');
+      document.getElementById('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      // Badge styling
+      const badge = document.getElementById('q-format-badge');
+      const styleMap = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styleMap[q.type]}`;
+
+      document.getElementById('q-prompt').textContent = q.prompt;
+
+      // Visual
+      const visBox = document.getElementById('q-visual');
+      if (q.imageUrl) {
+        visBox.innerHTML = `<img src="${q.imageUrl}" alt="Diagram" class="max-h-48 rounded-xl object-contain" />`;
+        visBox.classList.remove('hidden');
+      } else if (q.svg) {
+        visBox.innerHTML = renderSVG(q.svg);
+        visBox.classList.remove('hidden');
+      } else {
+        visBox.innerHTML = '';
+        visBox.classList.add('hidden');
+      }
+
+      document.getElementById('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      // Options
+      const optBox = document.getElementById('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+
+        if (q.type === 'binary') {
+          btn.textContent = optText;
+        } else {
+          btn.innerHTML = `
+            <span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span>
+            <span class="leading-snug">${optText}</span>
+          `;
+        }
+        btn.onclick = () => handleOptionClick(idx, btn);
+        optBox.appendChild(btn);
+      });
+
+      const card = document.getElementById('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = 15.0;
+      const bar = document.getElementById('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+        if (Date.now() < state.frozenUntil) return;
+        document.getElementById('timer-freeze-overlay').classList.add('hidden');
+
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / 15) * 100;
+        bar.style.width = `${pct}%`;
+
+        if (pct < 30) bar.className = 'h-full bg-[#E73037] rounded-full';
+        else if (pct < 60) bar.className = 'h-full bg-[#FBBA07] rounded-full';
+        else bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+
+        if (state.tapTwoPicks.length === 2) {
+          evaluateAnswer(state.tapTwoPicks, false);
+        }
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(selection, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+
+      const q = state.questions[state.currentIndex];
+      let isCorrect = false;
+
+      if (!timedOut) {
+        if (q.type === 'taptwo') {
+          isCorrect = selection.slice().sort().join(',') === q.answer.slice().sort().join(',');
+        } else {
+          isCorrect = selection === q.answer;
+        }
+      }
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (isCorrect) state.topicStats[q.topic].correct += 1;
+      }
+
+      // Highlight buttons
+      const buttons = Array.from(document.querySelectorAll('.option-btn'));
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        const isRight = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isPicked = Array.isArray(selection) ? selection.includes(i) : selection === i;
+        if (isRight) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isPicked && !isRight) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      // Scoring
+      let ptsDelta = 0;
+      if (isCorrect) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        // Base 1,000 pts ticking down with time (400 floor + 600 speed bonus)
+        const basePts = Math.round(400 + (state.timerRemaining / 15) * 600);
+        const mult = state.isRedemption ? 0.5 : getStreakMult(state.streak);
+        const doubleMult = state.activeDouble ? 2 : 1;
+        ptsDelta = Math.round(basePts * mult * doubleMult);
+        state.score += ptsDelta;
+
+        SFX.correct(state.streak);
+
+        // 5-Streak Refill
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const keys = ['fifty', 'freeze', 'shield', 'double'];
+          const pick = keys[Math.floor(Math.random() * keys.length)];
+          state.inv[pick] += 1;
+          SFX.refill();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        document.getElementById('question-card').classList.add('animate-shake');
+        setTimeout(() => document.getElementById('question-card').classList.remove('animate-shake'), 380);
+
+        if (state.activeDouble) {
+          ptsDelta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      // Feedback banner
+      const drawer = document.getElementById('feedback-drawer');
+      drawer.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-400', 'text-emerald-950', 'bg-red-50', 'border-[#E73037]', 'text-red-950');
+      if (isCorrect) {
+        drawer.classList.add('bg-emerald-50', 'border-emerald-400', 'text-emerald-950');
+        document.getElementById('fb-status-icon').textContent = '✅';
+        document.getElementById('fb-status-title').textContent = state.isRedemption ? 'Redeemed!' : 'Spot On!';
+        document.getElementById('fb-points-earned').textContent = `+${ptsDelta.toLocaleString()} pts`;
+      } else {
+        drawer.classList.add('bg-red-50', 'border-[#E73037]', 'text-red-950');
+        document.getElementById('fb-status-icon').textContent = timedOut ? '⏱️' : '❌';
+        document.getElementById('fb-status-title').textContent = timedOut ? "Time's Up!" : 'Missed It!';
+        document.getElementById('fb-points-earned').textContent = ptsDelta < 0 ? `${ptsDelta} pts (2x Risk)` : '+0 pts';
+      }
+      document.getElementById('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 9. RESULTS SCREEN, BUDDY CHALLENGE & ACTIVE RESET
+     * =========================================================================
+     */
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      saveStats(state.score, state.maxStreak);
+
+      const accuracy = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const rank = getRank(state.score);
+
+      document.getElementById('res-rank-icon').textContent = rank.icon;
+      document.getElementById('res-score').textContent = state.score.toLocaleString();
+      document.getElementById('res-rank-label').textContent = `${rank.name} Rank`;
+      document.getElementById('res-accuracy').textContent = `${accuracy}%`;
+      document.getElementById('res-streak').textContent = `${state.maxStreak} 🔥`;
+      document.getElementById('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      // Highlight Step 3 button in Gold when accuracy >= 80%
+      const step3 = document.getElementById('step3-link');
+      if (accuracy >= 80) {
+        step3.className = 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow';
+      } else {
+        step3.className = 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+      }
+
+      // Challenge outcome
+      const chBanner = document.getElementById('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        chBanner.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-amber-100', 'text-amber-900');
+        if (state.score > state.challengeTarget) {
+          chBanner.classList.add('bg-emerald-100', 'text-emerald-900');
+          chBanner.textContent = `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`;
+        } else {
+          chBanner.classList.add('bg-amber-100', 'text-amber-900');
+          chBanner.textContent = `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+        }
+      } else {
+        chBanner.classList.add('hidden');
+      }
+
+      // Breakdown bars
+      const breakdown = document.getElementById('res-topic-breakdown');
+      breakdown.innerHTML = '';
+      Object.entries(state.topicStats).forEach(([key, data]) => {
+        const pct = Math.round((data.correct / data.total) * 100);
+        const barCol = pct >= 80 ? 'bg-emerald-500' : pct >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        breakdown.innerHTML += `
+          <div>
+            <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+              <span class="text-slate-700">${TOPIC_NAMES[key] || key}</span>
+              <span class="text-[#004587]">${data.correct}/${data.total} (${pct}%)</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${barCol} rounded-full transition-all duration-500" style="width: ${pct}%;"></div>
+            </div>
+          </div>`;
+      });
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const baseUrl = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams({
+        seed: state.seed,
+        beat: state.score,
+        topic: state.selectedTopic
+      });
+      const url = `${baseUrl}?${params.toString()}`;
+
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch {
+        showToast('Could not copy automatically — copy URL from bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const pick = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      document.getElementById('reset-emoji').textContent = pick.emoji;
+      document.getElementById('reset-title').textContent = pick.title;
+      document.getElementById('reset-prompt').textContent = pick.prompt;
+
+      let secs = 20;
+      const display = document.getElementById('reset-timer-display');
+      display.textContent = secs;
+      document.getElementById('reset-modal').classList.remove('hidden');
+
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        display.textContent = secs;
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.refill();
+          display.textContent = '✓';
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      document.getElementById('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    /**
+     * =========================================================================
+     * 10. EVENT LISTENERS & BOOT
+     * =========================================================================
+     */
+    document.getElementById('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      document.getElementById('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+
+    document.getElementById('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+
+    document.getElementById('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+
+    document.getElementById('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    document.getElementById('next-q-btn').onclick = nextQuestion;
+    document.getElementById('play-again-btn').onclick = () => startQuiz(false);
+    document.getElementById('active-reset-btn').onclick = openActiveReset;
+    document.getElementById('reset-skip-btn').onclick = () => closeActiveReset(false);
+    document.getElementById('reset-done-btn').onclick = () => closeActiveReset(true);
+    document.getElementById('challenge-buddy-btn').onclick = copyChallengeLink;
+    document.getElementById('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+
+    document.addEventListener('keydown', (e) => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
