@@ -140,12 +140,18 @@
             border: 1px solid rgba(251, 186, 7, 0.5);
         }
 
-        /* --- Flashcards Hero Callout Card --- */
+        .section-divider-badge-red {
+            color: var(--cdl-red);
+            background-color: rgba(231, 48, 55, 0.1);
+            border: 1px solid rgba(231, 48, 55, 0.3);
+        }
+
+        /* --- Hero Callout Cards (Step 1 & Step 2) --- */
         .flashcard-hero {
             background: linear-gradient(135deg, #004587 0%, #002d5a 100%);
             border-radius: 20px;
             padding: 32px 35px;
-            margin-bottom: 50px;
+            margin-bottom: 45px;
             color: #ffffff;
             text-align: left;
             display: flex;
@@ -157,6 +163,12 @@
             position: relative;
             overflow: hidden;
             box-sizing: border-box;
+        }
+
+        .games-hero {
+            background: linear-gradient(135deg, #003a72 0%, #005b96 100%);
+            border-left: 8px solid var(--cdl-bright-blue);
+            margin-bottom: 50px;
         }
 
         .flashcard-hero-content {
@@ -211,6 +223,18 @@
             box-shadow: 0 12px 25px rgba(255, 255, 255, 0.25);
         }
 
+        .btn-games {
+            background-color: var(--cdl-bright-blue);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(30, 185, 220, 0.32);
+        }
+
+        .btn-games:hover {
+            background-color: #ffffff;
+            color: var(--cdl-blue);
+            box-shadow: 0 12px 25px rgba(255, 255, 255, 0.25);
+        }
+
         .btn-flashcards .btn-icon {
             margin-left: 0;
             font-size: 18px;
@@ -228,6 +252,10 @@
                 padding: 28px 22px;
                 border-left: none;
                 border-top: 6px solid var(--cdl-gold);
+            }
+            .games-hero {
+                border-left: none;
+                border-top: 6px solid var(--cdl-bright-blue);
             }
             .flashcard-cta-group {
                 width: 100%;
@@ -504,10 +532,34 @@
             </div>
         </div>
 
-        <!-- STEP 2: Centered Divider Above Exam Practice -->
+        <!-- STEP 2: Conditioned Games -->
+        <div id="conditioned-games" class="section-divider">
+            <div class="section-divider-line"></div>
+            <span class="section-divider-badge section-divider-badge-red">🎮 Step 2: Conditioned Games</span>
+            <div class="section-divider-line"></div>
+        </div>
+
+        <!-- Conditioned Games Callout Banner -->
+        <div class="flashcard-hero games-hero">
+            <div class="flashcard-hero-content">
+                <h2>Rapid-Fire Sprints &amp; Conditioned Games 🎮</h2>
+                <p>
+                    Put your recall under match-day pressure. Play timed topic sprints with tactical power-ups, dodge classic Cambridge mark-scheme traps, and challenge a buddy to beat your score.
+                </p>
+            </div>
+            <div class="flashcard-cta-group">
+                <!-- Change href="games/" to "/games/" if the games folder is at the site root -->
+                <a href="games/" class="btn-flashcards btn-games">
+                    <span>🏆 Launch Games Hub</span>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- STEP 3: Centered Divider Above Exam Practice -->
         <div id="exam-practice" class="section-divider">
             <div class="section-divider-line"></div>
-            <span class="section-divider-badge">📝 Step 2: Official Exam Practice</span>
+            <span class="section-divider-badge">📝 Step 3: Official Exam Practice</span>
             <div class="section-divider-line"></div>
         </div>
         
