@@ -142,3 +142,319 @@
             margin-bottom: 30px;
             box-shadow: 0 4px 20px rgba(0, 69, 135, 0.04);
             border: 1px solid #eaeaea;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .topic-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--cdl-blue);
+            margin-bottom: 20px;
+            text-align: left;
+            padding-left: 15px;
+            border-left: 4px solid var(--cdl-bright-blue);
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Modern Pill Buttons */
+        .btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 750px;
+            background-color: var(--cdl-blue);
+            color: #ffffff;
+            padding: 16px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 69, 135, 0.1);
+            box-sizing: border-box;
+        }
+
+        .btn-text-area {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .btn-title {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-subtitle {
+            font-weight: 300;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .btn:hover {
+            background-color: var(--cdl-bright-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(30, 185, 220, 0.2);
+        }
+
+        .status-pill {
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
+            border-radius: 50px;
+        }
+
+        .status-live {
+            background-color: var(--cdl-gold);
+            color: var(--cdl-blue);
+        }
+
+        .status-soon {
+            background-color: #d1d5db;
+            color: #6b7280;
+        }
+
+        .btn-disabled {
+            background-color: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        .btn-disabled .btn-subtitle {
+            color: #9ca3af;
+        }
+
+        .btn-disabled:hover {
+            background-color: #e5e7eb;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+
+        .btn:hover:not(.btn-disabled) .btn-icon {
+            transform: translateX(6px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--cdl-blue);
+            border: 2px solid var(--cdl-blue);
+            box-shadow: none;
+            max-width: 450px;
+            margin: 10px auto 0 auto;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--cdl-blue);
+            color: #ffffff;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 69, 135, 0.2);
+        }
+
+        .btn-secondary:hover .btn-icon-back {
+            transform: translateX(-6px);
+        }
+
+        @media (max-width: 768px) {
+            .header-logo-area img {
+                height: 80px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .btn {
+                padding: 15px 22px;
+                border-radius: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="width: 100%; background-color: #ffffff;">
+        <div class="header-container">
+            <div class="header-title-area">
+                <h1>IGCSE <span class="highlight">Physical Education</span></h1>
+                <div class="benefit-text">Preparation, Practice, Performance</div>
+            </div>
+            <div class="header-logo-area">
+                <img src="../images/athletics-logo.png" alt="Collège du Léman Athletics">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Back to IGCSE PE Home (top quick nav) -->
+        <div style="text-align: left; max-width: 750px; margin: 0 auto 25px auto;">
+            <a href="../" style="color: var(--cdl-blue); text-decoration: none; font-weight: bold; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;">
+                <span>←</span> Back to IGCSE PE Hub
+            </a>
+        </div>
+
+        <!-- STEP 2 Divider -->
+        <div class="section-divider">
+            <div class="section-divider-line"></div>
+            <span class="section-divider-badge-red">🎮 Step 2: Conditioned Games</span>
+            <div class="section-divider-line"></div>
+        </div>
+
+        <span class="welcome-text">Rapid-Fire Sprints &amp; Practice Games 🏆</span>
+
+        <p>
+            Test your recall under match-day pressure. Choose a topic below to play timed sprints with tactical power-ups, dodge classic Cambridge mark-scheme traps, and challenge a buddy to beat your score.
+        </p>
+
+        <!-- Topic 1 -->
+        <div class="topic-section">
+            <div class="topic-title">Topic 1: Anatomy and Physiology</div>
+            <div class="button-container">
+                <a href="01/" class="btn">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (1.1) Skeletal and Muscular System
+                            <span class="status-pill status-live">100 Qs • Live</span>
+                        </span>
+                        <span class="btn-subtitle">Functions of the skeleton, joint types, movement, contractions, and muscle fibre types</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="02/" class="btn">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (1.2) Respiratory and Circulatory Systems
+                            <span class="status-pill status-live">100 Qs • Live</span>
+                        </span>
+                        <span class="btn-subtitle">Mechanics of breathing, gaseous exchange, blood vessels, and cardiac output</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="03/" class="btn btn-disabled">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (1.3) Energy Supply and the Effects of Exercise
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Aerobic/anaerobic respiration, recovery, EPOC, and short/long-term effects</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="04/" class="btn btn-disabled">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (1.4) Simple Biomechanics
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Principles of force, mass, acceleration, applications, and levers</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Topic 2 -->
+        <div class="topic-section">
+            <div class="topic-title">Topic 2: Health, Fitness and Training</div>
+            <div class="button-container">
+                <a href="05/" class="btn btn-disabled">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (2.1 &amp; 2.2) Health, Well-being, Diet and Energy Sources
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Physical, mental, and social health, nutrients, and energy balance</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="06/" class="btn btn-disabled">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (2.3, 2.4 &amp; 2.5) Fitness, Principles &amp; Methods of Training
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Components of fitness, SPORT, FITT, overtraining, and training methods</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Topic 3 -->
+        <div class="topic-section">
+            <div class="topic-title">Topic 3: Skill Acquisition and Psychology</div>
+            <div class="button-container">
+                <a href="07/" class="btn">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (3.1 &amp; 3.2) Skill, Information Processing, Learning &amp; Feedback
+                            <span class="status-pill status-live">100 Qs • Live</span>
+                        </span>
+                        <span class="btn-subtitle">Skill continua, information processing model, stages of learning, and guidance</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+                <a href="08/" class="btn btn-disabled">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (3.3) Sports Psychology
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">SMARTER goal setting, motivation, arousal, anxiety, relaxation, and personality</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Topic 4 -->
+        <div class="topic-section">
+            <div class="topic-title">Topic 4: Social, Cultural and Ethical Influences</div>
+            <div class="button-container">
+                <a href="09/" class="btn btn-disabled">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            (4.1 – 4.4) Leisure, Media, Ethics, Safety &amp; Access
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Sports development pyramid, sponsorship, PEDs, sportsmanship, and risk assessment</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Back to IGCSE PE Home -->
+        <div style="text-align: center;">
+            <a href="../" class="btn btn-secondary">
+                <span class="btn-text-area" style="text-align: center; width: 100%; flex-direction: row; justify-content: center; align-items: center;">
+                    <span class="btn-icon btn-icon-back" style="margin-left: 0; margin-right: 15px;">←</span>
+                    <span class="btn-title" style="margin-bottom: 0;">Back to IGCSE PE Hub</span>
+                </span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>
