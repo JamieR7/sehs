@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(1.3) Energy Supply &amp; Effects of Exercise — Conditioned Game | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Conditioned Games</span>
+          <span class="sm:hidden">Back</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Topic 1.3 • Energy Supply &amp; Effects of Exercise
+          </div>
+        </button>
+      </div>
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🎮 Step 2 • 12-Question Rapid-Fire Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (1.3) Energy Supply &amp; Effects of Exercise
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              100 Cambridge 0413 questions. 20 seconds per question. Master aerobic &amp; anaerobic respiration, EPOC, recovery factors, and short/long-term effects.
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Chips -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Sub-Topic Filter</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Topic</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Iron Panther Rank</div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/13/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch 1.3 Past Papers →</span>
+          </a>
+        </div>
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Sub-Topic Filter</button>
+        </div>
+      </div>
+
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Sub-Topic</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Active Physiology Reset</div>
+      <div id="reset-emoji" class="text-5xl my-2">🏃</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 100 AUTHENTIC CAMBRIDGE IGCSE PE (0413) TOPIC 1.3 QUESTIONS (20 EACH)
+    // =========================================================================
+    const QUESTIONS = [
+      // 1. AEROBIC & ANAEROBIC (20)
+      { id:'aa01', topic:'aerobic_anaerobic', type:'mcq', badge:'Respiration Equation', prompt:'Complete the aerobic respiration equation shown by identifying ?1 and ?2.', options:['?1: Oxygen • ?2: Carbon dioxide','?1: Carbon dioxide • ?2: Oxygen','?1: Lactic acid • ?2: Oxygen','?1: Glycogen • ?2: Lactic acid'], answer:0, tip:'Aerobic respiration: glucose + oxygen → carbon dioxide + water (+ energy).', svg:{ type:'equation', lhs:['glucose', '?1'], rhs:['?2', 'water'] } },
+      { id:'aa02', topic:'aerobic_anaerobic', type:'mcq', badge:'Respiration Equation', prompt:'Complete the anaerobic respiration equation shown by identifying the missing product (?).', options:['Lactic acid','Carbon dioxide','Water vapour','Oxyhaemoglobin'], answer:0, tip:'Anaerobic respiration breaks down glucose without oxygen: glucose → lactic acid (+ energy).', svg:{ type:'equation', lhs:['glucose'], rhs:['?'] } },
+      { id:'aa03', topic:'aerobic_anaerobic', type:'mcq', badge:'Respiration Equation', prompt:'In the aerobic respiration equation shown, identify the missing fuel (?1) and waste product (?2).', options:['?1: Glucose • ?2: Carbon dioxide','?1: Glycogen • ?2: Lactic acid','?1: Lactic acid • ?2: Glucose','?1: Protein • ?2: Carbon dioxide'], answer:0, tip:'Muscle cells break down glucose with oxygen to produce carbon dioxide and water.', svg:{ type:'equation', lhs:['?1', 'oxygen'], rhs:['?2', 'water'] } },
+      { id:'aa04', topic:'aerobic_anaerobic', type:'mcq', badge:'Respiration Equation', prompt:'Which type of respiration is represented by: glucose + oxygen → carbon dioxide + water?', options:['Aerobic respiration','Anaerobic respiration','Isometric respiration','Residual respiration'], answer:0, tip:'Respiration WITH oxygen is aerobic respiration.', svg:{ type:'focus_card', label:'Energy System Check' } },
+      { id:'aa05', topic:'aerobic_anaerobic', type:'mcq', badge:'Respiration Equation', prompt:'Which waste product builds up in muscles during intense anaerobic respiration?', options:['Lactic acid','Carbon dioxide','Water vapour','Haemoglobin'], answer:0, tip:'Without oxygen, glucose is only partially broken down, leaving lactic acid as a waste product.', svg:null },
+      { id:'aa06', topic:'aerobic_anaerobic', type:'mcq', badge:'System Comparison', prompt:'Which combination accurately describes AEROBIC respiration?', options:['Uses oxygen • low intensity • long duration','No oxygen • high intensity • short duration','Uses oxygen • high intensity • lactic acid','No oxygen • low intensity • long duration'], answer:0, tip:'Aerobic respiration uses oxygen for steady, low-to-moderate intensity exercise over long periods.', svg:null },
+      { id:'aa07', topic:'aerobic_anaerobic', type:'mcq', badge:'System Comparison', prompt:'Which combination accurately describes ANAEROBIC respiration?', options:['No oxygen • high intensity • short duration','Uses oxygen • low intensity • long duration','No oxygen • low intensity • water produced','Uses oxygen • high intensity • lactic acid'], answer:0, tip:'Anaerobic respiration releases energy rapidly without oxygen for short, all-out efforts.', svg:null },
+      { id:'aa08', topic:'aerobic_anaerobic', type:'mcq', badge:'System Comparison', prompt:'Why can muscles contract for a MUCH LONGER time during aerobic respiration?', options:['No lactic acid builds up to cause fatigue','Energy is released far faster than anaerobic','No glucose is needed to fuel the muscles','Oxygen debt is created during every breath'], answer:0, tip:'Aerobic waste products (CO2 and water) are easily removed, whereas lactic acid causes rapid fatigue.', svg:null },
+      { id:'aa09', topic:'aerobic_anaerobic', type:'mcq', badge:'System Comparison', prompt:'How does the SPEED of energy release compare between anaerobic and aerobic respiration?', options:['Anaerobic releases energy quickly; aerobic slowly','Aerobic releases energy quickly; anaerobic slowly','Both release energy at the exact same speed','Neither system releases energy for movement'], answer:0, tip:'Anaerobic supplies rapid bursts for explosive power; aerobic supplies steady energy over time.', svg:null },
+      { id:'aa10', topic:'aerobic_anaerobic', type:'mcq', badge:'System Comparison', prompt:'Which respiration system creates an OXYGEN DEBT (EPOC) that must be repaid after exercise?', options:['Anaerobic respiration','Aerobic respiration','Both systems equally','Neither energy system'], answer:0, tip:'Anaerobic exercise produces lactic acid and creates an oxygen debt (EPOC) paid back during recovery.', svg:null },
+      { id:'aa11', topic:'aerobic_anaerobic', type:'mcq', badge:'Energy Basics', prompt:'What is the primary fuel broken down in muscle cells during BOTH aerobic and anaerobic respiration?', options:['Glucose','Oxygen','Lactic acid','Water'], answer:0, tip:'Both aerobic and anaerobic respiration start by breaking down glucose to release energy.', svg:null },
+      { id:'aa12', topic:'aerobic_anaerobic', type:'mcq', badge:'Energy Basics', prompt:'In the aerobic equation: glucose + oxygen → water + ?, what is the missing substance?', options:['Carbon dioxide','Lactic acid','Glycogen','Adrenaline'], answer:0, tip:'Aerobic respiration produces TWO waste products: carbon dioxide and water.', svg:{ type:'equation', lhs:['glucose', 'oxygen'], rhs:['water', '?'] } },
+      { id:'aa13', topic:'aerobic_anaerobic', type:'binary', badge:'Binary Blitz', prompt:'Breaks down glucose WITHOUT oxygen present: ANAEROBIC or AEROBIC?', options:['Anaerobic','Aerobic'], answer:0, tip:'Anaerobic literally means "without oxygen".', svg:null },
+      { id:'aa14', topic:'aerobic_anaerobic', type:'binary', badge:'Binary Blitz', prompt:'Produces carbon dioxide and water as waste products: AEROBIC or ANAEROBIC?', options:['Aerobic','Anaerobic'], answer:0, tip:'Aerobic produces CO2 and water; anaerobic produces lactic acid.', svg:null },
+      { id:'aa15', topic:'aerobic_anaerobic', type:'binary', badge:'Binary Blitz', prompt:'Causes muscles to tire and fatigue quickly: ANAEROBIC or AEROBIC?', options:['Anaerobic','Aerobic'], answer:0, tip:'Lactic acid accumulation during anaerobic work reduces contraction efficiency and causes rapid fatigue.', svg:null },
+      { id:'aa16', topic:'aerobic_anaerobic', type:'binary', badge:'Binary Blitz', prompt:'Used mainly for longer, low-to-moderate intensity activities: AEROBIC or ANAEROBIC?', options:['Aerobic','Anaerobic'], answer:0, tip:'Steady, low-intensity, long-duration activities rely primarily on aerobic respiration.', svg:null },
+      { id:'aa17', topic:'aerobic_anaerobic', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO waste products formed during AEROBIC respiration.', options:['Carbon dioxide','Water','Lactic acid','Glucose'], answer:[0,1], tip:'Aerobic equation: glucose + oxygen → carbon dioxide + water.', svg:{ type:'equation', lhs:['glucose', 'oxygen'], rhs:['?1', '?2'] } },
+      { id:'aa18', topic:'aerobic_anaerobic', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO accurate features of ANAEROBIC respiration.', options:['No oxygen is used','Lactic acid is produced','Carbon dioxide is produced','Used for long duration'], answer:[0,1], tip:'Anaerobic = no oxygen, glucose → lactic acid, high intensity, short duration.', svg:null },
+      { id:'aa19', topic:'aerobic_anaerobic', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO accurate features of AEROBIC respiration.', options:['Uses oxygen to release energy','Can be sustained for long time','Produces lactic acid waste','Creates a large oxygen debt'], answer:[0,1], tip:'Aerobic uses oxygen, produces CO2 + water (no lactic acid), and sustains long-duration work.', svg:null },
+      { id:'aa20', topic:'aerobic_anaerobic', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about ANAEROBIC respiration is FALSE?', options:['Produces carbon dioxide and water','Breaks down glucose without oxygen','Produces lactic acid in muscles','Only lasts for a short duration'], answer:0, tip:'Carbon dioxide and water are produced by AEROBIC respiration—anaerobic produces lactic acid!', svg:null },
+
+      // 2. ENERGY DEMANDS IN SPORT (20)
+      { id:'sd01', topic:'sport_demands', type:'mcq', badge:'Energy Split', prompt:'Which physical activity best matches this energy demand profile (5% Aerobic / 95% Anaerobic)?', options:['100m sprinting','Cross-country running','Road cycling stage','Long-distance swimming'], answer:0, tip:'Short, explosive, all-out events like 100m sprinting are ~95% anaerobic.', svg:{ type:'split_bar', aero:5, anaero:95 } },
+      { id:'sd02', topic:'sport_demands', type:'mcq', badge:'Energy Split', prompt:'Which physical activity best matches this energy demand profile (95% Aerobic / 5% Anaerobic)?', options:['Long-distance running','Shot put throw','100m sprint hurdles','Heavy weightlifting'], answer:0, tip:'Endurance events like marathon, cross-country, and road cycling are ~95% aerobic.', svg:{ type:'split_bar', aero:95, anaero:5 } },
+      { id:'sd03', topic:'sport_demands', type:'mcq', badge:'Energy Split', prompt:'Which physical activity best matches this mixed energy profile (60% Aerobic / 40% Anaerobic)?', options:['Netball (or team games)','100m sprinting','Shot put throw','1-rep max deadlift'], answer:0, tip:'Team games like netball, football, and basketball mix steady aerobic movement with anaerobic bursts.', svg:{ type:'split_bar', aero:60, anaero:40 } },
+      { id:'sd04', topic:'sport_demands', type:'mcq', badge:'Applied Sport', prompt:'Which main type of respiration is used when lifting a heavy barbell (1-rep max) or throwing a shot put?', options:['Anaerobic respiration','Aerobic respiration','Steady-state respiration','Endurance respiration'], answer:0, tip:'Explosive, high-intensity, short-duration efforts rely mainly on anaerobic respiration.', svg:{ type:'focus_card', label:'Energy System Check' } },
+      { id:'sd05', topic:'sport_demands', type:'mcq', badge:'Applied Sport', prompt:'Why does a 100m sprinter rely mainly on ANAEROBIC respiration?', options:['High intensity; no time to supply enough O2','Low intensity; plenty of oxygen reaches legs','Long duration; slow-twitch fibres dominate','Produces water to keep muscles hydrated'], answer:0, tip:'Energy is needed faster than the aerobic system can deliver oxygen during a 10-second all-out sprint.', svg:null },
+      { id:'sd06', topic:'sport_demands', type:'mcq', badge:'Applied Sport', prompt:'Why can a performer ONLY sprint at maximum speed for a short distance?', options:['Lactic acid builds up and fast-twitch fibres tire','Aerobic waste water floods the leg muscles','Heart rate drops too low to pump blood','Residual lung volume drops to zero'], answer:0, tip:'Lactic acid reduces muscle contraction efficiency and fast-twitch fibres fatigue quickly.', svg:null },
+      { id:'sd07', topic:'sport_demands', type:'mcq', badge:'Switching Systems', prompt:'In a marathon, when does a runner switch from mainly AEROBIC to ANAEROBIC respiration?', options:['Sprinting in the final kick to the finish','Running at a steady pace through mile 10','Jogging slowly during the light warm-up','Walking through a water station'], answer:0, tip:'Steady pacing is aerobic; an all-out sprint finish spikes intensity into anaerobic respiration.', svg:null },
+      { id:'sd08', topic:'sport_demands', type:'mcq', badge:'Switching Systems', prompt:'In basketball, which situation shows a switch from AEROBIC to ANAEROBIC energy demand?', options:['Steady zone defence → sprinting on a fast break','Sprinting on a fast break → walking to bench','Standing at free-throw line → tying shoelaces','Jogging back on defence → slow chest pass'], answer:0, tip:'Moving steadily in defence is aerobic; sprinting down court for a fast break is anaerobic.', svg:null },
+      { id:'sd09', topic:'sport_demands', type:'mcq', badge:'Switching Systems', prompt:'In football, which action is mainly ANAEROBIC compared to jogging into space?', options:['Explosive jump to head a crossed ball','Jogging back to hold midfield shape','Passing steadily across the back four','Walking back for a goal kick'], answer:0, tip:'Jumping powerfully to head a ball or sprinting past a defender is high-intensity anaerobic work.', svg:null },
+      { id:'sd10', topic:'sport_demands', type:'mcq', badge:'Switching Systems', prompt:'In a 2000m rowing (sculling) race, when is ANAEROBIC respiration used most heavily?', options:['Explosive start and final sprint finish','Steady middle section at moderate pace','Paddling gently to the starting pontoon','Resting quietly between race heats'], answer:0, tip:'The middle of a 2000m row is mainly aerobic; the high-stroke-rate start and sprint finish are anaerobic.', svg:null },
+      { id:'sd11', topic:'sport_demands', type:'mcq', badge:'Applied Sport', prompt:'In tennis, compare serving a fast first serve with playing a long baseline rally.', options:['Serve: anaerobic • Long rally: aerobic','Serve: aerobic • Long rally: anaerobic','Both actions are strictly anaerobic','Both actions are strictly aerobic'], answer:0, tip:'An explosive serve is anaerobic; a sustained, steady-paced long rally is mainly aerobic.', svg:null },
+      { id:'sd12', topic:'sport_demands', type:'mcq', badge:'Applied Sport', prompt:'In hockey, a defender passes steadily at the back while a striker sprints down the wing. Identify their systems.', options:['Defender: aerobic • Striker: anaerobic','Defender: anaerobic • Striker: aerobic','Both players are purely anaerobic','Both players are purely aerobic'], answer:0, tip:'Low-intensity passing has enough oxygen (aerobic); sprinting down the wing is high-intensity (anaerobic).', svg:null },
+      { id:'sd13', topic:'sport_demands', type:'binary', badge:'Binary Blitz', prompt:'Running at a steady pace for the first 3000m of a cross-country race: AEROBIC or ANAEROBIC?', options:['Aerobic','Anaerobic'], answer:0, tip:'Steady-pace distance running is low intensity and long duration = aerobic.', svg:null },
+      { id:'sd14', topic:'sport_demands', type:'binary', badge:'Binary Blitz', prompt:'A sprint hurdler clearing 10 hurdles at full speed: ANAEROBIC or AEROBIC?', options:['Anaerobic','Aerobic'], answer:0, tip:'Sprint hurdles is short duration, high intensity, and explosive = anaerobic.', svg:null },
+      { id:'sd15', topic:'sport_demands', type:'binary', badge:'Binary Blitz', prompt:'A long jumper exploding off the take-off board: ANAEROBIC or AEROBIC?', options:['Anaerobic','Aerobic'], answer:0, tip:'Jumping and throwing events require short, all-out bursts of power = anaerobic.', svg:null },
+      { id:'sd16', topic:'sport_demands', type:'binary', badge:'Binary Blitz', prompt:'A goalkeeper moving slowly to narrow the angle, then diving explosively—the DIVE is:', options:['Anaerobic','Aerobic'], answer:0, tip:'Moving slowly into position is aerobic; the explosive dive is anaerobic.', svg:null },
+      { id:'sd17', topic:'sport_demands', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO activities that rely MAINLY on ANAEROBIC respiration.', options:['Shot put throw','100m sprint','Cross-country running','Marathon running'], answer:[0,1], tip:'Short, powerful, high-intensity events (sprints, throws, jumps) are mainly anaerobic.', svg:null },
+      { id:'sd18', topic:'sport_demands', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO activities that rely MAINLY on AEROBIC respiration.', options:['Long-distance cycling','Cross-country running','100m sprint hurdles','Heavy weightlifting'], answer:[0,1], tip:'Endurance events lasting many minutes at a steady pace are mainly aerobic.', svg:null },
+      { id:'sd19', topic:'sport_demands', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO anaerobic actions that occur during a game of basketball.', options:['Jumping high to rebound','Sprinting on a fast break','Jogging slowly up court','Standing in zone defence'], answer:[0,1], tip:'Explosive jumps, lay-ups, and fast-break sprints are anaerobic bursts inside a team game.', svg:null },
+      { id:'sd20', topic:'sport_demands', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which activity is INCORRECTLY matched to its main energy system?', options:['Long jump → mainly aerobic','Marathon → mainly aerobic','Shot put → mainly anaerobic','100m sprint → mainly anaerobic'], answer:0, tip:'Long jump is an explosive, short-duration power event—it is mainly ANAEROBIC!', svg:null },
+
+      // 3. EPOC & RECOVERY (20)
+      { id:'er01', topic:'epoc_recovery', type:'mcq', badge:'EPOC Basics', prompt:'What is Excess Post-exercise Oxygen Consumption (EPOC) also known as?', options:['Oxygen debt','Vital capacity','Cardiac output','Tidal volume'], answer:0, tip:'EPOC is also known as oxygen debt—extra oxygen consumed after intense anaerobic exercise.', svg:{ type:'focus_card', label:'Recovery Factor' } },
+      { id:'er02', topic:'epoc_recovery', type:'mcq', badge:'EPOC Basics', prompt:'What is the primary purpose of EPOC after an intense anaerobic sprint?', options:['Take in extra oxygen to remove lactic acid','Lower breathing rate instantly to rest','Store extra lactic acid in the muscles','Stop blood flowing to the leg muscles'], answer:0, tip:'EPOC maintains a high breathing rate after exercise to take in extra O2 and break down lactic acid.', svg:null },
+      { id:'er03', topic:'epoc_recovery', type:'mcq', badge:'EPOC Basics', prompt:'During EPOC, what is lactic acid converted into so it can be removed from the body?', options:['Carbon dioxide and water','Glucose and adrenaline','Protein and haemoglobin','Oxygen and red blood cells'], answer:0, tip:'Additional oxygen oxidises lactic acid into carbon dioxide and water, returning the body to normal.', svg:null },
+      { id:'er04', topic:'epoc_recovery', type:'mcq', badge:'EPOC Basics', prompt:'During EPOC, how do breathing rate, heart rate, and body temperature behave immediately after exercise?', options:['Stay elevated and reduce gradually','Drop instantly back to resting values','Continue rising for another hour','Drop below normal resting values'], answer:0, tip:'Keeping HR and breathing rate elevated (and dropping gradually) keeps aerobic recovery running.', svg:null },
+      { id:'er05', topic:'epoc_recovery', type:'mcq', badge:'EPOC Basics', prompt:'Besides removing lactic acid and CO2, what else does EPOC help restore after exercise?', options:['Muscle glycogen stores','Bone marrow density','Cartilage thickness','Synovial fluid volume'], answer:0, tip:'EPOC aids full recovery by removing lactic acid/CO2 and helping restore glycogen stores.', svg:null },
+      { id:'er06', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does EXERCISE INTENSITY affect a performer\'s recovery time?', options:['Higher intensity requires a longer recovery','Higher intensity requires a shorter recovery','Intensity has no effect on recovery time','Only low intensity causes oxygen debt'], answer:0, tip:'Harder, more intense exercise creates more lactic acid and muscle fatigue, requiring longer recovery.', svg:null },
+      { id:'er07', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does AGE typically affect recovery time after intense exercise?', options:['Older performers generally take longer to recover','Older performers always recover much faster','Age has zero impact on recovery time','Younger performers cannot remove lactic acid'], answer:0, tip:'As performers get older, recovery generally takes longer than for younger athletes.', svg:null },
+      { id:'er08', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does QUALITY AND QUANTITY OF SLEEP affect recovery?', options:['Sufficient sleep speeds physical and mental recovery','Less sleep speeds up lactic acid removal','Sleep only affects resting heart rate','Sleep has no effect on muscle repair'], answer:0, tip:'Good quality and sufficient sleep allow the body to repair tissue and recover faster.', svg:null },
+      { id:'er09', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does OVERTRAINING affect a performer\'s recovery time?', options:['Tires quicker and recovers much more slowly','Speeds up lactic acid removal every day','Eliminates the need for post-exercise rest','Reduces the risk of overuse injuries'], answer:0, tip:'Overtraining causes chronic fatigue, slower recovery, and a higher risk of stress injuries.', svg:null },
+      { id:'er10', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does QUALITY OF EQUIPMENT (e.g. cushioned running shoes) help speed up recovery?', options:['Reduces impact on joints so less damage occurs','Increases oxygen intake during the race','Directly removes lactic acid from blood','Prevents sweating during hot weather'], answer:0, tip:'Proper footwear and protective gear reduce impact stress on joints, allowing faster recovery.', svg:null },
+      { id:'er11', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does a COOL DOWN (light jogging + stretching) assist recovery after a sprint?', options:['Keeps blood flowing to remove lactic acid faster','Stops heart rate dropping below 150 bpm','Increases lactic acid stored in muscles','Prevents oxygen from reaching the lungs'], answer:0, tip:'A cool down maintains elevated circulation to flush out lactic acid and reduce muscle soreness.', svg:null },
+      { id:'er12', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does DEHYDRATION affect recovery time after exercise?', options:['Slows recovery and delays muscle repair','Speeds up removal of carbon dioxide','Reduces body temperature during exercise','Has no effect on recovery speed'], answer:0, tip:'Good hydration is essential for blood flow, cooling, and muscle repair—dehydration slows recovery.', svg:null },
+      { id:'er13', topic:'epoc_recovery', type:'mcq', badge:'Recovery Factors', prompt:'How does POST-EXERCISE DIET / NUTRITION help reduce recovery time?', options:['Carbs restore glycogen; protein repairs muscle','Fats instantly remove all lactic acid','Skipping meals speeds up oxygen debt','Sugar stops heart rate from dropping'], answer:0, tip:'Eating carbohydrates and protein at the right time after exercise replenishes energy and repairs tissue.', svg:null },
+      { id:'er14', topic:'epoc_recovery', type:'binary', badge:'Binary Blitz', prompt:'A FITTER performer with a higher VO2 max will recover: FASTER or SLOWER?', options:['Faster','Slower'], answer:0, tip:'Fitter athletes deliver more oxygen to muscles and clear lactic acid much more quickly.', svg:null },
+      { id:'er15', topic:'epoc_recovery', type:'binary', badge:'Binary Blitz', prompt:'Exercising in EXTREME HEAT OR COLD conditions makes recovery time: LONGER or SHORTER?', options:['Longer','Shorter'], answer:0, tip:'Extreme environmental conditions place extra stress on the body, extending recovery time.', svg:null },
+      { id:'er16', topic:'epoc_recovery', type:'binary', badge:'Binary Blitz', prompt:'Working LARGE MUSCLE GROUPS (e.g. legs) vs small muscle groups makes recovery: LONGER or SHORTER?', options:['Longer','Shorter'], answer:0, tip:'Major muscle groups require more time and oxygen to recover than smaller muscle groups.', svg:null },
+      { id:'er17', topic:'epoc_recovery', type:'binary', badge:'Binary Blitz', prompt:'Lifestyle habits like SMOKING or EXCESSIVE ALCOHOL make recovery: SLOWER or FASTER?', options:['Slower','Faster'], answer:0, tip:'Smoking reduces oxygen transport and alcohol impairs hydration/sleep, both slowing recovery.', svg:null },
+      { id:'er18', topic:'epoc_recovery', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO recovery strategies that help REMOVE LACTIC ACID faster after exercise.', options:['Completing a cool down','Maintaining good hydration','Stopping dead immediately','Skipping post-match sleep'], answer:[0,1], tip:'Cool downs, stretching, hydration, EPOC breathing, and ice baths/massage all aid lactic acid removal.', svg:null },
+      { id:'er19', topic:'epoc_recovery', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors that generally LEAD TO A LONGER recovery time.', options:['Overtraining','Extreme weather conditions','High cardiovascular fitness','Sufficient quality sleep'], answer:[0,1], tip:'Overtraining, extreme heat/cold, older age, dehydration, and high intensity all lengthen recovery.', svg:null },
+      { id:'er20', topic:'epoc_recovery', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about EPOC is INCORRECT?', options:['Caused by steady low-intensity aerobic walking','Also known as paying back oxygen debt','Maintains a high breathing rate after exercise','Helps convert lactic acid to CO2 and water'], answer:0, tip:'EPOC (oxygen debt) is caused by intense ANAEROBIC exercise producing lactic acid—not gentle walking!', svg:null },
+
+      // 4. SHORT-TERM EFFECTS (20)
+      { id:'st01', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Why does HEART RATE increase immediately when exercise begins?', options:['Pump more oxygenated blood to working muscles','Cool the skin down through evaporation','Increase the thickness of the heart wall','Store extra glucose inside the lungs'], answer:0, tip:'Higher heart rate increases cardiac output so more O2 reaches working muscles and CO2 is removed.', svg:{ type:'focus_card', label:'Exercise Response' } },
+      { id:'st02', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Why does BREATHING RATE increase as a short-term effect of exercise?', options:['Take in more oxygen and remove more CO2','Prevent the lungs from collapsing at rest','Lower blood pressure in the arteries','Decrease tidal volume per breath'], answer:0, tip:'Faster, deeper breathing (higher minute ventilation) meets the muscles\' rising oxygen demand.', svg:null },
+      { id:'st03', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Why does the skin become RED during intense exercise (e.g. fartlek training)?', options:['Blood vessels near skin dilate to release heat','Red blood cells leak out through sweat glands','Heart rate slows down near the surface','Lactic acid turns the skin bright red'], answer:0, tip:'Vasodilation enlarges blood vessels near the skin surface so heat can radiate away (heat control).', svg:null },
+      { id:'st04', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'How does SWEATING act as a short-term effect of exercise?', options:['Evaporation cools the body to control heat','Removes lactic acid directly from bones','Increases blood pressure in the legs','Replaces oxygen lost during sprinting'], answer:0, tip:'Working muscles generate heat; sweat evaporates from the skin to cool the body down.', svg:null },
+      { id:'st05', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'What happens to BLOOD DISTRIBUTION (vascular shunting) during exercise?', options:['Diverted away from gut to working muscles','Diverted away from muscles to the stomach','Stopped completely in the skin vessels','Sent equally to every organ at all times'], answer:0, tip:'Blood is shunted toward working muscles (and skin for cooling) and away from non-essential organs like the gut.', svg:null },
+      { id:'st06', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Why might a performer suffer from NAUSEA or feel LIGHT-HEADED during hard exercise?', options:['Blood diverted from gut or dehydration','Heart wall grows too thick too quickly','Resting heart rate drops below 50 bpm','Tidal volume decreases during running'], answer:0, tip:'Blood shunting away from the digestive system, dehydration, or restricted blood flow can cause nausea.', svg:null },
+      { id:'st07', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Why does a performer experience FATIGUE (feeling tired) during sustained intense exercise?', options:['Energy stores deplete and lactic acid builds','Oxygen debt is completely repaid early','Stroke volume drops to zero mid-race','Muscles become too cold to contract'], answer:0, tip:'Depleting glucose/glycogen stores and accumulating lactic acid cause short-term fatigue.', svg:null },
+      { id:'st08', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Which hormone is released into the blood before and during exercise to raise heart rate?', options:['Adrenaline','Haemoglobin','Glycogen','Insulin'], answer:0, tip:'Adrenaline is released when excited/aroused, causing the anticipatory rise in heart rate.', svg:null },
+      { id:'st09', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'What happens to BODY AND MUSCLE TEMPERATURE as a short-term effect of exercise?', options:['Increases as working muscles produce heat','Decreases rapidly as sweat cools muscles','Stays completely unchanged during exercise','Drops below normal resting temperature'], answer:0, tip:'Muscle contractions release heat energy, raising muscle and core body temperature.', svg:null },
+      { id:'st10', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'Why does BLOOD PRESSURE increase as a short-term effect of exercise?', options:['Heart beats harder, pushing blood under more force','Blood vessels in the muscles close shut','Resting pulse rate drops during sprinting','Plasma volume doubles within 60 seconds'], answer:0, tip:'Stronger, faster heart contractions pump more blood into arteries under greater pressure.', svg:null },
+      { id:'st11', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'During the Multi-Stage Fitness Test, what happens to STROKE VOLUME and CARDIAC OUTPUT?', options:['Both stroke volume and cardiac output increase','Both stroke volume and cardiac output decrease','Stroke volume drops while cardiac output rises','Neither value changes during the test'], answer:0, tip:'In the short term, both stroke volume and heart rate rise, driving cardiac output much higher.', svg:null },
+      { id:'st12', topic:'short_term', type:'mcq', badge:'Short-Term Effects', prompt:'During 10 minutes of warm-up jogging, what happens to TIDAL VOLUME and MINUTE VENTILATION?', options:['Both tidal volume and minute ventilation increase','Both tidal volume and minute ventilation decrease','Tidal volume drops while breathing slows','Neither breathing volume changes at all'], answer:0, tip:'Breathing becomes deeper (tidal volume ↑) and faster (breathing rate ↑), raising minute ventilation.', svg:null },
+      { id:'st13', topic:'short_term', type:'binary', badge:'Binary Blitz', prompt:'SWEATING and RED SKIN during a fartlek session: SHORT-TERM or LONG-TERM effect?', options:['Short-term effect','Long-term effect'], answer:0, tip:'Immediate responses that happen during or straight after a single session are short-term effects.', svg:null },
+      { id:'st14', topic:'short_term', type:'binary', badge:'Binary Blitz', prompt:'CARDIAC HYPERTROPHY (larger, thicker heart): LONG-TERM or SHORT-TERM effect?', options:['Long-term effect','Short-term effect'], answer:0, tip:'Structural adaptations like hypertrophy only develop after weeks/months of regular training.', svg:null },
+      { id:'st15', topic:'short_term', type:'binary', badge:'Binary Blitz', prompt:'FEELING LIGHT-HEADED or NAUSEOUS after an all-out 400m race: SHORT-TERM or LONG-TERM effect?', options:['Short-term effect','Long-term effect'], answer:0, tip:'Nausea, light-headedness, and fatigue are syllabus short-term effects of exercise.', svg:null },
+      { id:'st16', topic:'short_term', type:'binary', badge:'Binary Blitz', prompt:'INCREASED CARBON DIOXIDE production in working muscles: SHORT-TERM or LONG-TERM effect?', options:['Short-term effect','Long-term effect'], answer:0, tip:'Active aerobic respiration immediately produces more CO2 that must be exhaled.', svg:null },
+      { id:'st17', topic:'short_term', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO short-term effects of exercise specifically on the SKIN.', options:['Sweating to cool body','Skin becomes red (vasodilation)','Cardiac hypertrophy','Lower resting pulse rate'], answer:[0,1], tip:'Skin short-term effects: sweating, vasodilation (vessels near skin enlarge), red skin / heat control.', svg:null },
+      { id:'st18', topic:'short_term', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO short-term effects of exercise on the CIRCULATORY system.', options:['Increased heart rate','Increased blood pressure','Bradycardia at rest','Thicker ventricular walls'], answer:[0,1], tip:'Short-term circulatory: HR ↑, SV ↑, CO ↑, BP ↑, adrenaline ↑, vasodilation, blood shunting.', svg:null },
+      { id:'st19', topic:'short_term', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO syllabus short-term effects that a performer can physically FEEL during hard exercise.', options:['Fatigue (feeling tired)','Nausea / feeling light-headed','Increased VO2 max','Reduced risk of heart disease'], answer:[0,1], tip:'The 5 core syllabus short-term bullets: HR ↑, breathing rate ↑, red skin/sweating, fatigue, nausea/light-headed.', svg:null },
+      { id:'st20', topic:'short_term', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which of the following is NOT a SHORT-TERM effect of exercise?', options:['Lower resting heart rate (bradycardia)','Increased breathing rate','Sweating and red skin','Release of adrenaline'], answer:0, tip:'Bradycardia (lower resting heart rate) is a LONG-TERM adaptation to regular aerobic training!', svg:null },
+
+      // 5. LONG-TERM EFFECTS & HR GRAPHS (20)
+      { id:'lt01', topic:'long_term', type:'mcq', badge:'Long-Term Effects', prompt:'What is CARDIAC HYPERTROPHY?', options:['Heart grows larger with thicker, stronger walls','Resting heart rate drops below 60 bpm','Heart rate spikes rapidly during a warm-up','Blood vessels near the skin widen in heat'], answer:0, tip:'Cardiac hypertrophy = bigger heart with thicker left ventricular walls for stronger contractions.', svg:{ type:'focus_card', label:'Cardiovascular Adaptation' } },
+      { id:'lt02', topic:'long_term', type:'mcq', badge:'Long-Term Effects', prompt:'How does CARDIAC HYPERTROPHY directly benefit a cross-country runner?', options:['Pumps more blood per beat to work longer','Stops sweating during hot summer races','Eliminates the need for any warm-up','Converts slow-twitch fibres into fast-twitch'], answer:0, tip:'Stronger contractions increase stroke volume, delivering more oxygen so muscles work longer without tiring.', svg:null },
+      { id:'lt03', topic:'long_term', type:'mcq', badge:'Long-Term Effects', prompt:'What is BRADYCARDIA as a long-term effect of regular aerobic training?', options:['Lower resting heart rate (often below 60 bpm)','Higher working heart rate during exercise','Larger heart muscle with thicker walls','Slower return to resting heart rate'], answer:0, tip:'A stronger heart pumps more blood per beat, so it needs fewer beats per minute at rest (bradycardia).', svg:null },
+      { id:'lt04', topic:'long_term', type:'mcq', badge:'Long-Term Effects', prompt:'How does regular continuous training affect a performer\'s STROKE VOLUME?', options:['Increases — more blood pumped per beat','Decreases — less blood pumped per beat','Stays unchanged — only heart rate changes','Drops to zero during recovery periods'], answer:0, tip:'Regular aerobic training increases stroke volume (both at rest and during maximal exercise).', svg:null },
+      { id:'lt05', topic:'long_term', type:'mcq', badge:'Long-Term Effects', prompt:'What is the long-term effect of regular training on LACTIC ACID TOLERANCE?', options:['Ability to tolerate and clear lactic acid improves','Muscles stop producing lactic acid completely','Lactic acid builds up faster at low pace','Recovery time after sprints gets longer'], answer:0, tip:'Trained athletes tolerate higher lactic acid levels and remove it faster, delaying fatigue.', svg:null },
+      { id:'lt06', topic:'long_term', type:'mcq', badge:'HR Graph Maths', prompt:'Using the heart rate graph (starts at 64 bpm, peaks at 130 bpm), calculate the RISE in heart rate.', options:['66 bpm','194 bpm','40 bpm','80 bpm'], answer:0, tip:'Highest HR (130 bpm) − Resting HR at 0s (64 bpm) = 66 bpm.', svg:{ type:'hr_graph', mode:'single_sec' } },
+      { id:'lt07', topic:'long_term', type:'mcq', badge:'HR Graph Maths', prompt:'Using the heart rate graph (exercise starts at 44s, ends at 84s), calculate the DURATION of exercise.', options:['40 seconds','84 seconds','44 seconds','128 seconds'], answer:0, tip:'Exercise end (84s) − Exercise start (44s) = 40 seconds.', svg:{ type:'hr_graph', mode:'single_sec' } },
+      { id:'lt08', topic:'long_term', type:'mcq', badge:'HR Graph Maths', prompt:'On this aerobic exercise graph (starts at 10 min, ends at 20 min, peaks at 150 bpm), what is the duration and peak HR?', options:['10 minutes • 150 bpm','20 minutes • 150 bpm','10 minutes • 60 bpm','30 minutes • 150 bpm'], answer:0, tip:'Duration = 20 − 10 = 10 minutes; the flat plateau peaks at 150 bpm.', svg:{ type:'hr_graph', mode:'single_min' } },
+      { id:'lt09', topic:'long_term', type:'mcq', badge:'HR Graph Analysis', prompt:'Compare Performer 1 (solid line) and Performer 2 (dashed line) doing the SAME workout. Who is FITTER?', options:['Performer 2 (lower resting/working HR, faster recovery)','Performer 1 (higher working HR, slower recovery)','Both performers have identical fitness','Cannot be determined from heart rate'], answer:0, tip:'Fitter athletes show: lower resting HR, lower working HR at the same pace, and quicker recovery.', svg:{ type:'hr_graph', mode:'compare' } },
+      { id:'lt10', topic:'long_term', type:'mcq', badge:'HR Graph Analysis', prompt:'On the comparison graph, why does Performer 1 (less fit) have a HIGHER working heart rate?', options:['Smaller heart and lower stroke volume','Larger heart and higher stroke volume','Lower resting heart rate (bradycardia)','Higher VO2 max and faster recovery'], answer:0, tip:'A smaller, weaker heart pumps less blood per beat, so it must beat faster to meet oxygen demand.', svg:{ type:'hr_graph', mode:'compare' } },
+      { id:'lt11', topic:'long_term', type:'mcq', badge:'HR Graph Analysis', prompt:'On the comparison graph, what does Performer 2\'s STEEPER drop after exercise stops show?', options:['Faster recovery to resting heart rate','Slower recovery and larger oxygen debt','Higher resting heart rate after training','Weaker heart muscle contractions'], answer:0, tip:'A steeper downward recovery line means the fitter performer returns to resting HR much quicker.', svg:{ type:'hr_graph', mode:'compare' } },
+      { id:'lt12', topic:'long_term', type:'mcq', badge:'Steady-State HR', prompt:'A performer\'s HR after 10, 20, 30, 40, and 50 star jumps is 78, 98, 112, 115, 115 bpm. Why did it plateau at 115?', options:['Oxygen supply meets aerobic muscle demand','Heart reached its absolute maximum limit','Muscles ran out of all glucose stores','Performer stopped breathing at 40 jumps'], answer:0, tip:'When aerobic oxygen supply matches muscle demand at a steady pace, heart rate levels off (plateaus).', svg:null },
+      { id:'lt13', topic:'long_term', type:'mcq', badge:'Long-Term Effects', prompt:'Why does a marathon runner have a HIGHER MAXIMAL CARDIAC OUTPUT than a sedentary person?', options:['Larger heart and greater stroke volume','Higher resting heart rate every morning','Thinner ventricular walls for speed','Smaller red blood cell count'], answer:0, tip:'Cardiac output = HR × SV; a larger, stronger heart dramatically boosts maximal stroke volume.', svg:null },
+      { id:'lt14', topic:'long_term', type:'binary', badge:'Binary Blitz', prompt:'Long-term effect of regular aerobic training on RESTING HEART RATE: DECREASES or INCREASES?', options:['Decreases','Increases'], answer:0, tip:'Regular aerobic training lowers resting heart rate (bradycardia).', svg:null },
+      { id:'lt15', topic:'long_term', type:'binary', badge:'Binary Blitz', prompt:'Long-term effect of regular aerobic training on HEART SIZE: INCREASES or DECREASES?', options:['Increases','Decreases'], answer:0, tip:'The heart is a muscle—regular endurance training causes cardiac hypertrophy (increased size).', svg:null },
+      { id:'lt16', topic:'long_term', type:'binary', badge:'Binary Blitz', prompt:'Long-term effect of regular training on RECOVERY TIME to resting HR: SHORTER or LONGER?', options:['Shorter','Longer'], answer:0, tip:'Fitter hearts return to their resting pulse rate much more quickly after exercise.', svg:{ type:'hr_graph', mode:'compare' } },
+      { id:'lt17', topic:'long_term', type:'binary', badge:'Binary Blitz', prompt:'Long-term effect of regular aerobic exercise on risk of HEART DISEASE: REDUCES or INCREASES?', options:['Reduces','Increases'], answer:0, tip:'A stronger, more efficient cardiovascular system lowers resting blood pressure and heart disease risk.', svg:null },
+      { id:'lt18', topic:'long_term', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO of the four core syllabus LONG-TERM effects of exercise.', options:['Heart size increases (hypertrophy)','Resting pulse rate reduces (bradycardia)','Breathing rate increases instantly','Skin turns red from vasodilation'], answer:[0,1], tip:'The 4 core syllabus long-term effects: heart size (hypertrophy), resting HR (bradycardia), stroke volume, lactic acid tolerance.', svg:null },
+      { id:'lt19', topic:'long_term', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways an ELITE athlete\'s HR graph differs from an unfit person\'s during the same workout.', options:['Lower resting heart rate','Shorter recovery period','Higher working heart rate','Steeper rise at the start'], answer:[0,1], tip:'Elite HR graph: lower resting HR, lower working HR, and shorter recovery period.', svg:{ type:'hr_graph', mode:'compare' } },
+      { id:'lt20', topic:'long_term', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement is NOT a long-term effect of regular aerobic exercise?', options:['Increased resting heart rate','Increased stroke volume','Improved lactic acid tolerance','Cardiac hypertrophy'], answer:0, tip:'Regular aerobic training DECREASES resting heart rate (bradycardia)—never increases it!', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RESET MICRO-BREAKS (Chapter 4 Physiology Drills)
+    // =========================================================================
+    const ACTIVE_RESETS = [
+      { emoji:'🏃', title:'10s Anaerobic High Knees', prompt:'Pump high knees at max speed for 10 seconds, then stop! Notice your HEART RATE and BREATHING RATE jump as short-term effects kick in.' },
+      { emoji:'🌬️', title:'Deep EPOC Recovery Breaths', prompt:'Take 5 slow, deep breaths (in for 4s, out for 4s). Imagine paying back oxygen debt (EPOC) to clear lactic acid into CO2 and water!' },
+      { emoji:'🫀', title:'Aerobic March & Pulse Check', prompt:'March steadily on the spot for 10s (aerobic!), then place two fingers on your wrist (radial artery) to feel your heart pumping blood.' },
+      { emoji:'🔥', title:'Vasodilation Shakeout', prompt:'Shake out your arms and legs vigorously for 15s to get blood flowing to working muscles and warm them up!' }
+    ];
+
+    // =========================================================================
+    // 3. SPOILER-FREE INLINE SVG GENERATORS (4 Clean Visuals)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'equation') {
+        const box = (x, txt) => {
+          const isQ = txt.startsWith('?');
+          return `<rect x="${x}" y="22" width="70" height="36" rx="9" fill="${isQ ? '#FBBA07' : '#FFFFFF'}" stroke="${isQ ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                  <text x="${x + 35}" y="44" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">${txt}</text>`;
+        };
+        if (spec.lhs.length === 2 && spec.rhs.length === 2) {
+          return `<svg viewBox="0 0 360 80" class="w-full max-w-[350px] h-auto" aria-label="Respiration Equation">
+            ${box(6, spec.lhs[0])}
+            <text x="84" y="45" text-anchor="middle" fill="#004587" font-weight="bold" font-size="15">+</text>
+            ${box(92, spec.lhs[1])}
+            <path d="M 168 40 L 190 40" stroke="#1EB9DC" stroke-width="3"/><polygon points="195,40 187,35 187,45" fill="#1EB9DC"/>
+            ${box(198, spec.rhs[0])}
+            <text x="276" y="45" text-anchor="middle" fill="#004587" font-weight="bold" font-size="15">+</text>
+            ${box(284, spec.rhs[1])}
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 260 80" class="w-full max-w-[250px] h-auto" aria-label="Anaerobic Equation">
+          ${box(24, spec.lhs[0])}
+          <path d="M 104 40 L 148 40" stroke="#1EB9DC" stroke-width="3"/><polygon points="154,40 146,35 146,45" fill="#1EB9DC"/>
+          ${box(160, spec.rhs[0])}
+        </svg>`;
+      }
+
+      if (spec.type === 'split_bar') {
+        const aW = Math.max(18, Math.round((spec.aero / 100) * 280));
+        const anW = 280 - aW;
+        return `<svg viewBox="0 0 340 100" class="w-full max-w-[320px] h-auto" aria-label="Aerobic vs Anaerobic Energy Split">
+          <text x="170" y="20" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">ENERGY DEMAND PROFILE</text>
+          <rect x="30" y="32" width="${aW}" height="32" rx="6" fill="#1EB9DC"/>
+          <rect x="${30 + aW}" y="32" width="${anW}" height="32" rx="6" fill="#E73037"/>
+          <text x="30" y="84" fill="#004587" font-weight="bold" font-size="11.5">🔵 Aerobic: ${spec.aero}%</text>
+          <text x="310" y="84" text-anchor="end" fill="#E73037" font-weight="bold" font-size="11.5">🔴 Anaerobic: ${spec.anaero}%</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'hr_graph') {
+        if (spec.mode === 'single_sec') {
+          return `<svg viewBox="0 0 340 165" class="w-full max-w-[320px] h-auto" aria-label="Heart Rate vs Time Seconds">
+            <line x1="46" y1="18" x2="46" y2="134" stroke="#004587" stroke-width="2"/>
+            <line x1="46" y1="134" x2="318" y2="134" stroke="#004587" stroke-width="2"/>
+            <line x1="46" y1="30" x2="312" y2="30" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <text x="41" y="34" text-anchor="end" fill="#475569" font-weight="bold" font-size="9.5">130</text>
+            <line x1="46" y1="92" x2="312" y2="92" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <text x="41" y="96" text-anchor="end" fill="#475569" font-weight="bold" font-size="9.5">64</text>
+            <line x1="112" y1="18" x2="112" y2="134" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <line x1="192" y1="18" x2="192" y2="134" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <text x="112" y="147" text-anchor="middle" fill="#475569" font-weight="bold" font-size="9.5">44s</text>
+            <text x="192" y="147" text-anchor="middle" fill="#475569" font-weight="bold" font-size="9.5">84s</text>
+            <text x="152" y="22" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9">EXERCISE</text>
+            <path d="M 46 92 L 72 92 Q 95 82, 112 72 Q 126 30, 146 30 L 192 30 Q 225 65, 265 92 L 308 92" fill="none" stroke="#004587" stroke-width="3"/>
+            <text x="182" y="161" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9.5">Time (seconds) • Heart Rate (bpm)</text>
+          </svg>`;
+        }
+        if (spec.mode === 'single_min') {
+          return `<svg viewBox="0 0 340 165" class="w-full max-w-[320px] h-auto" aria-label="Heart Rate vs Time Minutes">
+            <line x1="46" y1="18" x2="46" y2="134" stroke="#004587" stroke-width="2"/>
+            <line x1="46" y1="134" x2="318" y2="134" stroke="#004587" stroke-width="2"/>
+            <line x1="46" y1="28" x2="312" y2="28" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <text x="41" y="32" text-anchor="end" fill="#475569" font-weight="bold" font-size="9.5">150</text>
+            <line x1="46" y1="96" x2="312" y2="96" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+            <text x="41" y="100" text-anchor="end" fill="#475569" font-weight="bold" font-size="9.5">60</text>
+            <line x1="120" y1="18" x2="120" y2="134" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <line x1="220" y1="18" x2="220" y2="134" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <text x="120" y="147" text-anchor="middle" fill="#475569" font-weight="bold" font-size="9.5">10 min</text>
+            <text x="220" y="147" text-anchor="middle" fill="#475569" font-weight="bold" font-size="9.5">20 min</text>
+            <text x="170" y="22" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9">AEROBIC EXERCISE</text>
+            <path d="M 46 96 L 85 96 Q 105 90, 120 76 Q 140 28, 162 28 L 220 28 Q 250 82, 295 96 L 312 96" fill="none" stroke="#1EB9DC" stroke-width="3"/>
+            <text x="182" y="161" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9.5">Time (minutes) • Heart Rate (bpm)</text>
+          </svg>`;
+        }
+        // Two-line comparison: Performer 1 (solid) vs Performer 2 (dashed) — zero fit/unfit spoiler!
+        return `<svg viewBox="0 0 340 165" class="w-full max-w-[320px] h-auto" aria-label="Two Performer Heart Rate Comparison">
+          <line x1="42" y1="16" x2="42" y2="132" stroke="#004587" stroke-width="2"/>
+          <line x1="42" y1="132" x2="320" y2="132" stroke="#004587" stroke-width="2"/>
+          <line x1="90" y1="16" x2="90" y2="132" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+          <line x1="190" y1="16" x2="190" y2="132" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+          <!-- Performer 1 (Solid Upper Line) -->
+          <path d="M 45 84 L 90 84 L 190 28 L 292 84 L 316 84" fill="none" stroke="#004587" stroke-width="3"/>
+          <!-- Performer 2 (Dashed Lower Line) -->
+          <path d="M 45 108 L 90 108 L 190 68 L 238 108 L 316 108" fill="none" stroke="#1EB9DC" stroke-width="3" stroke-dasharray="6 4"/>
+          <text x="200" y="26" fill="#004587" font-weight="bold" font-size="10">Performer 1 (solid)</text>
+          <text x="200" y="62" fill="#0284C7" font-weight="bold" font-size="10">Performer 2 (dashed)</text>
+          <text x="140" y="146" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9">Exercise</text>
+          <text x="255" y="146" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9">Recovery</text>
+          <text x="16" y="76" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9.5" transform="rotate(-90 16 76)">Heart Rate</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Physiology Check'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">⚡</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">TOPIC 1.3 FOCUS</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Energy & Exercise'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_13';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const QUESTION_TIME = 20.0;
+
+    const TOPIC_META = [
+      { key: 'all',               label: 'All 1.3 (100 Qs)' },
+      { key: 'aerobic_anaerobic', label: 'Aerobic & Anaerobic (20)' },
+      { key: 'sport_demands',     label: 'Energy Demands in Sport (20)' },
+      { key: 'epoc_recovery',     label: 'EPOC & Recovery (20)' },
+      { key: 'short_term',        label: 'Short-Term Effects (20)' },
+      { key: 'long_term',         label: 'Long-Term & HR Graphs (20)' }
+    ];
+
+    const TOPIC_NAMES = {
+      aerobic_anaerobic: 'Aerobic & Anaerobic',
+      sport_demands: 'Energy Demands in Sport',
+      epoc_recovery: 'EPOC & Recovery',
+      short_term: 'Short-Term Effects',
+      long_term: 'Long-Term & HR Graphs'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: QUESTION_TIME,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_13_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_igcse_13_sprint', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Iron Panther', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Endurance Pro', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Grinder', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN & URL PARAMS
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+      const pool = state.selectedTopic === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      const chosen = seededShuffle(pool, rng).slice(0, 12);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / QUESTION_TIME) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch (e) {
+        showToast('Copy URL from address bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const p = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
