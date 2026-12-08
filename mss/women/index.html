@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazing Women in Sport — Middle School PE Coach's Corner | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(251, 186, 7, 0); }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Clean Print Layout for Reflection Diary Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      #ref-modal,
+      #report-modal,
+      #reset-modal,
+      #toast,
+      .no-print {
+        display: none !important;
+      }
+      #diary-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+      #diary-sheet-box {
+        box-shadow: none !important;
+        border: 2px solid #004587 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      #diary-sheet-body {
+        overflow: visible !important;
+      }
+      .print-hide-textarea {
+        display: none !important;
+      }
+      .print-mirror-box {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden md:inline">Back to Coach's Corner</span>
+          <span class="md:hidden">Hub</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
+            Amazing Women in Sport <span class="text-[#1EB9DC]">Coach's Corner</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Collège du Léman • Middle School PE
+          </div>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
+          <span>📖</span>
+          <span class="hidden sm:inline">Quick Reference Guide</span>
+          <span class="sm:hidden">Guide</span>
+        </button>
+        <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden md:inline">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Tampered / Invalid Teacher Report Banner -->
+      <div id="tamper-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-red-50 text-red-900 shadow-md border-2 border-[#E73037] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🚨</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide text-[#E73037]">Tampered or Invalid Report Link</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              This score link failed verification. Please ask the student to copy a fresh link directly from their results screen.
+            </div>
+          </div>
+        </div>
+        <button id="dismiss-tamper-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#E73037]/15 hover:bg-[#E73037]/25 text-xs font-bold text-[#E73037]">Dismiss</button>
+      </div>
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🏅 Coach's Corner • Adaptive 2-Run Session
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              Amazing Women in Sport
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              60 Middle School PE questions celebrating trailblazers, modern GOATs, Swiss stars, Paralympians, and cross-curricular icons. Complete Run 1 &amp; Run 2, then open your Reflection Diary Sheet!
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- 1. Lens Filter Chips -->
+        <div class="mb-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 2. Selectable Timer -->
+        <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+            2. ⏱️ How much time do you think you need per question?
+          </div>
+          <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Unmistakable Clickable Quick Reference Playbook Callout -->
+        <button id="open-ref-btn" class="btn-tactile w-full mb-4 p-4 rounded-2xl bg-gradient-to-r from-[#FBBA07]/25 via-amber-50 to-[#1EB9DC]/15 hover:from-[#FBBA07]/40 hover:to-[#1EB9DC]/25 border-2 border-[#FBBA07] text-left flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl sm:text-3xl shrink-0">📖</span>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base text-[#004587]">
+                Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Amazing Women in Sport Playbook →
+              </div>
+              <div class="text-xs text-slate-600 font-medium mt-0.5">
+                Fun cheat-sheet featuring Beryl Burton, Jasmin Paris, Swiss legends, Paralympians &amp; hidden sporting talents!
+              </div>
+            </div>
+          </div>
+          <span class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+            CLICK TO OPEN
+          </span>
+        </button>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span id="start-btn-label">START RUN 1 — 12 QUESTIONS</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
+          </div>
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div id="hud-timer-pill" class="px-2.5 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs text-[#004587]">40s</div>
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            </div>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+
+      <!-- Coach's Adaptive Recommendation Card (Shown after Run 1) -->
+      <div id="coach-rec-card" class="hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#004587] to-[#005eb8] text-white shadow-lg border-2 border-[#FBBA07]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
+              🎯 Next Step • Run 2
+            </span>
+            <h3 id="coach-rec-title" class="font-extrabold text-lg sm:text-xl m-0">Ready for Run 2!</h3>
+            <p id="coach-rec-text" class="text-xs sm:text-sm text-white/90 mt-1 mb-0"></p>
+          </div>
+          <button id="coach-rec-btn" class="btn-tactile shrink-0 px-6 py-3.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md">
+            Start Run 2 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Card -->
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div id="res-run-subtitle" class="text-xs font-bold uppercase tracking-widest text-slate-400">Run 1 Final Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap mb-6">
+          <span id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider">Captain Rank</span>
+          <span id="res-time-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider">⏱️ 40s Timer</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
+        <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
+          <span>📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)</span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#004587]/20">🔄 Play Another Run</button>
+          <button id="sideline-scout-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-sm sm:text-base">👀 20s Sideline Scout</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span>📖 Click to Review the Quick Reference Playbook</span>
+          </button>
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
+        </div>
+      </div>
+
+      <!-- Student Name + Verified Teacher Score Link (Single Clean Card) -->
+      <div class="cdl-card p-6 border-2 border-[#004587]/20 bg-gradient-to-br from-white to-[#f4f7f9] space-y-3.5">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider mb-1">🔒 Proof of Work for Your Teacher</span>
+          <h3 class="font-extrabold text-base sm:text-lg text-[#004587] m-0">Enter Your Name &amp; Copy Verified Teacher Score Link</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">Your name also auto-fills your Reflection Diary Sheet. The link encodes your timer and both runs if you completed Run 2.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="student-name-input" type="text" maxlength="32" placeholder="Your Name (e.g. Alex M.)" class="flex-1 px-4 py-3 rounded-full border-2 border-slate-200 focus:border-[#004587] focus:outline-none text-sm font-bold text-[#004587] bg-white" />
+          <button id="copy-teacher-link-btn" class="btn-tactile shrink-0 py-3 px-6 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2">
+            <span>📋 Copy Teacher Score Link</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Accuracy Breakdown by Lens -->
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Lens (Latest Run)</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRINTABLE / SCREENSHOT REFLECTION DIARY SHEET MODAL ==================== -->
+  <div id="diary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div id="diary-sheet-box" class="cdl-card max-w-2xl w-full max-h-[92vh] flex flex-col animate-pop overflow-hidden border-2 border-[#004587]">
+      <!-- Sheet Header -->
+      <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
+          <h3 class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🏅 Amazing Women in Sport — Reflection Diary Sheet</h3>
+          <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
+            <span>👤 <strong id="sh-name">Student</strong></span>
+            <span>📅 <span id="sh-date">—</span></span>
+            <span>🎯 <span id="sh-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <button id="close-diary-x" class="no-print btn-tactile w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">×</button>
+      </div>
+
+      <!-- Run Summary Pills Strip -->
+      <div id="sh-runs-strip" class="px-5 py-3 bg-[#f4f7f9] border-b border-slate-200 flex flex-wrap gap-2 items-center justify-between text-xs"></div>
+
+      <!-- Sheet Body -->
+      <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Metacognitive Timer Reflection -->
+        <div class="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3.5">
+          <label for="sh-time-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
+            ⏱️ My Time Choice
+          </label>
+          <textarea id="sh-time-reflection" rows="2" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+        <!-- RUN 1 SECTION -->
+        <div class="rounded-xl border-2 border-[#004587]/20 p-3.5 space-y-2.5 bg-white">
+          <div id="sh-run1-heading" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 1 Reflection</div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+            <div id="sh-r1-knew-title" class="text-xs font-extrabold text-emerald-800 mb-1">✅ In my first run, I knew that...</div>
+            <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+            <div class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+        </div>
+
+        <!-- RUN 2 SECTION -->
+        <div id="sh-run2-container"></div>
+
+        <!-- Links to Other Subjects / Sports -->
+        <div class="bg-[#1EB9DC]/10 border border-[#1EB9DC]/30 rounded-xl p-3.5">
+          <label for="sh-links-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
+            🔗 Links to Other Subjects &amp; Sports
+          </label>
+          <textarea id="sh-links-reflection" rows="3" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+      </div>
+
+      <!-- Sheet Footer Actions (Hidden when printing) -->
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button id="print-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-xs sm:text-sm">🖨️ Print / Save as PDF</button>
+          <button id="copy-diary-text-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-xs sm:text-sm">📋 Copy Text for Diary</button>
+        </div>
+        <button id="close-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK REFERENCE PLAYBOOK MODAL ==================== -->
+  <div id="ref-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-2xl w-full max-h-[86vh] flex flex-col animate-pop overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Coach's Corner Cheat-Sheet</div>
+          <h3 class="font-extrabold text-lg sm:text-xl m-0">📖 Amazing Women in Sport Playbook</h3>
+        </div>
+        <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">1. Trailblazers &amp; Firsts — "Breaking the Rules to Change Them"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Beryl Burton (The Unbeatable Cyclist):</strong> Won Britain's gruelling <strong>British Best All-Rounder (BBAR)</strong> cycling competition for an astonishing <strong>25 years in a row (1959–1983)</strong>! In 1967, she rode 277.25 miles in 12 hours—beating the <em>men's</em> world record, which stood for two years (she even handed a liquorice allsort to the top male rider as she sped past him!).</li>
+            <li><strong>Kathrine Switzer (1967):</strong> Became the first woman to run the Boston Marathon as an officially registered entrant (bib #261)—even after a race official tried to pull her off the course!</li>
+            <li><strong>Billie Jean King:</strong> Fought for equal prize money in tennis, founded the WTA, and won the famous 1973 <em>Battle of the Sexes</em> match.</li>
+            <li><strong>Firsts for the ages:</strong> <strong>Alice Coachman</strong> (first Black woman to win Olympic gold, 1948), <strong>Wilma Rudolph</strong> (overcame childhood polio to win 3 sprint golds in 1960), <strong>Junko Tabei</strong> (first woman to summit Mount Everest, 1975), and <strong>Nadia Comăneci</strong> (first gymnast to score a Perfect 10.0 at the 1976 Olympics).</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">2. Modern Icons &amp; GOATs — "Redefining What's Possible"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Jasmin Paris (Ultra-Endurance Legend):</strong> In 2019, she became the <strong>first woman to win the brutal 268-mile Montane Spine Race outright</strong> in a record <strong>83 hours 12 minutes</strong>—smashing the men's course record by over 12 hours—<em>all while stopping at aid stations to express breast milk for her baby daughter!</em> In 2024, she also became the <strong>first woman ever to finish the infamous Barkley Marathons</strong>, collapsing at the finish gate with just 99 seconds to spare.</li>
+            <li><strong>Simone Biles:</strong> Most decorated gymnast in history, with multiple ultra-difficult skills officially named after her.</li>
+            <li><strong>Dominant champions:</strong> <strong>Serena Williams</strong> (23 Grand Slam singles titles), <strong>Katie Ledecky</strong> (distance swimming queen), <strong>Aitana Bonmatí</strong> (Spanish football maestro &amp; Ballon d'Or winner), <strong>Faith Kipyegon</strong> (1500m world record holder), <strong>Shelly-Ann Fraser-Pryce</strong> ("Pocket Rocket" sprinter), and <strong>Caitlin Clark</strong> (shattering basketball viewership records).</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">3. Swiss &amp; Global Stars — "Heroes Close to Home"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Swiss Superstars:</strong> <strong>Martina Hingis</strong> (youngest tennis World No. 1 at age 16), <strong>Lara Gut-Behrami</strong> (Alpine skiing Overall World Cup &amp; Olympic champion), <strong>Mujinga Kambundji</strong> (Swiss sprint queen &amp; European 200m champion), and <strong>Nicola Spirig</strong> (Olympic triathlon gold &amp; silver medallist).</li>
+            <li><strong>UEFA Women's Euro 2025:</strong> Hosted right here in <strong>Switzerland</strong>—putting women's football front and centre across Swiss stadiums!</li>
+            <li><strong>Global game-changers:</strong> <strong>Naomi Osaka</strong> (4-time Grand Slam champion &amp; mental health advocate), <strong>Sam Kerr</strong> (Australian football icon), and <strong>Ons Jabeur</strong> (first Arab &amp; African woman in a Grand Slam singles final).</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">4. Paralympic &amp; Adaptive Heroes — "Pure Grit &amp; Skill"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Manuela Schär (Switzerland):</strong> Swiss wheelchair racing legend who has won all six World Marathon Majors and multiple Paralympic medals.</li>
+            <li><strong>Oksana Masters:</strong> Incredible multi-sport Paralympian who has won medals in <strong>both Summer and Winter Paralympics</strong> (rowing, cycling, cross-country skiing &amp; biathlon!).</li>
+            <li><strong>More icons:</strong> <strong>Bebe Vio</strong> (Italian wheelchair fencing Paralympic champion), <strong>Ellie Simmonds</strong> (won Paralympic swimming gold at age 13), and <strong>Dame Tanni Grey-Thompson</strong> (11 Paralympic gold medals in wheelchair racing).</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">5. Changing the Game &amp; Beyond the Pitch</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Paris 2024 &amp; Equal Pay:</strong> Paris 2024 was the first Olympic Games in history to achieve <strong>50/50 gender parity</strong> in athlete quota places (up from ~2% women at Paris 1900!). Wimbledon awarded equal prize money in <strong>2007</strong>, and the FIFA Women's World Cup now draws billions of viewers.</li>
+            <li><strong>Trailblazers in Other Subjects:</strong> <strong>Marie Curie</strong> (first person to win two Nobel Prizes), <strong>Rosalind Franklin</strong> (DNA structure), and <strong>Katherine Johnson</strong> (NASA orbital maths) broke barriers in Science &amp; Maths; <strong>Malala Yousafzai</strong> (education rights), <strong>Wangari Maathai</strong> (environment), and <strong>Viola Amherd</strong> (Swiss Federal Council) led in Current Affairs; <strong>Frida Kahlo</strong> (turning severe physical injury into iconic art) and <strong>Mary Shelley</strong> (wrote <em>Frankenstein</em> right here by Lake Geneva at age 18!) transformed the Arts.</li>
+            <li><strong>Wait, Really?! Hidden Sporting Talents:</strong>
+              <strong>Sally Ride</strong> (first American woman in space) was a nationally ranked Stanford <strong>tennis</strong> player whom Billie Jean King encouraged to turn pro;
+              <strong>Agatha Christie</strong> (best-selling mystery novelist) was one of the first British women to <strong>surf</strong> standing up in 1922;
+              <strong>Vera Wang</strong> (fashion designer) competed at the 1968 US <strong>Figure Skating</strong> Championships;
+              <strong>Geena Davis</strong> (Oscar-winning actor) picked up <strong>archery</strong> in her 40s and reached the 1999 US Olympic Trials semifinals;
+              <strong>Condoleezza Rice</strong> (former US Secretary of State) trained as a competitive <strong>figure skater</strong> and became one of the first two female members of Augusta National Golf Club!
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-[#f8f9fa] text-right">
+        <button id="close-ref-footer-btn" class="btn-tactile px-6 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Ready to Play — Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIFIED TEACHER REPORT CARD MODAL ==================== -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+          <span>✅</span> Verified CDL Score Report
+        </span>
+        <button id="close-report-x" class="btn-tactile w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">×</button>
+      </div>
+
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Student</div>
+        <h2 id="rpt-name" class="font-extrabold text-2xl text-[#004587] m-0">Student Name</h2>
+        <div class="text-xs text-slate-500 font-semibold mt-1">
+          <span id="rpt-module">Amazing Women in Sport</span> • <span id="rpt-filter">All 5 Lenses</span>
+        </div>
+        <div class="text-xs text-slate-500 font-semibold mt-0.5">
+          Completed: <span id="rpt-time">—</span>
+        </div>
+      </div>
+
+      <!-- Run 1 & Run 2 Summary Cards -->
+      <div id="rpt-runs-box" class="space-y-2.5 mb-5"></div>
+      <div id="rpt-teacher-note" class="hidden mb-5 px-3.5 py-2.5 rounded-xl bg-[#004587]/5 border border-[#004587]/15 text-xs font-bold text-[#004587]"></div>
+
+      <div class="mb-6">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Latest Run — Lens Breakdown</div>
+        <div id="rpt-breakdown" class="space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <button id="close-report-btn" class="btn-tactile w-full py-3.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">
+        Close Report &amp; View Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 20s SIDELINE SCOUT MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">👀 20s Sideline Scout Break</div>
+      <div id="reset-emoji" class="text-5xl my-2">🏅</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Sideline Scout</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 60 AMAZING WOMEN IN SPORT QUESTIONS (12 PER LENS: 4E, 4M, 4H)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. TRAILBLAZERS & FIRSTS (4E, 4M, 4H) =====================
+      { id:'tr01', topic:'trailblazers', difficulty:'easy', type:'mcq', badge:'Cycling Legend', prompt:'British cyclist Beryl Burton won the gruelling British Best All-Rounder (BBAR) competition for how many CONSECUTIVE years (1959–1983)?', options:['25 years in a row','5 years in a row','10 years in a row','2 years in a row'], answer:0, tip:'Beryl Burton dominated the BBAR for an astonishing 25 straight years—one of the longest winning streaks in all of sport!', takeaway:'Beryl Burton won the British Best All-Rounder (BBAR) cycling competition for 25 consecutive years', svg:{ type:'focus_card', label:'Trailblazers & Firsts' } },
+      { id:'tr02', topic:'trailblazers', difficulty:'easy', type:'mcq', badge:'Timeline Check', prompt:'Look at the 3-era timeline. At which stop did Billie Jean King win the "Battle of the Sexes" and Nadia Comăneci score the first Olympic Perfect 10?', options:['Stop 2','Stop 1','Stop 3','None of the stops'], answer:0, tip:'Both Billie Jean King (1973) and Nadia Comăneci (1976) made history at Stop 2 (the 1970s)!', takeaway:'Billie Jean King and Nadia Comăneci both made Olympic and tennis history in the 1970s', svg:{ type:'timeline_milestones' } },
+      { id:'tr03', topic:'trailblazers', difficulty:'easy', type:'mcq', badge:'Boston Marathon', prompt:'In 1967, Kathrine Switzer became the first woman to run which famous race as an officially registered entrant (bib #261)?', options:['Boston Marathon','Tour de France','Wimbledon Finals','Spine Race'], answer:0, tip:'Even when a race official tried to pull her off the course, Kathrine Switzer finished and helped open marathons to women worldwide!', takeaway:'Kathrine Switzer became the first officially registered woman to run the Boston Marathon in 1967', svg:null },
+      { id:'tr04', topic:'trailblazers', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Did Japanese mountaineer Junko Tabei become the first woman to reach the summit of Mount Everest in 1975?', options:['Yes — first woman in 1975','No — not until 2005'], answer:0, tip:'Junko Tabei summited Mount Everest in May 1975—even after surviving an avalanche during the climb!', takeaway:'Junko Tabei became the first woman to summit Mount Everest in 1975', svg:null },
+
+      { id:'tr05', topic:'trailblazers', difficulty:'medium', type:'mcq', badge:'Equal Pay Pioneer', prompt:'Tennis legend Billie Jean King won the famous 1973 "Battle of the Sexes" match and fought tirelessly for:', options:['Equal prize money & the WTA','Banning grass courts','Playing with wooden rackets only','Shorter tennis matches'], answer:0, tip:'Billie Jean King founded the Women\'s Tennis Association (WTA) and championed equal prize money at Grand Slams!', takeaway:'Billie Jean King founded the WTA and fought for equal prize money in tennis', svg:null },
+      { id:'tr06', topic:'trailblazers', difficulty:'medium', type:'mcq', badge:'Olympic First', prompt:'At the 1948 London Olympics, high jumper Alice Coachman became the first Black woman in history to:', options:['Win an Olympic gold medal','Swim the English Channel','Climb Mount Everest','Play in the World Cup'], answer:0, tip:'Alice Coachman cleared 1.68m in the high jump in 1948 to become the first Black woman to win Olympic gold!', takeaway:'Alice Coachman became the first Black woman to win an Olympic gold medal in 1948', svg:null },
+      { id:'tr07', topic:'trailblazers', difficulty:'medium', type:'mcq', badge:'Sprint Legend', prompt:'American sprinter Wilma Rudolph overcame childhood polio to win THREE gold medals at which 1960 event?', options:['Rome Olympic Games','Winter Olympics','Tour de France','Wimbledon'], answer:0, tip:'Doctors once told Wilma Rudolph she might never walk again—she went on to win 3 Olympic sprint golds in 1960!', takeaway:'Wilma Rudolph overcame childhood polio to win three Olympic sprint gold medals in 1960', svg:null },
+      { id:'tr08', topic:'trailblazers', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO major breakthroughs for women in sport that happened during the 1970s.', options:['Nadia Comăneci\'s Perfect 10','Junko Tabei summits Everest','Paris 2024 50/50 Olympic parity','UEFA Women\'s Euro in Switzerland'], answer:[0,1], tip:'The 1970s were a huge decade for women\'s sport—including Billie Jean King (1973), Junko Tabei (1975), and Nadia Comăneci (1976)!', takeaway:'Nadia Comăneci\'s Perfect 10 and Junko Tabei\'s Everest summit were iconic 1970s breakthroughs', svg:null },
+
+      { id:'tr09', topic:'trailblazers', difficulty:'hard', type:'mcq', badge:'Beryl Burton Feat', prompt:'In 1967, Beryl Burton rode 277.25 miles in a 12-hour cycling time trial. What made this record mind-blowing?', options:['She beat the MEN\'S world record','She rode on a unicycle','It was held indoors on ice','She had a motor on her bike'], answer:0, tip:'Beryl Burton\'s 1967 12-hour distance beat the men\'s record and stood unbeaten by ANY rider for two whole years!', takeaway:'Beryl Burton\'s 1967 12-hour cycling record beat the men\'s record and stood for two years', svg:null },
+      { id:'tr10', topic:'trailblazers', difficulty:'hard', type:'mcq', badge:'Arena Match', prompt:'Look at the 3 sport arenas. Which numbered arena matches the sport where Billie Jean King and Serena Williams won Grand Slam titles?', options:['Arena 2','Arena 1','Arena 3','All three arenas'], answer:0, tip:'Arena 2 is a court with a net—Billie Jean King and Serena Williams both transformed women\'s tennis!', takeaway:'Billie Jean King and Serena Williams both transformed court sports by dominating tennis', svg:{ type:'sport_zones' } },
+      { id:'tr11', topic:'trailblazers', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about cycling legend Beryl Burton is FALSE?', options:['She only won the BBAR once','She won the BBAR 25 years straight','She set a 12-hour record in 1967','Her 1967 record beat the men\'s mark'], answer:0, tip:'Beryl Burton didn\'t just win once—she won the British Best All-Rounder for 25 consecutive years from 1959 to 1983!', takeaway:'Beryl Burton won the BBAR for 25 consecutive years, not just once', svg:null },
+      { id:'tr12', topic:'trailblazers', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which trailblazer-to-achievement match is INCORRECT?', options:['Kathrine Switzer — first Perfect 10','Nadia Comăneci — first Perfect 10','Junko Tabei — first woman up Everest','Alice Coachman — 1948 Olympic gold'], answer:0, tip:'Kathrine Switzer ran the 1967 Boston Marathon—Nadia Comăneci scored the first Olympic Perfect 10!', takeaway:'Kathrine Switzer broke barriers at the Boston Marathon, while Nadia Comăneci scored the first Perfect 10', svg:null },
+
+      // ===================== 2. MODERN ICONS & GOATS (4E, 4M, 4H) =====================
+      { id:'mi01', topic:'modern_icons', difficulty:'easy', type:'mcq', badge:'Ultra Legend', prompt:'In 2019, British vet Jasmin Paris became the first woman to win the brutal 268-mile Montane Spine Race outright—while ALSO doing what at aid stations?', options:['Expressing breast milk for her baby','Writing a novel on a laptop','Cooking dinner for all runners','Playing chess with judges'], answer:0, tip:'Jasmin Paris smashed the overall course record by over 12 hours while stopping at checkpoints to express breast milk for her baby daughter!', takeaway:'Jasmin Paris won the 268-mile Spine Race outright in 2019 while expressing breast milk at aid stations', svg:{ type:'focus_card', label:'Modern Icons & GOATs' } },
+      { id:'mi02', topic:'modern_icons', difficulty:'easy', type:'mcq', badge:'Gymnastics GOAT', prompt:'Which American gymnast is the most decorated in history and has multiple ultra-difficult skills officially named after her?', options:['Simone Biles','Katie Ledecky','Caitlin Clark','Sam Kerr'], answer:0, tip:'Simone Biles has five gymnastics skills named after her across vault, floor, and beam!', takeaway:'Simone Biles is the most decorated gymnast in history with multiple skills named after her', svg:null },
+      { id:'mi03', topic:'modern_icons', difficulty:'easy', type:'mcq', badge:'Tennis Icon', prompt:'How many Grand Slam singles titles did tennis superstar Serena Williams win during her legendary career?', options:['23 Grand Slam titles','5 Grand Slam titles','10 Grand Slam titles','2 Grand Slam titles'], answer:0, tip:'Serena Williams won 23 Grand Slam singles titles—the most of any player in the Open Era!', takeaway:'Serena Williams won 23 Grand Slam singles titles in her legendary tennis career', svg:null },
+      { id:'mi04', topic:'modern_icons', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is American swimmer Katie Ledecky famous for dominating LONG-DISTANCE freestyle races (like the 800m and 1500m)?', options:['Yes — distance freestyle queen','No — only dives from 10m'], answer:0, tip:'Katie Ledecky has won multiple Olympic golds in the 800m and 1500m freestyle, often finishing lengths ahead!', takeaway:'Katie Ledecky is famous for dominating long-distance Olympic freestyle swimming', svg:null },
+
+      { id:'mi05', topic:'modern_icons', difficulty:'medium', type:'mcq', badge:'Football Star', prompt:'Spanish midfielder Aitana Bonmatí won the Ballon d\'Or Féminin and helped Spain win which massive 2023 tournament?', options:['FIFA Women\'s World Cup','Wimbledon Singles','NBA Finals','Tour de France'], answer:0, tip:'Aitana Bonmatí starred for Spain as they lifted the 2023 FIFA Women\'s World Cup trophy!', takeaway:'Aitana Bonmatí helped Spain win the 2023 FIFA Women\'s World Cup and won the Ballon d\'Or', svg:null },
+      { id:'mi06', topic:'modern_icons', difficulty:'medium', type:'mcq', badge:'Track Star', prompt:'Kenyan middle-distance star Faith Kipyegon is a three-time Olympic champion and world record holder in which iconic race?', options:['The 1500 metres','The 100m hurdles','The shot put','The pole vault'], answer:0, tip:'Faith Kipyegon became the first woman to win three straight Olympic 1500m gold medals!', takeaway:'Faith Kipyegon is a three-time Olympic champion and world record holder in the 1500m', svg:null },
+      { id:'mi07', topic:'modern_icons', difficulty:'medium', type:'mcq', badge:'Basketball Boom', prompt:'Which American basketball star shattered college scoring records and sparked a massive surge in WNBA TV viewership?', options:['Caitlin Clark','Faith Kipyegon','Nadia Comăneci','Lara Gut-Behrami'], answer:0, tip:'Caitlin Clark\'s deep three-pointers and passing vision brought millions of new fans to women\'s basketball!', takeaway:'Caitlin Clark shattered basketball scoring records and boosted women\'s basketball viewership', svg:null },
+      { id:'mi08', topic:'modern_icons', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO legendary track & field sprinters or distance runners from this list.', options:['Shelly-Ann Fraser-Pryce','Faith Kipyegon','Katie Ledecky','Serena Williams'], answer:[0,1], tip:'Jamaica\'s Shelly-Ann Fraser-Pryce ("Pocket Rocket") dominates the 100m, while Kenya\'s Faith Kipyegon rules the 1500m!', takeaway:'Shelly-Ann Fraser-Pryce and Faith Kipyegon are modern track and field legends', svg:null },
+
+      { id:'mi09', topic:'modern_icons', difficulty:'hard', type:'mcq', badge:'Barkley History', prompt:'In 2024, ultra-runner Jasmin Paris made history AGAIN by becoming the first woman ever to finish which infamous 100-mile race?', options:['The Barkley Marathons','The Boston Marathon','The Paris 100m Final','The London 5K'], answer:0, tip:'Jasmin Paris conquered the notoriously brutal Barkley Marathons in Tennessee with just 99 seconds left on the 60-hour cutoff!', takeaway:'Jasmin Paris became the first woman to finish the Barkley Marathons in 2024 with 99 seconds to spare', svg:null },
+      { id:'mi10', topic:'modern_icons', difficulty:'hard', type:'mcq', badge:'Spine Race Record', prompt:'When Jasmin Paris won the 268-mile Spine Race in 83 hours 12 minutes, by how much did she beat the previous MEN\'S course record?', options:['By over 12 hours','By just 10 seconds','By 1 minute','She did not beat it'], answer:0, tip:'She didn\'t just win—she shattered the previous men\'s course record by more than 12 hours in freezing winter conditions!', takeaway:'Jasmin Paris beat the men\'s Montane Spine Race course record by over 12 hours', svg:null },
+      { id:'mi11', topic:'modern_icons', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about modern sporting icons is FALSE?', options:['Simone Biles competes in swimming','Serena Williams won 23 Grand Slams','Katie Ledecky dominates 1500m swim','Jasmin Paris won the Spine Race'], answer:0, tip:'Simone Biles is a gymnastics icon—Katie Ledecky is the swimming superstar!', takeaway:'Simone Biles is a gymnastics legend, not a swimmer', svg:null },
+      { id:'mi12', topic:'modern_icons', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Jasmin Paris is FALSE?', options:['She only runs 100m track sprints','She won the 268-mile Spine Race','She expressed breast milk at aid stops','She finished the Barkley Marathons'], answer:0, tip:'Jasmin Paris is an ultra-endurance legend who runs 100-mile and 268-mile mountain races—not 100m sprints!', takeaway:'Jasmin Paris is an ultra-endurance runner who conquered the Spine Race and Barkley Marathons', svg:null },
+
+      // ===================== 3. SWISS & GLOBAL STARS (4E, 4M, 4H) =====================
+      { id:'sg01', topic:'swiss_global', difficulty:'easy', type:'mcq', badge:'Swiss Sprint Star', prompt:'Which Swiss sprinter is famous for winning European 200m gold and World Indoor 60m gold?', options:['Mujinga Kambundji','Martina Hingis','Sam Kerr','Bebe Vio'], answer:0, tip:'Mujinga Kambundji is one of Switzerland\'s fastest-ever athletes and a huge inspiration for young Swiss runners!', takeaway:'Mujinga Kambundji is a Swiss sprint star who won European 200m and World Indoor 60m gold', svg:{ type:'focus_card', label:'Swiss & Global Stars' } },
+      { id:'sg02', topic:'swiss_global', difficulty:'easy', type:'mcq', badge:'Swiss Ski Queen', prompt:'Which Swiss Alpine skier has won the Overall World Cup crystal globe and Olympic gold in Super-G?', options:['Lara Gut-Behrami','Nicola Spirig','Naomi Osaka','Ons Jabeur'], answer:0, tip:'Lara Gut-Behrami from Ticino is one of Switzerland\'s greatest-ever Alpine ski racers!', takeaway:'Lara Gut-Behrami is a Swiss Alpine skiing World Cup and Olympic champion', svg:null },
+      { id:'sg03', topic:'swiss_global', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Did SWITZERLAND host the UEFA Women\'s Euro 2025 football tournament across Swiss cities?', options:['Yes — hosted in Switzerland','No — hosted in Australia'], answer:0, tip:'Switzerland hosted UEFA Women\'s Euro 2025 in stadiums including Geneva, Basel, Zurich, and Bern!', takeaway:'Switzerland hosted the UEFA Women\'s Euro 2025 football tournament', svg:null },
+      { id:'sg04', topic:'swiss_global', difficulty:'easy', type:'mcq', badge:'Swiss Tennis', prompt:'Which Swiss tennis legend became the youngest-ever World No. 1 at just 16 years old?', options:['Martina Hingis','Lara Gut-Behrami','Mujinga Kambundji','Manuela Schär'], answer:0, tip:'Martina Hingis won 5 Grand Slam singles titles and 20 doubles/mixed doubles Grand Slams!', takeaway:'Swiss star Martina Hingis became the youngest tennis World No. 1 at age 16', svg:null },
+
+      { id:'sg05', topic:'swiss_global', difficulty:'medium', type:'mcq', badge:'Swiss Triathlon', prompt:'Swiss endurance star Nicola Spirig won Olympic gold in London 2012 (and silver in Rio 2016) in which 3-sport event?', options:['Triathlon (swim, bike, run)','Alpine skiing','Artistic gymnastics','Wheelchair fencing'], answer:0, tip:'Nicola Spirig won an unforgettable photo-finish gold medal in the 2012 Olympic triathlon!', takeaway:'Swiss athlete Nicola Spirig won Olympic gold in triathlon in 2012', svg:null },
+      { id:'sg06', topic:'swiss_global', difficulty:'medium', type:'mcq', badge:'Global Tennis', prompt:'Tunisian tennis star Ons Jabeur made history as the first Arab and African woman to reach:', options:['A Grand Slam singles final','The Mount Everest summit','An Olympic swimming final','The Tour de France podium'], answer:0, tip:'Known as the "Minister of Happiness", Ons Jabeur reached three Grand Slam singles finals (Wimbledon & US Open)!', takeaway:'Ons Jabeur became the first Arab and African woman to reach a Grand Slam singles final', svg:null },
+      { id:'sg07', topic:'swiss_global', difficulty:'medium', type:'mcq', badge:'Arena Match', prompt:'Look at the 3 sport arenas. Which numbered arena matches the sport where Australian star Sam Kerr and Spain\'s Aitana Bonmatí compete?', options:['Arena 3','Arena 1','Arena 2','None of the arenas'], answer:0, tip:'Arena 3 is a football pitch—Sam Kerr and Aitana Bonmatí are two of the biggest stars in world football!', takeaway:'Sam Kerr and Aitana Bonmatí are global stars of women\'s football', svg:{ type:'sport_zones' } },
+      { id:'sg08', topic:'swiss_global', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Swiss female sports stars from this list.', options:['Lara Gut-Behrami','Mujinga Kambundji','Sam Kerr','Caitlin Clark'], answer:[0,1], tip:'Lara Gut-Behrami (Alpine skiing) and Mujinga Kambundji (sprinting) are both proud Swiss sporting icons!', takeaway:'Lara Gut-Behrami and Mujinga Kambundji are both Swiss sporting icons', svg:null },
+
+      { id:'sg09', topic:'swiss_global', difficulty:'hard', type:'mcq', badge:'Mental Health Advocate', prompt:'Four-time Grand Slam tennis champion Naomi Osaka (representing Japan) sparked a global conversation in sport by speaking openly about:', options:['Athlete mental health & well-being','Changing tennis ball colours','Playing indoors only','Removing umpires from matches'], answer:0, tip:'Naomi Osaka helped break the stigma around mental health in elite sport, reminding athletes that well-being comes first!', takeaway:'Naomi Osaka won four Grand Slams and championed athlete mental health', svg:null },
+      { id:'sg10', topic:'swiss_global', difficulty:'hard', type:'mcq', badge:'Timeline Check', prompt:'Look at the 3-era timeline. At which stop did Switzerland host the UEFA Women\'s Euro and women\'s football break global attendance records?', options:['Stop 3','Stop 1','Stop 2','None of the stops'], answer:0, tip:'Stop 3 (the 2020s) is the modern boom era, including Switzerland hosting UEFA Women\'s Euro 2025!', takeaway:'Switzerland hosting UEFA Women\'s Euro 2025 is a landmark moment of the 2020s women\'s sport boom', svg:{ type:'timeline_milestones' } },
+      { id:'sg11', topic:'swiss_global', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Swiss athlete-to-sport match is INCORRECT?', options:['Nicola Spirig — Alpine skiing','Lara Gut-Behrami — Alpine skiing','Martina Hingis — Tennis','Mujinga Kambundji — Sprinting'], answer:0, tip:'Nicola Spirig is Switzerland\'s Olympic TRIATHLON champion—Lara Gut-Behrami is the Alpine skiing star!', takeaway:'Nicola Spirig is an Olympic triathlon champion, not an Alpine skier', svg:null },
+      { id:'sg12', topic:'swiss_global', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about global women\'s sport stars is FALSE?', options:['Ons Jabeur plays ice hockey','Sam Kerr captains Australia in football','Naomi Osaka won 4 Grand Slam titles','Martina Hingis was World No. 1 at 16'], answer:0, tip:'Ons Jabeur is a trailblazing tennis player from Tunisia—not an ice hockey player!', takeaway:'Ons Jabeur is a trailblazing Tunisian tennis player, not an ice hockey player', svg:null },
+
+      // ===================== 4. PARALYMPIC & ADAPTIVE HEROES (4E, 4M, 4H) =====================
+      { id:'pa01', topic:'paralympic', difficulty:'easy', type:'mcq', badge:'Swiss Paralympian', prompt:'Which Swiss wheelchair racing legend has won all six World Marathon Majors and multiple Paralympic medals?', options:['Manuela Schär','Martina Hingis','Bebe Vio','Ellie Simmonds'], answer:0, tip:'Manuela Schär from Switzerland is one of the greatest wheelchair marathoners in history!', takeaway:'Swiss Paralympian Manuela Schär is a wheelchair racing legend who won all six World Marathon Majors', svg:{ type:'focus_card', label:'Paralympic & Adaptive Heroes' } },
+      { id:'pa02', topic:'paralympic', difficulty:'easy', type:'mcq', badge:'Wheelchair Fencing', prompt:'Italian Paralympic champion Bebe Vio is world-famous for dominating which fast-reaction adaptive sport?', options:['Wheelchair fencing','Wheelchair basketball','Adaptive Alpine skiing','Para-swimming'], answer:0, tip:'Bebe Vio lost all four limbs to meningitis as a child and went on to win multiple Paralympic golds in wheelchair fencing!', takeaway:'Bebe Vio is an Italian Paralympic champion in wheelchair fencing', svg:null },
+      { id:'pa03', topic:'paralympic', difficulty:'easy', type:'mcq', badge:'Young Champion', prompt:'British para-swimmer Ellie Simmonds amazed the world at the 2008 Beijing Paralympics by winning two gold medals at just what age?', options:['13 years old','28 years old','35 years old','21 years old'], answer:0, tip:'At just 13 years old—the same age as many Middle Schoolers—Ellie Simmonds became a double Paralympic champion!', takeaway:'Ellie Simmonds won two Paralympic swimming gold medals at just 13 years old', svg:null },
+      { id:'pa04', topic:'paralympic', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Can Paralympic athletes compete in BOTH the Summer Paralympics and the Winter Paralympics?', options:['Yes — like Oksana Masters!','No — strictly forbidden'], answer:0, tip:'Oksana Masters has won Paralympic medals in BOTH Summer (rowing & cycling) and Winter (skiing & biathlon) Games!', takeaway:'Oksana Masters has won Paralympic medals in both the Summer and Winter Paralympics', svg:null },
+
+      { id:'pa05', topic:'paralympic', difficulty:'medium', type:'mcq', badge:'Multi-Sport Icon', prompt:'American Paralympian Oksana Masters has won medals across FOUR different sports—including rowing, cycling, biathlon, and:', options:['Cross-country skiing','Tennis singles','Artistic gymnastics','Football'], answer:0, tip:'Oksana Masters is one of the most versatile athletes on Earth, winning gold in both summer and winter sports!', takeaway:'Oksana Masters has won Paralympic medals in rowing, cycling, biathlon, and cross-country skiing', svg:null },
+      { id:'pa06', topic:'paralympic', difficulty:'medium', type:'mcq', badge:'Wheelchair Legend', prompt:'British wheelchair racer Dame Tanni Grey-Thompson won how many Paralympic GOLD medals across five Games?', options:['11 gold medals','1 gold medal','3 gold medals','2 gold medals'], answer:0, tip:'Dame Tanni Grey-Thompson won 11 Paralympic golds (16 medals total) and now campaigns for disability sport and inclusion!', takeaway:'Dame Tanni Grey-Thompson won 11 Paralympic gold medals in wheelchair racing', svg:null },
+      { id:'pa07', topic:'paralympic', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO wheelchair racing legends from this list.', options:['Manuela Schär','Tanni Grey-Thompson','Ellie Simmonds','Bebe Vio'], answer:[0,1], tip:'Switzerland\'s Manuela Schär and Britain\'s Tanni Grey-Thompson are both icons of wheelchair track and marathon racing!', takeaway:'Manuela Schär and Tanni Grey-Thompson are both legends of wheelchair racing', svg:null },
+      { id:'pa08', topic:'paralympic', difficulty:'medium', type:'mcq', badge:'Adaptive Sport', prompt:'Why do Paralympic events use a "CLASSIFICATION" system for athletes?', options:['Ensures fair competition by ability','Decides who gets the best uniform','Ranks athletes by their age only','Picks which country hosts next'], answer:0, tip:'Classification groups athletes with similar levels of impairment so that skill, fitness, and tactics decide who wins!', takeaway:'Paralympic classification ensures fair competition by grouping athletes with similar abilities', svg:null },
+
+      { id:'pa09', topic:'paralympic', difficulty:'hard', type:'mcq', badge:'Arena Match', prompt:'Look at the 3 sport arenas. Which numbered arena matches the track and racing events dominated by Swiss Paralympian Manuela Schär?', options:['Arena 1','Arena 2','Arena 3','None of the arenas'], answer:0, tip:'Arena 1 is a running track oval—Manuela Schär has dominated wheelchair track and marathon racing worldwide!', takeaway:'Manuela Schär has dominated wheelchair track and marathon racing worldwide', svg:{ type:'sport_zones' } },
+      { id:'pa10', topic:'paralympic', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Paralympic female athletes positively impact society.', options:['Challenge stereotypes about disability','Inspire adaptive PE & inclusive clubs','Discourage beginners from trying','Replace all Olympic sports'], answer:[0,1], tip:'Paralympians show what is possible with determination and adaptive equipment, making sport more inclusive for everyone!', takeaway:'female Paralympians challenge stereotypes and inspire inclusive adaptive sport worldwide', svg:null },
+      { id:'pa11', topic:'paralympic', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Paralympic heroes is FALSE?', options:['Oksana Masters only does winter sport','Manuela Schär is from Switzerland','Bebe Vio competes in wheelchair fencing','Ellie Simmonds won gold at age 13'], answer:0, tip:'Oksana Masters is famous for winning Paralympic medals in BOTH Summer (rowing, cycling) and Winter (skiing, biathlon) Games!', takeaway:'Oksana Masters competes and wins medals in both Summer and Winter Paralympics', svg:null },
+      { id:'pa12', topic:'paralympic', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Paralympic sport is FALSE?', options:['Paralympians are not elite athletes','Classification keeps races fair','Adaptive gear unlocks high speed','Paralympics run alongside Olympics'], answer:0, tip:'Paralympians train just as intensely as Olympians and produce astonishing speeds, power, and tactical mastery!', takeaway:'Paralympians are elite athletes who train intensely and compete at the highest level', svg:null },
+
+      // ===================== 5. CHANGING THE GAME & BEYOND THE PITCH (4E, 4M, 4H) =====================
+      { id:'cg01', topic:'changing_game', difficulty:'easy', type:'mcq', badge:'Olympic Parity', prompt:'Look at the Olympic Gender Participation chart. Which numbered bar pair represents the historic Paris 2024 Olympic Games?', options:['Bar Pair 3','Bar Pair 1','Bar Pair 2','None of the bars'], answer:0, tip:'Bar Pair 3 shows full 50/50 gender parity—achieved for the very first time in Olympic history at Paris 2024!', takeaway:'Paris 2024 was the first Olympic Games in history to achieve 50/50 gender parity', svg:{ type:'parity_bars' } },
+      { id:'cg02', topic:'changing_game', difficulty:'easy', type:'mcq', badge:'Equal Prize Money', prompt:'In which year did WIMBLEDON finally award equal prize money to women and men (becoming the last tennis Grand Slam to do so)?', options:['2007','1920','1950','1899'], answer:0, tip:'After decades of campaigning by players like Billie Jean King and Venus Williams, Wimbledon equalised prize money in 2007!', takeaway:'Wimbledon finally awarded equal prize money to women and men in 2007', svg:null },
+      { id:'cg03', topic:'changing_game', difficulty:'easy', type:'mcq', badge:'Hidden Talent', prompt:'Sally Ride was the first American woman in space! Which sport was she nationally ranked in as a junior before choosing astrophysics?', options:['Tennis','Ice hockey','Shot put','Snowboarding'], answer:0, tip:'Sally Ride played tennis at Stanford, and Billie Jean King even encouraged her to turn pro before she chose NASA!', takeaway:'astronaut Sally Ride was a nationally ranked tennis player encouraged by Billie Jean King', svg:{ type:'focus_card', label:'Changing the Game' } },
+      { id:'cg04', topic:'changing_game', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Have stadium crowds and global TV audiences for the FIFA Women\'s World Cup broken all-time records in recent tournaments?', options:['Yes — record crowds & viewers','No — audiences are shrinking'], answer:0, tip:'Nearly 2 million fans attended stadiums in 2023 and billions watched on TV worldwide!', takeaway:'the FIFA Women\'s World Cup has broken all-time attendance and global TV records', svg:null },
+
+      { id:'cg05', topic:'changing_game', difficulty:'medium', type:'mcq', badge:'Olympic History', prompt:'Look at the Olympic Gender Participation chart. Which numbered bar pair represents the Paris 1900 Olympics, when women first competed?', options:['Bar Pair 1','Bar Pair 2','Bar Pair 3','None of the bars'], answer:0, tip:'Bar Pair 1 shows only ~2% female athletes—just 22 women competed out of nearly 1,000 athletes in 1900!', takeaway:'women made up only about 2% of Olympic athletes in 1900 compared to 50% at Paris 2024', svg:{ type:'parity_bars' } },
+      { id:'cg06', topic:'changing_game', difficulty:'medium', type:'mcq', badge:'Hidden Talent', prompt:'Best-selling mystery novelist Agatha Christie was also a 1922 pioneer in which surprising water sport?', options:['Stand-up surfing','Synchronised diving','Water polo','Rowing eights'], answer:0, tip:'Agatha Christie fell in love with surfing in South Africa and Hawaii in 1922 and became one of the first British women to surf standing up!', takeaway:'author Agatha Christie was one of the first British women to surf standing up in 1922', svg:null },
+      { id:'cg07', topic:'changing_game', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO famous women from Fashion and Film who also competed at an elite level in Figure Skating or Archery.', options:['Vera Wang (Figure Skating)','Geena Davis (Olympic Archery Trials)','Mary Shelley (Alpine Skiing)','Marie Curie (Pro Basketball)'], answer:[0,1], tip:'Fashion designer Vera Wang competed at the 1968 US Figure Skating Championships, and Oscar-winner Geena Davis reached the 1999 US Olympic Archery Trials semifinals!', takeaway:'Vera Wang competed in figure skating and Geena Davis reached the US Olympic Archery Trials', svg:null },
+      { id:'cg08', topic:'changing_game', difficulty:'medium', type:'mcq', badge:'Timeline Check', prompt:'Look at the 3-era timeline. At which stop did women first compete at the modern Olympic Games, making up only a tiny fraction of athletes?', options:['Stop 1','Stop 2','Stop 3','None of the stops'], answer:0, tip:'At Stop 1 (Early 1900s), women first entered the modern Olympics at Paris 1900, making up only ~2% of competitors!', takeaway:'women first competed at the modern Olympic Games in the early 1900s, making up only ~2% of athletes', svg:{ type:'timeline_milestones' } },
+
+      { id:'cg09', topic:'changing_game', difficulty:'hard', type:'mcq', badge:'Arts & Resilience', prompt:'Mexican artist Frida Kahlo turned severe physical injury into iconic art—just as Mary Shelley wrote Frankenstein by Lake Geneva at age 18. Which PE group shares Kahlo\'s physical resilience?', options:['Paralympic & adaptive athletes','Only stadium announcers','People who never exercise','Only golf caddies'], answer:0, tip:'Just like Frida Kahlo transformed physical adversity into creative greatness, Paralympians like Oksana Masters and Bebe Vio turn adversity into sporting mastery!', takeaway:'Frida Kahlo\'s resilience after injury connects the Arts directly to Paralympic and adaptive athletes', svg:null },
+      { id:'cg10', topic:'changing_game', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO trailblazers from Science or Current Affairs who broke barriers—just like Billie Jean King did in tennis.', options:['Marie Curie & Katherine Johnson','Malala Yousafzai & Viola Amherd','Ignoring equal opportunities','Banning girls from school'], answer:[0,1], tip:'Whether it\'s Marie Curie in Science, Katherine Johnson at NASA, Malala Yousafzai in education, or Billie Jean King in tennis, trailblazers open doors for the next generation!', takeaway:'sporting trailblazers connect to Science and Current Affairs pioneers like Marie Curie, Katherine Johnson, and Malala', svg:null },
+      { id:'cg11', topic:'changing_game', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about women\'s sport in society is FALSE?', options:['Paris 1900 had 50/50 gender parity','Paris 2024 achieved 50/50 parity','Wimbledon gave equal pay in 2007','Media visibility inspires young girls'], answer:0, tip:'Paris 1900 had only ~2% female athletes—it took 124 years to reach 50/50 parity at Paris 2024!', takeaway:'Paris 2024—not Paris 1900—was the first Olympics to achieve 50/50 gender parity', svg:null },
+      { id:'cg12', topic:'changing_game', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which hidden-sporting-talent match is INCORRECT?', options:['Agatha Christie — Olympic Ice Hockey','Sally Ride — Nationally ranked Tennis','Vera Wang — US Figure Skating','Geena Davis — Olympic Archery Trials'], answer:0, tip:'Agatha Christie was a pioneering stand-up SURFER in 1922—not an Olympic ice hockey player!', takeaway:'Agatha Christie was a surfing pioneer, while Sally Ride, Vera Wang, and Geena Davis excelled in tennis, skating, and archery', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. 20s SIDELINE SCOUT BREAKS (Bench-Friendly Observational Prompts)
+    // =========================================================================
+    const SIDELINE_SCOUTS = [
+      { emoji:'🌟', title:'Leadership Spotter', prompt:'Watch the class for 20 seconds and spot ONE player leading by example or encouraging a teammate. Notice what they say or do!' },
+      { emoji:'🏅', title:'Role Model Check', prompt:'Think of one female athlete you admire (from this quiz or any sport) and pick ONE quality of theirs—like grit or teamwork—you want to bring to PE.' },
+      { emoji:'🎯', title:'Skill Breakdown', prompt:'Watch a classmate execute a skill for 20 seconds and spot ONE technical cue they are doing really well right now.' },
+      { emoji:'🔗', title:'Cross-Curricular Spark', prompt:'Think for 20 seconds: which woman from Science, the Arts, or Current Affairs reminds you most of an athlete in this quiz, and why?' }
+    ];
+
+    // =========================================================================
+    // 3. 4 STRICTLY SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'timeline_milestones') {
+        // 3 IDENTICAL neutral white circles with navy border (#004587)
+        return `<svg viewBox="0 0 340 120" class="w-full max-w-[330px] h-auto" aria-label="3-Era Women in Sport Timeline">
+          <line x1="48" y1="54" x2="292" y2="54" stroke="#004587" stroke-width="5" stroke-linecap="round"/>
+          <!-- Stop 1 -->
+          <circle cx="62" cy="54" r="18" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
+          <text x="62" y="59" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">1</text>
+          <text x="62" y="92" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">Early 1900s</text>
+          <!-- Stop 2 -->
+          <circle cx="170" cy="54" r="18" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
+          <text x="170" y="59" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">2</text>
+          <text x="170" y="92" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">1970s</text>
+          <!-- Stop 3 -->
+          <circle cx="278" cy="54" r="18" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
+          <text x="278" y="59" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">3</text>
+          <text x="278" y="92" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">2020s</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'parity_bars') {
+        // 3 IDENTICAL neutral white/navy numbered badges 1, 2, 3 and NO year labels
+        return `<svg viewBox="0 0 340 165" class="w-full max-w-[330px] h-auto" aria-label="Olympic Gender Participation Bars">
+          <line x1="28" y1="126" x2="312" y2="126" stroke="#004587" stroke-width="3" stroke-linecap="round"/>
+          <!-- Pair 1: ~2% Women vs ~98% Men -->
+          <rect x="48" y="120" width="24" height="6" rx="2" fill="#EF8162"/>
+          <rect x="76" y="28" width="24" height="98" rx="3" fill="#004587"/>
+          <circle cx="74" cy="146" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="74" y="150" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+          <!-- Pair 2: ~25% Women vs ~75% Men -->
+          <rect x="144" y="98" width="24" height="28" rx="3" fill="#EF8162"/>
+          <rect x="172" y="48" width="24" height="78" rx="3" fill="#004587"/>
+          <circle cx="170" cy="146" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="170" y="150" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <!-- Pair 3: 50% Women vs 50% Men -->
+          <rect x="240" y="72" width="24" height="54" rx="3" fill="#EF8162"/>
+          <rect x="268" y="72" width="24" height="54" rx="3" fill="#004587"/>
+          <circle cx="266" cy="146" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="266" y="150" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+          <!-- Legend -->
+          <rect x="96" y="6" width="10" height="10" rx="2" fill="#EF8162"/>
+          <text x="111" y="15" fill="#475569" font-weight="bold" font-size="10">Women</text>
+          <rect x="184" y="6" width="10" height="10" rx="2" fill="#004587"/>
+          <text x="199" y="15" fill="#475569" font-weight="bold" font-size="10">Men</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'sport_zones') {
+        // 3 IDENTICAL neutral white/navy rounded arena cards, zero text labels, zero highlighted colors
+        return `<svg viewBox="0 0 340 124" class="w-full max-w-[330px] h-auto" aria-label="Three Sport Arenas">
+          <!-- Arena 1: Running Track Oval -->
+          <rect x="16" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <rect x="30" y="54" width="66" height="40" rx="20" fill="none" stroke="#004587" stroke-width="2.5"/>
+          <rect x="38" y="61" width="50" height="26" rx="13" fill="none" stroke="#004587" stroke-width="1.5" stroke-dasharray="3 2"/>
+          <rect x="45" y="68" width="36" height="12" rx="6" fill="none" stroke="#004587" stroke-width="1.5"/>
+          <circle cx="63" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="63" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+          <!-- Arena 2: Tennis / Basketball Court -->
+          <rect x="123" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <rect x="139" y="54" width="62" height="40" rx="2" fill="none" stroke="#004587" stroke-width="2.5"/>
+          <line x1="170" y1="54" x2="170" y2="94" stroke="#004587" stroke-width="2.5" stroke-dasharray="3 2"/>
+          <line x1="147" y1="54" x2="147" y2="94" stroke="#004587" stroke-width="1.5"/>
+          <line x1="193" y1="54" x2="193" y2="94" stroke="#004587" stroke-width="1.5"/>
+          <line x1="147" y1="74" x2="193" y2="74" stroke="#004587" stroke-width="1.5"/>
+          <circle cx="170" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="170" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <!-- Arena 3: Football Pitch -->
+          <rect x="230" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <rect x="246" y="54" width="62" height="40" rx="2" fill="none" stroke="#004587" stroke-width="2.5"/>
+          <line x1="277" y1="54" x2="277" y2="94" stroke="#004587" stroke-width="2"/>
+          <circle cx="277" cy="74" r="7" fill="none" stroke="#004587" stroke-width="2"/>
+          <rect x="246" y="64" width="10" height="20" fill="none" stroke="#004587" stroke-width="1.8"/>
+          <rect x="298" y="64" width="10" height="20" fill="none" stroke="#004587" stroke-width="1.8"/>
+          <circle cx="277" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="277" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Amazing Women in Sport'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏅</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">MIDDLE SCHOOL PE</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Amazing Women in Sport'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG + TAMPER-RESISTANT TOKENS (?c= BUDDY & ?r= TEACHER)
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const BUDDY_SALT = 'CDL_MS_PE_WIS_BUD';
+    const REPORT_SALT = 'CDL_MS_PE_WIS_RPT';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function toB64Url(str) {
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function fromB64Url(tok) {
+      return atob(tok.replace(/-/g, '+').replace(/_/g, '/'));
+    }
+
+    // Pure ASCII timestamp (YYYY-MM-DD HH:MM) so btoa() NEVER crashes on Safari/iOS/macOS
+    function formatAsciiTimestamp(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Buddy Challenge (?c=)
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${BUDDY_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, BUDDY_SALT));
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), BUDDY_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${BUDDY_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Teacher Verified Report (?r=)
+    function encodeReportToken(name, timeStr, topic, runsArr, latestStats) {
+      const cleanName = encodeURIComponent(name.trim().replace(/\|/g, ''));
+      const runsStr = runsArr.slice(0, 2).map(r =>
+        `${r.runNumber}:${r.difficulty}:${r.timerSec}:${r.score}:${r.correct}/${r.total}:${r.maxStreak}`
+      ).join(';');
+      const lensPairs = Object.entries(latestStats)
+        .map(([k, d]) => `${k}:${d.correct}/${d.total}`)
+        .join(',');
+      const payload = `${cleanName}|${timeStr}|${topic}|${runsStr}|${lensPairs}`;
+      const sig = djb2Hash(`${payload}|${REPORT_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, REPORT_SALT));
+    }
+
+    function decodeReportToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), REPORT_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 6) return null;
+        const [encName, timeStr, topic, runsStr, lensStr, sig] = parts;
+        const payload = parts.slice(0, 5).join('|');
+        if (djb2Hash(`${payload}|${REPORT_SALT}`) !== sig) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+
+        const runs = [];
+        runsStr.split(';').forEach(seg => {
+          const p = seg.split(':');
+          if (p.length !== 6) return;
+          const runNumber = parseInt(p[0], 10);
+          const difficulty = p[1];
+          const timerSec = parseInt(p[2], 10);
+          const score = parseInt(p[3], 10);
+          const [correct, total] = p[4].split('/').map(Number);
+          const maxStreak = parseInt(p[5], 10);
+          if (!['easy', 'medium', 'hard'].includes(difficulty)) return;
+          if (![20, 40, 60].includes(timerSec)) return;
+          if ([runNumber, score, correct, total, maxStreak].some(isNaN) || total < 1 || score < 0 || score > 45000) return;
+          runs.push({ runNumber, difficulty, timerSec, score, correct, total, maxStreak });
+        });
+        if (runs.length === 0) return null;
+
+        const lenses = {};
+        if (lensStr) {
+          lensStr.split(',').forEach(pair => {
+            const [k, frac] = pair.split(':');
+            if (k && frac) {
+              const [c, t] = frac.split('/').map(Number);
+              if (!isNaN(c) && !isNaN(t) && t > 0) lenses[k] = { correct: c, total: t };
+            }
+          });
+        }
+        return { name: decodeURIComponent(encName), timeStr, topic, runs, lenses };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const TEACHER_ADAPTIVE_LABELS = {
+      easy:   'Foundation',
+      medium: 'Core',
+      hard:   'Stretch'
+    };
+
+    const TIMER_OPTIONS = [
+      { secs: 20, icon: '⚡', label: '20s', sub: 'Quick Pace' },
+      { secs: 40, icon: '⏱️', label: '40s', sub: 'Balanced (Recommended)' },
+      { secs: 60, icon: '🧘', label: '60s', sub: 'Steady Thinker' }
+    ];
+
+    const TOPIC_META = [
+      { key: 'all',           label: 'All 5 Lenses (60 Qs)' },
+      { key: 'trailblazers',  label: '1. Trailblazers & Firsts (12)' },
+      { key: 'modern_icons',  label: '2. Modern Icons & GOATs (12)' },
+      { key: 'swiss_global',  label: '3. Swiss & Global Stars (12)' },
+      { key: 'paralympic',    label: '4. Paralympic & Adaptive Heroes (12)' },
+      { key: 'changing_game', label: '5. Changing the Game & Beyond (12)' }
+    ];
+
+    const TOPIC_NAMES = {
+      trailblazers: '1. Trailblazers & Firsts',
+      modern_icons: '2. Modern Icons & GOATs',
+      swiss_global: '3. Swiss & Global Stars',
+      paralympic: '4. Paralympic & Adaptive Heroes',
+      changing_game: '5. Changing the Game & Beyond the Pitch'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',    costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',   costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',   costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const STORAGE_KEY = 'cdl_ms_pe_wis_v1';
+
+    const state = {
+      selectedTopic: 'all',
+      questionTime: 40,
+      currentDifficulty: 'medium',
+      recommendedNextDiff: 'medium',
+      sessionRuns: [],
+      seenQuestionIds: [],
+      diaryTimeDraft: '',
+      diaryLinksDraft: '',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      runKnew: [],
+      runLearned: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: 40,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function resetSessionState() {
+      state.sessionRuns = [];
+      state.seenQuestionIds = [];
+      state.diaryTimeDraft = '';
+      state.diaryLinksDraft = '';
+    }
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically — please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN, URL PARAMS & VERIFIED TEACHER REPORT VIEWER
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      // 1. Lens Filter Pills
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          if (state.selectedTopic !== t.key) {
+            state.selectedTopic = t.key;
+            resetSessionState();
+          }
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      // 2. Timer Choice Pills
+      const tBox = $('timer-pills');
+      tBox.innerHTML = '';
+      TIMER_OPTIONS.forEach(opt => {
+        const active = state.questionTime === opt.secs;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <div>
+            <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${opt.sub}</div>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
+            active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
+          }">${active ? '✓' : ''}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.questionTime = opt.secs;
+          renderStartScreen();
+        };
+        tBox.appendChild(b);
+      });
+
+      const nextRunNum = state.sessionRuns.length === 0 ? 1 : state.sessionRuns.length + 1;
+      $('start-btn-label').textContent = `START RUN ${nextRunNum} — 12 QUESTIONS`;
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function openTeacherReportModal(rpt) {
+      $('rpt-name').textContent = rpt.name || 'Student';
+      const meta = TOPIC_META.find(t => t.key === rpt.topic);
+      $('rpt-filter').textContent = meta ? meta.label : rpt.topic;
+      $('rpt-time').textContent = rpt.timeStr || '—';
+
+      $('rpt-runs-box').innerHTML = rpt.runs.map(r => {
+        const acc = Math.round((r.correct / Math.max(1, r.total)) * 100);
+        return `<div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-extrabold text-xs uppercase tracking-wider text-[#004587]">Run ${r.runNumber}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1EB9DC]/15 text-[#004587]">⏱️ ${r.timerSec}s</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Score</div>
+              <div class="font-extrabold text-base text-[#004587]">${r.score.toLocaleString()}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Accuracy</div>
+              <div class="font-extrabold text-base text-emerald-600">${r.correct}/${r.total} (${acc}%)</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Streak</div>
+              <div class="font-extrabold text-base text-amber-600">${r.maxStreak} 🔥</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const teacherNoteEl = $('rpt-teacher-note');
+      const run2 = rpt.runs.find(r => r.runNumber === 2);
+      if (run2) {
+        const lvl = TEACHER_ADAPTIVE_LABELS[run2.difficulty] || 'Core';
+        teacherNoteEl.textContent = `👩‍🏫 Teacher Note — Run 2 Adaptive Level: ${lvl}`;
+        teacherNoteEl.classList.remove('hidden');
+      } else {
+        teacherNoteEl.classList.add('hidden');
+      }
+
+      $('rpt-breakdown').innerHTML = Object.entries(rpt.lenses).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('report-modal').classList.remove('hidden');
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const rToken = p.get('r');
+        const cToken = p.get('c');
+
+        if (rToken) {
+          const decoded = decodeReportToken(rToken);
+          if (decoded) {
+            openTeacherReportModal(decoded);
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+          return;
+        }
+
+        if (cToken) {
+          const decoded = decodeChallengeToken(cToken);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        } else if (p.has('beat') || p.has('seed') || p.has('score')) {
+          $('tamper-banner').classList.remove('hidden');
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. SILENT ADAPTIVE 2-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // =========================================================================
+    function buildQuestionBatch(targetDiff, rng) {
+      const basePool = state.selectedTopic === 'all'
+        ? QUESTIONS.slice()
+        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+
+      const diffOrder = targetDiff === 'hard'
+        ? ['hard', 'medium', 'easy']
+        : targetDiff === 'easy'
+          ? ['easy', 'medium', 'hard']
+          : ['medium', 'easy', 'hard'];
+
+      const picked = [];
+      const pickedIds = new Set();
+
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (picked.length >= 12) return;
+        const candidates = seededShuffle(
+          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (picked.length >= 12) break;
+          picked.push(q);
+          pickedIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if still < 12 (e.g. Run 2 on a single 12-question lens), pad from remaining pool without duplicates
+      if (picked.length < 12) {
+        diffOrder.forEach(d => {
+          if (picked.length >= 12) return;
+          const candidates = seededShuffle(
+            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (picked.length >= 12) break;
+            picked.push(q);
+            pickedIds.add(q.id);
+          }
+        });
+      }
+
+      return seededShuffle(picked, rng);
+    }
+
+    function startQuiz(reuseSeed = false, forcedDifficulty = null) {
+      SFX.init();
+      SFX.snap();
+
+      if (state.sessionRuns.length >= 2) {
+        resetSessionState();
+      }
+
+      if (forcedDifficulty) {
+        state.currentDifficulty = forcedDifficulty;
+      } else if (state.sessionRuns.length === 0) {
+        state.currentDifficulty = 'medium';
+      } else {
+        state.currentDifficulty = state.recommendedNextDiff || 'medium';
+      }
+
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+
+      const rng = mulberry32(state.seed || 2026);
+      const chosen = buildQuestionBatch(state.currentDifficulty, rng);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        runKnew: [],
+        runLearned: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      const runNum = state.sessionRuns.length + 1;
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-run-badge').textContent = `Run ${runNum}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+      $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      startTimer();
+      updateHUD();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      const totalSecs = state.questionTime;
+      state.timerRemaining = totalSecs;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+      $('hud-timer-pill').textContent = `${totalSecs}s`;
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / totalSecs) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.seenQuestionIds.includes(q.id)) state.seenQuestionIds.push(q.id);
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) {
+          state.topicStats[q.topic].correct += 1;
+          if (q.takeaway && !state.runKnew.includes(q.takeaway)) state.runKnew.push(q.takeaway);
+        } else {
+          if (q.takeaway && !state.runLearned.includes(q.takeaway)) state.runLearned.push(q.takeaway);
+        }
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / state.questionTime) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Coach's Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, REFLECTION DIARY SHEET, TEACHER LINK & SIDELINE SCOUT
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const runRecord = {
+        runNumber: state.sessionRuns.length + 1,
+        difficulty: state.currentDifficulty,
+        timerSec: state.questionTime,
+        score: state.score,
+        correct: state.correctCount,
+        total: state.totalMain,
+        accuracy: acc,
+        maxStreak: state.maxStreak,
+        knewList: state.runKnew.slice(),
+        learnedList: state.runLearned.slice()
+      };
+      state.sessionRuns.push(runRecord);
+
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-run-subtitle').textContent = `Run ${runRecord.runNumber} Final Score`;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-time-badge').textContent = `⏱️ ${state.questionTime}s Timer`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      // Silent Adaptive Logic for Run 2 (no mention of difficulty to students)
+      const recCard = $('coach-rec-card');
+      if (state.sessionRuns.length === 1) {
+        recCard.classList.remove('hidden');
+        if (acc >= 80) {
+          state.recommendedNextDiff = 'hard';
+        } else if (acc >= 50) {
+          state.recommendedNextDiff = 'medium';
+        } else {
+          state.recommendedNextDiff = 'easy';
+        }
+        $('coach-rec-title').textContent = 'Ready for Run 2!';
+        $('coach-rec-text').textContent = 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.';
+        $('coach-rec-btn').textContent = 'Start Run 2 →';
+      } else {
+        recCard.classList.add('hidden');
+      }
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function syncPrintMirrors() {
+      $('sh-time-print').textContent = $('sh-time-reflection').value;
+      $('sh-links-print').textContent = $('sh-links-reflection').value;
+    }
+
+    function openDiarySheet() {
+      SFX.snap();
+      const studentName = ($('student-name-input').value || '').trim() || 'Student';
+      const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+      const r1 = state.sessionRuns[0] || null;
+      const r2 = state.sessionRuns[1] || null;
+
+      $('sh-name').textContent = studentName;
+      $('sh-date').textContent = formatAsciiTimestamp();
+      $('sh-lens').textContent = meta ? meta.label : 'All 5 Lenses';
+
+      // Summary Pills Strip
+      const pills = [];
+      if (r1) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+      }
+      if (r2) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+      }
+      $('sh-runs-strip').innerHTML = pills.join('');
+
+      // Preserve student-typed drafts; only pre-fill if draft is empty
+      if (!state.diaryTimeDraft) {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          state.diaryTimeDraft = `I chose ${r1.timerSec} seconds on Run 1 and ${r2.timerSec} seconds on Run 2 because `;
+        } else {
+          const sec = r1 ? r1.timerSec : state.questionTime;
+          state.diaryTimeDraft = `I chose ${sec} seconds per question because `;
+        }
+      }
+      $('sh-time-reflection').value = state.diaryTimeDraft;
+
+      if (!state.diaryLinksDraft) {
+        state.diaryLinksDraft = 'This links to [Science / Current Affairs / The Arts / Humanities] because both [athlete] and [woman in another field] showed ';
+      }
+      $('sh-links-reflection').value = state.diaryLinksDraft;
+
+      // Run 1 Content
+      if (r1) {
+        $('sh-run1-heading').textContent = 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = '✅ In my first run, I knew that...';
+        $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
+          ? r1.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
+          : '<li>I completed my first practice run and now know which stories to review!</li>';
+        $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
+          ? r1.learnedList.map(t => `<li>${t}.</li>`).join('')
+          : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>';
+      }
+
+      // Run 2 Content
+      const r2Box = $('sh-run2-container');
+      if (r2) {
+        const r2Knew = r2.knewList.length > 0
+          ? r2.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
+          : '<li>I kept practising and expanding my knowledge of Amazing Women in Sport!</li>';
+        const r2Learned = r2.learnedList.length > 0
+          ? r2.learnedList.map(t => `<li>${t}.</li>`).join('')
+          : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>';
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 2 Reflection</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">✅ Then in my second run, I knew that...</div>
+              <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-amber-900 mb-1">💡 And in my second run, I learned that...</div>
+              <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
+            </div>
+          </div>`;
+      } else {
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Run 2 Not Completed Yet</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
+              Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!
+            </p>
+          </div>`;
+      }
+
+      syncPrintMirrors();
+      $('diary-modal').classList.remove('hidden');
+    }
+
+    function copyDiarySheetAsText() {
+      const r1 = state.sessionRuns[0];
+      const r2 = state.sessionRuns[1] || null;
+      const lines = [
+        `COLLÈGE DU LÉMAN — MIDDLE SCHOOL PE COACH'S CORNER REFLECTION`,
+        `Module: Amazing Women in Sport | Lens: ${$('sh-lens').textContent}`,
+        `Student: ${$('sh-name').textContent} | Date: ${$('sh-date').textContent}`,
+        ``
+      ];
+      if (r1) {
+        lines.push(`Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
+      }
+      if (r2) {
+        lines.push(`Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+      }
+      lines.push(``, `MY TIME CHOICE:`, $('sh-time-reflection').value.trim(), ``);
+
+      if (r1) {
+        lines.push(`IN MY FIRST RUN, I KNEW THAT...`);
+        Array.from($('sh-r1-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        lines.push(``, `IN MY FIRST RUN, I LEARNED THAT...`);
+        Array.from($('sh-r1-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+      }
+      if (r2) {
+        lines.push(``, `THEN IN MY SECOND RUN, I KNEW THAT...`);
+        Array.from($('sh-r2-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        lines.push(``, `AND IN MY SECOND RUN, I LEARNED THAT...`);
+        Array.from($('sh-r2-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+      }
+      lines.push(``, `LINKS TO OTHER SUBJECTS & SPORTS:`, $('sh-links-reflection').value.trim());
+
+      copyTextToClipboard(lines.join('\n'), '📋 Reflection Sheet copied as text!');
+    }
+
+    function copyTeacherLink() {
+      const name = ($('student-name-input').value || '').trim();
+      if (!name) {
+        showToast('⚠️ Please enter your name first!');
+        $('student-name-input').focus();
+        return;
+      }
+      const timeStr = formatAsciiTimestamp();
+      const token = encodeReportToken(name, timeStr, state.selectedTopic, state.sessionRuns, state.topicStats);
+      const url = `${window.location.origin}${window.location.pathname}?r=${token}`;
+      copyTextToClipboard(url, '🔒 Verified Teacher Score Link copied! Paste it into your diary.');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      copyTextToClipboard(url, '🔗 Buddy Challenge link copied! Send it to a classmate.');
+    }
+
+    function openSidelineScout() {
+      SFX.snap();
+      const p = SIDELINE_SCOUTS[Math.floor(Math.random() * SIDELINE_SCOUTS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeSidelineScout(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('dismiss-tamper-btn').onclick = () => $('tamper-banner').classList.add('hidden');
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+
+    // Quick Reference Playbook Modal
+    const openRef = () => { SFX.snap(); $('ref-modal').classList.remove('hidden'); };
+    const closeRef = () => { SFX.snap(); $('ref-modal').classList.add('hidden'); };
+    $('header-ref-btn').onclick = openRef;
+    $('open-ref-btn').onclick = openRef;
+    $('res-open-ref-btn').onclick = openRef;
+    $('close-ref-btn').onclick = closeRef;
+    $('close-ref-footer-btn').onclick = closeRef;
+
+    // Teacher Report Modal
+    const closeReport = () => {
+      SFX.snap();
+      $('report-modal').classList.add('hidden');
+      window.history.replaceState({}, '', window.location.pathname);
+    };
+    $('close-report-x').onclick = closeReport;
+    $('close-report-btn').onclick = closeReport;
+
+    // Reflection Diary Modal
+    $('open-diary-sheet-btn').onclick = openDiarySheet;
+    $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('sh-time-reflection').addEventListener('input', e => {
+      state.diaryTimeDraft = e.target.value;
+      syncPrintMirrors();
+    });
+    $('sh-links-reflection').addEventListener('input', e => {
+      state.diaryLinksDraft = e.target.value;
+      syncPrintMirrors();
+    });
+    $('print-diary-btn').onclick = () => {
+      syncPrintMirrors();
+      window.print();
+    };
+    $('copy-diary-text-btn').onclick = copyDiarySheetAsText;
+
+    // Quiz Flow
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('coach-rec-btn').onclick = () => startQuiz(false, state.recommendedNextDiff);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('sideline-scout-btn').onclick = openSidelineScout;
+    $('reset-skip-btn').onclick = () => closeSidelineScout(false);
+    $('reset-done-btn').onclick = () => closeSidelineScout(true);
+    $('copy-teacher-link-btn').onclick = copyTeacherLink;
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+
+    document.addEventListener('keydown', e => {
+      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal']
+        .every(id => $(id).classList.contains('hidden'));
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered && noModalOpen) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
