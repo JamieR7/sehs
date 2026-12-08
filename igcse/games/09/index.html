@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(4.1–4.4) Social, Cultural &amp; Ethical Influences — Conditioned Game | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Conditioned Games</span>
+          <span class="sm:hidden">Back</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Topics 4.1–4.4 • Social, Cultural &amp; Ethical Influences
+          </div>
+        </button>
+      </div>
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🎮 Step 2 • 12-Question Rapid-Fire Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (4.1–4.4) Social, Cultural &amp; Ethical Influences
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              100 Cambridge 0413 questions. 20 seconds per question. Master leisure &amp; participation, media &amp; sponsorship, technology &amp; sportsmanship, PEDs &amp; blood doping, and risk &amp; injuries.
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Chips -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Sub-Topic Filter</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Topic</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Hall of Famer Rank</div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/4144/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch 4.1–4.4 Past Papers →</span>
+          </a>
+        </div>
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Sub-Topic Filter</button>
+        </div>
+      </div>
+
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Sub-Topic</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Active PE Reset</div>
+      <div id="reset-emoji" class="text-5xl my-2">🧘</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 100 BALANCED CAMBRIDGE IGCSE PE (0413) TOPICS 4.1-4.4 QUESTIONS (20 EACH)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. LEISURE, PYRAMID & PARTICIPATION (20) =====================
+      { id:'la01', topic:'leisure_access', type:'mcq', badge:'Definitions', prompt:'Which statement best defines LEISURE TIME in Cambridge IGCSE PE?', options:['Time away from work and obligations','Competitive games with strict rules','Full-time paid professional training','Compulsory school PE lessons'], answer:0, tip:'Leisure time = time spent away from work and free from family/home obligations.', svg:{ type:'focus_card', label:'Leisure & Recreation' } },
+      { id:'la02', topic:'leisure_access', type:'mcq', badge:'Definitions', prompt:'Which statement best defines PHYSICAL RECREATION?', options:['Activity chosen for health and fun','Highly organised elite competition','Paid career with strict officials','Mandatory daily fitness testing'], answer:0, tip:'Physical recreation is a physical activity chosen in leisure time for health, relaxation, and enjoyment.', svg:null },
+      { id:'la03', topic:'leisure_access', type:'mcq', badge:'Play vs Sport', prompt:'Which pair correctly contrasts SPORT with PLAY in association football?', options:['Sport needs officials; play does not','Play needs officials; sport does not','Sport is spontaneous; play is fixed','Play is a career; sport is informal'], answer:0, tip:'Sport has stringent rules, officials, high organisation, and competition; play is spontaneous, fun, and non-serious.', svg:null },
+      { id:'la04', topic:'leisure_access', type:'mcq', badge:'Leisure Growth', prompt:'How have ADVANCES IN TECHNOLOGY in the home contributed to the growth in leisure activities?', options:['Less time spent on domestic tasks','Higher prices for basic sports kit','Longer working hours in factories','Fewer public transport connections'], answer:0, tip:'Labour-saving home/workplace tech reduces time and fatigue, leaving more free time and energy for leisure.', svg:null },
+      { id:'la05', topic:'leisure_access', type:'mcq', badge:'Leisure Choices', prompt:'How does the AREA WHERE YOU LIVE (geography and climate) influence recreational choices?', options:['Mountains and snow enable skiing','Everyone plays identical local sports','Weather never affects outdoor clubs','Climate removes all equipment costs'], answer:0, tip:'Geography, climate, local facilities, culture, and tradition shape which activities are accessible locally.', svg:null },
+      { id:'la06', topic:'leisure_access', type:'mcq', badge:'Pyramid Levels', prompt:'On the Sports Development Pyramid shown, what is the name of the highlighted BASE tier (Level 1)?', options:['Foundation','Participation','Performance','Elite'], answer:0, tip:'From bottom to top: Level 1 = Foundation, Level 2 = Participation, Level 3 = Performance, Level 4 = Elite.', svg:{ type:'pyramid', highlight:1 } },
+      { id:'la07', topic:'leisure_access', type:'mcq', badge:'Pyramid Levels', prompt:'On the Sports Development Pyramid shown, what is the name of the highlighted tier (Level 2)?', options:['Participation','Foundation','Performance','Elite'], answer:0, tip:'Level 2 is Participation—choosing sport regularly in leisure time, local clubs, or extra-curricular clubs.', svg:{ type:'pyramid', highlight:2 } },
+      { id:'la08', topic:'leisure_access', type:'mcq', badge:'Pyramid Levels', prompt:'On the Sports Development Pyramid shown, what is the name of the highlighted tier (Level 3)?', options:['Performance','Participation','Foundation','Elite'], answer:0, tip:'Level 3 is Performance—focusing on 1–2 sports, regular coaching, and county/regional competition.', svg:{ type:'pyramid', highlight:3 } },
+      { id:'la09', topic:'leisure_access', type:'mcq', badge:'Pyramid Match', prompt:'A performer trains twice a week for a regional netball team led by a qualified coach. Which pyramid level is this?', options:['Performance level','Foundation level','Participation level','Elite level'], answer:0, tip:'Regular training, qualified coaching, and regional/county competition are classic Performance level traits.', svg:{ type:'pyramid', highlight:0 } },
+      { id:'la10', topic:'leisure_access', type:'mcq', badge:'Pyramid Match', prompt:'A young child who has never played badminton attends a fun community taster session. Which pyramid level is this?', options:['Foundation level','Participation level','Performance level','Elite level'], answer:0, tip:'Beginners, school PE, taster sessions, and learning basic skills for fun = Foundation level.', svg:null },
+      { id:'la11', topic:'leisure_access', type:'mcq', badge:'Data Reading', prompt:'Using the bar chart shown, which age group has the HIGHEST percentage of males participating regularly?', options:['8–10 years','11–13 years','14–16 years','All are equal'], answer:0, tip:'Males peak at 70% in the 8–10 age group before declining to 61% (11–13) and 56% (14–16).', svg:{ type:'bar_chart' } },
+      { id:'la12', topic:'leisure_access', type:'mcq', badge:'Access & Barriers', prompt:'Installing pool hoists, wide doorways, ramps, and disabled parking bays addresses which barrier for disabled performers?', options:['Access','Promotion','Discrimination','Media coverage'], answer:0, tip:'Physical entry features (ramps, lifts, hoists, wide doors, close parking, transport) improve ACCESS.', svg:null },
+      { id:'la13', topic:'leisure_access', type:'binary', badge:'Binary Blitz', prompt:'Learning basic skills in compulsory school PE lessons belongs to: FOUNDATION or PERFORMANCE level?', options:['Foundation','Performance'], answer:0, tip:'School PE and mini-sports introduce beginners to basic skills = Foundation level.', svg:null },
+      { id:'la14', topic:'leisure_access', type:'binary', badge:'Binary Blitz', prompt:'Adapted games like walking football for over-60s are an example of improving: PROVISION or PROMOTION?', options:['Provision','Promotion'], answer:0, tip:'Provision = providing suitable sessions, adapted sports, equipment, and coaches; Promotion = advertising/campaigns.', svg:null },
+      { id:'la15', topic:'leisure_access', type:'binary', badge:'Binary Blitz', prompt:'Playing an unorganised kickabout in the park with made-up rules is: PLAY or SPORT?', options:['Play','Sport'], answer:0, tip:'Spontaneous, non-serious activity with flexible/made-up rules and no officials = Play.', svg:null },
+      { id:'la16', topic:'leisure_access', type:'binary', badge:'Binary Blitz', prompt:'On the bar chart, do females aged 14–16 have HIGHER or LOWER participation than females aged 11–13?', options:['Lower (26% vs 40%)','Higher (40% vs 26%)'], answer:0, tip:'Female participation drops from 40% (11–13) to 26% (14–16) due to exam pressure, body image, and fewer clubs.', svg:{ type:'bar_chart' } },
+      { id:'la17', topic:'leisure_access', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of the ELITE level (Level 4) of the Sports Development Pyramid.', options:['Represent country internationally','Full-time with sports-science support','Largest number of beginners','Mainly casual weekend hobby'], answer:[0,1], tip:'Elite level has very few performers, mostly professional, training full-time with specialist support.', svg:{ type:'pyramid', highlight:4 } },
+      { id:'la18', topic:'leisure_access', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strategies schools can use (beyond PE lessons) to increase student participation.', options:['Run extra-curricular clubs & teams','Create links with local sports clubs','Cancel all competitive fixtures','Restrict students to one sport'], answer:[0,1], tip:'Schools boost participation via extra-curricular clubs, club links, award schemes, trips, and outside coaches.', svg:null },
+      { id:'la19', topic:'leisure_access', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strategies to increase FEMALE participation in sport.', options:['More female coaches and role models','Allow compatible dress codes','Reduce media coverage of women','Offer lower prize money'], answer:[0,1], tip:'Female role models/coaches, media coverage, female-only sessions, compatible kit, and equal prize money help.', svg:null },
+      { id:'la20', topic:'leisure_access', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which factor is NOT a reason for the growth in leisure activities?', options:['Longer, more exhausting working days','Improvements in healthcare & lifespan','Reduced cost of sports equipment','Better public and private transport'], answer:0, tip:'SHORTER working days, longer holidays, and earlier retirement—not longer days—drove leisure growth!', svg:null },
+
+      // ===================== 2. MEDIA, SPONSORSHIP & GLOBAL EVENTS (20) =====================
+      { id:'ms01', topic:'media_sponsorship', type:'mcq', badge:'Media Types', prompt:'Which type of media coverage lets fans follow live audio commentary "on the move" without expensive subscriptions?', options:['Radio','Print newspapers','Pay-per-view TV','Cinema reels'], answer:0, tip:'Radio is inexpensive, easy to access on the move, and offers live audio commentary and phone-ins.', svg:{ type:'focus_card', label:'Media & Sponsorship' } },
+      { id:'ms02', topic:'media_sponsorship', type:'mcq', badge:'Social Media', prompt:'Which is a direct BENEFIT of the internet and social media for a developing sports performer?', options:['Raise profile and attract sponsors','Guaranteed zero public criticism','Complete privacy from all fans','Automatic Olympic qualification'], answer:0, tip:'Social media raises a performer\'s profile, helps attract sponsors/crowdfunding, and aids communication/research.', svg:null },
+      { id:'ms03', topic:'media_sponsorship', type:'mcq', badge:'TV & Sport', prompt:'What is a major DISADVANTAGE for a sport when it becomes heavily funded by television companies?', options:['Schedules and rules changed for TV','More money to build new stadia','Greater global awareness of sport','More children inspired to play'], answer:0, tip:'TV companies can pressure sports to change kick-off times, dates, or rules and create financial dependency.', svg:null },
+      { id:'ms04', topic:'media_sponsorship', type:'mcq', badge:'TV & Spectators', prompt:'What is a common DISADVANTAGE of increased television coverage for spectators?', options:['Pay-to-view costs and lower live crowds','Slow-motion replays explain tactics','Cheaper than travelling to away games','Can record matches to watch later'], answer:0, tip:'Pay-to-view fees restrict access, live attendance/atmosphere can drop, and adverts or overexposure disrupt viewing.', svg:null },
+      { id:'ms05', topic:'media_sponsorship', type:'mcq', badge:'Sponsorship Types', prompt:'Which list names the THREE main types of sponsorship in Cambridge IGCSE PE?', options:['Financial, kit/equipment, facilities','Trophies, medals, certificates','Television, radio, newspapers','Warm-ups, coaching, nutrition'], answer:0, tip:'The 3 syllabus types of sponsorship: (1) financial support, (2) clothing/footwear/equipment, (3) specialist facilities.', svg:null },
+      { id:'ms06', topic:'media_sponsorship', type:'mcq', badge:'Sponsor Benefits', prompt:'What is a key ADVANTAGE for a company sponsoring a global event like the Olympic Games?', options:['Worldwide publicity and higher sales','Zero financial cost to the company','Guaranteed win for every athlete','Total control over every referee'], answer:0, tip:'Sponsors gain global media exposure, positive brand image, increased sales, corporate hospitality, and tax breaks.', svg:null },
+      { id:'ms07', topic:'media_sponsorship', type:'mcq', badge:'Sponsor Risks', prompt:'What is a major DISADVANTAGE for a company that sponsors an individual elite athlete?', options:['Scandals or injury damage brand image','High global exposure for new products','Positive link with a winning star','Access to corporate event tickets'], answer:0, tip:'If an athlete is injured, performs poorly, or has a doping/behaviour scandal, the sponsor loses value and reputation.', svg:null },
+      { id:'ms08', topic:'media_sponsorship', type:'mcq', badge:'Team Sponsorship', prompt:'How can sponsorship be a DISADVANTAGE for a professional football team?', options:['Sponsor may withdraw or change kit','Pays for better training facilities','Covers travel and medical costs','Attracts world-class players'], answer:0, tip:'Teams risk losing funding if a sponsor pulls out, losing identity (name/kit changes), or facing unethical brand links.', svg:null },
+      { id:'ms09', topic:'media_sponsorship', type:'mcq', badge:'Global Events', prompt:'What is meant by a "LEGACY" after a nation hosts a global sporting event like the Olympic Games?', options:['Long-term facilities & participation','Temporary tents taken down fast','Higher ticket prices for locals','Extra travel time for home teams'], answer:0, tip:'Legacy = lasting benefits after the event: community sports facilities, transport links, housing, and higher participation.', svg:null },
+      { id:'ms10', topic:'media_sponsorship', type:'mcq', badge:'Host Nation', prompt:'How do athletes representing the HOST NATION directly benefit at a global sporting event?', options:['Home support & automatic entry','Longer flights and severe jet-lag','Unfamiliar stadiums and climate','Less media attention at home'], answer:0, tip:'Host athletes enjoy home crowd support, familiar facilities/climate, no jet-lag, funding, and often automatic qualification.', svg:null },
+      { id:'ms11', topic:'media_sponsorship', type:'mcq', badge:'Amateur vs Pro', prompt:'What is a key DISADVANTAGE for an amateur competing against a professional at the Olympic Games?', options:['Must work a job; less time to train','Trains full-time with elite coaches','Paid high wages to focus on sport','Full access to altitude camps'], answer:0, tip:'Amateurs juggle work/study, have less funding and training time, and limited access to specialist coaching/science.', svg:null },
+      { id:'ms12', topic:'media_sponsorship', type:'mcq', badge:'Blurred Status', prompt:'Why has the distinction between AMATEUR and PROFESSIONAL status become blurred in modern sport?', options:['Scholarships, crowdfunding & trusts','Amateurs are banned from Olympics','Professionals are no longer paid','Sponsors only fund school PE'], answer:0, tip:'Sponsorship, university scholarships, prize-money trust funds, and crowdfunding let amateurs train like pros.', svg:null },
+      { id:'ms13', topic:'media_sponsorship', type:'binary', badge:'Binary Blitz', prompt:'Traditionally, playing sport as a full-time paid job where winning is the main aim describes: PROFESSIONAL or AMATEUR?', options:['Professional','Amateur'], answer:0, tip:'Professionals treat sport as their paid job; traditional amateurs played in spare time for fun with no financial gain.', svg:null },
+      { id:'ms14', topic:'media_sponsorship', type:'binary', badge:'Binary Blitz', prompt:'Improved roads, rail links, and hotels built for a World Cup are examples of: INFRASTRUCTURE or SPONSORSHIP?', options:['Infrastructure','Sponsorship'], answer:0, tip:'Upgraded transport (road/rail/airports), hotels, and communication systems are host-nation infrastructure gains.', svg:null },
+      { id:'ms15', topic:'media_sponsorship', type:'binary', badge:'Binary Blitz', prompt:'A performer losing privacy and facing intense media scrutiny is a: DISADVANTAGE or ADVANTAGE of media coverage?', options:['Disadvantage','Advantage'], answer:0, tip:'Media intrusion, loss of privacy, negative comments, and extra pressure can harm a performer\'s mental health.', svg:null },
+      { id:'ms16', topic:'media_sponsorship', type:'binary', badge:'Binary Blitz', prompt:'Can minority sports with low TV coverage struggle to attract major sponsors?', options:['Yes — sponsors want exposure','No — they get the most funding'], answer:0, tip:'Sponsors prefer high-profile, heavily televised sports to maximise advertising reach.', svg:null },
+      { id:'ms17', topic:'media_sponsorship', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO advantages of sponsorship for an individual sports performer.', options:['Free kit, equipment & travel','Income allows full-time training','Sponsor controls personal life','Risk of sudden funding loss'], answer:[0,1], tip:'Sponsorship provides income, free kit/equipment, travel, coaching, and time to train full-time.', svg:null },
+      { id:'ms18', topic:'media_sponsorship', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO advantages for a country of hosting a major global sporting event.', options:['Increased tourism & employment','Boost in national pride','Guaranteed debt-free profit','Permanent drop in participation'], answer:[0,1], tip:'Host nations gain new stadia, tourism, jobs, economic boost, national pride, infrastructure, and legacy.', svg:null },
+      { id:'ms19', topic:'media_sponsorship', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO disadvantages of media coverage for PERFORMERS.', options:['Loss of personal privacy','Pressure & negative mental health','Higher chance of sponsorship','Ability to analyse own replays'], answer:[0,1], tip:'Performers face loss of privacy, media intrusion, extra pressure, and opponents studying their weaknesses.', svg:null },
+      { id:'ms20', topic:'media_sponsorship', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT a traditional characteristic of an AMATEUR performer?', options:['Paid a full-time salary to compete','Plays primarily for fun & enjoyment','Trains during their spare time','Takes part for no financial gain'], answer:0, tip:'Being paid a full-time salary is a PROFESSIONAL trait—traditional amateurs receive no financial gain!', svg:null },
+
+      // ===================== 3. TECHNOLOGY & SPORTSMANSHIP (20) =====================
+      { id:'te01', topic:'tech_ethics', type:'mcq', badge:'Officials Tech', prompt:'How does HAWK-EYE ball-tracking technology benefit tennis officials?', options:['Accurately checks if ball is in/out','Makes rackets lighter to swing','Measures players\' heart rates','Prevents rain delays on court'], answer:0, tip:'Hawk-Eye tracks ball trajectory so umpires can review close line calls accurately.', svg:{ type:'focus_card', label:'Technology & Ethics' } },
+      { id:'te02', topic:'tech_ethics', type:'mcq', badge:'Officials Tech', prompt:'How do PRESSURE PADS on athletics starting blocks help race officials?', options:['Accurately detect a false start','Measure the distance of a javelin','Track wind speed around the bend','Record athletes\' resting heart rate'], answer:0, tip:'Electronic pressure pads detect reaction times faster than 0.1s to identify false starts accurately.', svg:null },
+      { id:'te03', topic:'tech_ethics', type:'mcq', badge:'Officials Tech', prompt:'How does TMO (Television Match Official) or VAR help officials in rugby and football?', options:['Reviews offsides, tries & foul play','Replaces the referee completely','Eliminates all stoppages in play','Lowers ticket prices for fans'], answer:0, tip:'TMO/VAR lets officials review difficult decisions (tries, offsides, penalties, foul play) to improve accuracy.', svg:null },
+      { id:'te04', topic:'tech_ethics', type:'mcq', badge:'Performer Tech', prompt:'How do aerodynamic helmets, carbon-fibre bikes, and wind-tunnel fitting help a cyclist?', options:['Reduce air drag for faster speeds','Make the bicycle heavier to steer','Prevent officials checking bikes','Replace the need for aerobic training'], answer:0, tip:'Streamlined kit/helmets and lightweight carbon frames reduce drag and weight, increasing cycling speed.', svg:null },
+      { id:'te05', topic:'tech_ethics', type:'mcq', badge:'Performer Tech', prompt:'How does a carbon-fibre PROSTHETIC RUNNING BLADE enhance performance for a sprinter with a disability?', options:['Stores and returns energy to run','Measures the wind speed on track','Tracks false starts at the blocks','Cools the athlete during races'], answer:0, tip:'Prosthetic running blades enable amputee sprinters to run and compete at high speeds.', svg:null },
+      { id:'te06', topic:'tech_ethics', type:'mcq', badge:'Spectator Tech', prompt:'How do RETRACTABLE STADIUM ROOFS and FLOODLIGHTS benefit spectators?', options:['Events continue in bad weather/dark','Reduce the cost of building stadia','Speed up VAR decision reviews','Stop fans watching on smartphones'], answer:0, tip:'Retractable roofs and floodlights ensure matches finish regardless of rain or fading daylight.', svg:null },
+      { id:'te07', topic:'tech_ethics', type:'mcq', badge:'Tech Drawbacks', prompt:'What is a major DISADVANTAGE of expensive performance technology in global sport?', options:['Wealthier nations gain unfair edge','Decisions become more accurate','Athletes recover faster from injury','Fans see clearer slow-mo replays'], answer:0, tip:'High costs mean lower-level clubs and less wealthy countries cannot access the same tech—creating inequality.', svg:null },
+      { id:'te08', topic:'tech_ethics', type:'mcq', badge:'Tech Drawbacks', prompt:'What is a negative effect of video review technology (like VAR/TMO) on the flow of a match?', options:['Disrupts and slows down the game','Makes every fan agree with calls','Removes all human error forever','Costs nothing to install and run'], answer:0, tip:'Frequent video reviews slow play down, can undermine officials\' authority, and still cannot eliminate all errors.', svg:null },
+      { id:'te09', topic:'tech_ethics', type:'mcq', badge:'Sportsmanship', prompt:'Which statement best defines SPORTSMANSHIP in Cambridge IGCSE PE?', options:['Playing fairly & respecting opponents','Bending rules to gain an advantage','Wasting time when leading by 1 goal','Arguing loudly with match officials'], answer:0, tip:'Sportsmanship = upholding the spirit of the game by being honest, playing by the rules, and respecting opponents.', svg:null },
+      { id:'te10', topic:'tech_ethics', type:'mcq', badge:'Gamesmanship', prompt:'Which statement best defines GAMESMANSHIP in Cambridge IGCSE PE?', options:['Gaining an unfair edge within rules','Helping an injured rival back up','Admitting a ball went out of play','Shaking hands after a tough defeat'], answer:0, tip:'Gamesmanship = seeking to gain an advantage without actually breaking the rules (pushing/bending the rules).', svg:null },
+      { id:'te11', topic:'tech_ethics', type:'mcq', badge:'Ethics Example', prompt:'In football, a player kicks the ball out of play so an injured opponent can receive treatment. What is this?', options:['Sportsmanship','Gamesmanship','Overarousal','Commercialism'], answer:0, tip:'Stopping play for an injured opponent (and returning the ball afterwards) is classic sportsmanship.', svg:null },
+      { id:'te12', topic:'tech_ethics', type:'mcq', badge:'Ethics Example', prompt:'A winning football team makes a 90th-minute substitution and the player walks off very slowly. What is this?', options:['Gamesmanship','Sportsmanship','Intrinsic drive','Fair play'], answer:0, tip:'Time-wasting (walking off slowly, taking the ball to the corner, feigning minor injury) is classic gamesmanship.', svg:null },
+      { id:'te13', topic:'tech_ethics', type:'binary', badge:'Binary Blitz', prompt:'A goalkeeper waving their arms and talking to distract a penalty taker: GAMESMANSHIP or SPORTSMANSHIP?', options:['Gamesmanship','Sportsmanship'], answer:0, tip:'Trying to put off/undermine an opponent\'s confidence without breaking rules = Gamesmanship.', svg:null },
+      { id:'te14', topic:'tech_ethics', type:'binary', badge:'Binary Blitz', prompt:'Calling a ball out of play when the referee missed it and shaking hands after the match: SPORTSMANSHIP or GAMESMANSHIP?', options:['Sportsmanship','Gamesmanship'], answer:0, tip:'Honesty and gracious respect for opponents/officials = Sportsmanship.', svg:null },
+      { id:'te15', topic:'tech_ethics', type:'binary', badge:'Binary Blitz', prompt:'Using LASER measurement in javelin throwing mainly improves: ACCURACY or SPEED OF PLAY?', options:['Accuracy','Speed of play'], answer:0, tip:'Lasers measure throwing distances accurately and eliminate human tape-measure errors.', svg:null },
+      { id:'te16', topic:'tech_ethics', type:'binary', badge:'Binary Blitz', prompt:'Can over-reliance on video technology undermine a referee\'s authority?', options:['Yes — reversed calls undermine','No — referees never make errors'], answer:0, tip:'Officials can become over-reliant on tech and face greater pressure/criticism when calls are overturned.', svg:null },
+      { id:'te17', topic:'tech_ethics', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways technology has positively impacted SPECTATORS at live events.', options:['Big screens showing slow-mo replays','CCTV improving stadium safety','Slower stop-start match flow','Higher pay-per-view TV fees'], answer:[0,1], tip:'Big screens, replays, Hawk-Eye visuals, underwater cameras, and CCTV all improve spectator experience/safety.', svg:null },
+      { id:'te18', topic:'tech_ethics', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO examples of GAMESMANSHIP in association football.', options:['Feigning injury to waste time','Sledging to undermine confidence','Helping an opponent to their feet','Returning ball after injury stop'], answer:[0,1], tip:'Feigning injury, time-wasting, and verbal distraction are gamesmanship; helping opponents is sportsmanship.', svg:null },
+      { id:'te19', topic:'tech_ethics', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways technology helps PERFORMERS improve their own performance.', options:['Video analysis of technique','Heart-rate & GPS effort monitors','Expensive stadium ticket scanners','Extra television advert breaks'], answer:[0,1], tip:'Video analysis, GPS/HR monitors, better footwear/rackets, and sports medicine help performers improve.', svg:null },
+      { id:'te20', topic:'tech_ethics', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which action is SPORTSMANSHIP rather than GAMESMANSHIP?', options:['Helping a cramped rival stretch','Holding ball in corner to waste time','Taking longest route when subbed','Grunting loudly to distract rival'], answer:0, tip:'Helping an opponent is SPORTSMANSHIP; time-wasting and deliberate distraction are GAMESMANSHIP!', svg:null },
+
+      // ===================== 4. PEDS & BLOOD DOPING (20) =====================
+      { id:'pd01', topic:'peds_doping', type:'mcq', badge:'Anabolic Steroids', prompt:'Why might a shot putter or rugby player illegally take ANABOLIC STEROIDS?', options:['Increase muscle mass, strength & power','Lose water weight before weigh-in','Lower heart rate for calm putting','Increase red blood cell volume'], answer:0, tip:'Anabolic steroids increase muscle mass, strength, power, and speed up recovery so athletes train harder.', svg:{ type:'focus_card', label:'PEDs & Anti-Doping' } },
+      { id:'pd02', topic:'peds_doping', type:'mcq', badge:'Beta Blockers', prompt:'Why might a golfer or archer illegally take BETA BLOCKERS before a final?', options:['Reduce anxiety, HR & hand tremors','Increase explosive sprinting power','Lose 3 kg quickly before weigh-in','Mask pain during a rugby tackle'], answer:0, tip:'Beta blockers block adrenaline, lower heart rate, reduce anxiety, and steady the hands for fine skills.', svg:null },
+      { id:'pd03', topic:'peds_doping', type:'mcq', badge:'Stimulants', prompt:'Why might a 100m sprinter or swimmer illegally take STIMULANTS?', options:['Increase alertness & reaction speed','Lower heart rate and stay sleepy','Increase rapid water weight loss','Build massive shoulder muscle'], answer:0, tip:'Stimulants increase alertness/reaction speed at the start, reduce fatigue, and mask pain.', svg:null },
+      { id:'pd04', topic:'peds_doping', type:'mcq', badge:'Diuretics', prompt:'Why might a judo fighter or boxer illegally take DIURETICS before a competition?', options:['Lose weight fast / mask other PEDs','Increase alertness at the bell','Build explosive leg muscle mass','Steady hands for fine accuracy'], answer:0, tip:'Diuretics increase urine output for rapid weight loss (lower weight class) and to flush/mask other PEDs.', svg:null },
+      { id:'pd05', topic:'peds_doping', type:'mcq', badge:'PED Health Risks', prompt:'Which health problem is a direct risk of abusing DIURETICS?', options:['Severe dehydration & kidney issues','Excessive muscle hypertrophy','Over-aggression and roid rage','Abnormally slow resting pulse'], answer:0, tip:'Diuretics force rapid fluid loss, causing severe dehydration, dizziness, muscle cramps, and kidney damage.', svg:null },
+      { id:'pd06', topic:'peds_doping', type:'mcq', badge:'PED Health Risks', prompt:'Which health problem is a direct risk of abusing BETA BLOCKERS?', options:['Dangerously low blood pressure','Extreme aggressive behaviour','Severe rapid dehydration','Thickened viscous blood clots'], answer:0, tip:'Beta blockers lower heart rate and blood pressure, risking hypotension, fatigue, and fainting.', svg:null },
+      { id:'pd07', topic:'peds_doping', type:'mcq', badge:'PED Health Risks', prompt:'Why do STIMULANTS increase a performer\'s risk of suffering a serious injury?', options:['They mask pain so athlete plays on','They cause immediate muscle atrophy','They make the athlete fall asleep','They weaken bone density overnight'], answer:0, tip:'Stimulants suppress pain and fatigue signals, causing athletes to push through injuries and worsen damage.', svg:null },
+      { id:'pd08', topic:'peds_doping', type:'mcq', badge:'Blood Doping', prompt:'In AUTOLOGOUS BLOOD DOPING, when is the athlete\'s blood typically removed before competition?', options:['3–4 weeks before competition','10 minutes before the start','Immediately after the final','Only during the off-season'], answer:0, tip:'Blood is removed 3–4 weeks prior (body replaces lost RBCs), frozen, and re-infused 1–2 days before the race.', svg:null },
+      { id:'pd09', topic:'peds_doping', type:'mcq', badge:'Blood Doping', prompt:'How does BLOOD DOPING enhance performance for a marathon runner or road cyclist?', options:['More red blood cells carry more O2','Increases muscle mass for lifting','Calms nerves for steady putting','Causes rapid pre-race weight loss'], answer:0, tip:'More red blood cells = higher oxygen-carrying capacity = improved aerobic endurance and delayed fatigue.', svg:null },
+      { id:'pd10', topic:'peds_doping', type:'mcq', badge:'Blood Doping', prompt:'Why is BLOOD DOPING extremely dangerous to a performer\'s cardiovascular system?', options:['Thicker blood risks clots & stroke','Blood becomes too thin to clot','Heart rate drops to zero beats','Lungs stop absorbing oxygen'], answer:0, tip:'Extra red blood cells increase blood viscosity (thickness), raising blood pressure and risk of clots, heart attack, or stroke.', svg:null },
+      { id:'pd11', topic:'peds_doping', type:'mcq', badge:'Why Ban PEDs', prompt:'Which is a primary ethical reason why WADA prohibits performance-enhancing drugs?', options:['Ensure fair play & protect health','Make sports tickets more expensive','Help wealthy nations win more','Eliminate all drug-testing labs'], answer:0, tip:'PEDs are banned to ensure fair competition, protect athlete health, prevent coach pressure, and keep sport\'s integrity.', svg:null },
+      { id:'pd12', topic:'peds_doping', type:'mcq', badge:'WADA Testing', prompt:'Which long-term anti-doping tool tracks an athlete\'s blood markers over time to spot doping?', options:['Biological / blood passport','SMARTER training diary','Inverted-U arousal chart','Multi-Stage Fitness Test'], answer:0, tip:'WADA uses urine/blood/hair testing, random out-of-competition checks, and the biological passport.', svg:null },
+      { id:'pd13', topic:'peds_doping', type:'binary', badge:'Binary Blitz', prompt:'Which endurance sport is MOST likely to benefit from blood doping: ROAD CYCLING or SHOT PUT?', options:['Road cycling','Shot put'], answer:0, tip:'Blood doping boosts aerobic O2 transport, benefitting endurance sports (cycling, marathon, cross-country).', svg:null },
+      { id:'pd14', topic:'peds_doping', type:'binary', badge:'Binary Blitz', prompt:'A weightlifter wanting rapid strength and power gains: ANABOLIC STEROIDS or BETA BLOCKERS?', options:['Anabolic steroids','Beta blockers'], answer:0, tip:'Anabolic steroids build muscle mass/strength; beta blockers calm fine-skill performers.', svg:null },
+      { id:'pd15', topic:'peds_doping', type:'binary', badge:'Binary Blitz', prompt:'Sharing blood or unsterile needles during blood doping risks infections like HIV or hepatitis B: TRUE or FALSE?', options:['True — high infection risk','False — completely sterile'], answer:0, tip:'Blood contamination, septicaemia, HIV, and hepatitis B are major risks of blood doping.', svg:null },
+      { id:'pd16', topic:'peds_doping', type:'binary', badge:'Binary Blitz', prompt:'Using synthetic EPO to stimulate red blood cell production is: PROHIBITED or PERMITTED by WADA?', options:['Prohibited','Permitted'], answer:0, tip:'EPO (erythropoietin) is a banned blood-doping substance on WADA\'s prohibited list.', svg:null },
+      { id:'pd17', topic:'peds_doping', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO non-health disadvantages for a performer caught using prohibited PEDs.', options:['Ban, fines & loss of medals','Ruined reputation & lost sponsors','Higher aerobic O2 capacity','Faster muscle recovery time'], answer:[0,1], tip:'Caught athletes face bans/disqualification, fines, stripped medals/records, lost sponsors, and public humiliation.', svg:null },
+      { id:'pd18', topic:'peds_doping', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons (other than physical gains) why an athlete might feel tempted to take PEDs.', options:['Pressure from coaches or media','Belief that rivals are doping','Desire to get a lifetime ban','Wanting to lose all sponsors'], answer:[0,1], tip:'Pressure to win, fame/wealth, sponsor demands, and fear of an uneven playing field drive doping.', svg:null },
+      { id:'pd19', topic:'peds_doping', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO negative consequences of DRUG SCANDALS for a sport as a whole.', options:['Loss of sponsors & TV coverage','Drop in youth participation','Higher public trust in results','More government grant funding'], answer:[0,1], tip:'Scandals damage a sport\'s image/integrity, drive away sponsors and media, and put parents/youth off joining.', svg:null },
+      { id:'pd20', topic:'peds_doping', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which PED is INCORRECTLY matched to its primary sporting benefit?', options:['Diuretics → steady hands in golf','Stimulants → faster sprint start','Anabolic steroids → shot put power','Beta blockers → calm golf putt'], answer:0, tip:'BETA BLOCKERS steady hands in golf—DIURETICS are used for rapid weight loss or masking other drugs!', svg:null },
+
+      // ===================== 5. RISK, SAFETY & INJURIES (20) =====================
+      { id:'ri01', topic:'risk_injuries', type:'mcq', badge:'Risk Types', prompt:'Which statement best defines REAL RISK in physical activity?', options:['Actual, objective danger that exists','A performer\'s personal fear of harm','A feeling of excitement before play','An imaginary worry about losing'], answer:0, tip:'Real risk = the objective, actual amount of danger that exists (even after safety measures).', svg:{ type:'focus_card', label:'Risk & Injury Safety' } },
+      { id:'ri02', topic:'risk_injuries', type:'mcq', badge:'Risk Types', prompt:'Which statement best defines PERCEIVED RISK in physical activity?', options:['Subjective personal judgement/fear','Measured probability of equipment snap','Official lifeguard ratio at a pool','Checked weather forecast for sailing'], answer:0, tip:'Perceived risk = an individual\'s subjective/personal judgement or fear about how dangerous an activity feels.', svg:null },
+      { id:'ri03', topic:'risk_injuries', type:'mcq', badge:'Rock Climbing', prompt:'On an indoor climbing wall with checked ropes and harness, a beginner fears the rope will snap. What is this?', options:['Perceived risk','Real risk','Overuse injury','Somatic treatment'], answer:0, tip:'With proper ropes/harness, the real risk of falling is low, but the beginner\'s fear makes perceived risk high.', svg:null },
+      { id:'ri04', topic:'risk_injuries', type:'mcq', badge:'Risk Reduction', prompt:'Which strategy best reduces the REAL RISK of a falling rock hitting a climber outdoors?', options:['Wear a helmet & clear base area','Reassure climber about the rope','Climb faster without checking holds','Stand directly beneath the climber'], answer:0, tip:'Wearing helmets and keeping non-climbers away from beneath the wall directly reduce real head-injury risk.', svg:null },
+      { id:'ri05', topic:'risk_injuries', type:'mcq', badge:'Pool Safety', prompt:'Which strategy best reduces the real risk of SWIMMERS COLLIDING in a busy swimming pool?', options:['Use lane ropes & clockwise direction','Allow diving in the shallow end','Turn off poolside lighting early','Remove all lifeguard supervision'], answer:0, tip:'Lane ropes, directional swimming, and limiting overcrowding prevent swimmer collisions.', svg:null },
+      { id:'ri06', topic:'risk_injuries', type:'mcq', badge:'Gym Safety', prompt:'In a weight room, dumbbells are left scattered across the floor. What is the main risk and best strategy?', options:['Tripping → store weights on racks','Dehydration → drink cold water','Blisters → wear thinner socks','Winding → use a bench spotter'], answer:0, tip:'From MJ 2024 0413/13: loose weights cause tripping hazards—always store weights safely on racks.', svg:null },
+      { id:'ri07', topic:'risk_injuries', type:'mcq', badge:'Minor Injuries', prompt:'What is the correct first-aid treatment for WINDING (a blow to the abdomen) in rugby or hockey?', options:['Loosen kit, crouch, slow deep breaths','Apply a tight elastic compression wrap','Pop any skin bubble with a pin','Elevate the leg above the heart'], answer:0, tip:'Winding treatment: sit in a crouched position, loosen tight clothing, stay calm, and take slow, deep breaths.', svg:null },
+      { id:'ri08', topic:'risk_injuries', type:'mcq', badge:'Minor Injuries', prompt:'What is the main cause and correct treatment for an UNBROKEN BLISTER on a runner\'s foot?', options:['Friction → don\'t burst; cover sterile','Impact → apply ice and elevate','Twisting → immobilise in hospital','Blow to stomach → slow breaths'], answer:0, tip:'Blisters are caused by repeated rubbing/friction (ill-fitting shoes); never burst an unbroken blister—cover with a sterile plaster.', svg:null },
+      { id:'ri09', topic:'risk_injuries', type:'mcq', badge:'Soft Tissue', prompt:'Which mechanism is a typical cause of an ANKLE LIGAMENT SPRAIN in basketball or football?', options:['Twisting joint or awkward landing','Rubbing skin on a rough carpet','Direct punch to the upper stomach','Drinking cold water during breaks'], answer:0, tip:'Ligament sprains happen when a joint is twisted, forced past its range, or landed on awkwardly.', svg:null },
+      { id:'ri10', topic:'risk_injuries', type:'mcq', badge:'RICE Acronym', prompt:'In the RICE injury-treatment strip shown, what does the highlighted letter R stand for and why is it used?', options:['Rest — prevents further damage','Run — keeps blood pumping fast','Rub — warms up the swollen joint','Raise — lowers heart rate quickly'], answer:0, tip:'R = Rest (stop playing/immobilise) to prevent making the injury worse.', svg:{ type:'rice', highlight:0 } },
+      { id:'ri11', topic:'risk_injuries', type:'mcq', badge:'RICE Acronym', prompt:'In the RICE injury-treatment strip shown, what does the highlighted letter C stand for and why is it used?', options:['Compression — supports & cuts swelling','Cooling — freezes skin directly','Cardio — speeds up blood flow','Crouching — helps deep breathing'], answer:0, tip:'C = Compression (elastic bandage) to support/immobilise the area and reduce blood flow/swelling.', svg:{ type:'rice', highlight:2 } },
+      { id:'ri12', topic:'risk_injuries', type:'mcq', badge:'RICE Acronym', prompt:'In the RICE injury-treatment strip shown, what does the highlighted letter E stand for and why is it used?', options:['Elevation — slows blood flow/swelling','Exercise — stretches torn fibres','Exertion — tests joint strength','Energy — replaces lost glucose'], answer:0, tip:'E = Elevation (raise injured limb above heart level) so blood flows against gravity, reducing swelling and pain.', svg:{ type:'rice', highlight:3 } },
+      { id:'ri13', topic:'risk_injuries', type:'binary', badge:'Binary Blitz', prompt:'Carrying a javelin in an UPRIGHT (vertical) position reduces: REAL RISK or PERCEIVED RISK?', options:['Real risk','Perceived risk'], answer:0, tip:'Safe equipment handling directly lowers the actual objective danger (real risk) of impaling someone.', svg:null },
+      { id:'ri14', topic:'risk_injuries', type:'binary', badge:'Binary Blitz', prompt:'Applying ICE (wrapped in cloth) to a sprained ankle: REDUCES or INCREASES blood flow and swelling?', options:['Reduces swelling','Increases swelling'], answer:0, tip:'Ice causes vasoconstriction, numbs pain, and reduces blood flow and swelling to the injured area.', svg:{ type:'rice', highlight:1 } },
+      { id:'ri15', topic:'risk_injuries', type:'binary', badge:'Binary Blitz', prompt:'A graze from falling on an outdoor netball court should be: CLEANED & COVERED or LEFT DIRTY?', options:['Cleaned & covered','Left dirty'], answer:0, tip:'Simple cuts and grazes should be cleaned (mild soap/antiseptic) and covered with a dry sterile dressing/plaster.', svg:null },
+      { id:'ri16', topic:'risk_injuries', type:'binary', badge:'Binary Blitz', prompt:'A suspected FRACTURE or DISLOCATION should be treated with: HOSPITAL IMMOBILISATION or LIGHT JOGGING?', options:['Hospital immobilisation','Light jogging'], answer:0, tip:'Serious injuries like fractures, dislocations, or complete ligament tears require immobilisation and hospital care.', svg:null },
+      { id:'ri17', topic:'risk_injuries', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strategies to reduce injury risk during a WEIGHT TRAINING session.', options:['Use a spotter & secure collars','Lift suitable weights with good form','Leave dumbbells across walkways','Skip warm-up to save energy'], answer:[0,1], tip:'Spotters, secure collars, clear floors, correct technique, appropriate loads, and warm-ups prevent gym injuries.', svg:null },
+      { id:'ri18', topic:'risk_injuries', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors that should be checked in a RISK ASSESSMENT before an open-water sailing session.', options:['Weather & water conditions','Safety boats & buoyancy aids','Spectator TV viewing figures','Sponsor logo size on sails'], answer:[0,1], tip:'Sailing risk assessments check weather/water conditions, equipment, safety boats, first aid, and performer ability.', svg:null },
+      { id:'ri19', topic:'risk_injuries', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO common causes of MUSCLE or TENDON strains during physical activity.', options:['Overstretching or overuse','Insufficient warm-up / poor form','Wearing a well-fitted helmet','Taking adequate rest days'], answer:[0,1], tip:'Overstretching, explosive movements, overuse, fatigue, poor technique, and lack of warm-up cause strains.', svg:null },
+      { id:'ri20', topic:'risk_injuries', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which action is NOT part of safe RICE treatment for a sprained ankle?', options:['Applying ice directly onto bare skin','Stopping play immediately to rest','Wrapping with an elastic bandage','Raising ankle above heart level'], answer:0, tip:'Never place ice directly on bare skin (risk of ice burn)—always wrap the ice pack in a cloth/towel!', svg:{ type:'rice', highlight:1 } }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RESET MICRO-BREAKS (4 Quick PE Drills)
+    // =========================================================================
+    const ACTIVE_RESETS = [
+      { emoji:'🧍', title:'Posture & Shoulder Roll', prompt:'Stand tall, pull your shoulders back and down, and roll them slowly backward 8 times to reset desk posture.' },
+      { emoji:'🦶', title:'Wrist & Ankle Mobility', prompt:'Circle both wrists and one ankle at a time (5 rotations each way) to boost synovial fluid and joint mobility!' },
+      { emoji:'🌬️', title:'Deep Recovery Breaths', prompt:'Take 4 slow diaphragmatic breaths (4s in through the nose, 4s out through the mouth) to drop your heart rate.' },
+      { emoji:'⚖️', title:'Balance & Focus Hold', prompt:'Stand on one leg with eyes fixed on a single point for 10 seconds per side to activate core stability and focus!' }
+    ];
+
+    // =========================================================================
+    // 3. SPOILER-FREE INLINE SVG GENERATORS (4 Clean Visuals — NO A/B/C/D)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'pyramid') {
+        const hi = spec.highlight || 0; // 1=bottom .. 4=top, 0=neutral numbered
+        const tiers = [
+          { lvl: 4, pts: '160,12 126,52 194,52', y: 40 },
+          { lvl: 3, pts: '126,52 92,92 228,92 194,52', y: 77 },
+          { lvl: 2, pts: '92,92 58,132 262,132 228,92', y: 117 },
+          { lvl: 1, pts: '58,132 24,172 296,172 262,132', y: 157 }
+        ];
+        return `<svg viewBox="0 0 320 184" class="w-full max-w-[300px] h-auto" aria-label="Sports Development Pyramid">
+          ${tiers.map(t => {
+            const isHi = hi === t.lvl;
+            return `<polygon points="${t.pts}" fill="${isHi ? '#FBBA07' : '#FFFFFF'}" stroke="${isHi ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                    <text x="160" y="${t.y}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="${isHi ? 14 : 11}">${isHi ? 'Level ' + t.lvl + ' (?)' : 'Level ' + t.lvl}</text>`;
+          }).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'rice') {
+        const letters = ['R', 'I', 'C', 'E'];
+        const w = 52;
+        const gap = 14;
+        const startX = (320 - (4 * w + 3 * gap)) / 2;
+        return `<svg viewBox="0 0 320 96" class="w-full max-w-[300px] h-auto" aria-label="RICE Injury Treatment">
+          <text x="160" y="18" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9.5">SOFT-TISSUE INJURY TREATMENT</text>
+          ${letters.map((ch, i) => {
+            const x = startX + i * (w + gap);
+            const isHi = spec.highlight === i;
+            return `<rect x="${x}" y="28" width="${w}" height="42" rx="10" fill="${isHi ? '#FBBA07' : '#FFFFFF'}" stroke="${isHi ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                    <text x="${x + w / 2}" y="56" text-anchor="middle" fill="#004587" font-weight="bold" font-size="20">${ch}</text>
+                    ${isHi ? `<text x="${x + w / 2}" y="88" text-anchor="middle" fill="#E73037" font-weight="bold" font-size="13">?</text>` : ''}`;
+          }).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'bar_chart') {
+        // 8-10: M 70, F 38 | 11-13: M 61, F 40 | 14-16: M 56, F 26
+        const groups = [
+          { label: '8–10',  m: 70, f: 38, x: 76 },
+          { label: '11–13', m: 61, f: 40, x: 158 },
+          { label: '14–16', m: 56, f: 26, x: 240 }
+        ];
+        const baseY = 132;
+        const scale = 1.4; // 70% -> 98px
+        return `<svg viewBox="0 0 330 168" class="w-full max-w-[320px] h-auto" aria-label="Weekly Participation Bar Chart">
+          <line x1="46" y1="22" x2="46" y2="${baseY}" stroke="#004587" stroke-width="2"/>
+          <line x1="46" y1="${baseY}" x2="314" y2="${baseY}" stroke="#004587" stroke-width="2"/>
+          <text x="16" y="78" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9.5" transform="rotate(-90 16 78)">% Participating</text>
+          ${[0, 20, 40, 60].map(v => {
+            const y = baseY - v * scale;
+            return `<line x1="42" y1="${y}" x2="312" y2="${y}" stroke="#E2E8F0" stroke-width="1"/>
+                    <text x="38" y="${y + 3}" text-anchor="end" fill="#64748B" font-weight="bold" font-size="8.5">${v}</text>`;
+          }).join('')}
+          ${groups.map(g => {
+            const mh = g.m * scale;
+            const fh = g.f * scale;
+            return `<rect x="${g.x}" y="${baseY - mh}" width="24" height="${mh}" rx="3" fill="#004587"/>
+                    <text x="${g.x + 12}" y="${baseY - mh - 4}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="8.5">${g.m}%</text>
+                    <rect x="${g.x + 28}" y="${baseY - fh}" width="24" height="${fh}" rx="3" fill="#1EB9DC"/>
+                    <text x="${g.x + 40}" y="${baseY - fh - 4}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="8.5">${g.f}%</text>
+                    <text x="${g.x + 26}" y="${baseY + 14}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9.5">${g.label} yrs</text>`;
+          }).join('')}
+          <rect x="96" y="152" width="10" height="10" rx="2" fill="#004587"/>
+          <text x="110" y="160" fill="#004587" font-weight="bold" font-size="9">Male</text>
+          <rect x="168" y="152" width="10" height="10" rx="2" fill="#1EB9DC"/>
+          <text x="182" y="160" fill="#004587" font-weight="bold" font-size="9">Female</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Topic 4 Focus'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🌍</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">TOPICS 4.1–4.4 FOCUS</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Social & Ethical Issues'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_4144';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const QUESTION_TIME = 20.0;
+
+    const TOPIC_META = [
+      { key: 'all',               label: 'All 4.1–4.4 (100 Qs)' },
+      { key: 'leisure_access',    label: 'Leisure, Pyramid & Participation (20)' },
+      { key: 'media_sponsorship', label: 'Media, Sponsorship & Global Events (20)' },
+      { key: 'tech_ethics',       label: 'Technology & Sportsmanship (20)' },
+      { key: 'peds_doping',       label: 'PEDs & Blood Doping (20)' },
+      { key: 'risk_injuries',     label: 'Risk, Safety & Injuries (20)' }
+    ];
+
+    const TOPIC_NAMES = {
+      leisure_access: 'Leisure, Pyramid & Participation',
+      media_sponsorship: 'Media, Sponsorship & Global Events',
+      tech_ethics: 'Technology & Sportsmanship',
+      peds_doping: 'PEDs & Blood Doping',
+      risk_injuries: 'Risk, Safety & Injuries'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: QUESTION_TIME,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_4144_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_igcse_4144_sprint', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Hall of Famer', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Ambassador', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Fair Player', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN & URL PARAMS
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+      const pool = state.selectedTopic === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      const chosen = seededShuffle(pool, rng).slice(0, 12);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / QUESTION_TIME) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch (e) {
+        showToast('Copy URL from address bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const p = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
