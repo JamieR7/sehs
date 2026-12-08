@@ -156,6 +156,69 @@
             border-left: 4px solid var(--cdl-bright-blue);
         }
 
+        /* --- Full-Course Coach's Challenge Card --- */
+        .coach-section {
+            background: linear-gradient(135deg, #004587 0%, #002f5e 100%);
+            border-radius: 18px;
+            padding: 36px 26px;
+            margin: 40px 0 32px 0;
+            box-shadow: 0 12px 30px rgba(0, 69, 135, 0.16);
+            border: 3px solid var(--cdl-gold);
+            color: #ffffff;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .coach-badge {
+            display: inline-block;
+            background-color: var(--cdl-gold);
+            color: var(--cdl-blue);
+            font-size: 11px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.4px;
+            padding: 5px 14px;
+            border-radius: 50px;
+            margin-bottom: 14px;
+        }
+
+        .coach-heading {
+            font-size: 25px;
+            font-weight: bold;
+            color: #ffffff;
+            margin: 0 0 10px 0;
+        }
+
+        .coach-copy {
+            font-size: 15px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.9);
+            max-width: 680px;
+            margin: 0 auto 24px auto;
+        }
+
+        .btn-coach {
+            background-color: var(--cdl-gold);
+            color: var(--cdl-blue);
+            box-shadow: 0 8px 20px rgba(251, 186, 7, 0.25);
+        }
+
+        .btn-coach .btn-subtitle {
+            color: rgba(0, 69, 135, 0.85);
+            font-weight: 500;
+        }
+
+        .btn-coach:hover {
+            background-color: #ffffff;
+            color: var(--cdl-blue);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
+        }
+
+        .status-coach {
+            background-color: var(--cdl-blue);
+            color: #ffffff;
+        }
+
         .button-container {
             display: flex;
             flex-direction: column;
@@ -222,29 +285,6 @@
             color: var(--cdl-blue);
         }
 
-        .status-soon {
-            background-color: #d1d5db;
-            color: #6b7280;
-        }
-
-        .btn-disabled {
-            background-color: #e5e7eb;
-            color: #9ca3af;
-            cursor: not-allowed;
-            box-shadow: none;
-            pointer-events: none;
-        }
-
-        .btn-disabled .btn-subtitle {
-            color: #9ca3af;
-        }
-
-        .btn-disabled:hover {
-            background-color: #e5e7eb;
-            transform: none;
-            box-shadow: none;
-        }
-
         .btn-icon {
             font-size: 20px;
             transition: transform 0.3s ease;
@@ -252,7 +292,7 @@
             margin-left: 15px;
         }
 
-        .btn:hover:not(.btn-disabled) .btn-icon {
+        .btn:hover .btn-icon {
             transform: translateX(6px);
         }
 
@@ -286,6 +326,9 @@
             .btn {
                 padding: 15px 22px;
                 border-radius: 28px;
+            }
+            .coach-heading {
+                font-size: 21px;
             }
         }
     </style>
@@ -323,7 +366,7 @@
         <span class="welcome-text">Rapid-Fire Sprints &amp; Practice Games 🏆</span>
 
         <p>
-            Test your recall under match-day pressure. Choose a topic below to play timed sprints with tactical power-ups, dodge classic Cambridge mark-scheme traps, and challenge a buddy to beat your score.
+            Test your recall under match-day pressure. Choose a topic below to play timed sprints with tactical power-ups, dodge classic Cambridge mark-scheme traps, and challenge a buddy to beat your score across 1,200 questions.
         </p>
 
         <!-- Topic 1 -->
@@ -414,11 +457,11 @@
                     </div>
                     <span class="btn-icon">→</span>
                 </a>
-                <a href="08/" class="btn btn-disabled">
+                <a href="08/" class="btn">
                     <div class="btn-text-area">
                         <span class="btn-title">
                             (3.3) Sports Psychology
-                            <span class="status-pill status-soon">Coming Soon</span>
+                            <span class="status-pill status-live">100 Qs • Live</span>
                         </span>
                         <span class="btn-subtitle">SMARTER goal setting, motivation, arousal, anxiety, relaxation, and personality</span>
                     </div>
@@ -431,13 +474,34 @@
         <div class="topic-section">
             <div class="topic-title">Topic 4: Social, Cultural and Ethical Influences</div>
             <div class="button-container">
-                <a href="09/" class="btn btn-disabled">
+                <a href="09/" class="btn">
                     <div class="btn-text-area">
                         <span class="btn-title">
                             (4.1 – 4.4) Leisure, Media, Ethics, Safety &amp; Access
-                            <span class="status-pill status-soon">Coming Soon</span>
+                            <span class="status-pill status-live">100 Qs • Live</span>
                         </span>
                         <span class="btn-subtitle">Sports development pyramid, sponsorship, PEDs, sportsmanship, and risk assessment</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Full-Course Coach's Challenge -->
+        <div class="coach-section">
+            <span class="coach-badge">📋 Final Boss • Full Syllabus</span>
+            <h2 class="coach-heading">Think You're Ready for the Clipboard? 🧢</h2>
+            <p class="coach-copy">
+                You've drilled the individual units—now step up to the touchline. Take on <strong>300 brand-new questions</strong> pulled from across all four IGCSE PE units (zero repeats!) and prove you're ready to coach the squad.
+            </p>
+            <div class="button-container">
+                <a href="00/" class="btn btn-coach">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            Full-Course Coach's Challenge (Units 1 – 4)
+                            <span class="status-pill status-coach">300 New Qs • Live</span>
+                        </span>
+                        <span class="btn-subtitle">Balanced Paper 1 mixed runs or 75-question unit deep dives—no repeated questions</span>
                     </div>
                     <span class="btn-icon">→</span>
                 </a>
