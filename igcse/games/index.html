@@ -173,13 +173,13 @@
             display: inline-block;
             background-color: var(--cdl-gold);
             color: var(--cdl-blue);
-            font-size: 11px;
+            font-size: 19px;
             font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 1.4px;
-            padding: 5px 14px;
+            letter-spacing: 1.8px;
+            padding: 9px 24px;
             border-radius: 50px;
-            margin-bottom: 14px;
+            margin-bottom: 16px;
         }
 
         .coach-heading {
@@ -198,23 +198,36 @@
         }
 
         .btn-coach {
-            background-color: var(--cdl-gold);
-            color: var(--cdl-blue);
-            box-shadow: 0 8px 20px rgba(251, 186, 7, 0.25);
+            background-color: var(--cdl-blue);
+            color: #ffffff;
+            border: 2px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
         }
 
         .btn-coach .btn-subtitle {
+            color: rgba(255, 255, 255, 0.85);
+            font-weight: 300;
+        }
+
+        .status-coach {
+            background-color: var(--cdl-gold);
+            color: var(--cdl-blue);
+            transition: all 0.3s ease;
+        }
+
+        .btn-coach:hover {
+            background-color: var(--cdl-gold);
+            color: var(--cdl-blue);
+            border-color: var(--cdl-gold);
+            box-shadow: 0 12px 24px rgba(251, 186, 7, 0.3);
+        }
+
+        .btn-coach:hover .btn-subtitle {
             color: rgba(0, 69, 135, 0.85);
             font-weight: 500;
         }
 
-        .btn-coach:hover {
-            background-color: #ffffff;
-            color: var(--cdl-blue);
-            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.2);
-        }
-
-        .status-coach {
+        .btn-coach:hover .status-coach {
             background-color: var(--cdl-blue);
             color: #ffffff;
         }
@@ -326,6 +339,10 @@
             .btn {
                 padding: 15px 22px;
                 border-radius: 28px;
+            }
+            .coach-badge {
+                font-size: 15px;
+                padding: 7px 18px;
             }
             .coach-heading {
                 font-size: 21px;
