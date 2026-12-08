@@ -1,0 +1,1587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(0.0) Full-Course Coach's Challenge — Conditioned Game | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Conditioned Games</span>
+          <span class="sm:hidden">Back</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Full Course (Units 1–4) • 300-Question Coach's Challenge
+          </div>
+        </button>
+      </div>
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#FBBA07]/25 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🏆 Boss Run • 12-Question Full-Course Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (0.0) Full-Course Coach's Challenge
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              300 fresh Cambridge 0413 questions across all 4 units. Think you're ready for the clipboard? Prove you can coach the squad.
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Assistant</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Chips -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Unit Filter</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION COACH'S SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Unit</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Master Coach Rank</div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch Full-Course Past Papers →</span>
+          </a>
+        </div>
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Unit Filter</button>
+        </div>
+      </div>
+
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Unit</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Coach's Active Reset</div>
+      <div id="reset-emoji" class="text-5xl my-2">📋</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 300 BRAND-NEW, NON-REPEATED CAMBRIDGE IGCSE PE (0413) QUESTIONS
+    //    75 per Unit (u1, u2, u3, u4) — ~45 mcq, 12 binary, 12 taptwo, 6 trap
+    // =========================================================================
+    const QUESTIONS = [
+      // ==================== UNIT 1: ANATOMY & PHYSIOLOGY (75) ====================
+      { id:'u1_01', topic:'u1', type:'mcq', badge:'Ankle Anatomy', prompt:'Which specific short bone sits directly beneath the tibia and fibula to form the ankle hinge joint?', options:['Talus','Patella','Scapula','Clavicle'], answer:0, tip:'The talus (a short tarsal bone) articulates with the tibia and fibula at the ankle.', svg:{ type:'focus_card', unit:'UNIT 1', label:'Skeletal & Muscular' } },
+      { id:'u1_02', topic:'u1', type:'mcq', badge:'Bone Classification', prompt:'How is the PELVIS classified in the Cambridge 0413 skeleton syllabus?', options:['Flat bone','Long bone','Short bone','Sesamoid bone'], answer:0, tip:'Cranium, scapula, sternum, ribs, and pelvis are classified as flat bones in 0413.', svg:null },
+      { id:'u1_03', topic:'u1', type:'mcq', badge:'Joint Types', prompt:'What type of joint is found between the RIBS and the STERNUM at the front of the chest?', options:['Slightly movable (cartilaginous)','Fixed (immovable / fibrous)','Freely movable (ball and socket)','Freely movable (hinge joint)'], answer:0, tip:'Cartilaginous (slightly movable) joints sit between vertebrae, ribs/sternum, and front of the pelvis.', svg:null },
+      { id:'u1_04', topic:'u1', type:'mcq', badge:'Bulgarian Split Squat', prompt:'Lowering into a rear-foot-elevated split squat causes what movement at the front knee and ankle?', options:['Knee flexion • Ankle dorsiflexion','Knee extension • Ankle plantar flexion','Knee flexion • Ankle plantar flexion','Knee extension • Ankle dorsiflexion'], answer:0, tip:'From MJ 2025 0413/13: lowering bends the knee (flexion) and brings shin toward toes (dorsiflexion).', svg:null },
+      { id:'u1_05', topic:'u1', type:'mcq', badge:'Bulgarian Split Squat', prompt:'During the DOWNWARD phase of a Bulgarian split squat, what contraction occurs in the front quadriceps?', options:['Eccentric contraction','Concentric contraction','Isometric contraction','Static relaxation'], answer:0, tip:'The quadriceps lengthen under tension to control the descent = eccentric contraction.', svg:null },
+      { id:'u1_06', topic:'u1', type:'mcq', badge:'Sprint Hurdles', prompt:'As a hurdler snaps their lead (left) leg straight over a hurdle, name the movement and agonist at the knee.', options:['Extension • Quadriceps','Flexion • Hamstrings','Extension • Hamstrings','Flexion • Quadriceps'], answer:0, tip:'From Nov 2024 0413/13: straightening the lead leg over the hurdle is knee extension via quadriceps.', svg:null },
+      { id:'u1_07', topic:'u1', type:'mcq', badge:'Swimming Dive', prompt:'As a swimmer dives off the starting blocks, what movements occur at the shoulder, knee, and ankle?', options:['Shoulder flexion • Knee extension • Plantar flexion','Shoulder extension • Knee flexion • Dorsiflexion','Shoulder adduction • Knee flexion • Plantar flexion','Shoulder flexion • Knee extension • Dorsiflexion'], answer:0, tip:'From MJ 2024 0413/11: arms reach forward (flexion), knees straighten (extension), toes push off (plantar flexion).', svg:null },
+      { id:'u1_08', topic:'u1', type:'mcq', badge:'Rowing Sculls', prompt:'During the drive phase of rowing (pulling the oars to the chest), what movements occur at the elbow and hip?', options:['Elbow flexion • Hip extension','Elbow extension • Hip flexion','Elbow flexion • Hip flexion','Elbow extension • Hip extension'], answer:0, tip:'From Nov 2023 0413/13: pulling oars bends the elbows (flexion) while leaning back extends the hips.', svg:null },
+      { id:'u1_09', topic:'u1', type:'mcq', badge:'Dumbbell Raise', prompt:'A performer lifts dumbbells straight out to the sides to shoulder height. Name the movement and agonist.', options:['Abduction • Deltoid','Adduction • Pectorals','Flexion • Biceps','Extension • Triceps'], answer:0, tip:'From Nov 2023 0413/13: raising arms sideways away from the midline is shoulder abduction via the deltoids.', svg:null },
+      { id:'u1_10', topic:'u1', type:'mcq', badge:'Dumbbell Raise', prompt:'During the UPWARD phase of a dumbbell lateral raise, what type of contraction occurs in the deltoids?', options:['Concentric contraction','Eccentric contraction','Isometric contraction','Passive lengthening'], answer:0, tip:'The deltoids shorten while contracting to lift the dumbbells up = concentric contraction.', svg:null },
+      { id:'u1_11', topic:'u1', type:'mcq', badge:'Major Muscles', prompt:'Which large back muscle pulls the arms down and back during a front-crawl swimming stroke?', options:['Latissimus dorsi','Rectus abdominis','Tibialis anterior','Quadriceps group'], answer:0, tip:'The latissimus dorsi is the wide back muscle responsible for pulling/adducting the upper arm.', svg:null },
+      { id:'u1_12', topic:'u1', type:'mcq', badge:'Major Muscles', prompt:'Which chest muscle works with the deltoids and triceps during a bench press or push-up?', options:['Pectorals','Hamstrings','Gastrocnemius','Gluteals'], answer:0, tip:'Pectorals sit across the upper chest and drive horizontal pushing movements.', svg:null },
+      { id:'u1_13', topic:'u1', type:'mcq', badge:'Tendon Function', prompt:'Besides connecting muscle to bone, how do tendons assist a runner during impact and push-off?', options:['Transfer force and store/recover energy','Secrete synovial fluid into the joint','Produce red blood cells in marrow','Hold articulating bones together'], answer:0, tip:'Tendons withstand tension, transfer muscular force to bone, and can absorb/store elastic energy.', svg:null },
+      { id:'u1_14', topic:'u1', type:'mcq', badge:'Elbow Tendons', prompt:'During elbow FLEXION (bicep curl), which forearm bone does the biceps tendon pull on?', options:['Radius','Ulna','Humerus','Scapula'], answer:0, tip:'From MJ 2024 0413/11: the biceps tendon pulls on the radius for flexion; triceps pulls on the ulna for extension.', svg:null },
+      { id:'u1_15', topic:'u1', type:'mcq', badge:'Joint Stability', prompt:'Why is the KNEE joint more stable than the HIP joint?', options:['Hinge fits tightly in one plane only','Knee has no synovial fluid inside','Hip lacks any protective ligaments','Knee is a fixed fibrous joint'], answer:0, tip:'Hinge joints (knee/elbow) move in one plane and have tighter bone/ligament stability than ball-and-socket joints.', svg:null },
+      { id:'u1_16', topic:'u1', type:'mcq', badge:'Spirometer Maths', prompt:'On this spirometer trace, a performer takes 12 breaths in the first minute at 500 ml per breath. Calculate MINUTE VENTILATION.', options:['6000 ml/min (6 L/min)','4800 ml/min (4.8 L/min)','1200 ml/min (1.2 L/min)','2800 ml/min (2.8 L/min)'], answer:0, tip:'From MJ 2023 0413/13: Minute ventilation = 12 breaths/min × 500 ml = 6000 ml/min (6 L/min).', svg:{ type:'spiro' } },
+      { id:'u1_17', topic:'u1', type:'mcq', badge:'Spirometer Trace', prompt:'On this spirometer trace, what is the value of the RESIDUAL VOLUME labelled 3?', options:['1200 ml (1.2 litres)','500 ml (0.5 litres)','2300 ml (2.3 litres)','6000 ml (6.0 litres)'], answer:0, tip:'Residual volume sits below the maximal exhalation trough at 1200 ml (1.2 L) so lungs do not collapse.', svg:{ type:'spiro' } },
+      { id:'u1_18', topic:'u1', type:'mcq', badge:'Alveoli Adaptation', prompt:'Why are alveoli described as "well ventilated" in Cambridge 0413 gaseous exchange questions?', options:['Air can reach them easily down airways','They have thick muscular outer walls','They store residual blood plasma','They pump blood back to the heart'], answer:0, tip:'From MJ 2024 0413/11: well-ventilated alveoli allow fresh air to reach the diffusion surface easily.', svg:null },
+      { id:'u1_19', topic:'u1', type:'mcq', badge:'Gaseous Exchange', prompt:'How does efficient gaseous exchange at the alveoli directly benefit a 1500m runner?', options:['Delays lactic acid and speeds CO₂ removal','Increases residual volume in the lungs','Lowers stroke volume during the race','Prevents the diaphragm from contracting'], answer:0, tip:'Faster O₂ delivery and CO₂ removal delay anaerobic fatigue and help maintain pace for longer.', svg:null },
+      { id:'u1_20', topic:'u1', type:'mcq', badge:'Haemoglobin', prompt:'When haemoglobin binds with CARBON DIOXIDE in the blood, what compound is formed?', options:['Carbaminohaemoglobin','Oxyhaemoglobin','Glycogen','Synovial fluid'], answer:0, tip:'Haemoglobin carries O₂ as oxyhaemoglobin and CO₂ as carbaminohaemoglobin.', svg:null },
+      { id:'u1_21', topic:'u1', type:'mcq', badge:'Plasma Roles', prompt:'Beyond transporting cells and nutrients, which other physiological roles does blood PLASMA perform?', options:['Maintains blood pressure, temp & viscosity','Clots minor cuts to form a hard scab','Attacks bacteria by making antibodies','Contracts to pump blood out of heart'], answer:0, tip:'Plasma regulates blood pressure, body temperature, and blood viscosity as well as transporting substances.', svg:null },
+      { id:'u1_22', topic:'u1', type:'mcq', badge:'Blood Vessels', prompt:'How does the structure of an ARTERY directly support its function?', options:['Thick muscular walls handle high pressure','Thin walls allow rapid gas diffusion','Internal valves prevent blood backflow','Wide lumen lowers blood flow speed'], answer:0, tip:'Arteries carry blood away from the heart under high pressure, requiring thick, muscular, elastic walls.', svg:null },
+      { id:'u1_23', topic:'u1', type:'mcq', badge:'Heart Valves', prompt:'Beyond preventing backflow, what other function do HEART VALVES perform?', options:['Regulate flow speed and one-way path','Oxygenate blood before it exits heart','Generate electrical heart contractions','Produce new platelets in the atria'], answer:0, tip:'Heart valves ensure blood flows in one direction, enters/leaves chambers properly, and flows at the right rate.', svg:null },
+      { id:'u1_24', topic:'u1', type:'mcq', badge:'Cardiovascular Gain', prompt:'Which long-term adaptation increases the network of tiny blood vessels around muscles and alveoli?', options:['Increased capillarisation','Increased blood viscosity','Decreased stroke volume','Decreased vital capacity'], answer:0, tip:'Regular aerobic training increases capillarisation, improving O₂ delivery and CO₂ removal.', svg:null },
+      { id:'u1_25', topic:'u1', type:'mcq', badge:'Cardiovascular Gain', prompt:'How does regular aerobic training affect a performer\'s RESTING BLOOD PRESSURE over time?', options:['Lowers resting blood pressure','Raises resting blood pressure','Eliminates blood pressure fully','Doubles systolic pressure daily'], answer:0, tip:'A stronger, more efficient heart and healthier vessels lower resting blood pressure and heart disease risk.', svg:null },
+      { id:'u1_26', topic:'u1', type:'mcq', badge:'Cricket Energy', prompt:'In cricket, a batter steps calmly towards the ball (aerobic) then swings all-out to hit a six. The swing is:', options:['Anaerobic respiration','Aerobic respiration','Steady-state respiration','Residual respiration'], answer:0, tip:'An explosive, all-out swing to hit a six is high-intensity, short-duration = anaerobic.', svg:null },
+      { id:'u1_27', topic:'u1', type:'mcq', badge:'Tennis Energy', prompt:'In tennis, a player rallies steadily from the baseline then sprints hard to the net for a drop shot. This shows:', options:['Switch from aerobic to anaerobic','Switch from anaerobic to aerobic','Purely aerobic energy throughout','Purely anaerobic energy throughout'], answer:0, tip:'Steady baseline rallying is aerobic; an explosive sprint to reach a drop shot switches to anaerobic.', svg:null },
+      { id:'u1_28', topic:'u1', type:'mcq', badge:'Basketball Energy', prompt:'In basketball, a player boxes out steadily under the hoop then explodes upward for a rebound. The jump is:', options:['Anaerobic respiration','Aerobic respiration','Isometric respiration','Endurance respiration'], answer:0, tip:'Positioning is steady (aerobic); jumping explosively at maximum height is anaerobic.', svg:null },
+      { id:'u1_29', topic:'u1', type:'mcq', badge:'Recovery Factor', prompt:'How can GENETICS affect how quickly a performer recovers after an intense race?', options:['Inherited traits allow faster recovery','Genetics prevent any lactic acid build-up','Genetics remove the need for hydration','Genetics eliminate oxygen debt'], answer:0, tip:'Some performers inherit physiological traits (e.g. heart size, fibre profile) that speed up recovery.', svg:null },
+      { id:'u1_30', topic:'u1', type:'mcq', badge:'Recovery Aids', prompt:'How do recovery techniques such as ICE BATHS and MASSAGE reduce recovery time after a match?', options:['Aid lactic acid removal and cut soreness','Increase heart rate to maximum bpm','Deplete muscle glycogen stores faster','Prevent the performer from sleeping'], answer:0, tip:'Cool downs, ice baths, and massage help flush waste products and reduce muscle soreness.', svg:null },
+      { id:'u1_31', topic:'u1', type:'mcq', badge:'EPOC Process', prompt:'Why does EPOC keep a performer\'s AEROBIC respiration rate high after an anaerobic sprint finishes?', options:['Provides energy to clear lactic acid','Creates more lactic acid in the legs','Drops body temperature immediately','Stops blood reaching the muscles'], answer:0, tip:'High post-exercise aerobic respiration supplies the oxygen and energy needed to return the body to normal.', svg:null },
+      { id:'u1_32', topic:'u1', type:'mcq', badge:'Short-Term Effect', prompt:'Why does a performer\'s METABOLISM increase as a short-term effect of starting exercise?', options:['Cells break down glucose faster for energy','Heart wall thickens within 5 minutes','Red blood cell count doubles instantly','Residual lung volume drops to zero'], answer:0, tip:'Working muscles demand rapid energy release from glucose, immediately raising metabolic rate.', svg:null },
+      { id:'u1_33', topic:'u1', type:'mcq', badge:'Badminton Force', prompt:'When hitting an overhead badminton smash, which main muscles generate the muscular force at release?', options:['Deltoid, pectorals & latissimus dorsi','Quadriceps, hamstrings & soleus','Tibialis anterior & gastrocnemius','Intercostals & diaphragm'], answer:0, tip:'From MJ 2020 0413/11: hitting a shuttlecock overhead uses deltoid, pectorals, and latissimus dorsi.', svg:null },
+      { id:'u1_34', topic:'u1', type:'mcq', badge:'Horse & Rider', prompt:'As a horse and rider sail over a show-jumping fence, how does AIR RESISTANCE act on them?', options:['Opposes motion and slows them down','Pulls the horse straight downwards','Pushes the horse higher over the bar','Increases grip on the arena floor'], answer:0, tip:'Air resistance always opposes the direction of motion and increases as speed increases.', svg:null },
+      { id:'u1_35', topic:'u1', type:'mcq', badge:'Javelin Flight', prompt:'During a javelin throw, why does the javelin eventually curve downward toward the grass?', options:['Gravity overcomes initial release force','Ground reaction pulls it from below','Muscular force stops mid-flight only','Air resistance pushes it straight down'], answer:0, tip:'Once released, gravity continuously pulls the javelin downward while air resistance slows it.', svg:null },
+      { id:'u1_36', topic:'u1', type:'mcq', badge:'Force Maths', prompt:'A 60 kg sprinter accelerates out of the blocks at 5 m/s². Calculate the FORCE applied.', options:['300 N','12 N','65 N','55 N'], answer:0, tip:'Force = mass × acceleration = 60 kg × 5 m/s² = 300 N.', svg:null },
+      { id:'u1_37', topic:'u1', type:'mcq', badge:'Force Maths', prompt:'A 0.15 kg hockey ball is struck with 30 N of force. Calculate its ACCELERATION.', options:['200 m/s²','4.5 m/s²','30.15 m/s²','150 m/s²'], answer:0, tip:'Acceleration = Force ÷ Mass = 30 ÷ 0.15 = 200 m/s².', svg:null },
+      { id:'u1_38', topic:'u1', type:'mcq', badge:'Lever Diagram', prompt:'Look at the lever diagram shown (Fulcrum on left, Resistance on right, ? in middle). If this is a 3rd-class lever, what is (?)?', options:['Effort','Fulcrum','Resistance','Pivot'], answer:0, tip:'Third-class lever always has EFFORT in the middle (F – E – R).', svg:{ type:'lever', items:['F','?','R'] } },
+      { id:'u1_39', topic:'u1', type:'mcq', badge:'Lever Diagram', prompt:'Look at the lever diagram shown (Effort on left, Fulcrum on right, ? in middle). Which class of lever is formed if (?) is Resistance?', options:['Second-class lever','First-class lever','Third-class lever','Fourth-class lever'], answer:0, tip:'Resistance in the middle (E – R – F or F – R – E) is always a SECOND-class lever.', svg:{ type:'lever', items:['E','?','F'] } },
+      { id:'u1_40', topic:'u1', type:'mcq', badge:'Lever Diagram', prompt:'Look at the lever diagram shown (Resistance on left, Effort on right, ? in middle). Which class of lever is formed if (?) is Fulcrum?', options:['First-class lever','Second-class lever','Third-class lever','Fixed-class lever'], answer:0, tip:'Fulcrum in the middle (R – F – E) is always a FIRST-class lever.', svg:{ type:'lever', items:['R','?','E'] } },
+      { id:'u1_41', topic:'u1', type:'mcq', badge:'Triceps Lever', prompt:'When extending the elbow to release a javelin (triceps pulling behind the elbow), which component sits in the middle?', options:['Fulcrum (elbow joint)','Effort (triceps muscle)','Resistance (javelin weight)','Load (forearm bone)'], answer:0, tip:'In elbow extension (1st-class lever), the elbow joint (fulcrum) sits between triceps effort and hand resistance.', svg:{ type:'lever', items:['E','F','R'] } },
+      { id:'u1_42', topic:'u1', type:'mcq', badge:'Rowing Oar', prompt:'When a rower pulls on an oar, the oarlock (gate) acts as the middle pivot. Which lever class is this?', options:['First-class lever','Second-class lever','Third-class lever','Zero-class lever'], answer:0, tip:'Fulcrum (oarlock) in the middle between handle effort and water resistance = 1st-class lever.', svg:null },
+      { id:'u1_43', topic:'u1', type:'mcq', badge:'Swimming Pull', prompt:'In front-crawl swimming, pulling the hand backward through the water is an example of which type of force?', options:['Pull force','Ground reaction force','Gravitational force','Centripetal force'], answer:0, tip:'Swimming pulls water backward with the arms to propel the body forward.', svg:null },
+      { id:'u1_44', topic:'u1', type:'mcq', badge:'Long Jump', prompt:'Which force determines the speed of a long jumper\'s run-up and explosive drive off the board?', options:['Muscular force','Air resistance','Gravitational drag','Rolling friction'], answer:0, tip:'Muscular force from the leg muscles drives both run-up speed and take-off power.', svg:null },
+      { id:'u1_45', topic:'u1', type:'mcq', badge:'Cardiac Output', prompt:'A performer has a working heart rate of 160 bpm and a stroke volume of 100 ml. Calculate CARDIAC OUTPUT.', options:['16 litres per minute','1.6 litres per minute','260 ml per minute','1600 ml per minute'], answer:0, tip:'160 × 100 ml = 16,000 ml/min = 16 litres per minute.', svg:null },
+      { id:'u1_46', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'The PELVIS is classified as a: FLAT bone or SHORT bone?', options:['Flat bone','Short bone'], answer:0, tip:'The pelvis is a flat bone that protects lower organs and anchors hip muscles.', svg:null },
+      { id:'u1_47', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'Joints between the vertebrae in the spine are: SLIGHTLY MOVABLE or FIXED?', options:['Slightly movable','Fixed'], answer:0, tip:'Vertebral joints are slightly movable (cartilaginous) to allow trunk bending.', svg:null },
+      { id:'u1_48', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'During a dumbbell lateral raise, lowering the arms slowly back down uses: ECCENTRIC or CONCENTRIC contraction?', options:['Eccentric','Concentric'], answer:0, tip:'Lowering a weight under control lengthens the deltoids = eccentric contraction.', svg:null },
+      { id:'u1_49', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'During elbow EXTENSION, the triceps tendon pulls on the: ULNA or RADIUS?', options:['Ulna','Radius'], answer:0, tip:'Triceps attaches to the ulna (extension); biceps attaches to the radius (flexion).', svg:null },
+      { id:'u1_50', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'Does VITAL CAPACITY change during an intense 400m sprint?', options:['No change','Increases'], answer:0, tip:'Vital capacity and residual volume do NOT change during exercise.', svg:{ type:'spiro' } },
+      { id:'u1_51', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'Blood entering the RIGHT ATRIUM from the vena cava is: DEOXYGENATED or OXYGENATED?', options:['Deoxygenated','Oxygenated'], answer:0, tip:'The right side of the heart always handles deoxygenated blood heading to the lungs.', svg:null },
+      { id:'u1_52', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'Which vessel carries blood at HIGHER pressure: AORTA or VENA CAVA?', options:['Aorta','Vena cava'], answer:0, tip:'The aorta is the main artery leaving the left ventricle under very high pressure.', svg:null },
+      { id:'u1_53', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'A long jumper exploding off the take-off board uses mainly: FAST-TWITCH or SLOW-TWITCH fibres?', options:['Fast-twitch','Slow-twitch'], answer:0, tip:'Explosive power/jumping relies on fast-twitch (Type II) anaerobic fibres.', svg:null },
+      { id:'u1_54', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'A shot putter releasing a 7.26 kg shot uses mainly: ANAEROBIC or AEROBIC respiration?', options:['Anaerobic','Aerobic'], answer:0, tip:'High-intensity, short-duration throws are predominantly anaerobic.', svg:null },
+      { id:'u1_55', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'Wearing smooth shoe covers in a cycling time trial helps: REDUCE or INCREASE air resistance?', options:['Reduce','Increase'], answer:0, tip:'Shoe covers smooth airflow over laces/buckles to reduce aerodynamic drag.', svg:null },
+      { id:'u1_56', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'At the knee during sprint hurdles, the lever class is: THIRD-CLASS or SECOND-CLASS?', options:['Third-class','Second-class'], answer:0, tip:'Knee extension and flexion operate as 3rd-class levers (effort in the middle).', svg:null },
+      { id:'u1_57', topic:'u1', type:'binary', badge:'Binary Blitz', prompt:'Long-term endurance training causes resting blood pressure to: DECREASE or INCREASE?', options:['Decrease','Increase'], answer:0, tip:'Regular aerobic training lowers resting blood pressure and reduces heart disease risk.', svg:null },
+      { id:'u1_58', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO flat bones in the human skeleton.', options:['Pelvis','Sternum','Tarsals','Femur'], answer:[0,1], tip:'Flat bones: cranium, sternum, ribs, scapula, and pelvis.', svg:null },
+      { id:'u1_59', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO locations of SLIGHTLY MOVABLE (cartilaginous) joints in the body.', options:['Between vertebrae','Between ribs and sternum','Inside the cranium','At the shoulder joint'], answer:[0,1], tip:'Vertebrae, ribs-sternum, and front of the pelvis are slightly movable cartilaginous joints.', svg:null },
+      { id:'u1_60', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO muscles that act as antagonists during knee extension and ankle plantar flexion.', options:['Hamstrings','Tibialis anterior','Quadriceps','Gastrocnemius'], answer:[0,1], tip:'Hamstrings relax during knee extension; tibialis anterior relaxes during plantar flexion.', svg:null },
+      { id:'u1_61', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO breathing volumes that INCREASE during exercise.', options:['Tidal volume','Minute ventilation','Vital capacity','Residual volume'], answer:[0,1], tip:'Tidal volume and minute ventilation increase; vital capacity and residual volume stay unchanged.', svg:{ type:'spiro' } },
+      { id:'u1_62', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO functions of blood PLASMA.', options:['Transports hormones & nutrients','Helps regulate body temperature','Clots blood to form a scab','Engulfs bacteria directly'], answer:[0,1], tip:'Plasma transports cells, nutrients, hormones, and waste, and regulates temperature, BP, and viscosity.', svg:null },
+      { id:'u1_63', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO structural differences between the AORTA (artery) and VENA CAVA (vein).', options:['Aorta has thicker muscular walls','Vena cava has internal valves','Aorta has a wider lumen','Vena cava has thicker walls'], answer:[0,1], tip:'Arteries: thick walls, narrow lumen, no valves. Veins: thin walls, wide lumen, valves.', svg:null },
+      { id:'u1_64', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physiological effects of EPOC immediately after a 200m sprint.', options:['Maintains high breathing rate','Repays oxygen debt to clear lactate','Drops body temp instantly','Stops blood flow to legs'], answer:[0,1], tip:'EPOC keeps breathing/HR elevated to take in extra O₂, remove lactic acid, and restore glycogen.', svg:null },
+      { id:'u1_65', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors that can SPEED UP recovery after exercise.', options:['Good quality & quantity of sleep','Completing a gentle cool down','Overtraining every day','Severe dehydration'], answer:[0,1], tip:'Sleep, cool down, hydration, nutrition, high fitness, and ice baths/massage all speed recovery.', svg:null },
+      { id:'u1_66', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO forces acting on a horse and rider while airborne over a jump.', options:['Gravity','Air resistance','Ground reaction force','Track spike friction'], answer:[0,1], tip:'Once airborne, gravity pulls them down and air resistance opposes forward motion.', svg:null },
+      { id:'u1_67', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways a swimmer or diver reduces fluid/air resistance.', options:['Streamlined straight body shape','Tight-fitting hydrodynamic kit','Spreading arms wide apart','Lifting head high above water'], answer:[0,1], tip:'Streamlining body posture and wearing tight kit minimise frontal area and drag.', svg:null },
+      { id:'u1_68', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components that sit at the OUTER ENDS of a FIRST-class lever.', options:['Effort','Resistance','Fulcrum','Pivot'], answer:[0,1], tip:'In a 1st-class lever, Fulcrum is in the middle, so Effort and Resistance sit at the two ends.', svg:{ type:'lever', items:['E','F','R'] } },
+      { id:'u1_69', topic:'u1', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO long-term cardiovascular adaptations to regular aerobic training.', options:['Increased capillarisation','Lower resting blood pressure','Higher resting heart rate','Smaller stroke volume'], answer:[0,1], tip:'Long-term CV gains: hypertrophy, bradycardia, higher SV/CO, capillarisation, lower BP, more RBCs.', svg:null },
+      { id:'u1_70', topic:'u1', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which bone is NOT part of the ankle joint?', options:['Patella','Tibia','Fibula','Talus'], answer:0, tip:'The patella is the kneecap—the ankle is formed by the tibia, fibula, and talus!', svg:null },
+      { id:'u1_71', topic:'u1', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the RIGHT VENTRICLE is INCORRECT?', options:['Pumps blood into the aorta','Pumps blood to the lungs','Handles deoxygenated blood','Receives blood from right atrium'], answer:0, tip:'The LEFT ventricle pumps oxygenated blood into the aorta; the right ventricle pumps to the pulmonary artery!', svg:null },
+      { id:'u1_72', topic:'u1', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which factor does NOT lengthen recovery time after exercise?', options:['High cardiovascular fitness','Exercising in extreme heat','Working large muscle groups','Chronic overtraining'], answer:0, tip:'High cardiovascular fitness SHORTENS recovery time because fitter muscles clear lactic acid faster!', svg:null },
+      { id:'u1_73', topic:'u1', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which pairing of lever class and sporting example is FALSE?', options:['First-class → Long jump ankle push-off','Second-class → Diving board tiptoes','Third-class → Hurdles knee extension','First-class → Pulling a rowing oar'], answer:0, tip:'Long jump ankle push-off (plantar flexion) is a SECOND-class lever, not first-class!', svg:null },
+      { id:'u1_74', topic:'u1', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which muscle is NOT located in the lower leg or thigh?', options:['Latissimus dorsi','Gastrocnemius','Tibialis anterior','Quadriceps group'], answer:0, tip:'Latissimus dorsi is a large back muscle—the other three are leg muscles!', svg:null },
+      { id:'u1_75', topic:'u1', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about alveoli gaseous exchange is FALSE?', options:['Oxygen diffuses from blood into alveoli','Oxygen diffuses from alveoli into blood','CO₂ diffuses from blood into alveoli','Moist walls help gases dissolve'], answer:0, tip:'Oxygen ALWAYS diffuses from the alveoli INTO the blood; carbon dioxide diffuses out of the blood into the alveoli!', svg:null },
+
+      // ==================== UNIT 2: HEALTH, FITNESS & TRAINING (75) ====================
+      { id:'u2_01', topic:'u2', type:'mcq', badge:'Energy Needs', prompt:'Why do PREGNANT WOMEN require a higher daily energy intake than non-pregnant women of the same age?', options:['Extra energy for fetus growth','They have higher VO₂ max levels','They cannot store any glycogen','They perform only anaerobic sport'], answer:0, tip:'From Nov 2020 0413/13: pregnancy increases daily energy needs to support the growing fetus.', svg:{ type:'focus_card', unit:'UNIT 2', label:'Health, Diet & Training' } },
+      { id:'u2_02', topic:'u2', type:'mcq', badge:'Energy Needs', prompt:'Why do two athletes of the exact same age, gender, and training load sometimes have different energy needs?', options:['Differences in metabolic rate (genetics)','One athlete drinks zero water daily','One athlete does not use glucose','Differences in shoe size alone'], answer:0, tip:'People with a higher genetic metabolic rate burn more energy at rest and need higher calorie intake.', svg:null },
+      { id:'u2_03', topic:'u2', type:'mcq', badge:'Unbalanced Diet', prompt:'In rugby, how can an UNBALANCED DIET leading to excess body fat negatively affect performance?', options:['Reduces mobility and causes early fatigue','Increases sprint speed down the wing','Improves agility when sidestepping','Raises maximal aerobic VO₂ max'], answer:0, tip:'From MJ 2023 0413/12: excess weight/fat lowers mobility/ROM and makes players tire much faster.', svg:null },
+      { id:'u2_04', topic:'u2', type:'mcq', badge:'Athlete Diet', prompt:'Which nutrient and food source best supports a 50-METRE SWIMMER needing a short-term energy burst?', options:['Carbohydrates • pasta or fruit','Fats • butter or cooking oil','Water • mineral water only','Fibre • leafy green salad'], answer:0, tip:'From MJ 2025 0413/11: carbohydrates (pasta, rice, bread, fruit) provide immediate short-term energy.', svg:null },
+      { id:'u2_05', topic:'u2', type:'mcq', badge:'Mental Health', prompt:'Beyond coping with stress, how does regular exercise build mental RESILIENCE in team sports?', options:['Helps handle setbacks with team support','Eliminates all losses during a season','Prevents any physical muscle soreness','Replaces the need for sleep'], answer:0, tip:'Team sport builds resilience by teaching players to handle setbacks while supported by teammates.', svg:null },
+      { id:'u2_06', topic:'u2', type:'mcq', badge:'Individual Sport', prompt:'Why might an individual athlete (e.g. solo swimmer) struggle to maintain PHYSICAL training motivation?', options:['No teammates to push or encourage them','Individual sports use zero energy','Swimming never trains stamina','Solo athletes cannot set goals'], answer:0, tip:'From Nov 2023 0413/11: without teammates to encourage attendance, solo performers can lose drive.', svg:null },
+      { id:'u2_07', topic:'u2', type:'mcq', badge:'Water Polo', prompt:'In WATER POLO, why is BALANCE an important component of fitness for players in deep water?', options:['Stay upright while treading water','Run quickly along the pool floor','Hold a static handstand on land','Jump off a wooden diving board'], answer:0, tip:'From Nov 2023 0413/13: water polo players need balance to stay upright while treading water and passing.', svg:null },
+      { id:'u2_08', topic:'u2', type:'mcq', badge:'Snowboarding', prompt:'In SNOWBOARDING, how does FLEXIBILITY at the hips and knees benefit the performer?', options:['Get into low aero squat & absorb landings','Increase resting heart rate on lifts','Eliminate the need for a helmet','Increase body mass going downhill'], answer:0, tip:'From MJ 2024 0413/11: hip/knee flexibility lets snowboarders tuck aerodynamically and absorb jump landings.', svg:null },
+      { id:'u2_09', topic:'u2', type:'mcq', badge:'Mountain Biking', prompt:'In MOUNTAIN BIKING, how does AGILITY benefit a rider on a technical forest trail?', options:['Shift body position over obstacles & bends','Pedal in a straight line on tarmac','Hold a still position at the start','Increase maximal lung vital capacity'], answer:0, tip:'From Nov 2024 0413/13: mountain bikers stand and shift body position rapidly to corner and clear trail hazards.', svg:null },
+      { id:'u2_10', topic:'u2', type:'mcq', badge:'Horse Riding', prompt:'In equestrian show jumping, how does BALANCE benefit the rider as the horse clears a fence?', options:['Stay stable in saddle without falling','Make the horse run faster on grass','Increase the horse\'s stride length','Reduce air resistance on the jump'], answer:0, tip:'From Nov 2023 0413/11: balance keeps the rider upright, stable, and in good posture in the saddle.', svg:null },
+      { id:'u2_11', topic:'u2', type:'mcq', badge:'Sprint Hurdles', prompt:'In SPRINT HURDLES, how does FLEXIBILITY at the hip directly improve race performance?', options:['Lift lead leg smoothly over hurdles','React faster to the starting pistol','Hold breath for the entire 110m','Increase upper-body muscle bulk'], answer:0, tip:'From MJ 2025 0413/12: hip flexibility allows the hurdler to clear the barrier smoothly into running stride.', svg:null },
+      { id:'u2_12', topic:'u2', type:'mcq', badge:'Badminton', prompt:'In BADMINTON, how does SHOULDER FLEXIBILITY benefit a player hitting an overhead clear?', options:['Full arm reach to generate shot power','Stay still while waiting to serve','React quickly to a net drop shot','Last five sets without sweating'], answer:0, tip:'Good shoulder flexibility allows full extension to strike the shuttle high and generate power.', svg:null },
+      { id:'u2_13', topic:'u2', type:'mcq', badge:'1RM Protocol', prompt:'During a direct 1 REP MAX (1RM) strength test, how much rest is typically allowed between lifts?', options:['Up to 3 minutes','Exactly 10 seconds','At least 2 hours','Zero rest allowed'], answer:0, tip:'From Nov 2023 0413/13: up to 3 minutes rest between attempts allows full anaerobic recovery before heavier lifts.', svg:null },
+      { id:'u2_14', topic:'u2', type:'mcq', badge:'1RM Indirect', prompt:'If a performer cannot safely lift a true 1RM, how can 1RM be calculated INDIRECTLY?', options:['Lift a weight 4–6 times & use formula','Run 20m shuttles until exhausted','Squeeze a hand grip for 15 seconds','Jump vertically three times'], answer:0, tip:'Lifting a sub-maximal weight for 4–6 reps and entering it into a 1RM equation/calculator estimates 1RM safely.', svg:null },
+      { id:'u2_15', topic:'u2', type:'mcq', badge:'Hand Grip Test', prompt:'During the HAND GRIP DYNAMOMETER test, what is a key standardisation rule for the testing arm?', options:['Arm must not touch the body','Arm must rest flat on a table','Squeeze for 2 full minutes','Use only the non-dominant hand'], answer:0, tip:'Set scale to zero, hold arm away from body (not touching), squeeze maximally for 3–5s, best of 3.', svg:null },
+      { id:'u2_16', topic:'u2', type:'mcq', badge:'Abdominal Curl', prompt:'In the MULTI-STAGE ABDOMINAL CURL test, how must the arms and knees be positioned?', options:['Arms folded on chest • knees bent','Hands behind neck • legs straight','Arms overhead • knees locked','Hands on floor • feet elevated'], answer:0, tip:'Arms folded across chest, knees bent; sit up to 90° (elbows to knees) in time with accelerating bleeps.', svg:null },
+      { id:'u2_17', topic:'u2', type:'mcq', badge:'Sit and Reach', prompt:'If a bench and ruler are used for the SIT AND REACH test, how far does the ruler overhang towards the subject?', options:['15 cm over the bench edge','50 cm over the bench edge','0 cm flush with the edge','5 cm behind the bench'], answer:0, tip:'With a bench, 15 cm of the ruler extends over the edge towards the subject (zero towards subject); hold at full stretch.', svg:null },
+      { id:'u2_18', topic:'u2', type:'mcq', badge:'Standing Stork', prompt:'In the STANDING STORK balance test, which event immediately STOPS the stopwatch?', options:['Standing heel touches floor or foot moves','Performer breathes out slowly','Performer looks straight ahead','Performer keeps hands on hips'], answer:0, tip:'Timer stops if the standing foot moves, heel drops to floor, raised foot leaves knee, or a hand leaves the hip.', svg:null },
+      { id:'u2_19', topic:'u2', type:'mcq', badge:'Anderson Wall Toss', prompt:'In the ANDERSON WALL TOSS coordination test, how far from the wall does the subject stand and for how long?', options:['2 metres away • 30 seconds','5 metres away • 60 seconds','1 metre away • 10 seconds','10 metres away • 2 minutes'], answer:0, tip:'Stand 2m from a plain wall, throw underarm with one hand and catch with the other for 30 seconds.', svg:null },
+      { id:'u2_20', topic:'u2', type:'mcq', badge:'MSFT Data', prompt:'In a Multi-Stage Fitness Test: Runner 1 reaches Level 11 Shuttle 4; Runner 2 reaches Level 14 Shuttle 3; Runner 3 reaches Level 10 Shuttle 2. Who has the highest CV endurance?', options:['Runner 2 (Level 14 Shuttle 3)','Runner 1 (Level 11 Shuttle 4)','Runner 3 (Level 10 Shuttle 2)','All three are identical'], answer:0, tip:'From Nov 2023 0413/12: higher level and shuttle achieved = higher cardiovascular endurance.', svg:null },
+      { id:'u2_21', topic:'u2', type:'mcq', badge:'VO2 Max Gender', prompt:'Why are VO₂ max values typically HIGHER in males than in females?', options:['Larger heart, lungs & stroke volume','Females cannot train aerobically','Males have slower resting breathing','Females have zero slow-twitch fibres'], answer:0, tip:'Males generally have larger lungs, larger hearts, and higher stroke volume, pumping more O₂ per minute.', svg:null },
+      { id:'u2_22', topic:'u2', type:'mcq', badge:'VO2 Max Lifestyle', prompt:'How can LIVING IN HIGH AIR POLLUTION reduce a performer\'s VO₂ max?', options:['Can trigger asthma & lung irritation','Increases red blood cell production','Strengthens intercostal muscles','Improves alveoli surface area'], answer:0, tip:'From MJ 2021 0413/12: pollution can cause respiratory conditions like asthma, lowering oxygen uptake.', svg:null },
+      { id:'u2_23', topic:'u2', type:'mcq', badge:'SPORT Acronym', prompt:'In the SPORT training principles strip, what does the highlighted letter S stand for?', options:['Specificity','Speed','Stamina','Strength'], answer:0, tip:'Specificity = matching training to the exact sport, muscle groups, and energy systems used.', svg:{ type:'acronym', title:'PRINCIPLES OF TRAINING', letters:['S','P','O','R','T'], highlight:0 } },
+      { id:'u2_24', topic:'u2', type:'mcq', badge:'SPORT Acronym', prompt:'In the SPORT training principles strip, what does the highlighted letter P stand for?', options:['Progression','Power','Pulse','Plyometrics'], answer:0, tip:'Progression = starting at an appropriate level and gradually increasing difficulty as fitness improves.', svg:{ type:'acronym', title:'PRINCIPLES OF TRAINING', letters:['S','P','O','R','T'], highlight:1 } },
+      { id:'u2_25', topic:'u2', type:'mcq', badge:'FITT Acronym', prompt:'In the FITT overload strip, what does the highlighted letter F stand for?', options:['Frequency','Flexibility','Fatigue','Fitness'], answer:0, tip:'Frequency = how often you train (e.g. increasing from 2 to 3 sessions per week).', svg:{ type:'acronym', title:'PRINCIPLES OF OVERLOAD', letters:['F','I','T','T'], highlight:0 } },
+      { id:'u2_26', topic:'u2', type:'mcq', badge:'Circuit Stations', prompt:'Which pair correctly gives ONE flexibility station and ONE strength station for a circuit?', options:['Flexibility: hamstring stretch • Strength: squats','Flexibility: bicep curls • Strength: lunges','Flexibility: press-ups • Strength: toe touch','Flexibility: calf raises • Strength: arm swings'], answer:0, tip:'From MJ 2019 0413/11: stretches/lunges target flexibility; squats, press-ups, curls, calf raises target strength.', svg:null },
+      { id:'u2_27', topic:'u2', type:'mcq', badge:'Circuit Drawbacks', prompt:'What is a common DISADVANTAGE of using CIRCUIT TRAINING with a large school team?', options:['Hard to monitor effort & takes setup time','Cannot train more than one muscle group','Requires expensive altitude chambers','Never includes any rest periods'], answer:0, tip:'Circuits can take time to plan/set up, need space/equipment, and make it hard to check if everyone works maximally.', svg:null },
+      { id:'u2_28', topic:'u2', type:'mcq', badge:'Plyometrics', prompt:'Which set of exercises are ALL valid examples of PLYOMETRIC training?', options:['180° jumps, broad jumps, tuck jumps','Slow jogging, static cycling, swimming','Hamstring stretch, wall sit, plank','Light bicep curls, walking, yoga'], answer:0, tip:'From MJ 2025 0413/11: 180° jumps, broad jumps, tuck jumps, box/depth/hurdle jumps, bounding, clap press-ups.', svg:null },
+      { id:'u2_29', topic:'u2', type:'mcq', badge:'Weight Training', prompt:'How does regular WEIGHT TRAINING specifically benefit a 100-METRE SPRINTER?', options:['Stronger block drive & core posture','Increases aerobic marathon stamina','Reduces fast-twitch fibre size','Lowers bone density for lightness'], answer:0, tip:'From MJ 2024 0413/12: weight training boosts block power, leg acceleration, core posture, and bone density.', svg:null },
+      { id:'u2_30', topic:'u2', type:'mcq', badge:'Weight Training', prompt:'Why can heavy WEIGHT TRAINING be dangerous for a performer with HIGH BLOOD PRESSURE or heart problems?', options:['Straining spikes blood pressure sharply','Weights lower heart rate too much','Weights cause instant altitude sickness','Weights only train aerobic endurance'], answer:0, tip:'From MJ 2021 0413/12: lifting heavy weights causes sharp spikes in blood pressure, risking cardiac strain.', svg:null },
+      { id:'u2_31', topic:'u2', type:'mcq', badge:'Fartlek Drawback', prompt:'What is a key DISADVANTAGE of FARTLEK TRAINING for a performer training alone?', options:['Easy to skip hard parts without motivation','Cannot be adapted to beginner fitness','Only trains the anaerobic energy system','Requires expensive gym weight machines'], answer:0, tip:'From Nov 2022 0413/13: fartlek is self-paced, so it is hard to monitor effort and easy to avoid the hardest sprints.', svg:null },
+      { id:'u2_32', topic:'u2', type:'mcq', badge:'HIIT Drawback', prompt:'Why is HIGH-INTENSITY INTERVAL TRAINING (HIIT) generally NOT recommended for complete beginners?', options:['High risk of overexertion & injury','Takes far too long to complete','Requires expensive ski equipment','Only uses slow-twitch fibres'], answer:0, tip:'HIIT produces rapid lactic acid and high fatigue, risking overexertion/overuse injuries in untrained beginners.', svg:null },
+      { id:'u2_33', topic:'u2', type:'mcq', badge:'Altitude Training', prompt:'Why might an endurance athlete lose MUSCLE MASS during a 4-week high-altitude training camp?', options:['Body uses muscle energy reserves under stress','Altitude stops all protein digestion','Athletes are banned from eating carbs','Muscles turn directly into red blood cells'], answer:0, tip:'From MJ 2023 0413/11: altitude increases stress and can cause loss of muscle mass and weaker immunity.', svg:null },
+      { id:'u2_34', topic:'u2', type:'mcq', badge:'Altitude Training', prompt:'Why can training at high altitude accidentally lead to OVERTRAINING or REVERSIBILITY?', options:['Lower O₂ cuts workout intensity; hard to adapt','Air pressure doubles at mountain tops','Athletes sleep too much every day','Red blood cell count drops to zero'], answer:0, tip:'Reduced oxygen makes it harder to train at normal sea-level intensity, risking detraining or overcompensating.', svg:null },
+      { id:'u2_35', topic:'u2', type:'mcq', badge:'Altitude Training', prompt:'Besides altitude sickness, what social/lifestyle drawback affects athletes at high-altitude camps?', options:['Isolation and disruption to family life','Too many local spectators watching','Zero travel or accommodation costs','Permanent drop in VO₂ max'], answer:0, tip:'Long camps away from home cause homesickness, family disruption, jet lag, and high travel costs.', svg:null },
+      { id:'u2_36', topic:'u2', type:'mcq', badge:'Goalkeeper Warm-Up', prompt:'Which exercise best fits Phase 3 (Familiarisation) of a warm-up for a FOOTBALL GOALKEEPER?', options:['Saving and throwing drills in goal','Jogging slowly around the track','Holding a static calf stretch','Walking to the changing room'], answer:0, tip:'From MJ 2023 0413/13: saving/throwing drills familiarise the keeper with key skills and pitch/lighting conditions.', svg:null },
+      { id:'u2_37', topic:'u2', type:'mcq', badge:'Warm-Up Effect', prompt:'How does warming up muscles affect the SPEED and POWER of muscle contraction?', options:['Increases contraction speed & power','Slows contraction speed to save energy','Stops synovial fluid reaching joints','Decreases muscle elasticity'], answer:0, tip:'From MJ 2025 0413/12: warmer muscles are more elastic and contract faster and more powerfully.', svg:null },
+      { id:'u2_38', topic:'u2', type:'mcq', badge:'Cool-Down Benefit', prompt:'Beyond clearing lactic acid, what energy store does a COOL-DOWN help begin restoring?', options:['Muscle glycogen','Synovial fluid','Bone cartilage','Adrenaline'], answer:0, tip:'Cambridge mark schemes credit restoring glycogen alongside removing lactic acid/CO₂ and repaying oxygen debt.', svg:null },
+      { id:'u2_39', topic:'u2', type:'mcq', badge:'Cool-Down Psych', prompt:'How does a COOL-DOWN help a performer psychologically after an intense match?', options:['Helps transition back to everyday life','Raises arousal to maximum levels','Increases pre-match anxiety','Rehearses the opening kick-off'], answer:0, tip:'From MJ 2024 0413/12: cooling down helps athletes calm down, reflect, and transition back to daily tasks.', svg:null },
+      { id:'u2_40', topic:'u2', type:'mcq', badge:'Cross-Country', prompt:'Why is WEIGHT TRAINING useful for a cross-country runner as well as a footballer?', options:['Leg endurance/hills & arm posture','Increases heavy upper-body bulk','Replaces all aerobic running','Eliminates the need for carbs'], answer:0, tip:'From Nov 2023 0413/12: weight training builds leg strength for hills/sprints and upper-body endurance for running posture.', svg:null },
+      { id:'u2_41', topic:'u2', type:'mcq', badge:'Health & Fitness', prompt:'Why does a POOR DIET directly reduce a performer\'s fitness levels?', options:['Lacks energy needed to train hard','Increases resting stroke volume','Prevents sweating during races','Raises maximal VO₂ max'], answer:0, tip:'From MJ 2025 0413/12: without enough energy/nutrients, performers cannot train effectively, so fitness drops.', svg:null },
+      { id:'u2_42', topic:'u2', type:'mcq', badge:'Circuit Overload', prompt:'In a circuit-training programme, changing the stations to target new muscle groups applies which FITT principle?', options:['Type','Frequency','Time','Intensity'], answer:0, tip:'Changing the exercises/method/focus of stations applies the TYPE principle of overload.', svg:null },
+      { id:'u2_43', topic:'u2', type:'mcq', badge:'Testing Purpose', prompt:'How can regular fitness testing help a coach prevent TEDIUM in a long training block?', options:['Adds variety and fresh motivational goals','Eliminates all physical exercise','Replaces every competitive match','Removes the need for warm-ups'], answer:0, tip:'Fitness tests add variety to schedules and motivate performers by showing measurable progress.', svg:null },
+      { id:'u2_44', topic:'u2', type:'mcq', badge:'Continuous Training', prompt:'Why is CONTINUOUS TRAINING often difficult to perform safely in very hilly areas?', options:['Steep hills spike intensity above steady zone','Continuous running requires a gym','Hills eliminate all aerobic respiration','Runners cannot wear trainers on hills'], answer:0, tip:'From Nov 2024 0413/13: hilly terrain disrupts steady 60–80% pacing (which suits fartlek better than continuous).', svg:null },
+      { id:'u2_45', topic:'u2', type:'mcq', badge:'Overtraining', prompt:'Why can OVERTRAINING cause a performer\'s performance to DROP even though they are training harder?', options:['Chronic fatigue causes reversibility','Muscles grow too big too quickly','Heart rate drops too low to run','Glycogen stores become too full'], answer:0, tip:'Without recovery, overtraining leads to exhaustion, illness, and a plateau or drop in performance.', svg:null },
+      { id:'u2_46', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'In the Standing Stork Test, closing your eyes creates the: BLIND Standing Stork or ILLINOIS test?', options:['Blind Standing Stork','Illinois test'], answer:0, tip:'The Blind Standing Stork Test removes visual cues to make static balance harder.', svg:null },
+      { id:'u2_47', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Does WEIGHT TRAINING improve bone density and help fight osteoporosis?', options:['Yes — strengthens bones','No — weakens bones'], answer:0, tip:'Resistance/weight training stresses bones positively, increasing bone density and fighting osteoporosis.', svg:null },
+      { id:'u2_48', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Does WEIGHT TRAINING directly develop cardiovascular endurance?', options:['No — targets strength/power','Yes — best aerobic method'], answer:0, tip:'Weight training targets muscular strength, power, and muscular endurance—not cardiovascular endurance.', svg:null },
+      { id:'u2_49', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Is PLYOMETRIC training safe for untrained young children without a strength base?', options:['No — high injury risk','Yes — ideal for beginners'], answer:0, tip:'Plyometrics place huge impact stress on joints/muscles and require a solid strength base and good technique.', svg:null },
+      { id:'u2_50', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Does HIGH-ALTITUDE training make blood slightly MORE VISCOUS (thicker) due to extra red blood cells?', options:['Yes — more viscous','No — thinner plasma'], answer:0, tip:'Higher red blood cell concentration increases oxygen capacity and makes blood slightly more viscous.', svg:null },
+      { id:'u2_51', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'In swimming, doing short land-based workouts while injured helps reduce: REVERSIBILITY or TEDIUM?', options:['Reversibility','Tedium'], answer:0, tip:'Maintaining limited training during injury or holiday slows down reversibility (loss of fitness).', svg:null },
+      { id:'u2_52', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'In hockey, increasing shooting drills from 2 to 3 times per week applies: FREQUENCY or TIME?', options:['Frequency','Time'], answer:0, tip:'Increasing how often you train per week = Frequency.', svg:null },
+      { id:'u2_53', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'In hockey, extending each drill by 1 extra minute applies: TIME or INTENSITY?', options:['Time','Intensity'], answer:0, tip:'Increasing the duration of a drill or session = Time.', svg:null },
+      { id:'u2_54', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Can HIIT provide a significant reduction in body fat in less training time?', options:['Yes — burns calories fast','No — burns zero calories'], answer:0, tip:'HIIT burns calories rapidly and achieves strong fitness/fat-loss gains in shorter sessions.', svg:null },
+      { id:'u2_55', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Does a warm-up help a performer become accustomed to the playing environment (e.g. pitch/lighting)?', options:['Yes — familiarisation','No — only raises pulse'], answer:0, tip:'Phase 3 familiarises performers with the pitch surface, weather, lighting, and equipment.', svg:null },
+      { id:'u2_56', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Who typically has a HIGHER VO₂ max: a 22-year-old endurance runner or a 65-year-old sedentary adult?', options:['22-year-old runner','65-year-old adult'], answer:0, tip:'VO₂ max peaks in young adulthood (18–25) and is boosted heavily by aerobic training.', svg:null },
+      { id:'u2_57', topic:'u2', type:'binary', badge:'Binary Blitz', prompt:'Can regular fitness testing be used to check whether a player is ready to return after injury?', options:['Yes — monitors recovery','No — never used post-injury'], answer:0, tip:'Testing monitors progression after injury and checks for reversibility before full return.', svg:null },
+      { id:'u2_58', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO benefits of WEIGHT TRAINING for a rugby union player.', options:['Stronger push in a scrum','Hold ball firmly when tackled','Higher marathon VO₂ max','Faster 12-Minute Cooper Run'], answer:[0,1], tip:'Weight training builds strength/power for scrums, tackles, lifting in lineouts, and holding the ball.', svg:null },
+      { id:'u2_59', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO advantages of CONTINUOUS TRAINING for a cross-country runner.', options:['Develops race pacing & stamina','Needs little or no equipment','Trains explosive sprint finish','Prevents all overuse injuries'], answer:[0,1], tip:'Continuous training mirrors endurance races, builds pacing, needs no kit, and is easy to overload.', svg:null },
+      { id:'u2_60', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO advantages of FARTLEK TRAINING for a games player.', options:['Trains aerobic & anaerobic systems','Variety of terrain stops boredom','Zero motivation required alone','Builds 1RM maximal strength'], answer:[0,1], tip:'Fartlek matches games with pace changes, trains both energy systems, and includes built-in recovery.', svg:null },
+      { id:'u2_61', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO disadvantages of PLYOMETRIC TRAINING.', options:['Needs long rest between sessions','Needs safe soft landing areas','Requires zero strength base','Only improves aerobic stamina'], answer:[0,1], tip:'Plyometrics cause high joint stress/DOMS, require long recovery, safe landing areas, and good technique.', svg:null },
+      { id:'u2_62', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO dangers of OVERTRAINING affecting a performer\'s physical health.', options:['Prone to minor infections/illness','Loss of appetite / weight loss','Increased red blood cell count','Stronger immune response'], answer:[0,1], tip:'Overtraining weakens immunity (minor infections), suppresses appetite, and causes fatigue/overuse injuries.', svg:null },
+      { id:'u2_63', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors (other than age and gender) that affect a performer\'s VO₂ max.', options:['Genetics','Training','Shoe colour','Height of hurdles'], answer:[0,1], tip:'The 5 syllabus VO₂ max factors: age, gender, genetics, lifestyle, and training.', svg:null },
+      { id:'u2_64', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways a performer can apply OVERLOAD to a weight-training programme.', options:['Increase weight lifted per set','Add an extra weekly session','Take a month off training','Lift lighter weights fewer times'], answer:[0,1], tip:'Overload via FITT: more sessions (F), heavier weight/more reps (I), longer session (T), new methods (T).', svg:null },
+      { id:'u2_65', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physiological benefits of warming up muscles before a shot put.', options:['Increases muscle elasticity','Reduces muscle response time','Lowers core body temperature','Causes blood pooling in arms'], answer:[0,1], tip:'Warming up raises muscle temp, elasticity, joint ROM, blood flow, and contraction speed/power.', svg:null },
+      { id:'u2_66', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why high-altitude training can be difficult to use.', options:['Jet lag after long travel','Negative effect on immune system','Decreases haemoglobin levels','Makes sea-level running harder'], answer:[0,1], tip:'Altitude challenges: stress on body, altitude sickness, immune drop, muscle loss, jet lag, cost, short-term gain.', svg:null },
+      { id:'u2_67', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components of fitness measured by the 12-MINUTE COOPER RUN and RULER DROP TEST.', options:['Cardiovascular endurance','Reaction time','Muscular strength','Static balance'], answer:[0,1], tip:'Cooper Run = CV endurance; Ruler Drop = Reaction time.', svg:null },
+      { id:'u2_68', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO food sources that are rich in FATS for a cross-country runner.', options:['Red meat / bacon','Cooking oils / cheese','White rice / pasta','Mineral water'], answer:[0,1], tip:'Red meats, butter, cooking oils, cheese, bacon, nuts, and avocado are rich fat sources.', svg:null },
+      { id:'u2_69', topic:'u2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO psychological benefits of warming up before a sprint race.', options:['Mental rehearsal of sprint start','Controls pre-race anxiety','Increases synovial fluid','Raises muscle temperature'], answer:[0,1], tip:'Psychological warm-up benefits: focus, mental rehearsal, visualising success, controlling anxiety, raising arousal.', svg:null },
+      { id:'u2_70', topic:'u2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which test is INCORRECTLY matched to its key measurement unit?', options:['Ruler Drop Test → seconds','12-Minute Cooper Run → metres','Vertical Jump Test → centimetres','30-Metre Sprint Test → seconds'], answer:0, tip:'In the Ruler Drop Test, you record the DISTANCE the ruler fell in CENTIMETRES (cm), not seconds!', svg:null },
+      { id:'u2_71', topic:'u2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about HIGH-ALTITUDE TRAINING is FALSE?', options:['Benefits last permanently for life','Increases red blood cell count','Improves sea-level endurance','Can cause dizziness and nausea'], answer:0, tip:'Altitude gains are short-term (around 2–3 months) and must be repeated—they are NOT permanent!', svg:null },
+      { id:'u2_72', topic:'u2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT a valid advantage of WEIGHT TRAINING?', options:['Develops aerobic marathon stamina','Improves muscular strength & power','Easy to overload and track progress','Targets specific muscle groups'], answer:0, tip:'Weight training does NOT develop aerobic cardiovascular endurance!', svg:null },
+      { id:'u2_73', topic:'u2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which exercise is NOT a plyometric exercise?', options:['Static hamstring stretch','Depth jump off a box','Two-footed hurdle jumps','Clap press-ups'], answer:0, tip:'A static hamstring stretch improves flexibility—plyometrics are explosive jumping/bounding movements!', svg:null },
+      { id:'u2_74', topic:'u2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT one of the 5 SPORT principles of training?', options:['Strength','Specificity','Progression','Tedium'], answer:0, tip:'SPORT stands for Specificity, Progression, Overload, Reversibility, Tedium—not Strength!', svg:{ type:'acronym', title:'PRINCIPLES OF TRAINING', letters:['S','P','O','R','T'], highlight:0 } },
+      { id:'u2_75', topic:'u2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about COOL-DOWNS is FALSE?', options:['Increases lactic acid in muscles','Gradually lowers breathing rate','Helps prevent blood pooling','Reduces later muscle stiffness'], answer:0, tip:'A cool-down REMOVES lactic acid from muscles—it never increases it!', svg:null },
+
+      // ==================== UNIT 3: SKILL ACQUISITION & PSYCHOLOGY (75) ====================
+      { id:'u3_01', topic:'u3', type:'mcq', badge:'Skill Variations', prompt:'Before puberty (up to around age 12), how do physical skill differences between boys and girls compare?', options:['Very little physical difference','Boys are always far more flexible','Girls are always far stronger','Boys cannot learn fine skills'], answer:0, tip:'From MJ 2020 0413/11: little physical difference pre-puberty; post-puberty males gain strength/size while females often keep greater flexibility.', svg:{ type:'focus_card', unit:'UNIT 3', label:'Skill & Psychology' } },
+      { id:'u3_02', topic:'u3', type:'mcq', badge:'Skill Variations', prompt:'How can SCHOOL OR WORK COMMITMENTS affect a performer\'s skill level?', options:['Less time available for regular practice','Eliminates all innate physical abilities','Prevents long-term memory from working','Turns closed skills into open skills'], answer:0, tip:'Heavy school/work/family commitments reduce practice time, slowing skill development.', svg:null },
+      { id:'u3_03', topic:'u3', type:'mcq', badge:'Table Tennis', prompt:'Why can a TABLE TENNIS BACKHAND be justified as an OPEN skill during a competitive rally?', options:['Must adapt quickly to rival\'s spin/pace','Uses small wrist muscles for accuracy','Repeated in an empty hall alone','Always hit at the exact same speed'], answer:0, tip:'From MJ 2023 0413/11: responding to an opponent\'s changing pace, spin, and placement makes it open.', svg:null },
+      { id:'u3_04', topic:'u3', type:'mcq', badge:'Wheelchair Bball', prompt:'Why can shooting in WHEELCHAIR BASKETBALL be justified as a BASIC skill on the basic–complex continuum?', options:['Based on a simple transferable throw','Requires high two-arm coordination','Affected by moving defenders','Uses large shoulder muscle groups'], answer:0, tip:'From MJ 2025 0413/12: it can be justified as basic (simple throwing action) OR complex (high coordination/focus).', svg:null },
+      { id:'u3_05', topic:'u3', type:'mcq', badge:'Front Crawl', prompt:'Why can SWIMMING FRONT CRAWL be classified as a COMPLEX skill rather than a basic skill?', options:['Must coordinate arms, legs & breathing','Takes place in a stable pool lane','Uses large muscle groups in legs','Requires zero concentration to swim'], answer:0, tip:'Coordinating alternating arm pulls, leg kicks, and turning the head to breathe makes front crawl complex.', svg:null },
+      { id:'u3_06', topic:'u3', type:'mcq', badge:'IPM Flowchart', prompt:'In the Information Processing Model shown, which stage (?) receives sensory cues from the environment?', options:['Input','Decision-making','Output','Feedback'], answer:0, tip:'Input is always the first stage, gathering visual, auditory, and kinaesthetic cues.', svg:{ type:'ipm', a:'?', b:'Decision-making', c:'Output', d:'Feedback', hl:'a' } },
+      { id:'u3_07', topic:'u3', type:'mcq', badge:'IPM Flowchart', prompt:'In the Information Processing Model shown, which stage (?) loops information back to adjust future attempts?', options:['Feedback','Input','Output','Decision-making'], answer:0, tip:'Feedback evaluates the output and loops back to input so successful skills are repeated and errors fixed.', svg:{ type:'ipm', a:'Input', b:'Decision-making', c:'Output', d:'?', hl:'d' } },
+      { id:'u3_08', topic:'u3', type:'mcq', badge:'Applied IPM', prompt:'A basketball player on a fast break checks defender spacing and decides whether to lay-up or pass. Which IPM stage is this?', options:['Decision-making','Input','Output','Feedback'], answer:0, tip:'Analysing input and choosing between a lay-up or pass using LTM experience = Decision-making.', svg:null },
+      { id:'u3_09', topic:'u3', type:'mcq', badge:'Single-Channel', prompt:'How should a coach check whether a beginner is overloaded by LIMITED CHANNEL CAPACITY?', options:['Check understanding before practising','Shout faster during the drill','Add three extra tactical rules','Skip demonstrations completely'], answer:0, tip:'From MJ 2024 0413/11: give small chunks, use simple language, repeat demos, and check understanding before practice.', svg:null },
+      { id:'u3_10', topic:'u3', type:'mcq', badge:'Associative Stage', prompt:'Why might a coach use a REDUCED COURT or ALTERED EQUIPMENT for a learner in the ASSOCIATIVE stage?', options:['Helps link subroutines & build consistency','Beginners cannot hold any equipment','Autonomous pros need smaller courts','Prevents any intrinsic feedback'], answer:0, tip:'Altered equipment/reduced courts help associative learners refine technique and recognise subtle cues.', svg:null },
+      { id:'u3_11', topic:'u3', type:'mcq', badge:'Autonomous Stage', prompt:'Which example best shows an AUTONOMOUS basketball player during a live 5-a-side match?', options:['Adapts a shot mid-air past a blocker','Pauses to think about lay-up footwork','Frequently travels when dribbling','Watches the ball instead of players'], answer:0, tip:'From MJ 2023 0413/12: adapting movements to subtle cues and using advanced skills (fadeaway/either hand) = autonomous.', svg:null },
+      { id:'u3_12', topic:'u3', type:'mcq', badge:'Visual Guidance', prompt:'How do POSTERS AND CHARTS displayed in a changing room act as visual guidance?', options:['Break skills into parts as reminders','Physically support a gymnast\'s hips','Provide live verbal half-time advice','Launch tennis balls at set speeds'], answer:0, tip:'Posters/charts break skills into clear subroutines and serve as accessible reminders at any time.', svg:null },
+      { id:'u3_13', topic:'u3', type:'mcq', badge:'Visual Drawback', prompt:'Why should a coach show visual demonstrations from DIFFERENT ANGLES?', options:['Helps left- and right-handed learners','Makes the session last much longer','Replaces the need for any practice','Prevents performers from asking questions'], answer:0, tip:'Showing multiple angles prevents confusion—especially for left-handed vs right-handed performers.', svg:null },
+      { id:'u3_14', topic:'u3', type:'mcq', badge:'Visual Drawback', prompt:'For which group of learners is VISUAL GUIDANCE alone NOT suitable?', options:['Blind or partially-sighted performers','Beginners in the cognitive stage','Young school PE students','Performers learning a new vault'], answer:0, tip:'Blind/partially-sighted performers (and non-visual learners) need verbal, manual, or mechanical guidance.', svg:null },
+      { id:'u3_15', topic:'u3', type:'mcq', badge:'Verbal Guidance', prompt:'How does QUESTIONING act as an effective form of VERBAL GUIDANCE?', options:['Checks learner understanding of skill','Physically moves the learner\'s arm','Creates a slow-motion video clip','Measures 100m sprint times'], answer:0, tip:'Asking questions lets the coach check whether the performer truly understands technique or tactics.', svg:null },
+      { id:'u3_16', topic:'u3', type:'mcq', badge:'Mechanical Aid', prompt:'How does a TENNIS BALL MACHINE or CRICKET BOWLING MACHINE benefit a performer?', options:['Gives consistent, intensive repetition','Teaches players how to read opponents','Eliminates the need for eye contact','Replaces all match experience'], answer:0, tip:'Ball machines deliver a consistent supply of balls at varied speeds for intensive technique practice.', svg:null },
+      { id:'u3_17', topic:'u3', type:'mcq', badge:'Feedback Timing', prompt:'Compare TERMINAL feedback (after performance) with CONCURRENT feedback (during performance). Who suits terminal best?', options:['Cognitive beginners (avoids overload)','Only elite Olympic champions','Neither beginners nor experts','Only swimmers underwater'], answer:0, tip:'Beginners have limited channel capacity, so brief terminal feedback after an attempt avoids mid-skill confusion.', svg:null },
+      { id:'u3_18', topic:'u3', type:'mcq', badge:'Feedback Trust', prompt:'How does constructive extrinsic feedback from a coach benefit a performer\'s emotional state?', options:['Builds trust and prevents isolation','Guarantees zero match anxiety','Removes the need for goal setting','Stops intrinsic feedback forming'], answer:0, tip:'From MJ 2019 0413/11: regular coach feedback builds trust, motivates, and stops performers feeling isolated.', svg:null },
+      { id:'u3_19', topic:'u3', type:'mcq', badge:'SMARTER Acronym', prompt:'In the SMARTER strip shown, what does the highlighted letter S stand for?', options:['Specific','Simple','Speed','Strong'], answer:0, tip:'Specific = target relates directly to the exact sport or skill being improved.', svg:{ type:'acronym', title:'SMARTER GOAL SETTING', letters:['S','M','A','R','T','E','R'], highlight:0 } },
+      { id:'u3_20', topic:'u3', type:'mcq', badge:'SMARTER Acronym', prompt:'In the SMARTER strip shown, what does the highlighted letter M stand for?', options:['Measurable','Mental','Motivating','Manual'], answer:0, tip:'Measurable = target has numbers (time, score, reps) so progress can be tracked objectively.', svg:{ type:'acronym', title:'SMARTER GOAL SETTING', letters:['S','M','A','R','T','E','R'], highlight:1 } },
+      { id:'u3_21', topic:'u3', type:'mcq', badge:'SMARTER Football', prompt:'A football beginner sets a target of 5/10 accurate passes today, aiming for 8/10 in two months. Which two principles are shown?', options:['Realistic (5/10) & Time-phased (2 mos)','Exciting & Agreed only','Recorded & Specific only','Specific & Agreed only'], answer:0, tip:'From Nov 2021 0413/13: 5/10 is realistic for a beginner; "in two months" is time-phased.', svg:null },
+      { id:'u3_22', topic:'u3', type:'mcq', badge:'SMARTER Exciting', prompt:'A basketball player aims to beat their previous game\'s points total to win the MVP award. Which SMARTER principle is this?', options:['Exciting','Recorded','Time-phased','Agreed'], answer:0, tip:'From Nov 2019 0413/13: aiming for an MVP award makes the target exciting and motivating.', svg:null },
+      { id:'u3_23', topic:'u3', type:'mcq', badge:'School Motivation', prompt:'Which pair gives TWO further examples of EXTRINSIC motivation schools use to boost participation?', options:['Letters home & visiting speakers','Personal pride & inner enjoyment','Self-belief & love of running','Calm breathing & mental rehearsal'], answer:0, tip:'From Nov 2021 0413/11: letters home, newsletter features, governing body awards, trips, and visiting speakers.', svg:null },
+      { id:'u3_24', topic:'u3', type:'mcq', badge:'Intrinsic Drive', prompt:'Why do INTRINSICALLY motivated performers feel LESS pressure during competition than extrinsically driven ones?', options:['Less importance placed solely on winning','They never care about improving','They never enter real competitions','They receive larger cash bonuses'], answer:0, tip:'From MJ 2025 0413/12: intrinsic drive focuses on enjoyment and personal control rather than external pressure.', svg:null },
+      { id:'u3_25', topic:'u3', type:'mcq', badge:'Inverted-U Zones', prompt:'On the Inverted-U curve shown, which zone (1, 2, or 3) shows a hockey player reacting quickly to stop a close-range shot?', options:['Zone 2 (optimal arousal)','Zone 1 (underarousal)','Zone 3 (overarousal)','Below the horizontal axis'], answer:0, tip:'At Zone 2 (optimal arousal), awareness, reaction time, and decision-making are at their peak.', svg:{ type:'inverted_u', maskY:false, maskX:false, zones:true } },
+      { id:'u3_26', topic:'u3', type:'mcq', badge:'Inverted-U Zones', prompt:'On the Inverted-U curve shown, which zone (1, 2, or 3) shows a netball player committing repeated fouls from excess aggression?', options:['Zone 3 (overarousal)','Zone 1 (underarousal)','Zone 2 (optimal arousal)','Origin (0, 0)'], answer:0, tip:'Overarousal (Zone 3) causes excess aggression, muscle tension, poor decisions, and fouls.', svg:{ type:'inverted_u', maskY:false, maskX:false, zones:true } },
+      { id:'u3_27', topic:'u3', type:'mcq', badge:'Optimal Arousal', prompt:'In cricket, compare SPIN BOWLING with FAST BOWLING in terms of optimal arousal.', options:['Spin: lower arousal • Fast: higher arousal','Spin: higher arousal • Fast: lower arousal','Both need maximum possible arousal','Both need zero arousal to bowl'], answer:0, tip:'From MJ 2025 0413/11: spin bowling is a fine/precision skill (low arousal); fast bowling is gross/powerful (high arousal).', svg:null },
+      { id:'u3_28', topic:'u3', type:'mcq', badge:'Optimal Arousal', prompt:'In golf, compare DRIVING off the tee with PUTTING on the green in terms of optimal arousal.', options:['Driving: higher • Putting: lower','Driving: lower • Putting: higher','Both require maximum aggression','Neither is affected by arousal'], answer:0, tip:'Driving uses gross power (higher arousal); putting requires fine precision and calm (lower arousal).', svg:null },
+      { id:'u3_29', topic:'u3', type:'mcq', badge:'Overarousal', prompt:'How does OVERAROUSAL negatively affect a footballer\'s ball control when receiving a pass?', options:['Muscle tension makes ball bounce off','Player falls asleep on the pitch','Player refuses to run for the ball','Reaction time becomes twice as fast'], answer:0, tip:'Excessive muscle tension from overarousal ruins soft touch and coordination.', svg:null },
+      { id:'u3_30', topic:'u3', type:'mcq', badge:'Pre-Event Anxiety', prompt:'Waiting in the CALL ROOM before walking out to an Olympic stadium is an example of:', options:['Pre-performance anxiety trigger','A somatic relaxation technique','Intrinsic motivation boost','Optimal arousal zone'], answer:0, tip:'Waiting in the call room or standing on the blocks can trigger pre-performance cognitive and somatic anxiety.', svg:null },
+      { id:'u3_31', topic:'u3', type:'mcq', badge:'Anxiety Cause', prompt:'A rugby player is asked to play SCRUM-HALF for the first time in an important match. Why does this cause anxiety?', options:['Uncertainty about an unfamiliar role','Too much experience in that position','Boredom from an easy friendly game','Lack of spectators watching'], answer:0, tip:'From Nov 2020 0413/12: uncertainty over an unfamiliar role or playing at a higher level raises anxiety.', svg:null },
+      { id:'u3_32', topic:'u3', type:'mcq', badge:'Anxiety Cause', prompt:'Why might playing on an UNFAMILIAR ARTIFICIAL SURFACE cause cognitive anxiety for a footballer?', options:['Worry about injury or unusual bounce','Guaranteed win for the away team','Removes all pressure from coaches','Makes the ball move slower'], answer:0, tip:'Unfamiliar surfaces, weather, or bright floodlights create uncertainty and worry about performance or injury.', svg:null },
+      { id:'u3_33', topic:'u3', type:'mcq', badge:'Controlling Arousal', prompt:'A high jumper claps their hands to get the stadium crowd clapping rhythmically before their run-up. Why?', options:['Raises arousal & positive motivation','Lowers heart rate to resting level','Induces somatic nausea quickly','Distracts the match officials'], answer:0, tip:'From Nov 2019 0413/13: getting the crowd clapping creates a positive atmosphere and raises arousal when needed.', svg:null },
+      { id:'u3_34', topic:'u3', type:'mcq', badge:'Controlling Anxiety', prompt:'A golfer asks the gallery for complete quiet before teeing off. How does this help?', options:['Blocks distractions to focus on shot','Raises adrenaline to maximum level','Increases somatic sweating fast','Eliminates the need for skill'], answer:0, tip:'Removing external noise helps fine-skill performers maintain concentration and low arousal.', svg:null },
+      { id:'u3_35', topic:'u3', type:'mcq', badge:'Relaxation Tools', prompt:'Besides mental rehearsal, visualisation, and deep breathing, which other relaxation techniques are credited by Cambridge?', options:['Listening to music, yoga & meditation','Sprinting 400m at maximum speed','Reading negative social media posts','Skipping the pre-match warm-up'], answer:0, tip:'From MJ 2021 0413/12: listening to music, meditation/yoga, positive self-talk, and talking with a coach/teammates.', svg:null },
+      { id:'u3_36', topic:'u3', type:'mcq', badge:'Relaxation Effect', prompt:'How does DEEP BREATHING help a performer psychologically during a tense penalty shootout?', options:['Blocks external distractions & calms mind','Increases aggression towards keeper','Forces the player to rush the kick','Raises blood pressure rapidly'], answer:0, tip:'Focusing on breath rhythm blocks out crowd noise, lowers heart rate, and restores calm focus.', svg:null },
+      { id:'u3_37', topic:'u3', type:'mcq', badge:'Personality', prompt:'Why do INTROVERTS often enjoy activities like solo hill walking or long-distance swimming?', options:['Allows self-absorption & low arousal','Requires loud team communication','Involves heavy physical contact','Gives constant crowd stimulation'], answer:0, tip:'Introverts have high self-awareness, enjoy solitude/self-absorption, and perform best at lower arousal.', svg:null },
+      { id:'u3_38', topic:'u3', type:'mcq', badge:'Personality', prompt:'Which social trait is typical of an EXTROVERT in a team changing room?', options:['Happy to speak loudly & talk over others','Quiet, shy, and avoids group talk','Prefers a tiny group of close friends','Tired out quickly by team banter'], answer:0, tip:'From Nov 2019 0413/11: extroverts are loud, talkative, lively, and enjoy company.', svg:null },
+      { id:'u3_39', topic:'u3', type:'mcq', badge:'Personality', prompt:'Why might an EXTROVERT get frustrated when practising intricate gymnastics balance routines?', options:['May lack patience for slow fine skills','Too shy to perform in front of judges','Dislikes moving at a fast pace','Has a very low pain threshold'], answer:0, tip:'Extroverts prefer gross, fast-paced, stimulating activities and can get frustrated by intricate fine movements.', svg:null },
+      { id:'u3_40', topic:'u3', type:'mcq', badge:'Goal Setting', prompt:'A 400m runner discusses with their coach to cut 0.5s off their time before season\'s end. Why is this REALISTIC?', options:['0.5s gain is achievable after training','The runner timed it with a stopwatch','The runner spoke with their coach','The deadline is end of the season'], answer:0, tip:'From MJ 2024 0413/13: a 0.5s improvement over a full season of training is challenging yet achievable.', svg:null },
+      { id:'u3_41', topic:'u3', type:'mcq', badge:'Skilled Performance', prompt:'In rugby, a fly-half catches a pass and kicks into space while running at full speed. Which skilled characteristic is shown?', options:['Coordinated','Aesthetically pleasing','Goal-directed','Consistent'], answer:0, tip:'From MJ 2024 0413/12: catching and kicking simultaneously while running demonstrates high coordination.', svg:null },
+      { id:'u3_42', topic:'u3', type:'mcq', badge:'Skilled Performance', prompt:'In gymnastics, a performer completes an entire floor routine without stepping off the mat. Which characteristic is shown?', options:['Accurate','Goal-directed','Aesthetically pleasing','Fluent'], answer:0, tip:'Staying precisely within boundaries and hitting exact landings demonstrates accuracy.', svg:null },
+      { id:'u3_43', topic:'u3', type:'mcq', badge:'Skilled Performance', prompt:'In football, after losing the ball, an elite midfielder chases relentlessly to win it back. Which characteristic is shown?', options:['Goal-directed','Aesthetically pleasing','Fluent','Coordinated'], answer:0, tip:'From MJ 2024 0413/13: determination to achieve a specific task/target shows goal-directed performance.', svg:null },
+      { id:'u3_44', topic:'u3', type:'mcq', badge:'Guidance Choice', prompt:'In gymnastics, a soft LANDING PIT used when learning a complex dismount from rings is an example of:', options:['Mechanical guidance','Manual guidance','Visual guidance','Verbal guidance'], answer:0, tip:'From MJ 2025 0413/12: harnesses, floats, ball machines, and soft landing pits are mechanical guidance.', svg:null },
+      { id:'u3_45', topic:'u3', type:'mcq', badge:'Feedback Role', prompt:'How does receiving regular feedback help a performer save time in training?', options:['Stops wasted time on wrong technique','Shortens every match to 10 minutes','Removes the need for a warm-up','Eliminates the associative stage'], answer:0, tip:'Feedback corrects errors early—far more efficient than unguided trial and error.', svg:null },
+      { id:'u3_46', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'A rugby tackle (must adapt to a dodging opponent): OPEN or CLOSED skill?', options:['Open skill','Closed skill'], answer:0, tip:'Adjusting to a moving opponent\'s speed and direction makes tackling an open skill.', svg:null },
+      { id:'u3_47', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Does SHORT-TERM MEMORY hold information for a short time or permanently?', options:['Short time only','Permanently'], answer:0, tip:'STM has limited capacity and short duration; unpractised info is quickly lost.', svg:null },
+      { id:'u3_48', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'A performer using trial and error with frequent mistakes is in the: COGNITIVE or ASSOCIATIVE stage?', options:['Cognitive stage','Associative stage'], answer:0, tip:'Trial and error with many mistakes is characteristic of the cognitive (first) stage.', svg:null },
+      { id:'u3_49', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Can a coach combine VERBAL and VISUAL guidance together to help a learner?', options:['Yes — very effective','No — strictly forbidden'], answer:0, tip:'Combining brief verbal cues with a clear visual demonstration builds an accurate mental picture.', svg:null },
+      { id:'u3_50', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Knowing your exact jump distance in metres is: KNOWLEDGE OF RESULTS or KNOWLEDGE OF PERFORMANCE?', options:['Knowledge of Results','Knowledge of Performance'], answer:0, tip:'Distance, time, and score are objective outcomes = Knowledge of Results (KR).', svg:null },
+      { id:'u3_51', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Can an AUTONOMOUS performer cope better with negative/critical feedback than a cognitive beginner?', options:['Yes — handles critique','No — only simple praise'], answer:0, tip:'Autonomous performers have confidence and understanding to act on detailed/critical feedback.', svg:null },
+      { id:'u3_52', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Is "A" in Cambridge 0413 SMARTER goal setting AGREED or ACHIEVABLE?', options:['Agreed','Achievable'], answer:0, tip:'Always write AGREED for A in Cambridge 0413 (coach and performer agree the target together).', svg:null },
+      { id:'u3_53', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Does setting SMARTER goals help a performer identify strengths and weaknesses?', options:['Yes — tracks progress','No — only lowers HR'], answer:0, tip:'Goal setting tracks progress, identifies strengths/weaknesses, and guides training programmes.', svg:null },
+      { id:'u3_54', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'A badminton player too bored to chase a drop shot is experiencing: UNDERAROUSAL or OVERAROUSAL?', options:['Underarousal','Overarousal'], answer:0, tip:'Boredom, low effort, and lack of focus = underarousal.', svg:{ type:'inverted_u', maskY:false, maskX:false, zones:true } },
+      { id:'u3_55', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Hair standing on end and muscle tremors before a race are: SOMATIC or COGNITIVE symptoms?', options:['Somatic','Cognitive'], answer:0, tip:'Physical bodily responses (tremors, sweat, dry mouth, raised HR) are somatic.', svg:null },
+      { id:'u3_56', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'An extrovert tends to learn new skills best by: DOING or WATCHING?', options:['Doing','Watching'], answer:0, tip:'Extroverts tend to learn by doing; introverts tend to learn by watching.', svg:null },
+      { id:'u3_57', topic:'u3', type:'binary', badge:'Binary Blitz', prompt:'Does a performer with high INTRINSIC motivation rely heavily on trophies to keep training?', options:['No — self-motivated','Yes — needs trophies'], answer:0, tip:'Intrinsically motivated athletes train for enjoyment and self-improvement, not external prizes.', svg:null },
+      { id:'u3_58', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways a coach applies LIMITED CHANNEL CAPACITY when teaching a new skill.', options:['Break skill into subroutines','Use simple, clear language','Give 8 technical cues at once','Never repeat a demonstration'], answer:[0,1], tip:'Chunking into subroutines, simple language, and small amounts of info prevent overload.', svg:null },
+      { id:'u3_59', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO disadvantages of VISUAL GUIDANCE.', options:['Complex skills need verbal help too','Large groups may not see clearly','Builds a clear mental picture','Demonstrations can be slowed down'], answer:[0,1], tip:'Visual drawbacks: poor demos, large crowds blocking view, complex skills needing verbal cues, visual impairment.', svg:null },
+      { id:'u3_60', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO benefits of KNOWLEDGE OF PERFORMANCE (KP) feedback.', options:['Can be tailored to ability level','Pinpoints exact technique fixes','Needs zero coach expertise','Only gives a final match score'], answer:[0,1], tip:'KP focuses on specific technique parts and can be simple for beginners or detailed for experts.', svg:null },
+      { id:'u3_61', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO characteristics of a performer at the ASSOCIATIVE stage of learning.', options:['Fewer mistakes & more accurate','Starts developing intrinsic feel','Completely automatic execution','Total beginner with no image'], answer:[0,1], tip:'Associative = lots of practice, fewer errors, linked subroutines, emerging intrinsic feedback.', svg:null },
+      { id:'u3_62', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO examples of MECHANICAL GUIDANCE in sport.', options:['Swimming float for leg kick','Trampolining safety harness','Coach holding gymnast\'s legs','Coach shouting half-time tactics'], answer:[0,1], tip:'Mechanical = equipment (floats, harnesses, ball machines, landing pits); Manual = human hands.', svg:null },
+      { id:'u3_63', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways SMARTER goal setting helps a performer.', options:['Provides clear focus & direction','Increases motivation & confidence','Replaces all physical conditioning','Guarantees zero match anxiety'], answer:[0,1], tip:'Goal setting motivates, boosts confidence, controls anxiety, provides direction, and measures progress.', svg:null },
+      { id:'u3_64', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO positive effects of INTRINSIC motivation.', options:['Overcomes setbacks more easily','Greater personal control of goals','Needs larger cash prizes yearly','Increases pressure to cheat'], answer:[0,1], tip:'Intrinsic motivation gives autonomy, resilience after setbacks, enjoyment, and less external pressure.', svg:null },
+      { id:'u3_65', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO skills that require a HIGH optimal level of arousal.', options:['Fast bowling in cricket','Jumping to rebound in basketball','Putting in golf','Taking a free throw'], answer:[0,1], tip:'Gross, powerful, physically demanding skills (fast bowling, tackling, rebounding, driving) need higher arousal.', svg:null },
+      { id:'u3_66', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO examples of COGNITIVE anxiety symptoms.', options:['Irrational fear or dread','Difficulty concentrating','Sweaty palms & dry mouth','Butterflies in the stomach'], answer:[0,1], tip:'Cognitive = mental (fear, worry, doubt, poor concentration, mind going blank, obsessive thoughts).', svg:null },
+      { id:'u3_67', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physiological effects of relaxation techniques.', options:['Lowers rate of adrenaline release','Removes tension from muscles','Increases fear of failure','Raises resting blood pressure'], answer:[0,1], tip:'Relaxation lowers HR, breathing rate, BP, adrenaline, and muscle tension.', svg:null },
+      { id:'u3_68', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physical activities typically chosen by EXTROVERTS.', options:['Hockey','Netball','Solo cross-country running','Orienteering'], answer:[0,1], tip:'Team, sociable, fast-paced sports (hockey, netball, rugby, football, basketball) attract extroverts.', svg:null },
+      { id:'u3_69', topic:'u3', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors (other than culture and environment) that cause variations in skill level.', options:['Motivation','Arousal conditions','Blood group','Resting lung volume'], answer:[0,1], tip:'Factors: age/maturity, culture, motivation, anxiety, arousal, facilities, environment, teaching/coaching.', svg:null },
+      { id:'u3_70', topic:'u3', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about SHORT-TERM MEMORY is FALSE?', options:['Has limitless storage capacity','Receives all new sensory info','Loses info if not practised','Runs active motor programmes'], answer:0, tip:'Short-term memory has LIMITED capacity—it is LONG-term memory that is thought to be limitless!', svg:null },
+      { id:'u3_71', topic:'u3', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT a valid example of MANUAL guidance?', options:['Using a tennis ball machine','Holding a gymnast\'s legs straight','Guiding a golfer\'s hands on club','Supporting a swimmer\'s hips'], answer:0, tip:'A tennis ball machine is MECHANICAL guidance (equipment); manual guidance is hands-on human support!', svg:null },
+      { id:'u3_72', topic:'u3', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT a characteristic of an AUTONOMOUS performer?', options:['Needs skills broken into tiny parts','Performs with little conscious thought','Detects and fixes own mistakes','Focuses on match tactics'], answer:0, tip:'Breaking skills into subroutines is needed at the COGNITIVE stage, not the autonomous stage!', svg:null },
+      { id:'u3_73', topic:'u3', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT a cause of COGNITIVE ANXIETY before a 100m final?', options:['Visualising a strong, calm start','Fear of false starting again','Competing against faster rivals','Noise from a huge stadium crowd'], answer:0, tip:'Visualising a strong start is a RELAXATION technique that REDUCES anxiety—not a cause of it!', svg:null },
+      { id:'u3_74', topic:'u3', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which characteristic is INCORRECTLY matched to an INTROVERT?', options:['Energised by loud, noisy crowds','High level of self-awareness','Prefers individual non-contact sport','Tends to learn by watching'], answer:0, tip:'Loud crowds TIRE introverts—it is EXTROVERTS who are energised by crowds!', svg:null },
+      { id:'u3_75', topic:'u3', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the Yerkes–Dodson law is INCORRECT?', options:['Fine skills peak at maximum arousal','Also called the Inverted-U theory','Underarousal causes low performance','Overarousal causes performance to drop'], answer:0, tip:'Fine skills peak at LOW arousal, not maximum arousal!', svg:{ type:'inverted_u', maskY:false, maskX:false, zones:false } },
+
+      // ==================== UNIT 4: SOCIAL, CULTURAL & ETHICAL (75) ====================
+      { id:'u4_01', topic:'u4', type:'mcq', badge:'Leisure Growth', prompt:'How has URBANISATION (more people living in cities) contributed to the growth in leisure activities?', options:['Higher density supports more facilities','Cities ban all indoor sports clubs','City residents never have free time','Rural areas have more stadiums'], answer:0, tip:'Urban areas concentrate populations, making sports centres, gyms, and clubs financially viable.', svg:{ type:'focus_card', unit:'UNIT 4', label:'Social, Cultural & Ethical' } },
+      { id:'u4_02', topic:'u4', type:'mcq', badge:'Leisure Growth', prompt:'How do GP EXERCISE REFERRALS and interactive fitness apps boost recreational participation?', options:['Encourage health-focused active habits','Require Olympic qualifying standards','Increase the cost of local parks','Ban people over 50 from gyms'], answer:0, tip:'Health campaigns, GP referrals, and fitness apps motivate people to use leisure time actively.', svg:null },
+      { id:'u4_03', topic:'u4', type:'mcq', badge:'Ageing & Sport', prompt:'Which physical changes make high-impact sports harder as people age?', options:['Muscle atrophy, osteoporosis & slower reactions','Higher VO₂ max & faster sprinting','Thicker cartilage & zero stiffness','Increased fast-twitch muscle mass'], answer:0, tip:'Ageing reduces bone density (osteoporosis), muscle mass (atrophy), flexibility, and reaction time.', svg:null },
+      { id:'u4_04', topic:'u4', type:'mcq', badge:'Ageing & Sport', prompt:'Why might retired people have MORE time for leisure, yet still face barriers to joining clubs?', options:['Fixed pension income & grandparent care','They must work 60 hours per week','Clubs ban anyone over age 40','They have zero transport anywhere'], answer:0, tip:'Retired adults may be mortgage-free with more time, but fixed pensions, health, or childcare can still be barriers.', svg:null },
+      { id:'u4_05', topic:'u4', type:'mcq', badge:'Disability Access', prompt:'Installing HEARING LOOPS, BRAILLE SIGNS, and welcoming guide dogs improves which category for disabled users?', options:['Access','Sponsorship','Commercialism','Gamesmanship'], answer:0, tip:'Physical and sensory entry adaptations (ramps, hoists, braille, hearing loops, free carer entry) improve ACCESS.', svg:null },
+      { id:'u4_06', topic:'u4', type:'mcq', badge:'Disability Provision', prompt:'Lowering the net for SITTING VOLLEYBALL and offering wheelchair basketball sessions improves which category?', options:['Provision','Promotion','Commercialism','Media rights'], answer:0, tip:'Provision = adapted sports, specialist equipment, trained coaches, and inclusive sessions.', svg:null },
+      { id:'u4_07', topic:'u4', type:'mcq', badge:'Disability Promotion', prompt:'Increasing TV coverage of the PARALYMPIC GAMES and showcasing disabled role models improves which category?', options:['Promotion','Access','Provision','Infrastructure'], answer:0, tip:'Promotion = advertising, media visibility, campaigns, and role models to inspire participation.', svg:null },
+      { id:'u4_08', topic:'u4', type:'mcq', badge:'Female Barriers', prompt:'Which practical facility can a leisure centre provide to help mothers participate in daytime fitness classes?', options:['On-site crèche / childcare','Higher membership fees','Male-only weight rooms','Shorter opening hours'], answer:0, tip:'Childcare/crèche facilities, female-only sessions, compatible kit, and equal media coverage boost female participation.', svg:null },
+      { id:'u4_09', topic:'u4', type:'mcq', badge:'Female Sport', prompt:'Global TV audiences for the FIFA Women\'s World Cup rose dramatically (e.g. 5.1m to 12.4m). What is a key benefit?', options:['More female role models & sponsors','Fewer girls joining local clubs','Lower prize money for players','Less funding for women\'s leagues'], answer:0, tip:'Higher media visibility creates role models, attracts sponsors, and drives grassroots female participation.', svg:null },
+      { id:'u4_10', topic:'u4', type:'mcq', badge:'Schools & Sport', prompt:'How can schools encourage students who do NOT enjoy playing competitively to stay involved in sport?', options:['Offer officiating, coaching & leadership roles','Ban them from all PE lessons','Force them into elite trials only','Remove all notice boards'], answer:0, tip:'Schools can offer refereeing/officiating, coaching, leadership awards, and recreational fitness clubs.', svg:null },
+      { id:'u4_11', topic:'u4', type:'mcq', badge:'Pyramid Progression', prompt:'Which organisations help talented athletes move from Level 3 (Performance) to Level 4 (Elite)?', options:['National governing bodies & academies','Local park kickabout groups','Primary school taster sessions','Pay-per-view TV advert teams'], answer:0, tip:'Governing bodies, talent-ID programmes, and sports academies bridge Performance into Elite.', svg:{ type:'pyramid', highlight:4 } },
+      { id:'u4_12', topic:'u4', type:'mcq', badge:'Pyramid Levels', prompt:'On the Sports Development Pyramid shown, which tier has the LARGEST number of participants?', options:['Level 1 (Foundation)','Level 2 (Participation)','Level 3 (Performance)','Level 4 (Elite)'], answer:0, tip:'The pyramid is widest at the base (Level 1 Foundation) and narrowest at the top (Level 4 Elite).', svg:{ type:'pyramid', highlight:1 } },
+      { id:'u4_13', topic:'u4', type:'mcq', badge:'Media Disparity', prompt:'Why does men\'s football receive far more TV broadcast hours than minority sports like skiing or handball?', options:['Higher viewing figures & ad revenue','Football has simpler rules than skiing','Skiing is banned from television','Football requires zero cameras'], answer:0, tip:'Broadcasters prioritise sports with huge audiences to maximise advertising and subscription income.', svg:null },
+      { id:'u4_14', topic:'u4', type:'mcq', badge:'Media Drawback', prompt:'What is meant by "COUCH-POTATO SYNDROME" as a disadvantage of 24/7 televised sport?', options:['People watch sport instead of playing','Athletes eat too many potatoes','Stadiums remove all spectator seats','Radio commentary stops working'], answer:0, tip:'Overexposure to TV sport can encourage passive watching rather than active participation.', svg:null },
+      { id:'u4_15', topic:'u4', type:'mcq', badge:'Radio Drawback', prompt:'What is a key DISADVANTAGE of RADIO coverage compared with television for fast sports like tennis?', options:['No visual pictures; hard to follow fast play','Too expensive for listeners to afford','Cannot be listened to in a car','Never broadcasts live commentary'], answer:0, tip:'Radio is cheap and portable, but lacks visuals, can lose signal, and is harder to follow for fast/visual sports.', svg:null },
+      { id:'u4_16', topic:'u4', type:'mcq', badge:'Sponsorship', prompt:'Besides higher product sales, what financial incentive encourages companies to sponsor major sports?', options:['Tax breaks & corporate hospitality','Guaranteed ownership of trophies','Zero marketing costs worldwide','Exemption from all safety laws'], answer:0, tip:'Sponsors gain tax breaks, corporate hospitality for clients, employee pride, and positive brand association.', svg:null },
+      { id:'u4_17', topic:'u4', type:'mcq', badge:'Sponsorship Risk', prompt:'Why might a company hesitate to sponsor a global event hosted by a country with political or human-rights controversies?', options:['Negative publicity damages brand image','The stadiums are always too small','TV cameras are not allowed inside','Athletes refuse to wear kit'], answer:0, tip:'Companies avoid associations that could trigger boycotts or damage their ethical reputation.', svg:null },
+      { id:'u4_18', topic:'u4', type:'mcq', badge:'Global Events', prompt:'What is an ENVIRONMENTAL or URBAN LEGACY benefit of hosting the Olympic Games?', options:['Regenerated derelict land & green spaces','Permanent increase in traffic jams','Demolition of all local parks','Higher pollution for 50 years'], answer:0, tip:'Host cities often redevelop derelict brownfield sites into Olympic parks, housing, and green spaces.', svg:null },
+      { id:'u4_19', topic:'u4', type:'mcq', badge:'Global Events', prompt:'How do VOLUNTEER PROGRAMMES at global events create a lasting social legacy for the host nation?', options:['Build skilled, confident community volunteers','Replace all paid stadium builders','Prevent local residents attending','Increase ticket prices for youth'], answer:0, tip:'Training thousands of volunteers leaves a legacy of event-management skills and community pride.', svg:null },
+      { id:'u4_20', topic:'u4', type:'mcq', badge:'Amateur vs Pro', prompt:'How do some elite AMATEUR athletes fund full-time training without breaking traditional amateur rules?', options:['Armed forces support & trust funds','Refusing to enter any competitions','Working 14-hour night shifts daily','Selling match tickets illegally'], answer:0, tip:'Armed forces schemes, university scholarships, grants, and prize-money trust funds blur amateur/pro lines.', svg:null },
+      { id:'u4_21', topic:'u4', type:'mcq', badge:'Officials Tech', prompt:'In tennis, how do NET CORD SENSORS assist the chair umpire during serves?', options:['Detect if a serve clips the net (let)','Measure the player\'s racket weight','Calculate the player\'s heart rate','Check if the crowd is too loud'], answer:0, tip:'Net cord sensors vibrate/beep when a serve touches the top of the net, ensuring accurate "let" calls.', svg:null },
+      { id:'u4_22', topic:'u4', type:'mcq', badge:'Officials Tech', prompt:'In cricket, how do EARPIECES / RADIO MICS help on-field umpires?', options:['Instant communication with 3rd umpire','Play relaxing music between overs','Measure the batter\'s VO₂ max','Replace the need for bails'], answer:0, tip:'Earpieces connect on-field umpires directly to the TV/third umpire for fast, accurate DRS/run-out decisions.', svg:null },
+      { id:'u4_23', topic:'u4', type:'mcq', badge:'Performer Tech', prompt:'In competitive cycling, how do ELECTRONIC GEARS and VIRTUAL TRAINERS benefit performers?', options:['Faster shifting & indoor race-route training','Make bicycles heavier on climbs','Eliminate all aerodynamic drag','Replace the need for helmets'], answer:0, tip:'Electronic shifting is faster/more reliable; virtual trainers simulate real race climbs indoors in bad weather.', svg:null },
+      { id:'u4_24', topic:'u4', type:'mcq', badge:'Officials Tech', prompt:'In athletics, how is technology used BEFORE a javelin competition to ensure fairness?', options:['Checks exact javelin mass & dimensions','Measures each thrower\'s height','Predicts who will win the gold','Sets the stadium floodlight colour'], answer:0, tip:'Electronic scales and gauges verify that every javelin meets strict legal mass and shape regulations.', svg:null },
+      { id:'u4_25', topic:'u4', type:'mcq', badge:'Spectator Tech', prompt:'How do UNDERWATER CAMERAS improve the spectator experience during Olympic swimming?', options:['Show stroke technique & turns clearly','Make swimmers move faster in lanes','Detect false starts on the blocks','Keep pool water at the right pH'], answer:0, tip:'Underwater cameras let TV/stadium viewers see underwater turns, kicks, and stroke mechanics clearly.', svg:null },
+      { id:'u4_26', topic:'u4', type:'mcq', badge:'Gamesmanship', prompt:'In cricket, a fielder repeatedly makes loud comments to rattle a new batter\'s concentration. What is this?', options:['Gamesmanship (sledging)','Sportsmanship','Intrinsic motivation','Visual guidance'], answer:0, tip:'Sledging/verbal distraction pushes the boundaries without breaking rules = gamesmanship.', svg:null },
+      { id:'u4_27', topic:'u4', type:'mcq', badge:'PEDs Volleyball', prompt:'Why might a volleyball player illegally take HUMAN GROWTH HORMONE (HGH)?', options:['Increase muscle size/strength & recovery','Lose 4 kg before a weigh-in','Lower heart rate for calm serving','Mask pain during a marathon'], answer:0, tip:'From MJ 2021 0413/11: HGH increases muscle size/strength for harder serves and speeds recovery.', svg:null },
+      { id:'u4_28', topic:'u4', type:'mcq', badge:'PEDs Climbing', prompt:'Why might a rock climber illegally take BETA BLOCKERS during a high-pressure competition?', options:['Stay calm & consider holds without rushing','Build massive forearm muscle bulk','Increase sprint speed up the wall','Lose water weight before climbing'], answer:0, tip:'From MJ 2020 0413/12: beta blockers calm nerves so climbers think clearly and do not rush holds.', svg:null },
+      { id:'u4_29', topic:'u4', type:'mcq', badge:'PEDs Judo', prompt:'Beyond making a lower weight category, why does losing weight via DIURETICS give a judo player an unfair edge?', options:['Greater power-to-weight ratio vs rivals','Higher red blood cell count','Calmer heart rate during throws','Faster reaction to starting gun'], answer:0, tip:'Competing in a lower weight class while keeping muscle power gives an unfair power-to-weight advantage.', svg:null },
+      { id:'u4_30', topic:'u4', type:'mcq', badge:'PEDs Taekwondo', prompt:'Why might a taekwondo fighter take STIMULANTS during a tournament with multiple fights in one day?', options:['Reduce fatigue & react faster to kicks','Lose weight quickly before weigh-in','Lower heart rate between rounds','Build bone density overnight'], answer:0, tip:'Stimulants delay fatigue across multiple bouts, mask injury pain, and sharpen reaction speed.', svg:null },
+      { id:'u4_31', topic:'u4', type:'mcq', badge:'PED Testing', prompt:'Besides urine and blood tests, what other tissue tests can anti-doping bodies use to detect PEDs?', options:['Hair fibre and nail tissue tests','X-ray and MRI bone scans','Spirometer lung volume tests','Sit and Reach flexibility tests'], answer:0, tip:'From MJ 2024 0413/11: urine, blood, hair fibre, and nail tissue tests can all detect prohibited substances.', svg:null },
+      { id:'u4_32', topic:'u4', type:'mcq', badge:'Blood Doping', prompt:'In autologous blood doping, when is the stored blood thawed and re-infused into the athlete?', options:['1 to 2 days before competition','6 months before competition','1 month after competition','During the half-time break'], answer:0, tip:'Blood is withdrawn 3–4 weeks prior, stored/frozen, then thawed and re-infused 1–2 days before the event.', svg:null },
+      { id:'u4_33', topic:'u4', type:'mcq', badge:'Snowboarding Risk', prompt:'On a bright snowy mountain slope, how can a snowboarder reduce the real risk of SUN BLINDNESS and HYPOTHERMIA?', options:['Wear goggles/sunglasses & thermal layers','Snowboard faster down black runs','Remove gloves to grip the board','Avoid drinking any water'], answer:0, tip:'From MJ 2024 0413/11: goggles/sunglasses, sun cream, gloves, and layered thermal clothing protect against extreme weather.', svg:null },
+      { id:'u4_34', topic:'u4', type:'mcq', badge:'Mountain Biking', prompt:'Which strategy best reduces the real risk of EQUIPMENT FAILURE before a mountain-bike descent?', options:['Check tyres and brakes before riding','Ride faster around blind corners','Follow closely behind the rider ahead','Wear loose clothing on the trail'], answer:0, tip:'From Nov 2024 0413/13: checking tyres, brakes, and bike condition prevents mechanical failure.', svg:null },
+      { id:'u4_35', topic:'u4', type:'mcq', badge:'Artificial Ski Slope', prompt:'On an outdoor artificial ski slope, how can instructors reduce the risk of skiers being hit by others carrying skis?', options:['Teach safe ski-carrying & keep distance','Allow beginners on the steepest run','Remove protective barrier pads','Ignore deteriorating weather'], answer:0, tip:'From Nov 2021 0413/12: correct ski-carrying technique, maintaining distance, and following rules prevent head impacts.', svg:null },
+      { id:'u4_36', topic:'u4', type:'mcq', badge:'Water Polo Safety', prompt:'Which two rules/equipment checks reduce ear and scratch injuries in WATER POLO?', options:['Wear ear-guard hats & keep nails short','Wear heavy boots & long jewellery','Remove the referee from poolside','Allow unlimited tackling underwater'], answer:0, tip:'From Nov 2023 0413/13: water polo caps with ear guards, short nails, and removing jewellery prevent injuries.', svg:null },
+      { id:'u4_37', topic:'u4', type:'mcq', badge:'Canoeing Safety', prompt:'Why should canoeists NEVER wear necklaces or items around the neck and wear a DRYSUIT in cold water?', options:['Avoid snagging on rocks & stop hypothermia','Look smarter for TV cameras','Make the canoe paddle faster','Prevent sunburn on the face'], answer:0, tip:'From Nov 2019 0413/12: no neck jewellery (snagging hazard) and drysuits prevent cold-water shock/hypothermia.', svg:null },
+      { id:'u4_38', topic:'u4', type:'mcq', badge:'Pool Safety', prompt:'If swimming pool water becomes CLOUDY or swimmers report eye/skin irritation, what safety action is required?', options:['Stop swimming & check chemical balance','Add more swimmers to the lanes','Turn off the pool lights','Allow diving from the side'], answer:0, tip:'From MJ 2021 0413/11: cloudy water/irritation indicates poor water quality/infection risk—stop swimming and test chemicals.', svg:null },
+      { id:'u4_39', topic:'u4', type:'mcq', badge:'Trampoline Safety', prompt:'Besides safety mats, which strategy reduces the risk of injury when setting up or using a trampoline?', options:['Correct setup procedure & spotters','Allow two jumpers on bed at once','Wear loose rings and bracelets','Skip the warm-up to save energy'], answer:0, tip:'From MJ 2022 0413/13: proper setup/takedown, spotters, checking springs/bed, tying hair back, no jewellery.', svg:null },
+      { id:'u4_40', topic:'u4', type:'mcq', badge:'Combat Safety', prompt:'Beyond protective gear, how do judo and taekwondo organisers ensure a SUITABLE LEVEL OF COMPETITION?', options:['Match by weight class, belt & age','Pair beginners against black belts','Remove all referees from the mat','Hold bouts on hard concrete'], answer:0, tip:'Matching opponents by weight category, belt/experience, and age reduces mismatch injuries.', svg:null },
+      { id:'u4_41', topic:'u4', type:'mcq', badge:'Blister Treatment', prompt:'How should a BURST (broken) blister be treated compared with an unbroken blister?', options:['Leave dead skin, wash mildly & cover','Peel off all dead skin immediately','Leave uncovered in dirty socks','Apply ice directly to bare skin'], answer:0, tip:'From MJ 2021 0413/13: burst blister = leave dead skin in place, wash with mild soap/water, cover with dry sterile dressing.', svg:null },
+      { id:'u4_42', topic:'u4', type:'mcq', badge:'Overuse Injuries', prompt:'Which pair matches a common overuse injury to a javelin thrower and a long-distance runner?', options:['Javelin: thrower\'s elbow • Runner: shin splints','Javelin: shin splints • Runner: rotator cuff','Javelin: winding • Runner: concussion','Javelin: blisters • Runner: dislocated jaw'], answer:0, tip:'Javelin throwers risk elbow/rotator cuff tendon strains; runners risk shin splints and patellar tendonitis.', svg:null },
+      { id:'u4_43', topic:'u4', type:'mcq', badge:'Tendon Cause', prompt:'How can wearing POORLY FITTING FOOTWEAR cause a tendon injury in the lower leg?', options:['Forces foot into unnatural angle/stress','Cools the Achilles tendon too much','Prevents blood from clotting','Increases bone density too fast'], answer:0, tip:'From Nov 2020 0413/11: poor footwear places the foot in an unnatural position, putting extra stress on tendons.', svg:null },
+      { id:'u4_44', topic:'u4', type:'mcq', badge:'RICE Acronym', prompt:'In the RICE strip shown, what does the highlighted letter I stand for?', options:['Ice','Immobilise','Inject','Inflate'], answer:0, tip:'RICE = Rest, Ice, Compression, Elevation.', svg:{ type:'acronym', title:'INJURY TREATMENT', letters:['R','I','C','E'], highlight:1 } },
+      { id:'u4_45', topic:'u4', type:'mcq', badge:'Cut Treatment', prompt:'What is the correct first-aid treatment for a bleeding CUT on the forearm during a game?', options:['Clean, apply pressure, cover & elevate','Ignore it and keep playing','Apply heat to speed blood flow','Pop the skin with a needle'], answer:0, tip:'Clean the cut, apply pressure to reduce bleeding, cover with a sterile dressing, and elevate above heart level.', svg:null },
+      { id:'u4_46', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Does WORKING FROM HOME generally give people more flexibility for leisure activities?', options:['Yes — saves commute time','No — bans all exercise'], answer:0, tip:'Working from home cuts commuting time, freeing up time and energy for physical recreation.', svg:null },
+      { id:'u4_47', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Giving a disabled swimmer\'s CARER free entry to a leisure centre improves: ACCESS or PROMOTION?', options:['Access','Promotion'], answer:0, tip:'Free carer entry removes financial/practical entry barriers = Access.', svg:null },
+      { id:'u4_48', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Can SENSATIONALISM or fake news in the media damage a sports performer\'s reputation?', options:['Yes — negative publicity','No — media is always fair'], answer:0, tip:'Sensationalism, bias, and negative social-media comments can harm reputation and mental health.', svg:null },
+      { id:'u4_49', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Giving a sponsor EXCLUSIVE naming rights to a stadium is an example of: SPONSORSHIP or INFRASTRUCTURE?', options:['Sponsorship','Infrastructure'], answer:0, tip:'Stadium naming rights and exclusive venue outlets are major commercial sponsorship deals.', svg:null },
+      { id:'u4_50', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'In basketball, reviewing the SHOT CLOCK on video replay helps officials make more accurate calls: TRUE or FALSE?', options:['True — improves accuracy','False — never used'], answer:0, tip:'Video replay on buzzer-beaters/shot clocks ensures accurate officiating decisions.', svg:null },
+      { id:'u4_51', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'In rugby, kicking the ball into touch specifically to gain territory is a legal tactic, NOT cheating: TRUE or FALSE?', options:['True — legal tactic','False — banned by WADA'], answer:0, tip:'Using the rules tactically (or gamesmanship) does not break the laws of the game.', svg:null },
+      { id:'u4_52', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Can BLOOD DOPING involve injecting blood from ANOTHER person (donor) as well as your own?', options:['Yes — own or donor blood','No — only your own blood'], answer:0, tip:'Blood doping can use autologous (own) blood, homologous (donor) blood, or synthetic EPO.', svg:null },
+      { id:'u4_53', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'In swimming, an ELEVATED LIFEGUARD CHAIR helps reduce the real risk of drowning: TRUE or FALSE?', options:['True — clearer pool view','False — blocks the view'], answer:0, tip:'An elevated chair gives qualified lifeguards an unobstructed view of all swimmers in the pool.', svg:null },
+      { id:'u4_54', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'In badminton, keeping spectators and obstacles away from the court reduces: REAL RISK or PERCEIVED RISK?', options:['Real risk','Perceived risk'], answer:0, tip:'Clearing obstacles around the court prevents real collision injuries when players run off-court.', svg:null },
+      { id:'u4_55', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Fearing you will get stuck on a climbing wall even when safely harnessed is a: PERCEIVED RISK or REAL RISK?', options:['Perceived risk','Real risk'], answer:0, tip:'Personal worry or fear about danger is perceived risk.', svg:null },
+      { id:'u4_56', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Does WADA use RANDOM, OUT-OF-COMPETITION drug testing to catch cheats?', options:['Yes — random & year-round','No — only after finals'], answer:0, tip:'Unannounced out-of-competition testing catches athletes using PEDs (like steroids) during training blocks.', svg:null },
+      { id:'u4_57', topic:'u4', type:'binary', badge:'Binary Blitz', prompt:'Can a lack of warm-up directly cause a muscle or tendon strain?', options:['Yes — cold tight muscles','No — warm-ups cause tears'], answer:0, tip:'Cold, inflexible muscles/tendons are forced beyond their safe range, causing strains.', svg:null },
+      { id:'u4_58', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why participation in sport often drops during the teenage years (14–16).', options:['Exam / study pressure','Body consciousness & peer shift','Ban on youth sports clubs','Too much free leisure time'], answer:[0,1], tip:'Exam pressure, part-time jobs, body image/puberty, and fewer local clubs reduce teen participation.', svg:null },
+      { id:'u4_59', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways hosting a global event can have a NEGATIVE impact on the host country.', options:['Huge public debt & high costs','Unused "white elephant" stadia','Boost in national pride','Improved transport links'], answer:[0,1], tip:'Host nations risk massive debt, overspending, unused venues after the event, and local disruption.', svg:null },
+      { id:'u4_60', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways technology has improved CYCLING performance.', options:['Wind-tunnel aero testing','Hydration & power sensors','Heavier steel bike frames','Banning all safety helmets'], answer:[0,1], tip:'Wind tunnels, carbon frames, electronic gears, hydration/power sensors, and virtual trainers boost cycling.', svg:null },
+      { id:'u4_61', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strategies WADA uses (besides urine/blood tests) to reduce PED use.', options:['Athlete education & campaigns','Issuing long bans & heavy fines','Legalising anabolic steroids','Stopping all Olympic events'], answer:[0,1], tip:'WADA combines testing, biological passports, updated banned lists, fines, bans, and education.', svg:null },
+      { id:'u4_62', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO side effects of BLOOD DOPING.', options:['Increased risk of heart attack/stroke','Liver or kidney damage','Dangerously low blood pressure','Thinner, watery blood'], answer:[0,1], tip:'Blood doping thickens blood, raising BP and risk of clots, heart attack, stroke, infection, and organ damage.', svg:null },
+      { id:'u4_63', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO real risks when SNOWBOARDING on a mountain slope.', options:['Collision with skiers/obstacles','Equipment binding failure','Fear of the chairlift height','Worry about looking slow'], answer:[0,1], tip:'Collisions, falls, equipment failure, and extreme weather are real risks; fears/worries are perceived risks.', svg:null },
+      { id:'u4_64', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strategies to reduce real risks during a WATER-BASED outdoor activity (e.g. canoeing).', options:['Wear a fitted buoyancy aid','Experienced instructor shadowing','Wear loose jewellery on neck','Paddle without checking weather'], answer:[0,1], tip:'Buoyancy aids, helmets, drysuits, weather checks, capsize drills, and qualified supervision cut real risk.', svg:null },
+      { id:'u4_65', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO causes of a LIGAMENT SPRAIN in football.', options:['Studs catching in mud on a turn','Awkward landing after heading','Rubbing hands on a barbell','Blow to the upper stomach'], answer:[0,1], tip:'From Nov 2021 0413/11: twisting with studs caught, awkward landings, or tackle impacts cause ligament sprains.', svg:null },
+      { id:'u4_66', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO examples of PROTECTIVE EQUIPMENT (other than clothing and footwear) used in sport.', options:['Gumshield / mouthguard','Post protectors & safety mats','Cotton t-shirt','Running socks'], answer:[0,1], tip:'From Nov 2024 0413/11: gumshields, helmets, face masks, pads, harnesses, life jackets, mats, post protectors.', svg:null },
+      { id:'u4_67', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways media coverage can POSITIVELY benefit a sport.', options:['Attracts sponsors & funding','Raises profile & participation','Changes rules for TV adverts','Reduces live stadium crowds'], answer:[0,1], tip:'Media raises awareness, creates role models, attracts sponsorship/funding, and educates viewers.', svg:null },
+      { id:'u4_68', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why AMATEUR athletes may miss international competitions.', options:['Cannot get time off work/study','Lack funds for travel & kit','Paid too much by sponsors','Banned from all Olympic events'], answer:[0,1], tip:'Amateurs face work/study clashes, fatigue from jobs, and limited funding for international travel.', svg:null },
+      { id:'u4_69', topic:'u4', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways to reduce the risk of a BRUISE or CUT in hockey.', options:['Wear shin pads & gumshield','Follow rules against high sticks','Play on a wet, icy pitch','Remove all match umpires'], answer:[0,1], tip:'Protective gear (shin pads, gumshield, keeper pads), following rules, and safe surfaces cut hockey injuries.', svg:null },
+      { id:'u4_70', topic:'u4', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT one of the four levels of the Sports Development Pyramid?', options:['Recreation','Foundation','Participation','Performance'], answer:0, tip:'The 4 pyramid levels are Foundation, Participation, Performance, and Elite—not Recreation!', svg:{ type:'pyramid', highlight:0 } },
+      { id:'u4_71', topic:'u4', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is NOT one of the three main types of sponsorship in the 0413 syllabus?', options:['Free medical surgery','Financial support','Clothing / footwear / equipment','Provision of specialist facilities'], answer:0, tip:'The 3 syllabus sponsorship types are financial, clothing/footwear/equipment, and specialist facilities.', svg:null },
+      { id:'u4_72', topic:'u4', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which PED is INCORRECTLY matched to its health risk?', options:['Diuretics → thickened viscous blood','Beta blockers → low blood pressure','Anabolic steroids → heart/liver damage','Stimulants → addiction & high BP'], answer:0, tip:'Thickened viscous blood is the signature risk of BLOOD DOPING/EPO—diuretics cause DEHYDRATION!', svg:null },
+      { id:'u4_73', topic:'u4', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which is a PERCEIVED RISK rather than a REAL RISK when learning to swim?', options:['Worry that lifeguards are too far away','Slipping on wet poolside tiles','Water-borne eye infection','Drowning in deep water'], answer:0, tip:'Worrying or fearing something is a PERCEIVED risk; slipping, infection, and drowning are REAL risks!', svg:null },
+      { id:'u4_74', topic:'u4', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which treatment is INCORRECT for the named minor injury?', options:['Winding → wrap tight bandage on chest','Unbroken blister → cover, do not burst','Simple graze → clean and cover sterile','Bruise → apply wrapped ice pack'], answer:0, tip:'For WINDING you LOOSEN tight clothing, crouch, and take slow deep breaths—never wrap tightly!', svg:null },
+      { id:'u4_75', topic:'u4', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which technology is INCORRECTLY matched to its sport?', options:['Hawk-Eye → swimming false starts','TMO → rugby try reviews','Pressure pads → sprint false starts','Net cord sensor → tennis serves'], answer:0, tip:'Hawk-Eye tracks ball trajectory in tennis/cricket—swimming uses touch pads and underwater cameras!', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RESET MICRO-BREAKS (4 Full-Course Coach Micro-Drills)
+    // =========================================================================
+    const ACTIVE_RESETS = [
+      { emoji:'📋', title:'Coach\'s Clipboard Posture', prompt:'Stand tall, squeeze your scapulae (flat bones!) back, and take 4 slow diaphragmatic breaths to reset your focus.' },
+      { emoji:'🩰', title:'2nd-Class Lever Calf Raises', prompt:'Do 10 crisp calf raises onto your tiptoes! Plantar flexion via gastrocnemius—your body\'s signature 2nd-class lever.' },
+      { emoji:'🦩', title:'Standing Stork Focus Hold', prompt:'Hands on hips, place one foot against your opposite knee for 10 seconds per side—testing static balance and concentration!' },
+      { emoji:'🌬️', title:'4-4-4-4 Arousal Control', prompt:'Inhale 4s, hold 4s, exhale 4s, hold 4s. Lowers heart rate, calms somatic anxiety, and locks in optimal arousal!' }
+    ];
+
+    // =========================================================================
+    // 3. 7 SPOILER-FREE INLINE SVG GENERATORS (ZERO A/B/C/D LABELS)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'lever') {
+        const xs = [64, 170, 276];
+        const drawItem = (x, code) => {
+          if (code === '?') {
+            return `<circle cx="${x}" cy="50" r="18" fill="#FBBA07" stroke="#D99B00" stroke-width="2.5"/>
+                    <text x="${x}" y="55" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">?</text>`;
+          }
+          if (code === 'F') {
+            return `<polygon points="${x},76 ${x - 16},104 ${x + 16},104" fill="#004587"/>
+                    <text x="${x}" y="119" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">Fulcrum</text>`;
+          }
+          if (code === 'R') {
+            return `<rect x="${x - 18}" y="38" width="36" height="28" rx="6" fill="#E73037"/>
+                    <text x="${x}" y="56" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="11">R</text>
+                    <text x="${x}" y="28" text-anchor="middle" fill="#E73037" font-weight="bold" font-size="10.5">Resistance</text>`;
+          }
+          if (code === 'E') {
+            return `<line x1="${x}" y1="30" x2="${x}" y2="62" stroke="#1EB9DC" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="${x},68 ${x - 7},56 ${x + 7},56" fill="#1EB9DC"/>
+                    <text x="${x}" y="22" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">Effort</text>`;
+          }
+          return '';
+        };
+        return `<svg viewBox="0 0 340 128" class="w-full max-w-[320px] h-auto" aria-label="Lever System Diagram">
+          <rect x="34" y="68" width="272" height="8" rx="4" fill="#334155"/>
+          ${spec.items.map((code, i) => drawItem(xs[i], code)).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'spiro') {
+        return `<svg viewBox="0 0 340 180" class="w-full max-w-[330px] h-auto" aria-label="Spirometer Trace">
+          <line x1="50" y1="15" x2="50" y2="155" stroke="#004587" stroke-width="2"/>
+          <line x1="50" y1="155" x2="325" y2="155" stroke="#004587" stroke-width="2"/>
+          <line x1="50" y1="25" x2="320" y2="25" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+          <text x="45" y="29" text-anchor="end" fill="#475569" font-weight="bold" font-size="10">6000</text>
+          <line x1="50" y1="88" x2="320" y2="88" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+          <text x="45" y="92" text-anchor="end" fill="#475569" font-weight="bold" font-size="10">2800</text>
+          <line x1="50" y1="104" x2="320" y2="104" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+          <text x="45" y="108" text-anchor="end" fill="#475569" font-weight="bold" font-size="10">2300</text>
+          <line x1="50" y1="128" x2="320" y2="128" stroke="#CBD5E1" stroke-dasharray="3 3"/>
+          <text x="45" y="132" text-anchor="end" fill="#475569" font-weight="bold" font-size="10">1200</text>
+          <text x="45" y="158" text-anchor="end" fill="#475569" font-weight="bold" font-size="10">0</text>
+          <path d="M 55 104 Q 65 88, 75 104 T 95 104 T 115 104 T 135 104 T 155 104 Q 175 25, 195 25 Q 215 25, 228 128 Q 238 128, 250 104 T 270 104 T 290 104" fill="none" stroke="#004587" stroke-width="2.5"/>
+          <line x1="125" y1="88" x2="125" y2="104" stroke="#1EB9DC" stroke-width="2.5"/>
+          <circle cx="125" cy="74" r="10" fill="#1EB9DC"/><text x="125" y="78" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="11">1</text>
+          <line x1="195" y1="25" x2="195" y2="128" stroke="#E73037" stroke-width="2.5"/>
+          <circle cx="195" cy="76" r="11" fill="#E73037"/><text x="195" y="80" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="11">2</text>
+          <line x1="280" y1="128" x2="280" y2="155" stroke="#FBBA07" stroke-width="2.5"/>
+          <circle cx="300" cy="142" r="10" fill="#FBBA07"/><text x="300" y="146" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">3</text>
+          <text x="188" y="172" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">Volume (ml) vs Time</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'inverted_u') {
+        const yLabel = spec.maskY
+          ? `<rect x="4" y="68" width="24" height="24" rx="6" fill="#FBBA07" stroke="#D99B00" stroke-width="2"/><text x="16" y="84" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">?</text>`
+          : `<text x="18" y="80" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5" transform="rotate(-90 18 80)">Performance</text>`;
+        const xLabel = spec.maskX
+          ? `<rect x="164" y="138" width="32" height="20" rx="6" fill="#FBBA07" stroke="#D99B00" stroke-width="2"/><text x="180" y="152" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">?</text>`
+          : `<text x="180" y="154" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">Arousal</text>`;
+        const zones = spec.zones
+          ? `<circle cx="96" cy="96" r="12" fill="#004587"/><text x="96" y="100" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="11">1</text>
+             <circle cx="180" cy="34" r="12" fill="#1EB9DC"/><text x="180" y="38" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="11">2</text>
+             <circle cx="264" cy="96" r="12" fill="#E73037"/><text x="264" y="100" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="11">3</text>`
+          : '';
+        return `<svg viewBox="0 0 330 164" class="w-full max-w-[310px] h-auto" aria-label="Inverted-U Theory Diagram">
+          <line x1="48" y1="16" x2="48" y2="132" stroke="#004587" stroke-width="2.5"/>
+          <polygon points="48,10 43,20 53,20" fill="#004587"/>
+          <line x1="48" y1="132" x2="314" y2="132" stroke="#004587" stroke-width="2.5"/>
+          <polygon points="320,132 310,127 310,137" fill="#004587"/>
+          <path d="M 64 126 Q 180 -40, 296 126" fill="none" stroke="#004587" stroke-width="3.5" stroke-linecap="round"/>
+          ${yLabel}${xLabel}${zones}
+        </svg>`;
+      }
+
+      if (spec.type === 'pyramid') {
+        const hi = spec.highlight || 0;
+        const tiers = [
+          { lvl: 4, pts: '160,12 126,52 194,52', y: 40 },
+          { lvl: 3, pts: '126,52 92,92 228,92 194,52', y: 77 },
+          { lvl: 2, pts: '92,92 58,132 262,132 228,92', y: 117 },
+          { lvl: 1, pts: '58,132 24,172 296,172 262,132', y: 157 }
+        ];
+        return `<svg viewBox="0 0 320 184" class="w-full max-w-[300px] h-auto" aria-label="Sports Development Pyramid">
+          ${tiers.map(t => {
+            const isHi = hi === t.lvl;
+            return `<polygon points="${t.pts}" fill="${isHi ? '#FBBA07' : '#FFFFFF'}" stroke="${isHi ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                    <text x="160" y="${t.y}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="${isHi ? 14 : 11}">${isHi ? 'Level ' + t.lvl + ' (?)' : 'Level ' + t.lvl}</text>`;
+          }).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'ipm') {
+        const hl = spec.hl || '';
+        const box = (x, y, txt, isHl) => `
+          <rect x="${x}" y="${y}" width="84" height="36" rx="9" fill="${isHl ? '#FBBA07' : '#FFFFFF'}" stroke="${isHl ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+          <text x="${x + 42}" y="${y + 22}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">${txt}</text>`;
+        return `<svg viewBox="0 0 340 132" class="w-full max-w-[330px] h-auto" aria-label="Information Processing Model">
+          ${box(12, 14, spec.a, hl.includes('a'))}
+          <path d="M 96 32 L 122 32" stroke="#1EB9DC" stroke-width="3"/><polygon points="127,32 119,27 119,37" fill="#1EB9DC"/>
+          ${box(128, 14, spec.b, hl.includes('b'))}
+          <path d="M 212 32 L 238 32" stroke="#1EB9DC" stroke-width="3"/><polygon points="243,32 235,27 235,37" fill="#1EB9DC"/>
+          ${box(244, 14, spec.c, hl.includes('c'))}
+          <path d="M 286 50 L 286 98 L 218 98" fill="none" stroke="#E73037" stroke-width="2.5"/><polygon points="212,98 220,93 220,103" fill="#E73037"/>
+          ${box(128, 80, spec.d, hl.includes('d'))}
+          <path d="M 128 98 L 54 98 L 54 56" fill="none" stroke="#E73037" stroke-width="2.5"/><polygon points="54,50 49,58 59,58" fill="#E73037"/>
+        </svg>`;
+      }
+
+      if (spec.type === 'acronym') {
+        const count = spec.letters.length;
+        const w = count > 5 ? 38 : 48;
+        const gap = count > 5 ? 8 : 12;
+        const totalW = count * w + (count - 1) * gap;
+        const startX = (340 - totalW) / 2;
+        return `<svg viewBox="0 0 340 94" class="w-full max-w-[330px] h-auto" aria-label="${spec.title || 'Acronym'}">
+          <text x="170" y="18" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9.5">${spec.title || ''}</text>
+          ${spec.letters.map((ch, i) => {
+            const x = startX + i * (w + gap);
+            const isHi = spec.highlight === i;
+            return `<rect x="${x}" y="28" width="${w}" height="40" rx="9" fill="${isHi ? '#FBBA07' : '#FFFFFF'}" stroke="${isHi ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                    <text x="${x + w / 2}" y="54" text-anchor="middle" fill="#004587" font-weight="bold" font-size="18">${ch}</text>
+                    ${isHi ? `<text x="${x + w / 2}" y="86" text-anchor="middle" fill="#E73037" font-weight="bold" font-size="13">?</text>` : ''}`;
+          }).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Coach Focus'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏆</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${spec.unit || 'FULL COURSE'} FOCUS</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Coach\'s Challenge'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_00';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const QUESTION_TIME = 20.0;
+
+    const TOPIC_META = [
+      { key: 'all', label: 'Full Course — All 4 Units (300 Qs)' },
+      { key: 'u1',  label: 'Unit 1: Anatomy & Physiology (75)' },
+      { key: 'u2',  label: 'Unit 2: Health, Fitness & Training (75)' },
+      { key: 'u3',  label: 'Unit 3: Skill Acquisition & Psychology (75)' },
+      { key: 'u4',  label: 'Unit 4: Social, Cultural & Ethical (75)' }
+    ];
+
+    const TOPIC_NAMES = {
+      u1: 'Unit 1: Anatomy & Physiology',
+      u2: 'Unit 2: Health, Fitness & Training',
+      u3: 'Unit 3: Skill Acquisition & Psychology',
+      u4: 'Unit 4: Social, Cultural & Ethical'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: QUESTION_TIME,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_00_coach')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_igcse_00_coach', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Master Coach', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Head Coach', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Tactician', icon: '🥈' };
+      return { name: 'Assistant', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN & URL PARAMS
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE (BALANCED 3-PER-UNIT FULL-COURSE SAMPLING)
+    // =========================================================================
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+      let chosen = [];
+
+      if (state.selectedTopic === 'all') {
+        // Draw 3 questions from each of the 4 official units (12 total), then shuffle
+        ['u1', 'u2', 'u3', 'u4'].forEach(unitKey => {
+          const unitPool = QUESTIONS.filter(q => q.topic === unitKey);
+          chosen.push(...seededShuffle(unitPool, rng).slice(0, 3));
+        });
+        chosen = seededShuffle(chosen, rng);
+      } else {
+        const pool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+        chosen = seededShuffle(pool, rng).slice(0, 12);
+      }
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / QUESTION_TIME) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch (e) {
+        showToast('Copy URL from address bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const p = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
