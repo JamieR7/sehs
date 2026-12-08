@@ -1,0 +1,2060 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football (Soccer) — Middle School PE Sideline Challenge | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(251, 186, 7, 0); }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Clean Print Layout for Reflection Diary Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      #ref-modal,
+      #report-modal,
+      #reset-modal,
+      #toast,
+      .no-print {
+        display: none !important;
+      }
+      #diary-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+      #diary-sheet-box {
+        box-shadow: none !important;
+        border: 2px solid #004587 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      #diary-sheet-body {
+        overflow: visible !important;
+      }
+      .print-hide-textarea {
+        display: none !important;
+      }
+      .print-mirror-box {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden md:inline">Back to Sideline Hub</span>
+          <span class="md:hidden">Hub</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
+            Football (Soccer) <span class="text-[#1EB9DC]">Sideline Challenge</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Collège du Léman • Middle School PE
+          </div>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
+          <span>📖</span>
+          <span class="hidden sm:inline">Quick Reference Guide</span>
+          <span class="sm:hidden">Guide</span>
+        </button>
+        <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden md:inline">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Tampered / Invalid Teacher Report Banner -->
+      <div id="tamper-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-red-50 text-red-900 shadow-md border-2 border-[#E73037] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🚨</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide text-[#E73037]">Tampered or Invalid Report Link</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              This score link failed verification. Please ask the student to copy a fresh link directly from their results screen.
+            </div>
+          </div>
+        </div>
+        <button id="dismiss-tamper-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#E73037]/15 hover:bg-[#E73037]/25 text-xs font-bold text-[#E73037]">Dismiss</button>
+      </div>
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              ⚽ Sideline Learning • Adaptive 2-Run Session
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              01. Football (Soccer)
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              60 Middle School PE questions across 5 lenses. Complete Run 1, take on a second set of fresh questions in Run 2, and screenshot your Reflection Diary Sheet!
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- 1. Lens Filter Chips -->
+        <div class="mb-5">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 2. Selectable Timer -->
+        <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+            2. ⏱️ How much time do you think you need per question?
+          </div>
+          <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Unmistakable Clickable Quick Reference Playbook Callout -->
+        <button id="open-ref-btn" class="btn-tactile w-full mb-4 p-4 rounded-2xl bg-gradient-to-r from-[#FBBA07]/25 via-amber-50 to-[#1EB9DC]/15 hover:from-[#FBBA07]/40 hover:to-[#1EB9DC]/25 border-2 border-[#FBBA07] text-left flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl sm:text-3xl shrink-0">📖</span>
+            <div>
+              <div class="font-extrabold text-sm sm:text-base text-[#004587]">
+                Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Football Quick Reference Playbook →
+              </div>
+              <div class="text-xs text-slate-600 font-medium mt-0.5">
+                Fast, punchy cheat-sheet covering all 5 lenses before you kick off.
+              </div>
+            </div>
+          </div>
+          <span class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+            CLICK TO OPEN
+          </span>
+        </button>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span id="start-btn-label">START RUN 1 — 12 QUESTIONS</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
+          </div>
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div id="hud-timer-pill" class="px-2.5 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs text-[#004587]">40s</div>
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            </div>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+
+      <!-- Coach's Adaptive Recommendation Card (Shown after Run 1) -->
+      <div id="coach-rec-card" class="hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#004587] to-[#005eb8] text-white shadow-lg border-2 border-[#FBBA07]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
+              🎯 Next Step • Run 2
+            </span>
+            <h3 id="coach-rec-title" class="font-extrabold text-lg sm:text-xl m-0">Ready for Run 2!</h3>
+            <p id="coach-rec-text" class="text-xs sm:text-sm text-white/90 mt-1 mb-0"></p>
+          </div>
+          <button id="coach-rec-btn" class="btn-tactile shrink-0 px-6 py-3.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md">
+            Start Run 2 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Card -->
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div id="res-run-subtitle" class="text-xs font-bold uppercase tracking-widest text-slate-400">Run 1 Final Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap mb-6">
+          <span id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider">Captain Rank</span>
+          <span id="res-time-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider">⏱️ 40s Timer</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
+        <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
+          <span>📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)</span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#004587]/20">🔄 Play Another Run</button>
+          <button id="sideline-scout-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-sm sm:text-base">👀 20s Sideline Scout</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span>📖 Click to Review the Quick Reference Playbook</span>
+          </button>
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
+        </div>
+      </div>
+
+      <!-- Student Name + Verified Teacher Score Link (Single Clean Card) -->
+      <div class="cdl-card p-6 border-2 border-[#004587]/20 bg-gradient-to-br from-white to-[#f4f7f9] space-y-3.5">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider mb-1">🔒 Proof of Work for Your Teacher</span>
+          <h3 class="font-extrabold text-base sm:text-lg text-[#004587] m-0">Enter Your Name &amp; Copy Verified Teacher Score Link</h3>
+          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">Your name also auto-fills your Reflection Diary Sheet. The link encodes your timer and both runs if you completed Run 2.</p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="student-name-input" type="text" maxlength="32" placeholder="Your Name (e.g. Alex M.)" class="flex-1 px-4 py-3 rounded-full border-2 border-slate-200 focus:border-[#004587] focus:outline-none text-sm font-bold text-[#004587] bg-white" />
+          <button id="copy-teacher-link-btn" class="btn-tactile shrink-0 py-3 px-6 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2">
+            <span>📋 Copy Teacher Score Link</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Accuracy Breakdown by Lens -->
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Lens (Latest Run)</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRINTABLE / SCREENSHOT REFLECTION DIARY SHEET MODAL ==================== -->
+  <div id="diary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div id="diary-sheet-box" class="cdl-card max-w-2xl w-full max-h-[92vh] flex flex-col animate-pop overflow-hidden border-2 border-[#004587]">
+      <!-- Sheet Header -->
+      <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
+          <h3 class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">⚽ Football (Soccer) — Sideline Reflection Diary Sheet</h3>
+          <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
+            <span>👤 <strong id="sh-name">Student</strong></span>
+            <span>📅 <span id="sh-date">—</span></span>
+            <span>🎯 <span id="sh-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <button id="close-diary-x" class="no-print btn-tactile w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">×</button>
+      </div>
+
+      <!-- Run Summary Pills Strip -->
+      <div id="sh-runs-strip" class="px-5 py-3 bg-[#f4f7f9] border-b border-slate-200 flex flex-wrap gap-2 items-center justify-between text-xs"></div>
+
+      <!-- Sheet Body -->
+      <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Metacognitive Timer Reflection -->
+        <div class="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3.5">
+          <label for="sh-time-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
+            ⏱️ My Time Choice
+          </label>
+          <textarea id="sh-time-reflection" rows="2" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+        <!-- RUN 1 SECTION -->
+        <div class="rounded-xl border-2 border-[#004587]/20 p-3.5 space-y-2.5 bg-white">
+          <div id="sh-run1-heading" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 1 Reflection</div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+            <div id="sh-r1-knew-title" class="text-xs font-extrabold text-emerald-800 mb-1">✅ In my first run, I knew that...</div>
+            <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+            <div class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+        </div>
+
+        <!-- RUN 2 SECTION -->
+        <div id="sh-run2-container"></div>
+
+        <!-- Links to Other Subjects / Sports -->
+        <div class="bg-[#1EB9DC]/10 border border-[#1EB9DC]/30 rounded-xl p-3.5">
+          <label for="sh-links-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
+            🔗 Links to Other Subjects &amp; Sports
+          </label>
+          <textarea id="sh-links-reflection" rows="2" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+      </div>
+
+      <!-- Sheet Footer Actions (Hidden when printing) -->
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap gap-2">
+          <button id="print-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-xs sm:text-sm">🖨️ Print / Save as PDF</button>
+          <button id="copy-diary-text-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-xs sm:text-sm">📋 Copy Text for Diary</button>
+        </div>
+        <button id="close-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK REFERENCE PLAYBOOK MODAL ==================== -->
+  <div id="ref-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-2xl w-full max-h-[86vh] flex flex-col animate-pop overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Sideline Cheat-Sheet</div>
+          <h3 class="font-extrabold text-lg sm:text-xl m-0">📖 Football Quick Reference Playbook</h3>
+        </div>
+        <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
+      </div>
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">1. Skills &amp; Technique — "Boss the Ball"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Inside of the foot = Accuracy:</strong> It's the widest, flattest part of your boot. Point your <strong>plant foot</strong> (the non-kicking one) straight at your target like a compass.</li>
+            <li><strong>Laces = Power:</strong> Want to hammer a shot? Strike with your laces and keep your <strong>knee and chest over the ball</strong>—leaning back launches it into orbit.</li>
+            <li><strong>Cushion your first touch:</strong> Relax your foot and pull it slightly back as the ball arrives so it drops dead at your feet instead of bouncing to a defender.</li>
+            <li><strong>Head-up dribbling:</strong> Soft, close touches let you glance up and read the pitch—if you only stare at your boots, you'll run straight into trouble.</li>
+            <li><strong>Goalkeepers:</strong> Stay light on the balls of your feet and lock thumbs/index fingers into a <strong>"W" shape</strong> behind high shots.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">2. Tactics &amp; Decision-Making — "Play Smarter, Not Just Harder"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Ditch "bee-hive" football:</strong> When everyone swarms the ball, nobody has room to play. Spread out wide to stretch defenders.</li>
+            <li><strong>Pass, move, make triangles:</strong> The second you pass, jog into an open passing lane. Triangles always give the ball carrier two easy options.</li>
+            <li><strong>Switch the play:</strong> One side packed? Ping it across to the quiet wing where your team has time.</li>
+            <li><strong>Defend goal-side &amp; jockey:</strong> Stay between the attacker and your own goal. Stay low and delay them instead of diving in recklessly.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">3. Rules, Safety &amp; Fair Play — "Know the Whistle"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Throw-ins:</strong> Whole ball over the sideline. Both feet grounded on/behind the line, both hands smoothly over your head.</li>
+            <li><strong>Corner vs. Goal Kick:</strong> Whole ball over the goal line—last touched by a defender = <strong>Corner kick</strong>; last touched by an attacker = <strong>Goal kick</strong>.</li>
+            <li><strong>Direct, Indirect &amp; Penalties:</strong> Serious fouls (tripping, pushing, handball) = direct free kick (or a <strong>penalty</strong> inside the box). Technical fouls (like offside or keeper picking up a back-pass) = indirect free kick.</li>
+            <li><strong>Safety &amp; Respect:</strong> Shin pads on, laces tied, zero slide tackles in PE. Kick the ball out for an injured player and respect the referee's whistle.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">4. Links &amp; Transfer — "PE Meets the Rest of School"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>Maths on the pitch:</strong> Passing triangles use geometry and angles. League tables use arithmetic (Win = 3, Draw = 1, Loss = 0) and <strong>Goal Difference = Goals Scored − Goals Conceded</strong>.</li>
+            <li><strong>Science in motion:</strong> Gravity pulls lofted balls down, air resistance slows them, wet grass cuts friction so passes skid faster, and your <strong>quadriceps</strong> fire to straighten your knee when kicking.</li>
+            <li><strong>Invasion-game transfer:</strong> Finding space, triangles, and goal-side defending work the exact same way in <strong>Basketball, Floor Hockey, Benchball, and Flag Football</strong>.</li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">5. History &amp; Place in Society — "How It Took Over the World"</h4>
+          <ul class="list-disc pl-5 space-y-1.5 m-0">
+            <li><strong>1863 &amp; "Soccer":</strong> Ancient kicking games like <em>Cuju</em> started in China over 2,000 years ago, and England's FA wrote the first modern rules in <strong>1863</strong>. "Soccer" is just slang for <em>As<strong>soc</strong>iation Football</em>.</li>
+            <li><strong>World Cup:</strong> First hosted and won by <strong>Uruguay in 1930</strong>—now played every 4 years. The FIFA Women's World Cup is breaking global viewership records.</li>
+            <li><strong>Football for everyone:</strong> Minimal gear needed (just a ball and space), plus awesome inclusive formats like <strong>Walking Football</strong>, <strong>Amputee Football</strong>, and Paralympic <strong>Blind Football</strong> (played with a ball containing bells!).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-[#f8f9fa] text-right">
+        <button id="close-ref-footer-btn" class="btn-tactile px-6 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Ready to Play — Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIFIED TEACHER REPORT CARD MODAL ==================== -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+          <span>✅</span> Verified CDL Score Report
+        </span>
+        <button id="close-report-x" class="btn-tactile w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">×</button>
+      </div>
+
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Student</div>
+        <h2 id="rpt-name" class="font-extrabold text-2xl text-[#004587] m-0">Student Name</h2>
+        <div class="text-xs text-slate-500 font-semibold mt-1">
+          <span id="rpt-module">01 Football (Soccer)</span> • <span id="rpt-filter">All 5 Lenses</span>
+        </div>
+        <div class="text-xs text-slate-500 font-semibold mt-0.5">
+          Completed: <span id="rpt-time">—</span>
+        </div>
+      </div>
+
+      <!-- Run 1 & Run 2 Summary Cards -->
+      <div id="rpt-runs-box" class="space-y-2.5 mb-5"></div>
+      <div id="rpt-teacher-note" class="hidden mb-5 px-3.5 py-2.5 rounded-xl bg-[#004587]/5 border border-[#004587]/15 text-xs font-bold text-[#004587]"></div>
+
+      <div class="mb-6">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Latest Run — Lens Breakdown</div>
+        <div id="rpt-breakdown" class="space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <button id="close-report-btn" class="btn-tactile w-full py-3.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">
+        Close Report &amp; View Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 20s SIDELINE SCOUT MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">👀 20s Sideline Scout Break</div>
+      <div id="reset-emoji" class="text-5xl my-2">👀</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Sideline Scout</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 60 MIDDLE SCHOOL PE FOOTBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. SKILLS & TECHNIQUE (4E, 4M, 4H) =====================
+      { id:'sk01', topic:'skills', difficulty:'easy', type:'mcq', badge:'Passing Cue', prompt:'Look at the boot diagram. Which zone (1: Inside, 2: Laces, or 3: Sole/Outside) gives the most ACCURATE short pass?', options:['Zone 1 — inside of the foot','Zone 2 — top of the laces','Zone 3 — bottom of the sole','The very tip of the toe'], answer:0, tip:'The inside of the foot creates a wide, flat surface that makes short passes accurate and easy to control.', takeaway:'using the inside of the foot gives the most accurate short pass', svg:{ type:'boot_zones' } },
+      { id:'sk02', topic:'skills', difficulty:'easy', type:'mcq', badge:'Shooting Cue', prompt:'Look at the boot diagram. Which zone is best for striking a POWERFUL shot at goal?', options:['Zone 2 — top of the laces','Zone 1 — inside of the foot','Zone 3 — bottom of the sole','The back of the heel'], answer:0, tip:'Striking through the ball with your laces (instep) generates much more power than the side of the foot.', takeaway:'striking with the laces (instep) generates the most shooting power', svg:{ type:'boot_zones' } },
+      { id:'sk03', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling past defenders, should your eyes stay glued to the ball or glance UP to scan the pitch?', options:['Glance UP to scan','Glued to the ball'], answer:0, tip:'Keeping your head up lets you spot open teammates, defenders, and space before you run into trouble.', takeaway:'keeping your head up while dribbling lets you scan for teammates and space', svg:null },
+      { id:'sk04', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'For a legal throw-in, must BOTH feet stay on the ground when you release the ball?', options:['Yes — both feet down','No — jump for power'], answer:0, tip:'Lifting a foot off the ground during a throw-in is a foul throw and hands possession to the other team.', takeaway:'both feet must stay on the ground during a legal football throw-in', svg:null },
+
+      { id:'sk05', topic:'skills', difficulty:'medium', type:'mcq', badge:'Plant Foot', prompt:'When passing or shooting, where should your non-kicking (plant) foot be placed?', options:['Beside the ball, pointing at target','Far behind the ball, facing sideways','Directly on top of the ball','Crossed behind your kicking leg'], answer:0, tip:'Your plant foot acts like a compass—place it beside the ball pointing straight where you want the ball to go.', takeaway:'placing your plant foot beside the ball pointing at the target improves accuracy', svg:null },
+      { id:'sk06', topic:'skills', difficulty:'medium', type:'mcq', badge:'Ball Control', prompt:'How do you CUSHION (trap) a fast pass so the ball stays close to your feet?', options:['Relax foot and pull back on contact','Stiffen leg and kick it back hard','Jump over the ball as it arrives','Stop it with your hands first'], answer:0, tip:'Pulling your foot slightly back ("giving" with the ball) absorbs its speed so it drops neatly at your feet.', takeaway:'relaxing and pulling your foot back on contact cushions a fast pass cleanly', svg:null },
+      { id:'sk07', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues for good DRIBBLING in tight spaces.', options:['Use soft, close touches','Keep your head up to scan','Kick it 10 metres ahead','Look straight at your shoes'], answer:[0,1], tip:'Soft touches keep the ball under control, and scanning with your head up helps you pick the right path.', takeaway:'good dribbling combines soft, close touches with glancing up to scan the pitch', svg:null },
+      { id:'sk08', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO rules for a legal THROW-IN technique.', options:['Both hands behind & over head','Both feet stay on the ground','Throw with one hand like baseball','Step 2 metres onto the pitch'], answer:[0,1], tip:'A legal throw-in uses both hands evenly from behind and over the head, with both feet on or behind the line.', takeaway:'a legal throw-in uses both hands over the head with both feet grounded', svg:null },
+
+      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Shooting Low', prompt:'A player keeps blasting their shots high over the crossbar. What simple fix helps keep shots LOW?', options:['Keep your knee and body over ball','Lean far backwards as you kick','Kick under the ball with your toe','Close your eyes on contact'], answer:0, tip:'Leaning back lifts the ball into the sky—keeping your knee and chest over the ball keeps shots low and on target.', takeaway:'keeping your knee and body over the ball helps keep shots low and on target', svg:null },
+      { id:'sk10', topic:'skills', difficulty:'hard', type:'mcq', badge:'Goalkeeping', prompt:'When a goalkeeper catches a high shot at chest or head height, what shape should their thumbs and index fingers make?', options:['A "W" shape behind the ball','Two closed fists side by side','Palms facing away from the ball','Fingers crossed together tightly'], answer:0, tip:'The "W" shape (thumbs close together, fingers spread) creates a safe barrier so the ball cannot slip through.', takeaway:'goalkeepers make a "W" shape behind the ball to catch high shots safely', svg:null },
+      { id:'sk11', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about a goalkeeper\'s ready stance is FALSE?', options:['Stand flat-footed with straight legs','Keep weight on the balls of the feet','Keep knees slightly bent and balanced','Keep hands ready at waist height'], answer:0, tip:'Standing flat-footed with straight legs makes it slow to dive—stay light on the balls of your feet!', takeaway:'goalkeepers stay on the balls of their feet with knees bent so they can react fast', svg:null },
+      { id:'sk12', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about accurate short passing is FALSE?', options:['Poke the ball with the tip of your toe','Use the inside of your foot','Point your plant foot at the target','Follow through towards your target'], answer:0, tip:'Toe-poking gives a tiny contact point so the ball spins unpredictably—use the inside of your foot!', takeaway:'toe-poking makes passes unpredictable, so the inside of the foot is far more accurate', svg:{ type:'boot_zones' } },
+
+      // ===================== 2. TACTICS & DECISION-MAKING (4E, 4M, 4H) =====================
+      { id:'ta01', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Moving Into Space', prompt:'Your teammate (BALL) is attacking to the right, and two red defenders (X) are blocking the middle. Which numbered spot is the best OPEN SPACE to run into for an easy pass?', options:['Spot 3 — wide open passing lane','Spot 1 — hidden behind a defender','Spot 2 — crowded next to teammate','Stay behind the red defenders'], answer:0, tip:'Spot 3 gives your teammate a clear, unblocked passing lane away from both red defenders!', takeaway:'moving into an open passing lane away from defenders gives your teammate an easy option', svg:{ type:'pitch_space' } },
+      { id:'ta02', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after you pass the ball to a teammate, should you STAY STILL or MOVE into open space?', options:['Move into open space','Stay still and watch'], answer:0, tip:'"Pass and move" keeps the attack alive and gives your teammate an immediate return option.', takeaway:'passing and moving into space keeps the attack flowing', svg:null },
+      { id:'ta03', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'If the right side of the pitch is packed with players, should you SWITCH PLAY to the open left side?', options:['Yes — switch to space','No — force into crowd'], answer:0, tip:'Switching play moves the ball away from the crowd into open space where your team has time.', takeaway:'switching play moves the ball away from crowded areas into open space', svg:null },
+      { id:'ta04', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Using Width', prompt:'How does spreading out WIDE toward the sidelines help your team when attacking?', options:['Stretches defenders & opens central gaps','Makes the pitch much narrower','Bunches everyone near the ball','Prevents any throw-ins happening'], answer:0, tip:'Using width pulls defenders apart, opening up space in the middle or down the wings.', takeaway:'using width stretches defenders apart and creates space in the middle', svg:null },
+
+      { id:'ta05', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Passing Triangles', prompt:'Why do coaches always ask teams to form PASSING TRIANGLES around the ball carrier?', options:['Gives the ball carrier 2 passing options','Makes all players stand in one line','Forces defenders to stand in goal','Stops the ball going out of play'], answer:0, tip:'A triangle gives the player with the ball at least two angled passing options, making it much harder to defend.', takeaway:'forming passing triangles gives the ball carrier two angled passing options', svg:null },
+      { id:'ta06', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Defending', prompt:'What does defending "GOAL-SIDE" mean in football?', options:['Stay between attacker and your goal','Stand behind the attacker\'s back','Chase the ball into the corner','Wait near the halfway line'], answer:0, tip:'Being goal-side means positioning yourself between your opponent and your own goal so they cannot run straight through.', takeaway:'defending goal-side means staying between the attacker and your own goal', svg:null },
+      { id:'ta07', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to support a teammate who has the ball.', options:['Move into an open passing lane','Call out clearly ("Here!" / "Left!")','Stand directly behind a defender','Crowd within 1 metre of them'], answer:[0,1], tip:'Good support = moving into a clear lane and communicating so your teammate knows where you are.', takeaway:'moving into a clear lane and calling out clearly are the best ways to support a teammate', svg:{ type:'pitch_space' } },
+      { id:'ta08', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO good habits when your team is DEFENDING.', options:['Stay goal-side of your marker','Jockey sideways to delay play','All 5 players chase the ball','Turn your back on the ball'], answer:[0,1], tip:'Goal-side positioning and patient jockeying keep your defence solid and organised.', takeaway:'good defending relies on staying goal-side and jockeying patiently', svg:null },
+
+      { id:'ta09', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Defending', prompt:'An attacker is dribbling straight at you. Why is JOCKEYING (staying low and delaying) smarter than diving in?', options:['Slows attacker & stops easy beat','Lets the attacker sprint past you','Guarantees a free kick against you','Forces your goalkeeper to leave goal'], answer:0, tip:'If you dive in and miss, the attacker is gone! Jockeying buys time for teammates to get back and help.', takeaway:'jockeying slows down an attacker and buys time for teammates instead of diving in', svg:null },
+      { id:'ta10', topic:'tactics', difficulty:'hard', type:'mcq', badge:'2v1 Attack', prompt:'You and a teammate have a 2v1 against one defender. The defender steps towards YOU. What is the smartest play?', options:['Pass to your open teammate','Dribble straight into the defender','Kick the ball out of bounds','Stop and wait for more defenders'], answer:0, tip:'In a 2v1, commit the defender—once they step to you, your teammate is free for an easy pass!', takeaway:'in a 2v1, passing once the defender commits to you leaves your teammate wide open', svg:null },
+      { id:'ta11', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about good attacking spacing is FALSE?', options:['Everyone should bunch around the ball','Spread wide to stretch defenders','Form neat passing triangles','Switch play to the open wing'], answer:0, tip:'"Bee-hive" bunching leaves zero space to pass and makes it easy for one defender to block everyone!', takeaway:'avoiding "bee-hive" bunching creates space and better passing options', svg:null },
+      { id:'ta12', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical choice is INCORRECT when your teammate is trapped near the sideline?', options:['Run far away to the opposite goal line','Offer a short angled support pass','Call out "drop!" for a back pass','Move into a clear triangle spot'], answer:0, tip:'A trapped teammate needs a close, safe passing option (sideways or slightly back)—not someone hiding far away!', takeaway:'a trapped teammate needs a close, angled support pass rather than everyone running far away', svg:null },
+
+      // ===================== 3. RULES, SAFETY & FAIR PLAY (4E, 4M, 4H) =====================
+      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Pitch Restarts', prompt:'Look at the pitch diagram. The ball rolls completely over Line 1 (the sideline). How does play restart?', options:['Throw-in','Corner kick','Goal kick','Penalty kick'], answer:0, tip:'When the whole ball crosses the sideline (touchline), the other team restarts with a throw-in.', takeaway:'when the whole ball crosses the sideline, play restarts with a throw-in', svg:{ type:'pitch_restarts' } },
+      { id:'ru02', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Handball Rule', prompt:'Who is the ONLY player allowed to handle the ball with their hands, and WHERE?', options:['Goalkeeper inside their penalty box','Captain anywhere on the pitch','Defenders inside the centre circle','Any player during a corner kick'], answer:0, tip:'Only the goalkeeper can use their hands, and only inside their own penalty area!', takeaway:'only the goalkeeper can use their hands, and only inside their own penalty box', svg:null },
+      { id:'ru03', topic:'rules_safety', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'If a player on the other team falls down injured, is kicking the ball out of play good SPORTSMANSHIP?', options:['Yes — great fair play','No — keep attacking'], answer:0, tip:'Stopping play so an injured opponent can get help is one of the best examples of sportsmanship in football.', takeaway:'kicking the ball out of play for an injured opponent is great sportsmanship', svg:null },
+      { id:'ru04', topic:'rules_safety', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO safety checks you should always do before playing a football match.', options:['Wear shin pads under socks','Tie your shoelaces tightly','Wear loose necklaces & rings','Skip the warm-up completely'], answer:[0,1], tip:'Shin pads protect your tibia from stray kicks, and tied laces prevent tripping!', takeaway:'wearing shin pads and tying laces tightly are essential pre-match safety checks', svg:null },
+
+      { id:'ru05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Pitch Restarts', prompt:'Look at the pitch diagram. A DEFENDER kicks the ball over their own Line 2 (goal line). How does play restart?', options:['Corner kick for attackers','Goal kick for defenders','Throw-in from the side','Kick-off at the centre'], answer:0, tip:'Last touched by a defender over their own goal line = Corner kick! Last touched by an attacker = Goal kick.', takeaway:'if a defender knocks the ball over their own goal line, the attackers get a corner kick', svg:{ type:'pitch_restarts' } },
+      { id:'ru06', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Pitch Restarts', prompt:'Look at the pitch diagram. An ATTACKER shoots wide over Line 2 (goal line). How does play restart?', options:['Goal kick for defenders','Corner kick for attackers','Throw-in from the corner','Free kick at halfway'], answer:0, tip:'When an attacker sends the ball over the opponent\'s goal line without scoring, it\'s a goal kick.', takeaway:'when an attacker shoots wide over the goal line, play restarts with a goal kick', svg:{ type:'pitch_restarts' } },
+      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Safety in PE', prompt:'Why are SLIDE TACKLES and STUDS-UP tackles banned in Middle School PE lessons?', options:['High risk of ankle and shin injuries','They make the game too slow','They wear out the football too fast','They are only allowed on grass'], answer:0, tip:'Staying on your feet and playing the ball cleanly keeps everyone safe from nasty collisions and sprains.', takeaway:'avoiding slide tackles and studs-up challenges prevents ankle and shin injuries in PE', svg:null },
+      { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways to show great FAIR PLAY during a PE football game.', options:['Shake hands after the match','Respect the referee\'s calls','Argue loudly after every foul','Laugh when a teammate misses'], answer:[0,1], tip:'Respecting officials, encouraging teammates, and shaking hands win or lose are core CDL sportsmanship values.', takeaway:'respecting the referee and shaking hands after the game show great fair play', svg:null },
+
+      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Offside Basics', prompt:'In simple middle-school terms, what is the OFFSIDE rule designed to prevent?', options:['Goal-hanging behind the last defender','Passing backwards to your keeper','Dribbling past two midfielders','Taking a quick throw-in'], answer:0, tip:'Offside stops attackers from camping next to the opponent\'s goal waiting for a long kick.', takeaway:'the offside rule prevents attackers from goal-hanging behind the last defender', svg:null },
+      { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'On a KICK-OFF at the centre spot (Zone 3), can you pass the ball backwards to a teammate?', options:['Yes — any direction','No — forwards only'], answer:0, tip:'Modern football rules allow the kick-off to be played in any direction, including backwards to a teammate.', takeaway:'a kick-off can be passed in any direction, including backwards to a teammate', svg:{ type:'pitch_restarts' } },
+      { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the ball going "OUT OF PLAY" over the sideline is FALSE?', options:['It is out as soon as it touches the line','The WHOLE ball must cross the line','If part touches the line, it is in play','Play restarts with a throw-in'], answer:0, tip:'Classic football rule! If ANY part of the ball is still touching the line, it is IN PLAY. The WHOLE ball must cross!', takeaway:'a football is only out of play when the entire ball crosses over the line', svg:{ type:'pitch_restarts' } },
+      { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which action is ILLEGAL (a foul) in PE football?', options:['Pushing an opponent from behind','Passing with the inside of foot','Jockeying sideways to defend','Calling for a pass in space'], answer:0, tip:'Pushing, tripping, or holding an opponent is a foul—always play the ball cleanly!', takeaway:'pushing, tripping, or holding an opponent is a foul—always play the ball cleanly', svg:null },
+
+      // ===================== 4. LINKS & TRANSFER (4E, 4M, 4H) =====================
+      { id:'li01', topic:'links', difficulty:'easy', type:'mcq', badge:'Cross-Sport Link', prompt:'"Moving into open space after you pass" is a key football tactic. Which other PE sports use this EXACT same idea?', options:['Basketball, Floor Hockey & Benchball','100m sprinting & High Jump','Solo swimming & Shot Put','Gymnastics beam & Long Jump'], answer:0, tip:'Football, Basketball, Floor Hockey, Benchball, and Flag Football are all INVASION GAMES—space and passing transfer to all of them!', takeaway:'moving into open space transfers directly to Basketball, Floor Hockey, and Benchball', svg:{ type:'focus_card', label:'Links & Transfer' } },
+      { id:'li02', topic:'links', difficulty:'easy', type:'mcq', badge:'Cross-Sport Link', prompt:'Staying "goal-side" when defending in football transfers directly to which other Middle School PE unit?', options:['Floor Hockey & Basketball','Track & Field Long Jump','Gymnastics Acrosport','Solo 1500m pacing'], answer:0, tip:'In every invasion game, staying between your opponent and the goal/hoop stops easy scoring chances.', takeaway:'goal-side defending transfers to all invasion games like Floor Hockey and Basketball', svg:null },
+      { id:'li03', topic:'links', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'During a football match, your HEART RATE and BREATHING RATE rise to deliver more OXYGEN to working muscles: TRUE or FALSE?', options:['True — delivers O₂','False — saves O₂'], answer:0, tip:'Working leg muscles need extra oxygen to release energy, so your heart pumps faster and you breathe deeper.', takeaway:'heart rate and breathing rate rise during football to deliver extra oxygen to muscles', svg:null },
+      { id:'li04', topic:'links', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Does using "passing triangles" in football connect directly to GEOMETRY (angles & shapes) in Maths?', options:['Yes — angles & lanes','No — unrelated to Maths'], answer:0, tip:'Triangles create diagonal passing angles around defenders—pure geometry in action on the pitch!', takeaway:'passing triangles connect PE tactics directly to angles and geometry in Maths', svg:null },
+
+      { id:'li05', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'When you kick a football high into the air, which TWO forces act on it in flight (Science)?', options:['Gravity & air resistance','Magnetism & electricity','Evaporation & melting','Friction & ground reaction'], answer:0, tip:'Gravity pulls the ball back down to the pitch while air resistance (drag) slows it down.', takeaway:'gravity pulls a kicked football down while air resistance slows it in flight', svg:null },
+      { id:'li06', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'When you straighten your leg to kick a football, which front thigh muscle contracts to power the kick?', options:['Quadriceps','Biceps','Deltoids','Abdominals'], answer:0, tip:'Your quadriceps (front of thigh) extend the knee to strike the ball, while your hamstrings relax!', takeaway:'the quadriceps (front thigh muscle) contract to straighten the knee when kicking', svg:null },
+      { id:'li07', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Your team scored 8 goals and conceded 5 goals. What is your GOAL DIFFERENCE (Maths)?', options:['+3 goals','+13 goals','-3 goals','+5 goals'], answer:0, tip:'Goal difference is Goals Scored MINUS Goals Conceded: 8 − 5 = +3 goals!', takeaway:'goal difference is calculated by subtracting goals conceded from goals scored (8 − 5 = +3)', svg:null },
+      { id:'li08', topic:'links', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components of fitness (from the Panthers Fitness Challenge) that help a midfielder last a full match and dodge tackles.', options:['Cardiovascular endurance','Agility','Holding breath underwater','Static handstand balance'], answer:[0,1], tip:'Stamina (cardiovascular endurance) keeps you running all game, and agility lets you change direction quickly!', takeaway:'cardiovascular endurance and agility are key Panthers Fitness components for football', svg:null },
+
+      { id:'li09', topic:'links', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'Why does a football skid much FASTER across a wet grass pitch than a dry one (Science)?', options:['Water reduces surface friction','Water makes the ball heavier','Gravity stops working in rain','The ball turns into ice'], answer:0, tip:'A thin layer of water reduces friction between the ball and grass, so passes zip faster!', takeaway:'a wet pitch reduces surface friction, causing a football to skid faster', svg:null },
+      { id:'li10', topic:'links', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'In a class tournament (Win = 3 pts, Draw = 1 pt, Loss = 0 pts), your team has 2 wins, 1 draw, and 1 loss. Total points?', options:['7 points','6 points','4 points','9 points'], answer:0, tip:'(2 × 3) + (1 × 1) + (1 × 0) = 6 + 1 + 0 = 7 points!', takeaway:'football league points use Maths: 3 points for a win, 1 for a draw, and 0 for a loss', svg:null },
+      { id:'li11', topic:'links', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO muscles in the upper leg that work as a pair when you swing your leg back and kick a football.', options:['Quadriceps','Hamstrings','Biceps','Triceps'], answer:[0,1], tip:'Hamstrings bend (flex) your knee on the backswing; quadriceps straighten (extend) your knee to kick!', takeaway:'the quadriceps and hamstrings work together as a pair to bend and kick the leg', svg:null },
+      { id:'li12', topic:'links', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which skill from Football does NOT transfer directly to Floor Hockey?', options:['Passing with your feet every time','Scanning with your head up','Creating passing triangles','Defending goal-side of rivals'], answer:0, tip:'In Floor Hockey you pass with a stick (though you can stop the puck with a foot), whereas vision, triangles, and defending transfer 100%!', takeaway:'scanning, passing triangles, and goal-side defending transfer from Football to Floor Hockey', svg:null },
+
+      // ===================== 5. HISTORY & PLACE IN SOCIETY (4E, 4M, 4H) =====================
+      { id:'hi01', topic:'history', difficulty:'easy', type:'mcq', badge:'Global Reach', prompt:'Why is football the most widely played sport in the world across rich and developing countries alike?', options:['Needs minimal equipment & space','Requires expensive ice rinks','Only played in indoor arenas','Needs 30 players on each team'], answer:0, tip:'All you really need is a ball (or rolled-up socks!) and two jackets for goalposts—making it accessible everywhere.', takeaway:'football is the world\'s most popular sport partly because it needs very little equipment', svg:{ type:'focus_card', label:'History & Society' } },
+      { id:'hi02', topic:'history', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'How often is the FIFA World Cup (Men\'s and Women\'s) held?', options:['Every 4 years','Every single year'], answer:0, tip:'Both the Men\'s and Women\'s FIFA World Cups take place every 4 years.', takeaway:'both the Men\'s and Women\'s FIFA World Cups are held every 4 years', svg:null },
+      { id:'hi03', topic:'history', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Has global TV coverage and attendance for the FIFA WOMEN\'S WORLD CUP grown massively in recent years?', options:['Yes — record crowds','No — stopped in 1999'], answer:0, tip:'The Women\'s World Cup now attracts billions of viewers worldwide and inspires millions of young players.', takeaway:'global coverage and crowds for the FIFA Women\'s World Cup have grown to record levels', svg:null },
+      { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways football positively impacts local communities and society.', options:['Brings diverse cultures together','Builds friendships & teamwork','Prevents people from meeting','Requires luxury equipment'], answer:[0,1], tip:'Football unites people across languages and cultures, building social health, teamwork, and community pride.', takeaway:'football brings diverse cultures together and builds community friendships and teamwork', svg:null },
+
+      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Origins', prompt:'In which country were the first official modern rules of football written by The Football Association (The FA) in 1863?', options:['England','Brazil','Uruguay','China'], answer:0, tip:'In 1863 in London, The FA wrote the first standardized Laws of the Game, separating football from rugby.', takeaway:'the first official modern rules of football were written in England by The FA in 1863', svg:null },
+      { id:'hi06', topic:'history', difficulty:'medium', type:'mcq', badge:'Word Origin', prompt:'Where did the nickname "SOCCER" originally come from in 19th-century Britain?', options:['Short for "Association" Football','Named after woollen socks','Invented in New York in 1990','Short for "Scoring" Goals'], answer:0, tip:'Students shortened "Association Football" to "Assoc" and then "Soccer" to tell it apart from Rugby ("Rugger")!', takeaway:'the word "soccer" came from shortening "Association Football" in 19th-century Britain', svg:null },
+      { id:'hi07', topic:'history', difficulty:'medium', type:'mcq', badge:'Inclusive Sport', prompt:'How do athletes in Paralympic BLIND FOOTBALL know where the ball is on the pitch?', options:['Ball has bells inside that rattle','Ball flashes bright neon lights','Players hold hands while running','Ball glows bright neon green'], answer:0, tip:'Blind Football (5-a-side) uses a special ball with bells inside, side boards, and a quiet crowd so players can hear it!', takeaway:'Paralympic Blind Football uses a ball with bells inside so players can locate it by sound', svg:null },
+      { id:'hi08', topic:'history', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO inclusive versions of football that help more people participate.', options:['Walking Football (for older adults)','Blind & Amputee Football','Zero-Passing Football','No-Goalkeeper Pro League'], answer:[0,1], tip:'Adapted formats like Walking Football, Blind Football, and Amputee Football open the game to all ages and abilities.', takeaway:'inclusive formats like Walking, Blind, and Amputee Football open the game to everyone', svg:null },
+
+      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Ancient Roots', prompt:'Over 2,000 years ago, an ancient kicking game called CUJU (recognized by FIFA as the earliest form of football) was played in:', options:['China','Australia','Canada','Iceland'], answer:0, tip:'Cuju ("kick ball") was played in ancient China as military fitness training and entertainment!', takeaway:'Cuju, played in ancient China over 2,000 years ago, is the earliest form of football', svg:null },
+      { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'World Cup', prompt:'Which country hosted and won the very first FIFA World Cup in 1930?', options:['Uruguay','England','France','Japan'], answer:0, tip:'Uruguay hosted the inaugural 1930 FIFA World Cup in Montevideo and beat Argentina 4–2 in the final.', takeaway:'Uruguay hosted and won the very first FIFA World Cup in 1930', svg:null },
+      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the history of football is FALSE?', options:['First FIFA World Cup was in 1998','Modern rules began in England (1863)','Cuju was an ancient game in China','Soccer comes from Association Football'], answer:0, tip:'The first FIFA World Cup was way back in 1930 in Uruguay (France hosted and won in 1998)!', takeaway:'the first FIFA World Cup was held in 1930 in Uruguay, not 1998', svg:null },
+      { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Paralympic Blind Football is FALSE?', options:['Crowds cheer loudly during open play','A ball with bells inside is used','Side boards keep the ball in play','Sighted goalkeepers guard the goal'], answer:0, tip:'Spectators must stay SILENT during open play in Blind Football so players can hear the ball and coach guides!', takeaway:'crowds stay silent during open play in Blind Football so players can hear the ball', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. 20s SIDELINE SCOUT BREAKS (Observational, Non-Physical)
+    // =========================================================================
+    const SIDELINE_SCOUTS = [
+      { emoji:'👀', title:'Space Detective', prompt:'Watch the live game for 20 seconds: spot ONE player who moves into open space WITHOUT the ball to help a teammate.' },
+      { emoji:'👟', title:'Inside-of-Foot Counter', prompt:'Watch the next 20 seconds of play: count how many passes use the INSIDE of the foot for accuracy!' },
+      { emoji:'🛡️', title:'Goal-Side Scout', prompt:'Look at the defending team for 20 seconds: spot a defender staying GOAL-SIDE (between the attacker and their own goal).' },
+      { emoji:'🌬️', title:'Bench Posture Reset', prompt:'Sit tall on the bench, roll your shoulders back and down, and take 4 slow, deep breaths to reset your focus.' }
+    ];
+
+    // =========================================================================
+    // 3. 4 SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'pitch_space') {
+        // Audit fix: Spots 1, 2, 3 styled identically (white circles, navy border & numbers), NO yellow arrow or gold ring on Spot 3
+        return `<svg viewBox="0 0 360 195" class="w-full max-w-[350px] h-auto" aria-label="Moving Into Open Space Diagram">
+          <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
+          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">ATTACKING THIS WAY →</text>
+          <rect x="12" y="32" width="336" height="154" rx="10" fill="#16A34A" stroke="#004587" stroke-width="3"/>
+          <line x1="180" y1="32" x2="180" y2="186" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <circle cx="180" cy="109" r="24" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <rect x="12" y="68" width="36" height="82" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <rect x="312" y="68" width="36" height="82" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <!-- Teammate with BALL -->
+          <circle cx="72" cy="112" r="18" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="72" y="116" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="9.5">BALL</text>
+          <circle cx="92" cy="118" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+          <circle cx="92" cy="118" r="1.8" fill="#0F172A"/>
+          <!-- Red Defenders (X) -->
+          <circle cx="152" cy="118" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="152" y="123" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
+          <circle cx="188" cy="148" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="188" y="153" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
+          <!-- Identically styled Spots 1, 2, 3 -->
+          <circle cx="204" cy="118" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="204" y="123" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
+          <circle cx="98" cy="144" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="98" y="149" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
+          <circle cx="268" cy="58" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="268" y="63" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'pitch_restarts') {
+        return `<svg viewBox="0 0 340 170" class="w-full max-w-[330px] h-auto" aria-label="Pitch Restart Zones">
+          <rect x="24" y="24" width="292" height="122" rx="4" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+          <line x1="170" y1="24" x2="170" y2="146" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+          <circle cx="170" cy="85" r="20" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+          <rect x="24" y="54" width="34" height="62" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+          <rect x="282" y="54" width="34" height="62" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
+          <line x1="24" y1="24" x2="316" y2="24" stroke="#FBBA07" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="170" cy="14" r="12" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+          <text x="170" y="18" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+          <line x1="316" y1="24" x2="316" y2="146" stroke="#1EB9DC" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="326" cy="85" r="12" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
+          <text x="326" y="89" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">2</text>
+          <circle cx="170" cy="85" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <text x="170" y="89" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'boot_zones') {
+        return `<svg viewBox="0 0 320 148" class="w-full max-w-[300px] h-auto" aria-label="Football Boot Contact Zones">
+          <path d="M 66 28 L 112 28 L 122 64 L 244 82 C 264 86, 268 106, 250 112 L 58 112 C 48 112, 46 98, 50 86 Z" fill="#004587" stroke="#002f5e" stroke-width="3"/>
+          <rect x="64" y="112" width="10" height="8" rx="2" fill="#64748B"/>
+          <rect x="108" y="112" width="10" height="8" rx="2" fill="#64748B"/>
+          <rect x="190" y="112" width="10" height="8" rx="2" fill="#64748B"/>
+          <rect x="234" y="112" width="10" height="8" rx="2" fill="#64748B"/>
+          <ellipse cx="144" cy="90" rx="28" ry="13" fill="#1EB9DC" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="144" cy="90" r="11" fill="#FFFFFF"/><text x="144" y="94" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+          <path d="M 134 62 L 206 74" stroke="#FBBA07" stroke-width="10" stroke-linecap="round"/>
+          <circle cx="174" cy="52" r="12" fill="#FBBA07" stroke="#004587" stroke-width="2"/><text x="174" y="56" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <line x1="152" y1="114" x2="152" y2="128" stroke="#E73037" stroke-width="2.5"/>
+          <circle cx="152" cy="133" r="11" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/><text x="152" y="137" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Football Focus'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">⚽</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">MIDDLE SCHOOL PE</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Football (Soccer)'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG + TAMPER-RESISTANT TOKENS (?c= BUDDY & ?r= TEACHER)
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const BUDDY_SALT = 'CDL_MS_PE_01_BUD';
+    const REPORT_SALT = 'CDL_MS_PE_01_RPT';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function toB64Url(str) {
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function fromB64Url(tok) {
+      return atob(tok.replace(/-/g, '+').replace(/_/g, '/'));
+    }
+
+    // Pure ASCII timestamp (YYYY-MM-DD HH:MM) so btoa() NEVER crashes on macOS/iPadOS
+    function formatAsciiTimestamp(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Buddy Challenge (?c=)
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${BUDDY_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, BUDDY_SALT));
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), BUDDY_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${BUDDY_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Teacher Verified Report (?r=)
+    function encodeReportToken(name, timeStr, topic, runsArr, latestStats) {
+      const cleanName = encodeURIComponent(name.trim().replace(/\|/g, ''));
+      const runsStr = runsArr.slice(0, 2).map(r =>
+        `${r.runNumber}:${r.difficulty}:${r.timerSec}:${r.score}:${r.correct}/${r.total}:${r.maxStreak}`
+      ).join(';');
+      const lensPairs = Object.entries(latestStats)
+        .map(([k, d]) => `${k}:${d.correct}/${d.total}`)
+        .join(',');
+      const payload = `${cleanName}|${timeStr}|${topic}|${runsStr}|${lensPairs}`;
+      const sig = djb2Hash(`${payload}|${REPORT_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, REPORT_SALT));
+    }
+
+    function decodeReportToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), REPORT_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 6) return null;
+        const [encName, timeStr, topic, runsStr, lensStr, sig] = parts;
+        const payload = parts.slice(0, 5).join('|');
+        if (djb2Hash(`${payload}|${REPORT_SALT}`) !== sig) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+
+        const runs = [];
+        runsStr.split(';').forEach(seg => {
+          const p = seg.split(':');
+          if (p.length !== 6) return;
+          const runNumber = parseInt(p[0], 10);
+          const difficulty = p[1];
+          const timerSec = parseInt(p[2], 10);
+          const score = parseInt(p[3], 10);
+          const [correct, total] = p[4].split('/').map(Number);
+          const maxStreak = parseInt(p[5], 10);
+          if (!['easy', 'medium', 'hard'].includes(difficulty)) return;
+          if (![20, 40, 60].includes(timerSec)) return;
+          if ([runNumber, score, correct, total, maxStreak].some(isNaN) || total < 1 || score < 0 || score > 45000) return;
+          runs.push({ runNumber, difficulty, timerSec, score, correct, total, maxStreak });
+        });
+        if (runs.length === 0) return null;
+
+        const lenses = {};
+        if (lensStr) {
+          lensStr.split(',').forEach(pair => {
+            const [k, frac] = pair.split(':');
+            if (k && frac) {
+              const [c, t] = frac.split('/').map(Number);
+              if (!isNaN(c) && !isNaN(t) && t > 0) lenses[k] = { correct: c, total: t };
+            }
+          });
+        }
+        return { name: decodeURIComponent(encName), timeStr, topic, runs, lenses };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const TEACHER_ADAPTIVE_LABELS = {
+      easy:   'Foundation',
+      medium: 'Core',
+      hard:   'Stretch'
+    };
+
+    const TIMER_OPTIONS = [
+      { secs: 20, icon: '⚡', label: '20s', sub: 'Fast Pace' },
+      { secs: 40, icon: '⏱️', label: '40s', sub: 'Balanced (Recommended)' },
+      { secs: 60, icon: '🧘', label: '60s', sub: 'Extra Thinking Time' }
+    ];
+
+    const TOPIC_META = [
+      { key: 'all',          label: 'All 5 Lenses (60 Qs)' },
+      { key: 'skills',       label: 'Skills & Technique (12)' },
+      { key: 'tactics',      label: 'Tactics & Decision-Making (12)' },
+      { key: 'rules_safety', label: 'Rules, Safety & Fair Play (12)' },
+      { key: 'links',        label: 'Links & Transfer (12)' },
+      { key: 'history',      label: 'History & Place in Society (12)' }
+    ];
+
+    const TOPIC_NAMES = {
+      skills: 'Skills & Technique',
+      tactics: 'Tactics & Decision-Making',
+      rules_safety: 'Rules, Safety & Fair Play',
+      links: 'Links & Transfer',
+      history: 'History & Place in Society'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',    costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',   costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',   costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      questionTime: 40,
+      currentDifficulty: 'medium',
+      recommendedNextDiff: 'medium',
+      sessionRuns: [],
+      seenQuestionIds: [],
+      diaryTimeDraft: '',
+      diaryLinksDraft: '',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      runKnew: [],
+      runLearned: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: 40,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_ms_pe_01_football')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_ms_pe_01_football', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically — please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN, URL PARAMS & VERIFIED TEACHER REPORT VIEWER
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      // 1. Lens Filter Pills
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      // 2. Timer Choice Pills
+      const tBox = $('timer-pills');
+      tBox.innerHTML = '';
+      TIMER_OPTIONS.forEach(opt => {
+        const active = state.questionTime === opt.secs;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <div>
+            <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${opt.sub}</div>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
+            active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
+          }">${active ? '✓' : ''}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.questionTime = opt.secs;
+          renderStartScreen();
+        };
+        tBox.appendChild(b);
+      });
+
+      const nextRunNum = state.sessionRuns.length === 0 ? 1 : state.sessionRuns.length + 1;
+      $('start-btn-label').textContent = `START RUN ${nextRunNum} — 12 QUESTIONS`;
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function openTeacherReportModal(rpt) {
+      $('rpt-name').textContent = rpt.name || 'Student';
+      const meta = TOPIC_META.find(t => t.key === rpt.topic);
+      $('rpt-filter').textContent = meta ? meta.label : rpt.topic;
+      $('rpt-time').textContent = rpt.timeStr || '—';
+
+      $('rpt-runs-box').innerHTML = rpt.runs.map(r => {
+        const acc = Math.round((r.correct / Math.max(1, r.total)) * 100);
+        return `<div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-extrabold text-xs uppercase tracking-wider text-[#004587]">Run ${r.runNumber}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1EB9DC]/15 text-[#004587]">⏱️ ${r.timerSec}s</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Score</div>
+              <div class="font-extrabold text-base text-[#004587]">${r.score.toLocaleString()}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Accuracy</div>
+              <div class="font-extrabold text-base text-emerald-600">${r.correct}/${r.total} (${acc}%)</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Streak</div>
+              <div class="font-extrabold text-base text-amber-600">${r.maxStreak} 🔥</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const teacherNoteEl = $('rpt-teacher-note');
+      const run2 = rpt.runs.find(r => r.runNumber === 2);
+      if (run2) {
+        const lvl = TEACHER_ADAPTIVE_LABELS[run2.difficulty] || 'Core';
+        teacherNoteEl.textContent = `👩‍🏫 Teacher Note — Run 2 Adaptive Level: ${lvl}`;
+        teacherNoteEl.classList.remove('hidden');
+      } else {
+        teacherNoteEl.classList.add('hidden');
+      }
+
+      $('rpt-breakdown').innerHTML = Object.entries(rpt.lenses).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('report-modal').classList.remove('hidden');
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const rToken = p.get('r');
+        const cToken = p.get('c');
+
+        if (rToken) {
+          const decoded = decodeReportToken(rToken);
+          if (decoded) {
+            openTeacherReportModal(decoded);
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+          return;
+        }
+
+        if (cToken) {
+          const decoded = decodeChallengeToken(cToken);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        } else if (p.has('beat') || p.has('seed') || p.has('score')) {
+          $('tamper-banner').classList.remove('hidden');
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. SILENT ADAPTIVE 2-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // =========================================================================
+    function buildQuestionBatch(targetDiff, rng) {
+      const basePool = state.selectedTopic === 'all'
+        ? QUESTIONS.slice()
+        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+
+      const diffOrder = targetDiff === 'hard'
+        ? ['hard', 'medium', 'easy']
+        : targetDiff === 'easy'
+          ? ['easy', 'medium', 'hard']
+          : ['medium', 'easy', 'hard'];
+
+      const picked = [];
+      const pickedIds = new Set();
+
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (picked.length >= 12) return;
+        const candidates = seededShuffle(
+          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (picked.length >= 12) break;
+          picked.push(q);
+          pickedIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if still < 12 (e.g. Run 2 on a single 12-question lens), pad from remaining pool without duplicates
+      if (picked.length < 12) {
+        diffOrder.forEach(d => {
+          if (picked.length >= 12) return;
+          const candidates = seededShuffle(
+            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (picked.length >= 12) break;
+            picked.push(q);
+            pickedIds.add(q.id);
+          }
+        });
+      }
+
+      return seededShuffle(picked, rng);
+    }
+
+    function startQuiz(reuseSeed = false, forcedDifficulty = null) {
+      SFX.init();
+      SFX.snap();
+
+      if (forcedDifficulty) {
+        state.currentDifficulty = forcedDifficulty;
+      } else if (state.sessionRuns.length === 0) {
+        state.currentDifficulty = 'medium';
+      } else {
+        state.currentDifficulty = state.recommendedNextDiff || 'medium';
+      }
+
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+
+      const rng = mulberry32(state.seed || 2026);
+      const chosen = buildQuestionBatch(state.currentDifficulty, rng);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        runKnew: [],
+        runLearned: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      const runNum = state.sessionRuns.length + 1;
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-run-badge').textContent = `Run ${runNum}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+      $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      startTimer();
+      updateHUD();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      const totalSecs = state.questionTime;
+      state.timerRemaining = totalSecs;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+      $('hud-timer-pill').textContent = `${totalSecs}s`;
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / totalSecs) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.seenQuestionIds.includes(q.id)) state.seenQuestionIds.push(q.id);
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) {
+          state.topicStats[q.topic].correct += 1;
+          if (q.takeaway && !state.runKnew.includes(q.takeaway)) state.runKnew.push(q.takeaway);
+        } else {
+          if (q.takeaway && !state.runLearned.includes(q.takeaway)) state.runLearned.push(q.takeaway);
+        }
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / state.questionTime) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Coach's Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, REFLECTION DIARY SHEET, TEACHER LINK & SIDELINE SCOUT
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const runRecord = {
+        runNumber: state.sessionRuns.length + 1,
+        difficulty: state.currentDifficulty,
+        timerSec: state.questionTime,
+        score: state.score,
+        correct: state.correctCount,
+        total: state.totalMain,
+        accuracy: acc,
+        maxStreak: state.maxStreak,
+        knewList: state.runKnew.slice(),
+        learnedList: state.runLearned.slice()
+      };
+      state.sessionRuns.push(runRecord);
+
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-run-subtitle').textContent = `Run ${runRecord.runNumber} Final Score`;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-time-badge').textContent = `⏱️ ${state.questionTime}s Timer`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      // Silent Adaptive Logic for Run 2 (no mention of difficulty to students)
+      const recCard = $('coach-rec-card');
+      if (state.sessionRuns.length === 1) {
+        recCard.classList.remove('hidden');
+        if (acc >= 80) {
+          state.recommendedNextDiff = 'hard';
+        } else if (acc >= 50) {
+          state.recommendedNextDiff = 'medium';
+        } else {
+          state.recommendedNextDiff = 'easy';
+        }
+        $('coach-rec-title').textContent = 'Ready for Run 2!';
+        $('coach-rec-text').textContent = 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.';
+        $('coach-rec-btn').textContent = 'Start Run 2 →';
+      } else {
+        recCard.classList.add('hidden');
+      }
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function syncPrintMirrors() {
+      $('sh-time-print').textContent = $('sh-time-reflection').value;
+      $('sh-links-print').textContent = $('sh-links-reflection').value;
+    }
+
+    function openDiarySheet() {
+      SFX.snap();
+      const studentName = ($('student-name-input').value || '').trim() || 'Student';
+      const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+      const r1 = state.sessionRuns[0] || null;
+      const r2 = state.sessionRuns[1] || null;
+
+      $('sh-name').textContent = studentName;
+      $('sh-date').textContent = formatAsciiTimestamp();
+      $('sh-lens').textContent = meta ? meta.label : 'All 5 Lenses';
+
+      // Summary Pills Strip
+      const pills = [];
+      if (r1) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+      }
+      if (r2) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+      }
+      $('sh-runs-strip').innerHTML = pills.join('');
+
+      // Audit fix: Preserve student-typed drafts; only pre-fill if draft is empty
+      if (!state.diaryTimeDraft) {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          state.diaryTimeDraft = `I chose ${r1.timerSec} seconds on Run 1 and ${r2.timerSec} seconds on Run 2 because `;
+        } else {
+          const sec = r1 ? r1.timerSec : state.questionTime;
+          state.diaryTimeDraft = `I chose ${sec} seconds per question because `;
+        }
+      }
+      $('sh-time-reflection').value = state.diaryTimeDraft;
+
+      if (!state.diaryLinksDraft) {
+        state.diaryLinksDraft = 'This links to [Maths / Science / Humanities / another sport] because ';
+      }
+      $('sh-links-reflection').value = state.diaryLinksDraft;
+
+      // Run 1 Content
+      if (r1) {
+        $('sh-run1-heading').textContent = 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = '✅ In my first run, I knew that...';
+        $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
+          ? r1.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
+          : '<li>I completed my first practice run and now know which areas to review!</li>';
+        $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
+          ? r1.learnedList.map(t => `<li>${t}.</li>`).join('')
+          : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>';
+      }
+
+      // Run 2 Content
+      const r2Box = $('sh-run2-container');
+      if (r2) {
+        const r2Knew = r2.knewList.length > 0
+          ? r2.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
+          : '<li>I kept practising and pushing my Football knowledge!</li>';
+        const r2Learned = r2.learnedList.length > 0
+          ? r2.learnedList.map(t => `<li>${t}.</li>`).join('')
+          : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>';
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 2 Reflection</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">✅ Then in my second run, I knew that...</div>
+              <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-amber-900 mb-1">💡 And in my second run, I learned that...</div>
+              <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
+            </div>
+          </div>`;
+      } else {
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Run 2 Not Completed Yet</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
+              Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!
+            </p>
+          </div>`;
+      }
+
+      syncPrintMirrors();
+      $('diary-modal').classList.remove('hidden');
+    }
+
+    function copyDiarySheetAsText() {
+      const r1 = state.sessionRuns[0];
+      const r2 = state.sessionRuns[1] || null;
+      const lines = [
+        `COLLÈGE DU LÉMAN — MIDDLE SCHOOL PE SIDELINE REFLECTION`,
+        `Module: 01 Football (Soccer) | Lens: ${$('sh-lens').textContent}`,
+        `Student: ${$('sh-name').textContent} | Date: ${$('sh-date').textContent}`,
+        ``
+      ];
+      if (r1) {
+        lines.push(`Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
+      }
+      if (r2) {
+        lines.push(`Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+      }
+      lines.push(``, `MY TIME CHOICE:`, $('sh-time-reflection').value.trim(), ``);
+
+      if (r1) {
+        lines.push(`IN MY FIRST RUN, I KNEW THAT...`);
+        Array.from($('sh-r1-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        lines.push(``, `IN MY FIRST RUN, I LEARNED THAT...`);
+        Array.from($('sh-r1-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+      }
+      if (r2) {
+        lines.push(``, `THEN IN MY SECOND RUN, I KNEW THAT...`);
+        Array.from($('sh-r2-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        lines.push(``, `AND IN MY SECOND RUN, I LEARNED THAT...`);
+        Array.from($('sh-r2-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+      }
+      lines.push(``, `LINKS TO OTHER SUBJECTS & SPORTS:`, $('sh-links-reflection').value.trim());
+
+      copyTextToClipboard(lines.join('\n'), '📋 Reflection Sheet copied as text!');
+    }
+
+    function copyTeacherLink() {
+      const name = ($('student-name-input').value || '').trim();
+      if (!name) {
+        showToast('⚠️ Please enter your name first!');
+        $('student-name-input').focus();
+        return;
+      }
+      const timeStr = formatAsciiTimestamp();
+      const token = encodeReportToken(name, timeStr, state.selectedTopic, state.sessionRuns, state.topicStats);
+      const url = `${window.location.origin}${window.location.pathname}?r=${token}`;
+      copyTextToClipboard(url, '🔒 Verified Teacher Score Link copied! Paste it into your diary.');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      copyTextToClipboard(url, '🔗 Buddy Challenge link copied! Send it to a classmate.');
+    }
+
+    function openSidelineScout() {
+      SFX.snap();
+      const p = SIDELINE_SCOUTS[Math.floor(Math.random() * SIDELINE_SCOUTS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeSidelineScout(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('dismiss-tamper-btn').onclick = () => $('tamper-banner').classList.add('hidden');
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+
+    // Quick Reference Playbook Modal
+    const openRef = () => { SFX.snap(); $('ref-modal').classList.remove('hidden'); };
+    const closeRef = () => { SFX.snap(); $('ref-modal').classList.add('hidden'); };
+    $('header-ref-btn').onclick = openRef;
+    $('open-ref-btn').onclick = openRef;
+    $('res-open-ref-btn').onclick = openRef;
+    $('close-ref-btn').onclick = closeRef;
+    $('close-ref-footer-btn').onclick = closeRef;
+
+    // Teacher Report Modal
+    const closeReport = () => {
+      SFX.snap();
+      $('report-modal').classList.add('hidden');
+      window.history.replaceState({}, '', window.location.pathname);
+    };
+    $('close-report-x').onclick = closeReport;
+    $('close-report-btn').onclick = closeReport;
+
+    // Reflection Diary Modal
+    $('open-diary-sheet-btn').onclick = openDiarySheet;
+    $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('sh-time-reflection').addEventListener('input', e => {
+      state.diaryTimeDraft = e.target.value;
+      syncPrintMirrors();
+    });
+    $('sh-links-reflection').addEventListener('input', e => {
+      state.diaryLinksDraft = e.target.value;
+      syncPrintMirrors();
+    });
+    $('print-diary-btn').onclick = () => {
+      syncPrintMirrors();
+      window.print();
+    };
+    $('copy-diary-text-btn').onclick = copyDiarySheetAsText;
+
+    // Quiz Flow
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('coach-rec-btn').onclick = () => startQuiz(false, state.recommendedNextDiff);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('sideline-scout-btn').onclick = openSidelineScout;
+    $('reset-skip-btn').onclick = () => closeSidelineScout(false);
+    $('reset-done-btn').onclick = () => closeSidelineScout(true);
+    $('copy-teacher-link-btn').onclick = copyTeacherLink;
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
