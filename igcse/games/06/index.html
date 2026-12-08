@@ -1,0 +1,1348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(2.3, 2.4 &amp; 2.5) Fitness, Principles &amp; Methods of Training — Conditioned Game | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Conditioned Games</span>
+          <span class="sm:hidden">Back</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Topics 2.3, 2.4 &amp; 2.5 • Fitness, Principles &amp; Methods of Training
+          </div>
+        </button>
+      </div>
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🎮 Step 2 • 12-Question Rapid-Fire Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (2.3, 2.4 &amp; 2.5) Fitness, Principles &amp; Methods of Training
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              100 Cambridge 0413 questions. 20 seconds per question. Master components of fitness, test protocols, VO₂ max, SPORT &amp; FITT, training methods, and warm-up/cool-down.
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Chips -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Sub-Topic Filter</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Topic</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Head Coach Rank</div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/2324/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch 2.3–2.5 Past Papers →</span>
+          </a>
+        </div>
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Sub-Topic Filter</button>
+        </div>
+      </div>
+
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Sub-Topic</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Active Conditioning Reset</div>
+      <div id="reset-emoji" class="text-5xl my-2">🦩</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 100 BALANCED CAMBRIDGE IGCSE PE (0413) TOPICS 2.3, 2.4 & 2.5 QUESTIONS
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. COMPONENTS OF FITNESS (20) =====================
+      { id:'cf01', topic:'components', type:'mcq', badge:'Definition', prompt:'Which statement best defines POWER as a component of fitness?', options:['Performing strength movements at speed','Changing direction quickly under control','Repeating contractions without tiring','Responding rapidly to a stimulus'], answer:0, tip:'Power = strength × speed (performing strength movements at speed, e.g. smashing or jumping).', svg:{ type:'focus_card', label:'Components of Fitness' } },
+      { id:'cf02', topic:'components', type:'mcq', badge:'Definition', prompt:'Which statement best defines MUSCULAR ENDURANCE?', options:['Muscles working repeatedly without tiring','Exerting maximum force in one effort','Range of movement around a joint','Moving across the ground very rapidly'], answer:0, tip:'Muscular endurance = ability of a muscle or group of muscles to carry out repetitive contractions without tiring.', svg:null },
+      { id:'cf03', topic:'components', type:'mcq', badge:'Definition', prompt:'Which statement best defines REACTION TIME?', options:['Time taken to respond to a stimulus','Time taken to sprint thirty metres','Ability to hold a static position','Ability to use two body parts together'], answer:0, tip:'Reaction time = time between the onset of a stimulus and the initiation of the response.', svg:null },
+      { id:'cf04', topic:'components', type:'mcq', badge:'Definition', prompt:'Which statement best defines COORDINATION?', options:['Using two or more body parts together','Changing direction quickly at speed','Maintaining posture while standing still','Stretching a joint to its full range'], answer:0, tip:'Coordination = ability to move/use two or more body parts smoothly and accurately at the same time.', svg:null },
+      { id:'cf05', topic:'components', type:'mcq', badge:'Definition', prompt:'Which statement best defines SPEED?', options:['Moving quickly over a set distance','Holding a handstand without falling','Pushing an opponent in a rugby scrum','Lasting a full 80-minute match'], answer:0, tip:'Speed = ability to perform a movement quickly over a distance (distance ÷ time) or move limbs rapidly.', svg:null },
+      { id:'cf06', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'In gymnastics, arching the back over a high-jump bar or stretching arms wide on rings relies mainly on:', options:['Flexibility','Reaction time','Cardiovascular endurance','Agility'], answer:0, tip:'Flexibility = range of movement around a joint (e.g. hip flexion over hurdles or shoulder stretch on rings).', svg:null },
+      { id:'cf07', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'A rugby winger sidesteps a defender at full pace without losing control. Which component is most clearly shown?', options:['Agility','Static balance','Muscular endurance','Flexibility'], answer:0, tip:'Agility = changing direction quickly while staying in control of body movement.', svg:null },
+      { id:'cf08', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'A cricket slip fielder catches a ball deflected off the bat from close range. Which component is crucial?', options:['Reaction time','Cardiovascular endurance','Muscular endurance','Static balance'], answer:0, tip:'Slip fielders, goalkeepers, and sprinters at the gun all rely heavily on fast reaction time.', svg:null },
+      { id:'cf09', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'A Tour de France cyclist rides for several hours over multiple days without tiring. Which component is vital?', options:['Cardiovascular endurance','Reaction time','Static balance','Agility'], answer:0, tip:'Cardiovascular endurance (stamina) sustains whole-body aerobic effort over long periods.', svg:null },
+      { id:'cf10', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'A basketball player changes hands while dribbling and looking up court. Which component is most clearly shown?', options:['Coordination','Static balance','Cardiovascular endurance','Strength'], answer:0, tip:'Hand-eye coordination lets players dribble, catch, pass, or strike a shuttlecock accurately.', svg:null },
+      { id:'cf11', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'A volleyball player explodes off the floor to smash the ball hard over the net. Which component is this?', options:['Power','Static balance','Flexibility','Cardiovascular endurance'], answer:0, tip:'Jumping high and hitting hard combine strength and speed = power.', svg:null },
+      { id:'cf12', topic:'components', type:'mcq', badge:'Applied Sport', prompt:'A rugby forward lifts a teammate in a lineout and holds firm in a scrum. Which component is most essential?', options:['Strength','Reaction time','Agility','Coordination'], answer:0, tip:'Strength is the ability to exert a large muscular force against a resistance.', svg:null },
+      { id:'cf13', topic:'components', type:'binary', badge:'Binary Blitz', prompt:'Holding a stationary handstand on a beam: STATIC balance or DYNAMIC balance?', options:['Static balance','Dynamic balance'], answer:0, tip:'Static balance = holding a still position; Dynamic balance = staying balanced while moving.', svg:null },
+      { id:'cf14', topic:'components', type:'binary', badge:'Binary Blitz', prompt:'A cyclist staying upright while cornering around a sharp bend at speed: DYNAMIC or STATIC balance?', options:['Dynamic balance','Static balance'], answer:0, tip:'Controlling body position while in motion (cornering, snowboarding, hooking a cricket shot) is dynamic balance.', svg:null },
+      { id:'cf15', topic:'components', type:'binary', badge:'Binary Blitz', prompt:'In the 0413 syllabus, is AGILITY classed as a SKILL-RELATED or HEALTH-RELATED component?', options:['Skill-related','Health-related'], answer:0, tip:'The 4 skill-related components in 0413 are: Agility, Balance, Coordination, and Reaction time.', svg:null },
+      { id:'cf16', topic:'components', type:'binary', badge:'Binary Blitz', prompt:'A rower repeating leg-and-arm strokes for a 2000m race relies heavily on: MUSCULAR ENDURANCE or REACTION TIME?', options:['Muscular endurance','Reaction time'], answer:0, tip:'Repeatedly contracting the same muscle groups without tiring = muscular endurance.', svg:null },
+      { id:'cf17', topic:'components', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO skill-related components of fitness from the Cambridge 0413 syllabus.', options:['Agility','Coordination','Flexibility','Cardiovascular endurance'], answer:[0,1], tip:'Skill-related: agility, balance, coordination, reaction time.', svg:null },
+      { id:'cf18', topic:'components', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO health-related components of fitness from the Cambridge 0413 syllabus.', options:['Flexibility','Muscular endurance','Reaction time','Agility'], answer:[0,1], tip:'Health-related (in 0413 test grouping): CV endurance, flexibility, muscular endurance, power, speed, strength.', svg:null },
+      { id:'cf19', topic:'components', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components that combine together to produce POWER.', options:['Strength','Speed','Flexibility','Balance'], answer:[0,1], tip:'Power = performing strength movements at speed.', svg:null },
+      { id:'cf20', topic:'components', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which pairing of component and sporting example is INCORRECT?', options:['Agility → Holding a static handstand','Flexibility → High-kick in taekwondo','Reaction time → Saving a deflected shot','Power → Jumping high to rebound'], answer:0, tip:'Holding a static handstand is STATIC BALANCE, not agility (which requires changing direction quickly)!', svg:null },
+
+      // ===================== 2. FITNESS TESTS & VO2 MAX (20) =====================
+      { id:'tv01', topic:'tests_vo2', type:'mcq', badge:'Test Match', prompt:'Which recognised fitness test measures AGILITY?', options:['Illinois Agility Test','Anderson Wall Toss Test','Standing Stork Test','Ruler Drop Test'], answer:0, tip:'Illinois Agility Test: 10m × 5m cone course, prone start, timed sprint around cones.', svg:{ type:'focus_card', label:'Fitness Testing' } },
+      { id:'tv02', topic:'tests_vo2', type:'mcq', badge:'Test Match', prompt:'Which recognised fitness test measures COORDINATION?', options:['Anderson Wall Toss Test','Standing Stork Test','Sit and Reach Test','Vertical Jump Test'], answer:0, tip:'Anderson Wall Toss: stand 2m from wall, underarm throw & catch alternating hands for 30s.', svg:null },
+      { id:'tv03', topic:'tests_vo2', type:'mcq', badge:'Test Match', prompt:'Which recognised fitness test measures MUSCULAR ENDURANCE?', options:['Multi-Stage Abdominal Curl Test','Multi-Stage Fitness Test','1 Rep Max Test','Hand Grip Dynamometer'], answer:0, tip:'Multi-Stage Abdominal Curl Conditioning Test: bent-knee sit-ups in time with accelerating bleeps.', svg:null },
+      { id:'tv04', topic:'tests_vo2', type:'mcq', badge:'Test Match', prompt:'Which recognised fitness test measures POWER?', options:['Vertical Jump Test','30-Metre Sprint Test','Sit and Reach Test','Standing Stork Test'], answer:0, tip:'Vertical Jump Test: measure standing reach, jump as high as possible, record difference (best of 3).', svg:null },
+      { id:'tv05', topic:'tests_vo2', type:'mcq', badge:'Test Protocol', prompt:'In the ILLINOIS AGILITY TEST, how does the performer start behind the start line?', options:['Prone (press-up) position','Standing with a flying start','Seated with straight legs','Standing on one foot'], answer:0, tip:'Subject starts lying prone (face down) with legs extended behind the start line, then sprints the 10m course.', svg:null },
+      { id:'tv06', topic:'tests_vo2', type:'mcq', badge:'Test Protocol', prompt:'In the MULTI-STAGE FITNESS TEST, what distance are the shuttles and what happens to the bleeps?', options:['20m shuttles • bleeps get faster','30m shuttles • bleeps stay steady','10m shuttles • bleeps get slower','50m shuttles • bleeps stop early'], answer:0, tip:'20-metre shuttles in time with bleeps; time between bleeps reduces so the runner must speed up.', svg:null },
+      { id:'tv07', topic:'tests_vo2', type:'mcq', badge:'Test Protocol', prompt:'In the RULER DROP TEST (reaction time), what is recorded and how is the ruler aligned?', options:['Distance fallen (cm) • zero at thumb','Time in seconds • zero at elbow','Number of catches • 2m from wall','Height jumped (cm) • chalk on wall'], answer:0, tip:'Zero aligned with top of thumb; assistant drops without warning; distance fallen in cm recorded (avg of 3).', svg:null },
+      { id:'tv08', topic:'tests_vo2', type:'mcq', badge:'Normative Data', prompt:'Using the 12-Minute Cooper Run table shown, what rating does a MALE who runs 2400 m achieve?', options:['Average','Above average','Below average','Excellent'], answer:0, tip:'For males, 2300–2499 m = Average. Always read the correct gender row!', svg:{ type:'norm_table' } },
+      { id:'tv09', topic:'tests_vo2', type:'mcq', badge:'Normative Data', prompt:'Using the 12-Minute Cooper Run table shown, what rating does a FEMALE who runs 2000 m achieve?', options:['Above average','Average','Excellent','Below average'], answer:0, tip:'For females, 1900–2100 m = Above average.', svg:{ type:'norm_table' } },
+      { id:'tv10', topic:'tests_vo2', type:'mcq', badge:'VO2 Max', prompt:'What is the exact Cambridge 0413 definition of VO₂ max?', options:['Max volume of oxygen used per minute','Max volume of air exhaled per breath','Max weight lifted in one repetition','Max heart rate reached in a sprint'], answer:0, tip:'VO₂ max = maximum volume of oxygen that can be consumed/used per minute while exercising at max capacity.', svg:null },
+      { id:'tv11', topic:'tests_vo2', type:'mcq', badge:'VO2 Max Chart', prompt:'In the VO₂ max bar chart shown, which athlete is most likely represented by Activity 1 (70 ml/kg/min)?', options:['Cross-country runner','Gymnast','Basketball player','Shot putter'], answer:0, tip:'Endurance athletes (cross-country, marathon) have the highest VO₂ max values due to aerobic training.', svg:{ type:'vo2_chart' } },
+      { id:'tv12', topic:'tests_vo2', type:'mcq', badge:'VO2 Max Factors', prompt:'Why do inactive people and shot putters often have SIMILAR VO₂ max levels?', options:['Neither trains aerobically regularly','Shot putters never lift heavy weights','Inactive people train anaerobically','Both have identical lung capacities'], answer:0, tip:'Shot putters train anaerobically for power, not aerobically, so their VO₂ max stays similar to inactive adults.', svg:null },
+      { id:'tv13', topic:'tests_vo2', type:'binary', badge:'Binary Blitz', prompt:'As a performer gets OLDER (past young adulthood), VO₂ max typically:', options:['Decreases','Increases'], answer:0, tip:'Oxygen uptake peaks in young adults (18–25) and gradually reduces with age.', svg:null },
+      { id:'tv14', topic:'tests_vo2', type:'binary', badge:'Binary Blitz', prompt:'In the 30-Metre Sprint Test, does the performer use a FLYING start or a PRONE start?', options:['Flying start','Prone start'], answer:0, tip:'30-Metre Sprint uses a flying start; Illinois Agility Test uses a prone (press-up) start.', svg:null },
+      { id:'tv15', topic:'tests_vo2', type:'binary', badge:'Binary Blitz', prompt:'VO₂ max is a direct indicator of: CARDIOVASCULAR ENDURANCE or MUSCULAR STRENGTH?', options:['Cardiovascular endurance','Muscular strength'], answer:0, tip:'VO₂ max measures aerobic/cardiovascular endurance (stamina).', svg:null },
+      { id:'tv16', topic:'tests_vo2', type:'binary', badge:'Binary Blitz', prompt:'In the Sit and Reach Test, should the subject WARM UP and REMOVE SHOES first?', options:['Yes — warm up & shoes off','No — cold & trainers on'], answer:0, tip:'Warming up prevents hamstring strain and removing shoes ensures accurate, standardised measurement.', svg:null },
+      { id:'tv17', topic:'tests_vo2', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO syllabus tests used to measure CARDIOVASCULAR ENDURANCE.', options:['Multi-Stage Fitness Test','12-Minute Cooper Run','Vertical Jump Test','Sit and Reach Test'], answer:[0,1], tip:'Both the Multi-Stage Fitness Test (bleep test) and 12-Minute Cooper Run measure CV endurance.', svg:null },
+      { id:'tv18', topic:'tests_vo2', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO syllabus tests used to measure STRENGTH.', options:['1 Rep Max Test','Hand Grip Dynamometer','Ruler Drop Test','Standing Stork Test'], answer:[0,1], tip:'1 Rep Max Test and Hand Grip Dynamometer Test are the two recognised 0413 strength tests.', svg:null },
+      { id:'tv19', topic:'tests_vo2', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO official syllabus reasons why a coach carries out regular fitness testing.', options:['Identify strengths & weaknesses','Monitor improvement & progress','Replace all skill practice','Prevent any need for warm-ups'], answer:[0,1], tip:'6 reasons: suitability, strengths/weaknesses, monitor improvement, compare to others, design training, motivation.', svg:null },
+      { id:'tv20', topic:'tests_vo2', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which test is INCORRECTLY matched to its component of fitness?', options:['Standing Stork → Agility','Ruler Drop → Reaction time','Sit and Reach → Flexibility','Anderson Wall Toss → Coordination'], answer:0, tip:'Standing Stork Test measures STATIC BALANCE—Illinois Agility Test measures agility!', svg:null },
+
+      // ===================== 3. SPORT, FITT & OVERTRAINING (20) =====================
+      { id:'pr01', topic:'principles', type:'mcq', badge:'SPORT Acronym', prompt:'In the SPORT principles of training diagram, which principle is missing at (?)?', options:['Overload','Oxygen','Output','Optimum'], answer:0, tip:'SPORT = Specificity, Progression, Overload, Reversibility, Tedium.', svg:{ type:'acronym', letters:['S','P','?','R','T'], title:'PRINCIPLES OF TRAINING' } },
+      { id:'pr02', topic:'principles', type:'mcq', badge:'SPORT Acronym', prompt:'In the SPORT principles of training diagram, which principle is missing at (?)?', options:['Reversibility','Reaction','Recovery','Resistance'], answer:0, tip:'Reversibility = losing fitness gains when training stops or drops due to injury or holiday.', svg:{ type:'acronym', letters:['S','P','O','?','T'], title:'PRINCIPLES OF TRAINING' } },
+      { id:'pr03', topic:'principles', type:'mcq', badge:'FITT Acronym', prompt:'In the FITT principles of overload diagram, which principle is missing at (?)?', options:['Intensity','Interval','Isometric','Injury'], answer:0, tip:'FITT = Frequency, Intensity, Time, Type. Classic Cambridge trap: "Interval" is FALSE!', svg:{ type:'acronym', letters:['F','?','T','T'], title:'PRINCIPLES OF OVERLOAD' } },
+      { id:'pr04', topic:'principles', type:'mcq', badge:'Specificity', prompt:'A swimmer focuses on shoulder flexibility and pool stroke work rather than long road runs. Which principle is this?', options:['Specificity','Reversibility','Tedium','Overtraining'], answer:0, tip:'Specificity = matching training to the exact sport, dominant muscle groups, and energy system.', svg:null },
+      { id:'pr05', topic:'principles', type:'mcq', badge:'Progression', prompt:'A beginner runner starts with 2 km per week and gradually increases distance as they adapt. Which principle is this?', options:['Progression','Reversibility','Tedium','Specificity'], answer:0, tip:'Progression = starting at an appropriate level and gradually increasing demands as fitness improves.', svg:null },
+      { id:'pr06', topic:'principles', type:'mcq', badge:'Overload', prompt:'What is the exact definition of OVERLOAD in a training programme?', options:['Working the body harder than normal','Doing excessive exercise without rest','Losing fitness during an injury break','Varying sessions to prevent boredom'], answer:0, tip:'Overload = working the body harder than normal so physiological adaptations occur.', svg:null },
+      { id:'pr07', topic:'principles', type:'mcq', badge:'Reversibility', prompt:'A gymnast breaks an ankle and stops training for 6 weeks, losing strength and flexibility. Which principle is this?', options:['Reversibility','Specificity','Progression','Tedium'], answer:0, tip:'Reversibility = fitness gains are lost ("use it or lose it") when training stops.', svg:null },
+      { id:'pr08', topic:'principles', type:'mcq', badge:'Tedium', prompt:'A swimmer completes 100 identical pool lengths every day and loses motivation. Which principle is affecting them?', options:['Tedium','Reversibility','Overload','Specificity'], answer:0, tip:'Tedium = boredom from repetitive training—avoided by adding variety to sessions.', svg:null },
+      { id:'pr09', topic:'principles', type:'mcq', badge:'Applying FITT', prompt:'A runner increases training from 2 sessions per week to 4 sessions per week. Which FITT principle is applied?', options:['Frequency','Intensity','Time','Type'], answer:0, tip:'Frequency = HOW OFTEN you train (number of sessions per week).', svg:null },
+      { id:'pr10', topic:'principles', type:'mcq', badge:'Applying FITT', prompt:'A weightlifter increases the barbell load from 60% to 75% of 1RM. Which FITT principle is applied?', options:['Intensity','Frequency','Time','Type'], answer:0, tip:'Intensity = HOW HARD you train (heavier weights, faster speed, shorter rest, steeper hills).', svg:null },
+      { id:'pr11', topic:'principles', type:'mcq', badge:'Applying FITT', prompt:'A runner extends each continuous run from 20 minutes to 30 minutes at the same pace. Which FITT principle is this?', options:['Time','Intensity','Frequency','Type'], answer:0, tip:'Time = HOW LONG each training session lasts.', svg:null },
+      { id:'pr12', topic:'principles', type:'mcq', badge:'Applying FITT', prompt:'A cyclist adds fartlek and circuit sessions to their weekly plan to keep variety. Which FITT principle is this?', options:['Type','Time','Frequency','Intensity'], answer:0, tip:'Type = WHICH METHOD of training is used (switching methods maintains interest and targets new gains).', svg:null },
+      { id:'pr13', topic:'principles', type:'binary', badge:'Binary Blitz', prompt:'Reducing rest periods between circuit stations increases: INTENSITY or FREQUENCY?', options:['Intensity','Frequency'], answer:0, tip:'Shorter rest periods make the session harder = increased Intensity.', svg:null },
+      { id:'pr14', topic:'principles', type:'binary', badge:'Binary Blitz', prompt:'Training excessively without enough recovery until performance drops: OVERTRAINING or OVERLOAD?', options:['Overtraining','Overload'], answer:0, tip:'Overload is controlled and causes positive adaptation; overtraining is excessive and causes harm.', svg:null },
+      { id:'pr15', topic:'principles', type:'binary', badge:'Binary Blitz', prompt:'Can OVERTRAINING cause difficulty sleeping (insomnia) even when the athlete feels exhausted?', options:['Yes — sleep disturbance','No — always sleeps better'], answer:0, tip:'Insomnia, fatigue, irritability, loss of appetite, and overuse injuries are classic overtraining signs.', svg:null },
+      { id:'pr16', topic:'principles', type:'binary', badge:'Binary Blitz', prompt:'Adding variety to a circuit to keep players motivated prevents: TEDIUM or REVERSIBILITY?', options:['Tedium','Reversibility'], answer:0, tip:'Varying stations/activities combats tedium (boredom).', svg:null },
+      { id:'pr17', topic:'principles', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physical dangers of OVERTRAINING from the Cambridge mark schemes.', options:['Overuse injuries','Persistent muscle soreness','Higher VO₂ max','Faster recovery time'], answer:[0,1], tip:'Physical dangers: fatigue, overuse injuries, muscle soreness, minor infections, elevated resting HR, reduced performance.', svg:null },
+      { id:'pr18', topic:'principles', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO psychological dangers of OVERTRAINING.', options:['Loss of motivation / burnout','Mood swings / irritability','Higher self-esteem','Sharper match focus'], answer:[0,1], tip:'Psychological dangers: mood swings, irritability, depression, burnout, loss of interest/motivation.', svg:null },
+      { id:'pr19', topic:'principles', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways to increase INTENSITY in a circuit-training session.', options:['Reduce rest between stations','Increase reps at each station','Train fewer days per week','Take a two-week holiday'], answer:[0,1], tip:'Harder work (more reps, heavier resistance, shorter rest) = higher intensity.', svg:null },
+      { id:'pr20', topic:'principles', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about training principles is FALSE?', options:['FITT stands for Frequency, Interval, Time, Type','Overload is one of the SPORT principles','Reversibility causes a drop in fitness','Tedium can be reduced by adding variety'], answer:0, tip:'Direct from Nov 2023 0413/13: FITT is Frequency, INTENSITY, Time, Type—never "Interval"!', svg:null },
+
+      // ===================== 4. METHODS OF TRAINING (20) =====================
+      { id:'mt01', topic:'methods', type:'mcq', badge:'Session Spotter', prompt:'Look at the training session card shown. Which method of training is being used?', options:['Fartlek training','Continuous training','Plyometric training','Weight training'], answer:0, tip:'Varying speeds (sprint, jog, walk) and terrains (flat, uphill, downhill) = Fartlek ("speed play").', svg:{ type:'session_card', mode:'fartlek' } },
+      { id:'mt02', topic:'methods', type:'mcq', badge:'Session Spotter', prompt:'Look at the training session card shown. Which method of training is being used?', options:['Circuit training','Continuous training','Plyometric training','High-altitude training'], answer:0, tip:'Rotating through timed exercise stations (jogging, push-ups, sit-ups, lunges, skipping) = Circuit training.', svg:{ type:'session_card', mode:'circuit' } },
+      { id:'mt03', topic:'methods', type:'mcq', badge:'Continuous', prompt:'What is the recommended heart-rate intensity zone for aerobic gains in CONTINUOUS TRAINING?', options:['60% to 80% of max heart rate','90% to 100% of max heart rate','20% to 40% of max heart rate','40% to 50% of max heart rate'], answer:0, tip:'Continuous training works steadily without rest at 60–80% of maximum heart rate.', svg:null },
+      { id:'mt04', topic:'methods', type:'mcq', badge:'Continuous', prompt:'What is a key DISADVANTAGE of CONTINUOUS TRAINING for a games player (e.g. football)?', options:['Does not train anaerobic sprints','Requires expensive gym machines','Needs a spotter for every run','Only lasts for thirty seconds'], answer:0, tip:'Continuous training builds aerobic stamina, but does not train anaerobic sprinting or agility and can be boring.', svg:null },
+      { id:'mt05', topic:'methods', type:'mcq', badge:'Weight Training', prompt:'In WEIGHT TRAINING, how is a suitable lifting intensity calculated?', options:['Using percentage of 1 Rep Max','Using the Borg RPE scale','Using 20-metre bleep shuttles','Using the Standing Stork time'], answer:0, tip:'Weight training uses 1 Rep Max (1RM) to set safe, effective loads (e.g. heavy weight/low reps for strength).', svg:null },
+      { id:'mt06', topic:'methods', type:'mcq', badge:'Weight Training', prompt:'When lifting free weights (e.g. bench press), what is the name of the person who ensures safety?', options:['Spotter','Pacer','Umpire','Scorer'], answer:0, tip:'A spotter stands ready to assist and prevent weights being dropped on the lifter.', svg:null },
+      { id:'mt07', topic:'methods', type:'mcq', badge:'Fartlek', prompt:'Which scale is specifically used in the syllabus to measure intensity during FARTLEK TRAINING?', options:['Borg scale','1 Rep Max scale','Cooper distance scale','Ruler drop scale'], answer:0, tip:'The Borg scale (Rate of Perceived Exertion) is used to judge intensity during fartlek training.', svg:null },
+      { id:'mt08', topic:'methods', type:'mcq', badge:'Plyometrics', prompt:'Which component of fitness is PLYOMETRIC TRAINING specifically designed to improve?', options:['Power (explosive strength)','Cardiovascular endurance','Static balance','Joint flexibility'], answer:0, tip:'Plyometrics (depth jumps, box jumps, hurdle jumps, clap press-ups) target explosive power.', svg:null },
+      { id:'mt09', topic:'methods', type:'mcq', badge:'Plyometrics', prompt:'What is a major DISADVANTAGE of PLYOMETRIC TRAINING?', options:['High impact stress and injury risk','No equipment is ever required','Only trains slow-twitch fibres','Too easy for elite athletes'], answer:0, tip:'Plyometrics place high stress on muscles/joints, require good technique/strength base, and need long recovery.', svg:null },
+      { id:'mt10', topic:'methods', type:'mcq', badge:'HIIT', prompt:'In HIGH-INTENSITY INTERVAL TRAINING (HIIT), what is the main physiological reason for the rest periods?', options:['Allow removal of lactic acid & CO₂','Let heart rate drop to zero','Avoid using any fast-twitch fibres','Prevent sweating during sessions'], answer:0, tip:'Rest periods in HIIT allow waste products (lactic acid & CO₂) to be cleared so high intensity can repeat.', svg:null },
+      { id:'mt11', topic:'methods', type:'mcq', badge:'HIIT', prompt:'Why is HIIT particularly advantageous for busy games players?', options:['Trains aerobic & anaerobic in less time','Requires zero effort or motivation','Has zero risk of overexertion','Never produces any lactic acid'], answer:0, tip:'HIIT mirrors game demands (aerobic + anaerobic), burns fat, needs no specialist kit, and saves time for skills.', svg:null },
+      { id:'mt12', topic:'methods', type:'mcq', badge:'High-Altitude', prompt:'How does 3–4 weeks of HIGH-ALTITUDE TRAINING physiologically change an endurance athlete\'s blood?', options:['Increases red blood cells & haemoglobin','Decreases red blood cell count','Removes all plasma from blood','Stops oxygen binding to blood'], answer:0, tip:'Lower oxygen at altitude stimulates extra red blood cells/haemoglobin, boosting O₂-carrying capacity at sea level.', svg:{ type:'focus_card', label:'Specialist Training' } },
+      { id:'mt13', topic:'methods', type:'binary', badge:'Binary Blitz', prompt:'Swimming 40 pool lengths at a steady pace without stopping: CONTINUOUS or FARTLEK training?', options:['Continuous training','Fartlek training'], answer:0, tip:'Steady intensity with no rest = Continuous training.', svg:null },
+      { id:'mt14', topic:'methods', type:'binary', badge:'Binary Blitz', prompt:'Depth jumps, hurdle jumps, and clap press-ups are examples of: PLYOMETRIC or CONTINUOUS training?', options:['Plyometric training','Continuous training'], answer:0, tip:'Explosive jumping/bounding exercises are plyometrics.', svg:null },
+      { id:'mt15', topic:'methods', type:'binary', badge:'Binary Blitz', prompt:'Which athletes benefit MOST from HIGH-ALTITUDE TRAINING: ENDURANCE athletes or SHOT PUTTERS?', options:['Endurance athletes','Shot putters'], answer:0, tip:'Extra red blood cells boost aerobic O₂ delivery, benefiting endurance events like marathon/cross-country.', svg:null },
+      { id:'mt16', topic:'methods', type:'binary', badge:'Binary Blitz', prompt:'Do the performance benefits of HIGH-ALTITUDE TRAINING last permanently or only short-term?', options:['Short-term (must repeat)','Permanent for life'], answer:0, tip:'Benefits last roughly 2–3 months upon returning to sea level, so altitude camps are costly and must be repeated.', svg:null },
+      { id:'mt17', topic:'methods', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key advantages of CIRCUIT TRAINING.', options:['Trains multiple fitness components','Variety helps prevent boredom','Zero planning or setup time','Never needs any motivation'], answer:[0,1], tip:'Circuits can target any component, whole body, or sport skills, with built-in variety and rest.', svg:null },
+      { id:'mt18', topic:'methods', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO disadvantages of HIGH-ALTITUDE TRAINING.', options:['Altitude sickness / nausea','Expensive and hard to access','Decreases red blood cells','Improves aerobic capacity'], answer:[0,1], tip:'Altitude drawbacks: altitude sickness, harder to train at full intensity, muscle loss, high cost, short-lived gains.', svg:null },
+      { id:'mt19', topic:'methods', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO safety considerations when doing WEIGHT TRAINING.', options:['Use a spotter for free weights','Use correct lifting technique','Hold breath for entire set','Leave plates on the floor'], answer:[0,1], tip:'Weight safety: warm up, spotter, proper technique & breathing, fixed collars, appropriate load, tidy storage.', svg:null },
+      { id:'mt20', topic:'methods', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which method of training is LEAST suitable for improving cardiovascular endurance?', options:['Plyometric training','Continuous training','Fartlek training','HIIT'], answer:0, tip:'Plyometrics target explosive anaerobic POWER and offer no benefit to aerobic cardiovascular endurance!', svg:null },
+
+      // ===================== 5. WARM-UP & COOL-DOWN (20) =====================
+      { id:'wc01', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Phases', prompt:'In the 3-phase warm-up diagram, which phase is missing at step 2 (?)?', options:['Stretches','Cool down','Ice bath','Static rest'], answer:0, tip:'The 3 syllabus warm-up phases: 1. Pulse raiser → 2. Stretches → 3. Familiarisation / skill-related activities.', svg:{ type:'phases', mode:'warmup', mask:2 } },
+      { id:'wc02', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Phases', prompt:'In the 3-phase warm-up diagram, which phase is missing at step 3 (?)?', options:['Familiarisation / skill drills','Gradual pulse decrease','Heavy 1RM weight lifting','Static sleeping rest'], answer:0, tip:'Phase 3 (familiarisation / skill-related activities) prepares specific skills and adjusts to pitch/court conditions.', svg:{ type:'phases', mode:'warmup', mask:3 } },
+      { id:'wc03', topic:'warmup_cooldown', type:'mcq', badge:'Cool-Down Phases', prompt:'In the 2-phase cool-down diagram, what are the two official syllabus phases?', options:['1: Gradual pulse decrease • 2: Stretches','1: Max sprint • 2: Heavy weights','1: Pulse raiser • 2: Skill drills','1: Ice bath • 2: Carbo-loading'], answer:0, tip:'The 2 syllabus cool-down phases: 1. Gradual decrease in pulse (e.g. gentle jog/walk) → 2. Stretches.', svg:{ type:'phases', mode:'cooldown', mask:0 } },
+      { id:'wc04', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Phase 1', prompt:'What is the primary physiological benefit of the PULSE RAISER phase of a warm-up?', options:['Raises HR, blood flow & muscle temp','Removes lactic acid from muscles','Prevents blood pooling after games','Lowers breathing rate to rest'], answer:0, tip:'A gentle jog/pulse raiser increases heart rate, blood flow, oxygen delivery, and muscle temperature.', svg:null },
+      { id:'wc05', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Phase 2', prompt:'What is the primary physiological benefit of the STRETCHES phase of a warm-up?', options:['Increases joint range & cuts injury risk','Drops body temperature before play','Builds bulky fast-twitch muscle mass','Pays back post-exercise oxygen debt'], answer:0, tip:'Stretching increases flexibility/joint mobility, warms synovial fluid, and reduces the risk of strains/tears.', svg:null },
+      { id:'wc06', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Phase 3', prompt:'Which example best fits the FAMILIARISATION / SKILL-RELATED phase of a football warm-up?', options:['Dribbling cones & shooting at goal','Jogging slowly around the track','Holding a static hamstring stretch','Walking slowly after full time'], answer:0, tip:'Passing, dribbling, shooting, or goalkeeper crosses rehearse match skills and get used to the pitch/ball.', svg:null },
+      { id:'wc07', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Psych', prompt:'Which of the following is a PSYCHOLOGICAL benefit of completing a warm-up?', options:['Controls anxiety & focuses the mind','Increases synovial fluid in joints','Raises core muscle temperature','Increases oxygen supply to legs'], answer:0, tip:'Psychological warm-up benefits: focus, mental rehearsal, controlling anxiety/arousal, confidence, environment familiarity.', svg:null },
+      { id:'wc08', topic:'warmup_cooldown', type:'mcq', badge:'Warm-Up Muscles', prompt:'Why is warming up muscles especially important before an explosive event like SHOT PUT?', options:['Increases elasticity & contraction speed','Decreases blood flow to shoulders','Lowers heart rate before throwing','Depletes muscle glycogen stores'], answer:0, tip:'Warm muscles are more elastic, contract faster and more powerfully, and are far less likely to tear.', svg:null },
+      { id:'wc09', topic:'warmup_cooldown', type:'mcq', badge:'Cool-Down Phys', prompt:'How does gentle jogging in a COOL-DOWN affect heart rate, breathing rate, and body temperature?', options:['Reduces them gradually to normal','Drops them instantly to resting','Keeps them rising for an hour','Pushes them below resting values'], answer:0, tip:'Always include the word GRADUALLY on Cambridge papers: HR, breathing, and temperature reduce gradually.', svg:null },
+      { id:'wc10', topic:'warmup_cooldown', type:'mcq', badge:'Cool-Down Phys', prompt:'How does a COOL-DOWN help reduce muscle soreness and stiffness (DOMS) after intense exercise?', options:['Clears lactic acid & loosens muscles','Stops all blood reaching the legs','Increases oxygen debt in muscles','Freezes synovial fluid in joints'], answer:0, tip:'Maintaining gentle circulation flushes out lactic acid/CO₂ and gentle stretching prevents stiffness/DOMS.', svg:null },
+      { id:'wc11', topic:'warmup_cooldown', type:'mcq', badge:'Cool-Down Phys', prompt:'What circulatory problem does a cool-down help prevent by keeping leg muscles pumping gently?', options:['Blood pooling in muscles','Cardiac hypertrophy','High resting haemoglobin','Increased vital capacity'], answer:0, tip:'Stopping dead can cause blood to pool in the lower limbs (dizziness); gentle movement keeps venous return flowing.', svg:null },
+      { id:'wc12', topic:'warmup_cooldown', type:'mcq', badge:'Cool-Down Psych', prompt:'Which of the following is a PSYCHOLOGICAL benefit of completing a cool-down?', options:['Time to calm down & reflect on play','Removes lactic acid from muscles','Gradually lowers body temperature','Prevents blood pooling in veins'], answer:0, tip:'Psychological cool-down benefits: relax/calm down, lower arousal/anxiety, reflect on performance, transition to daily life.', svg:null },
+      { id:'wc13', topic:'warmup_cooldown', type:'binary', badge:'Binary Blitz', prompt:'Increasing blood flow and oxygen supply to muscles before play: WARM-UP or COOL-DOWN?', options:['Warm-up','Cool-down'], answer:0, tip:'Warm-ups prepare the body by raising HR, blood flow, and temperature.', svg:null },
+      { id:'wc14', topic:'warmup_cooldown', type:'binary', badge:'Binary Blitz', prompt:'Speeding up the removal of lactic acid and repaying oxygen debt after play: COOL-DOWN or WARM-UP?', options:['Cool-down','Warm-up'], answer:0, tip:'Cool-downs maintain aerobic recovery to clear lactic acid and repay EPOC/oxygen debt.', svg:null },
+      { id:'wc15', topic:'warmup_cooldown', type:'binary', badge:'Binary Blitz', prompt:'Visualising tactics and getting accustomed to the stadium: PSYCHOLOGICAL or PHYSIOLOGICAL benefit?', options:['Psychological','Physiological'], answer:0, tip:'Mental focus, rehearsal, anxiety control, and confidence are psychological benefits.', svg:null },
+      { id:'wc16', topic:'warmup_cooldown', type:'binary', badge:'Binary Blitz', prompt:'In a basketball warm-up, running a two-line lay-up drill belongs to: PHASE 3 or PHASE 1?', options:['Phase 3 (Familiarisation)','Phase 1 (Pulse raiser)'], answer:0, tip:'Lay-up drills rehearse game-specific skills = Phase 3 (Familiarisation / skill-related activities).', svg:null },
+      { id:'wc17', topic:'warmup_cooldown', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physiological benefits of a WARM-UP.', options:['Raises body & muscle temp','Increases joint range of motion','Allows time to reflect after play','Prevents post-match blood pooling'], answer:[0,1], tip:'Warm-up physiological: HR ↑, blood flow/O₂ ↑, temp ↑, flexibility/ROM ↑, contraction speed ↑, injury risk ↓.', svg:null },
+      { id:'wc18', topic:'warmup_cooldown', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physiological benefits of a COOL-DOWN.', options:['Removes lactic acid from muscles','Prevents blood pooling','Raises arousal for kick-off','Increases sprint block speed'], answer:[0,1], tip:'Cool-down physiological: gradual HR/breathing/temp drop, clears lactic acid/CO₂, prevents blood pooling & DOMS.', svg:null },
+      { id:'wc19', topic:'warmup_cooldown', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO psychological benefits of a COOL-DOWN.', options:['Helps performer calm down / relax','Gives chance to reflect on play','Warms synovial fluid in joints','Raises heart rate for action'], answer:[0,1], tip:'Cool-down psychological: calm down/relax, reduce arousal/anxiety, reflect on performance, transition to daily life.', svg:null },
+      { id:'wc20', topic:'warmup_cooldown', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about a COOL-DOWN is INCORRECT?', options:['Drops heart rate instantly to rest','Gradually reduces breathing rate','Helps clear lactic acid & CO₂','Helps prevent muscle soreness'], answer:0, tip:'A cool-down NEVER drops heart rate instantly—it reduces heart rate, breathing, and temperature GRADUALLY!', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RESET MICRO-BREAKS (4 Fitness & Training Micro-Drills)
+    // =========================================================================
+    const ACTIVE_RESETS = [
+      { emoji:'🦩', title:'Standing Stork Balance', prompt:'Hands on hips, place one foot against your opposite knee and rise onto your toes! Test your STATIC BALANCE for 15 seconds.' },
+      { emoji:'🦵', title:'Dynamic Warm-Up Lunges', prompt:'Do 6 slow alternating walking lunges! Classic Phase 2 warm-up stretches to increase hip mobility and reduce injury risk.' },
+      { emoji:'⚡', title:'Plyometric Squat Jumps', prompt:'Do 5 crisp, soft-landing squat jumps! Feel your legs generating explosive POWER (strength × speed).' },
+      { emoji:'🌬️', title:'Cool-Down Deep Breaths', prompt:'Take 4 slow, deep breaths while gently shaking out your arms—gradually lowering heart rate and calming arousal!' }
+    ];
+
+    // =========================================================================
+    // 3. SPOILER-FREE INLINE SVG GENERATORS (6 Clean Visuals)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'vo2_chart') {
+        const bars = [
+          { lbl: '1', val: 70, h: 98, col: '#1EB9DC' },
+          { lbl: 'Rowing', val: 58, h: 81, col: '#004587' },
+          { lbl: 'Football', val: 50, h: 70, col: '#004587' },
+          { lbl: 'Basket', val: 43, h: 60, col: '#004587' },
+          { lbl: 'Gym', val: 35, h: 49, col: '#004587' }
+        ];
+        return `<svg viewBox="0 0 340 155" class="w-full max-w-[320px] h-auto" aria-label="VO2 Max Bar Chart">
+          <line x1="38" y1="14" x2="38" y2="124" stroke="#004587" stroke-width="2"/>
+          <line x1="38" y1="124" x2="324" y2="124" stroke="#004587" stroke-width="2"/>
+          <text x="14" y="72" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="9" transform="rotate(-90 14 72)">VO₂ max (ml/kg/min)</text>
+          ${bars.map((b, i) => {
+            const x = 52 + i * 54;
+            const y = 124 - b.h;
+            return `<rect x="${x}" y="${y}" width="34" height="${b.h}" rx="5" fill="${b.col}"/>
+                    <text x="${x + 17}" y="${y - 4}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9.5">${b.val}</text>
+                    <text x="${x + 17}" y="138" text-anchor="middle" fill="#475569" font-weight="bold" font-size="9">${b.lbl}</text>`;
+          }).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'norm_table') {
+        return `<svg viewBox="0 0 360 96" class="w-full max-w-[350px] h-auto" aria-label="12-Minute Cooper Run Normative Table">
+          <rect x="4" y="6" width="352" height="84" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+          <rect x="4" y="6" width="352" height="26" rx="10" fill="#004587"/>
+          <text x="34" y="23" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="9">Gender</text>
+          <text x="98" y="23" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="8.5">Excellent</text>
+          <text x="166" y="23" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="8.5">Above Avg</text>
+          <text x="234" y="23" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="8.5">Average</text>
+          <text x="306" y="23" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="8.5">Below Avg</text>
+          <line x1="4" y1="60" x2="356" y2="60" stroke="#E2E8F0" stroke-width="1.5"/>
+          <text x="34" y="49" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9.5">Male</text>
+          <text x="98" y="49" text-anchor="middle" fill="#334155" font-size="9">&gt;2800m</text>
+          <text x="166" y="49" text-anchor="middle" fill="#334155" font-size="9">2500–2800</text>
+          <text x="234" y="49" text-anchor="middle" fill="#334155" font-size="9">2300–2499</text>
+          <text x="306" y="49" text-anchor="middle" fill="#334155" font-size="9">2200–2299</text>
+          <text x="34" y="78" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9.5">Female</text>
+          <text x="98" y="78" text-anchor="middle" fill="#334155" font-size="9">&gt;2100m</text>
+          <text x="166" y="78" text-anchor="middle" fill="#334155" font-size="9">1900–2100</text>
+          <text x="234" y="78" text-anchor="middle" fill="#334155" font-size="9">1700–1899</text>
+          <text x="306" y="78" text-anchor="middle" fill="#334155" font-size="9">1500–1699</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'acronym') {
+        const count = spec.letters.length;
+        const w = 44;
+        const gap = 12;
+        const totalW = count * w + (count - 1) * gap;
+        const startX = (340 - totalW) / 2;
+        return `<svg viewBox="0 0 340 88" class="w-full max-w-[320px] h-auto" aria-label="${spec.title}">
+          <text x="170" y="20" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">${spec.title}</text>
+          ${spec.letters.map((ch, i) => {
+            const x = startX + i * (w + gap);
+            const isQ = ch === '?';
+            return `<rect x="${x}" y="32" width="${w}" height="44" rx="10" fill="${isQ ? '#FBBA07' : '#FFFFFF'}" stroke="${isQ ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                    <text x="${x + w / 2}" y="60" text-anchor="middle" fill="#004587" font-weight="bold" font-size="20">${ch}</text>`;
+          }).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'session_card') {
+        const lines = spec.mode === 'fartlek'
+          ? ['1. Sprint 10s on flat terrain', '2. Jog 1 min on flat terrain', '3. Sprint 10s uphill • Walk downhill 1 min', 'Repeat stages 1–3 five times']
+          : ['Station 1: 1 min jogging on the spot', 'Station 2: 1 min wall push-ups', 'Station 3: 1 min sit-ups • Station 4: Lunges', '1 min rest, then repeat all stations'];
+        return `<svg viewBox="0 0 340 116" class="w-full max-w-[320px] h-auto" aria-label="Training Session Plan">
+          <rect x="8" y="6" width="324" height="104" rx="12" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <rect x="8" y="6" width="324" height="24" rx="12" fill="#004587"/>
+          <text x="170" y="22" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="10">SAMPLE TRAINING SESSION</text>
+          ${lines.map((l, i) => `<text x="24" y="${48 + i * 17}" fill="#334155" font-weight="bold" font-size="10.5">${l}</text>`).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'phases') {
+        if (spec.mode === 'warmup') {
+          const items = ['1. Pulse Raiser', '2. Stretches', '3. Familiarisation'];
+          return `<svg viewBox="0 0 350 76" class="w-full max-w-[340px] h-auto" aria-label="Warm-Up Phases">
+            ${items.map((txt, i) => {
+              const isMask = spec.mask === i + 1;
+              const x = 6 + i * 116;
+              return `<rect x="${x}" y="18" width="102" height="40" rx="10" fill="${isMask ? '#FBBA07' : '#FFFFFF'}" stroke="${isMask ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                      <text x="${x + 51}" y="42" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10">${isMask ? `${i + 1}. ?` : txt}</text>
+                      ${i < 2 ? `<path d="M ${x + 104} 38 L ${x + 114} 38" stroke="#1EB9DC" stroke-width="3"/>` : ''}`;
+            }).join('')}
+          </svg>`;
+        }
+        return `<svg viewBox="0 0 300 76" class="w-full max-w-[290px] h-auto" aria-label="Cool-Down Phases">
+          <rect x="16" y="18" width="114" height="40" rx="10" fill="#FBBA07" stroke="#D99B00" stroke-width="2.5"/>
+          <text x="73" y="42" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">Phase 1: ?</text>
+          <path d="M 134 38 L 164 38" stroke="#1EB9DC" stroke-width="3"/><polygon points="168,38 160,33 160,43" fill="#1EB9DC"/>
+          <rect x="170" y="18" width="114" height="40" rx="10" fill="#FBBA07" stroke="#D99B00" stroke-width="2.5"/>
+          <text x="227" y="42" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">Phase 2: ?</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Training Focus'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏋️</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">TOPICS 2.3–2.5 FOCUS</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Fitness & Training'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_2325';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const QUESTION_TIME = 20.0;
+
+    const TOPIC_META = [
+      { key: 'all',             label: 'All 2.3–2.5 (100 Qs)' },
+      { key: 'components',      label: 'Components of Fitness (20)' },
+      { key: 'tests_vo2',       label: 'Fitness Tests & VO₂ Max (20)' },
+      { key: 'principles',      label: 'SPORT, FITT & Overtraining (20)' },
+      { key: 'methods',         label: 'Methods of Training (20)' },
+      { key: 'warmup_cooldown', label: 'Warm-Up & Cool-Down (20)' }
+    ];
+
+    const TOPIC_NAMES = {
+      components: 'Components of Fitness',
+      tests_vo2: 'Fitness Tests & VO₂ Max',
+      principles: 'SPORT, FITT & Overtraining',
+      methods: 'Methods of Training',
+      warmup_cooldown: 'Warm-Up & Cool-Down'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: QUESTION_TIME,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_2325_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_igcse_2325_sprint', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Head Coach', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Conditioning Pro', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Contender', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN & URL PARAMS
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+      const pool = state.selectedTopic === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      const chosen = seededShuffle(pool, rng).slice(0, 12);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / QUESTION_TIME) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch (e) {
+        showToast('Copy URL from address bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const p = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
