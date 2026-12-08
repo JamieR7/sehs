@@ -286,7 +286,7 @@
       { id:'im14', topic:'ipm_memory', type:'binary', badge:'Binary Blitz', prompt:'Has a LIMITED capacity and holds information for only a short time: STM or LTM?', options:['Short-Term Memory (STM)','Long-Term Memory (LTM)'], answer:0, tip:'STM = limited capacity + short duration; LTM = limitless capacity + long-term/permanent storage.', svg:{ type:'memory' } },
       { id:'im15', topic:'ipm_memory', type:'binary', badge:'Binary Blitz', prompt:'Thought to have a LIMITLESS capacity and retains skills without constant practice: LTM or STM?', options:['Long-Term Memory (LTM)','Short-Term Memory (STM)'], answer:0, tip:'Once stored in LTM, motor programmes (like riding a bike) are retained for long periods.', svg:{ type:'memory' } },
       { id:'im16', topic:'ipm_memory', type:'binary', badge:'Binary Blitz', prompt:'Seeing the goalkeeper\'s position before taking a penalty: INPUT or DECISION-MAKING?', options:['Input','Decision-making'], answer:0, tip:'Using your eyes to gather visual information is Input; choosing which corner to aim for is Decision-making.', svg:null },
-      { id:'im17', topic:'ipm_memory', type:'binary', badge:'Binary Blitz', prompt:'If a new skill is NOT practised, it can quickly be forgotten from: STM or LTM?', options:['Short-Term Memory (STM)','Long-Term Memory (LTM)'], answer:0, tip:'Information in STM is easily lost if not practised and rehearsed.', svg:{ type:'memory' } },
+      { id:'im17', topic:'ipm_memory', type:'binary', badge:'Binary Blitz', prompt:'Which memory store actively RUNS motor programmes during performance, rather than storing them long-term?', options:['Short-Term Memory (STM)','Long-Term Memory (LTM)'], answer:0, tip:'Short-term memory runs motor programmes during performance; long-term memory stores them for future recall.', svg:{ type:'memory' } },
       { id:'im18', topic:'ipm_memory', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO accurate characteristics of SHORT-TERM MEMORY (STM).', options:['Limited storage capacity','All new info enters here first','Limitless storage capacity','Retains skills permanently'], answer:[0,1], tip:'STM receives all new info, has limited capacity, holds info briefly, and loses it without practice.', svg:{ type:'memory' } },
       { id:'im19', topic:'ipm_memory', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO effects of INFORMATION OVERLOAD (exceeding limited channel capacity).', options:['Confusion and mistakes made','Slower reaction time','Instant mastery of the skill','Expanded LTM capacity'], answer:[0,1], tip:'Too many stimuli at once cause confusion, mistakes, and delayed responses.', svg:null },
       { id:'im20', topic:'ipm_memory', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about LONG-TERM MEMORY (LTM) is FALSE?', options:['New info goes straight into LTM','LTM has a limitless storage capacity','LTM stores practised motor programmes','LTM retains info for long periods'], answer:0, tip:'Trap! Information CANNOT go directly into LTM—it must always pass through STM first.', svg:{ type:'memory' } },
@@ -364,14 +364,16 @@
         </svg>`;
       }
       if (cfg.type === 'continuum') {
-        return `<svg viewBox="0 0 340 92" class="w-full max-w-[320px] h-auto" aria-label="Skill Classification Continuum">
-          <text x="170" y="20" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10.5">${(cfg.label||'SKILL CONTINUUM').toUpperCase()}</text>
-          <line x1="36" y1="52" x2="304" y2="52" stroke="#004587" stroke-width="4" stroke-linecap="round"/>
-          <polygon points="26,52 38,45 38,59" fill="#004587"/><polygon points="314,52 302,45 302,59" fill="#004587"/>
-          <circle cx="170" cy="52" r="13" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
-          <text x="170" y="56" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">?</text>
-          <text x="26" y="80" text-anchor="start" fill="#004587" font-weight="bold" font-size="12">${cfg.left}</text>
-          <text x="314" y="80" text-anchor="end" fill="#004587" font-weight="bold" font-size="12">${cfg.right}</text>
+        return `<svg viewBox="0 0 340 112" class="w-full max-w-[320px] h-auto" aria-label="Skill Classification Continuum">
+          <text x="170" y="16" text-anchor="middle" fill="#64748B" font-weight="bold" font-size="10">SKILL CLASSIFICATION CONTINUUM</text>
+          <line x1="68" y1="40" x2="272" y2="40" stroke="#004587" stroke-width="3.5" stroke-linecap="round"/>
+          <polygon points="58,40 70,33 70,47" fill="#004587"/><polygon points="282,40 270,33 270,47" fill="#004587"/>
+          <text x="52" y="44" text-anchor="end" fill="#004587" font-weight="bold" font-size="12">${cfg.left}</text>
+          <text x="288" y="44" text-anchor="start" fill="#004587" font-weight="bold" font-size="12">${cfg.right}</text>
+          <rect x="64" y="56" width="52" height="30" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <rect x="144" y="56" width="52" height="30" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <rect x="224" y="56" width="52" height="30" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <text x="170" y="104" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${(cfg.label||'').toUpperCase()}</text>
         </svg>`;
       }
       if (cfg.type === 'memory') {
@@ -391,43 +393,43 @@
         return `<svg viewBox="0 0 340 112" class="w-full max-w-[320px] h-auto" aria-label="Stages of Learning">
           <rect x="12" y="66" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
           <text x="60" y="87" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t1}</text>
-          <rect x="122" y="40" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="61" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t2}</text>
-          <rect x="232" y="14" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="280" y="35" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t3}</text>
-          <path d="M 108 78 L 122 62 M 218 52 L 232 36" stroke="#1EB9DC" stroke-width="2.5" stroke-dasharray="3 2"/>
-        </svg>`;
-      }
-      if (cfg.type === 'guidance') {
-        const lbl = (cfg.label || 'COACHING SCENARIO').toUpperCase();
-        return `<svg viewBox="0 0 300 72" class="w-full max-w-[270px] h-auto" aria-label="${lbl}">
-          <rect x="10" y="10" width="280" height="52" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
-          <circle cx="42" cy="36" r="14" fill="#1EB9DC" opacity="0.2"/><text x="42" y="41" text-anchor="middle" font-size="15">🎯</text>
-          <text x="68" y="32" fill="#64748B" font-weight="bold" font-size="9.5">APPLIED COACHING</text>
-          <text x="68" y="48" fill="#004587" font-weight="bold" font-size="12">${lbl}</text>
-        </svg>`;
-      }
-      return '';
-    }
-
-    // 4. WEB AUDIO API SYNTHESIZER
-    const SFX = {
-      enabled: true, ctx: null,
-      init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); },
-      tone(f, d, type='sine', v=0.13, dl=0) {
-        if (!this.enabled) return;
-        try { this.init(); if (!this.ctx) return; const o = this.ctx.createOscillator(), g = this.ctx.createGain(); o.type = type; o.frequency.setValueAtTime(f, this.ctx.currentTime+dl); g.gain.setValueAtTime(v, this.ctx.currentTime+dl); g.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime+dl+d); o.connect(g); g.connect(this.ctx.destination); o.start(this.ctx.currentTime+dl); o.stop(this.ctx.currentTime+dl+d); } catch {}
-      },
-      snap() { this.tone(480, 0.05, 'sine', 0.08); },
-      correct(s) { const b = 520 + Math.min(s, 10)*40; this.tone(b, 0.11, 'triangle', 0.14); this.tone(b*1.25, 0.16, 'triangle', 0.14, 0.07); },
-      wrong() { this.tone(200, 0.16, 'sawtooth', 0.09); this.tone(160, 0.22, 'sawtooth', 0.09, 0.11); },
-      powerup() { this.tone(620, 0.08, 'sine', 0.13); this.tone(840, 0.14, 'sine', 0.13, 0.06); },
-      fanfare() { [523,659,784,1046].forEach((n,i) => this.tone(n, i===3?0.28:0.1, 'triangle', 0.14, i*0.09)); }
-    };
-
-    // 5. SEEDED PRNG FOR BUDDY CHALLENGES
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
     function mulberry32(a) { return () => { let t = (a += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
     function seededShuffle(arr, rng) { const c = arr.slice(); for (let i = c.length-1; i > 0; i--) { const j = Math.floor(rng()*(i+1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_3132';
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      return h.toString(36);
+    }
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      return out;
+    }
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10), beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch {
+        return null;
+      }
+    }
 
     // 6. STATE & CONFIG
     const QUESTION_TIME = 20.0;
@@ -493,8 +495,21 @@
 
     function checkURLParams() {
       const p = new URLSearchParams(window.location.search);
-      const seed = parseInt(p.get('seed'), 10), beat = parseInt(p.get('beat'), 10), topic = p.get('topic');
-      if (!isNaN(seed) && !isNaN(beat)) { state.seed = seed; state.challengeTarget = beat; if (topic && TOPIC_META.some(t => t.key === topic)) state.selectedTopic = topic; }
+      const token = p.get('c');
+      if (token) {
+        const decoded = decodeChallengeToken(token);
+        if (decoded) {
+          state.seed = decoded.seed;
+          state.challengeTarget = decoded.beat;
+          state.selectedTopic = decoded.topic;
+        } else {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! That challenge link looks tampered with 😉'), 250);
+        }
+      } else if (p.has('beat') || p.has('seed')) {
+        window.history.replaceState({}, '', window.location.pathname);
+        setTimeout(() => showToast('Nice try! That challenge link looks tampered with 😉'), 250);
+      }
     }
 
     // 8. QUIZ ENGINE
@@ -716,7 +731,8 @@
     }
 
     function copyChallengeLink() {
-      const url = `${window.location.origin}${window.location.pathname}?${new URLSearchParams({ seed:state.seed, beat:state.score, topic:state.selectedTopic })}`;
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
       const ta = document.createElement('textarea'); ta.value = url; ta.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(ta); ta.select();
       try { document.execCommand('copy'); showToast('🔗 Challenge link copied! Send it to a buddy.'); } catch { showToast('Copy URL from address bar.'); }
       document.body.removeChild(ta);
