@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(1.4) Simple Biomechanics — Conditioned Game | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Conditioned Games</span>
+          <span class="sm:hidden">Back</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Topic 1.4 • Simple Biomechanics
+          </div>
+        </button>
+      </div>
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🎮 Step 2 • 12-Question Rapid-Fire Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (1.4) Simple Biomechanics
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              100 Cambridge 0413 questions. 20 seconds per question. Master force principles (F = m × a), forces on performers &amp; projectiles, and 1st, 2nd &amp; 3rd class levers.
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Chips -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Sub-Topic Filter</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Topic</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Biomechanics Pro Rank</div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/14/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch 1.4 Past Papers →</span>
+          </a>
+        </div>
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Sub-Topic Filter</button>
+        </div>
+      </div>
+
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Sub-Topic</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Active Biomechanics Reset</div>
+      <div id="reset-emoji" class="text-5xl my-2">🩰</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 100 BALANCED CAMBRIDGE IGCSE PE (0413) TOPIC 1.4 QUESTIONS (20 EACH)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. PRINCIPLES OF FORCE (20) =====================
+      { id:'fp01', topic:'force_principles', type:'mcq', badge:'Force Definition', prompt:'Which statement best defines FORCE in simple biomechanics?', options:['A push or pull applied to an object','The quantity of matter inside a body','The rate at which speed changes','The distance covered in one second'], answer:0, tip:'Force is a push or pull action applied to an object (also defined as mass × acceleration).', svg:{ type:'focus_card', label:'Principles of Force' } },
+      { id:'fp02', topic:'force_principles', type:'mcq', badge:'Mass Definition', prompt:'Which statement best defines MASS?', options:['The quantity of matter in a body','A push or pull applied to an object','The rate of change of velocity','The downward pull of earth gravity'], answer:0, tip:'Mass is the amount of matter in a body (measured in kg), regardless of forces acting on it.', svg:null },
+      { id:'fp03', topic:'force_principles', type:'mcq', badge:'Acceleration', prompt:'Which statement best defines ACCELERATION?', options:['The rate at which speed changes','The amount of matter in a body','A push or pull applied to a ball','The total distance a runner covers'], answer:0, tip:'Acceleration is the rate of change of speed/velocity (measured in m/s²).', svg:null },
+      { id:'fp04', topic:'force_principles', type:'mcq', badge:'Force Equation', prompt:'Complete the biomechanics equation shown by identifying ?1 and ?2.', options:['?1: Mass • ?2: Acceleration','?1: Weight • ?2: Distance','?1: Speed • ?2: Friction','?1: Effort • ?2: Fulcrum'], answer:0, tip:'Cambridge 0413 core equation: Force = mass × acceleration (F = m × a).', svg:{ type:'equation', lhs:'Force', r1:'?1', r2:'?2' } },
+      { id:'fp05', topic:'force_principles', type:'mcq', badge:'Force Equation', prompt:'In the equation Force = Mass × ?, which concept is missing?', options:['Acceleration','Air resistance','Ground reaction','Resistance arm'], answer:0, tip:'Force = mass × acceleration.', svg:{ type:'equation', lhs:'Force', r1:'Mass', r2:'?' } },
+      { id:'fp06', topic:'force_principles', type:'mcq', badge:'Units Check', prompt:'What are the standard units for MASS and ACCELERATION in IGCSE PE?', options:['Mass: kg • Acceleration: m/s²','Mass: m/s • Acceleration: kg','Mass: N • Acceleration: m','Mass: ml • Acceleration: bpm'], answer:0, tip:'Mass is measured in kilograms (kg), acceleration in m/s², and force in Newtons (N).', svg:null },
+      { id:'fp07', topic:'force_principles', type:'mcq', badge:'Force Maths', prompt:'A rugby player with a mass of 80 kg accelerates at 2 m/s². Calculate the FORCE applied.', options:['160 N','40 N','82 N','78 N'], answer:0, tip:'Force = mass × acceleration = 80 kg × 2 m/s² = 160 N.', svg:null },
+      { id:'fp08', topic:'force_principles', type:'mcq', badge:'Force Maths', prompt:'A 4 kg shot put is accelerated at 15 m/s². Calculate the FORCE applied at release.', options:['60 N','19 N','11 N','30 N'], answer:0, tip:'Force = 4 kg × 15 m/s² = 60 N.', svg:null },
+      { id:'fp09', topic:'force_principles', type:'mcq', badge:'Force Maths', prompt:'A footballer applies 25 N of force to a 0.5 kg football. Calculate its ACCELERATION.', options:['50 m/s²','12.5 m/s²','25.5 m/s²','5 m/s²'], answer:0, tip:'Rearranging F = m × a gives a = F ÷ m = 25 ÷ 0.5 = 50 m/s².', svg:null },
+      { id:'fp10', topic:'force_principles', type:'mcq', badge:'F = m × a Link', prompt:'If a sprinter\'s mass stays constant, how does applying GREATER muscular force affect acceleration?', options:['Produces greater acceleration','Produces slower acceleration','Keeps acceleration unchanged','Reduces mass during the sprint'], answer:0, tip:'With constant mass, greater force directly produces greater acceleration.', svg:null },
+      { id:'fp11', topic:'force_principles', type:'mcq', badge:'F = m × a Link', prompt:'Why does a heavier shot put (bigger mass) require MORE force than a tennis ball to achieve the same acceleration?', options:['Bigger mass needs more force to accelerate','Bigger mass has zero air resistance','Smaller mass creates greater gravity','Smaller mass cannot be accelerated'], answer:0, tip:'Because F = m × a, a larger mass requires a proportionally larger force for the same acceleration.', svg:null },
+      { id:'fp12', topic:'force_principles', type:'mcq', badge:'Push vs Pull', prompt:'In rugby, which pair correctly matches a PUSH force and a PULL force?', options:['Push: scrum drive • Pull: shirt tackle','Push: shirt tackle • Pull: scrum drive','Push: catching ball • Pull: kicking ball','Push: lineout catch • Pull: penalty kick'], answer:0, tip:'Scrum driving pushes opponents back; grabbing a shirt to bring down a runner is a pull force.', svg:null },
+      { id:'fp13', topic:'force_principles', type:'binary', badge:'Binary Blitz', prompt:'A rower pulling the oar handle towards their chest: PULL force or PUSH force?', options:['Pull force','Push force'], answer:0, tip:'Drawing the oar towards the body applies a pulling force.', svg:null },
+      { id:'fp14', topic:'force_principles', type:'binary', badge:'Binary Blitz', prompt:'A shot putter driving the shot away from their neck: PUSH force or PULL force?', options:['Push force','Pull force'], answer:0, tip:'Putting the shot pushes the mass away from the body.', svg:null },
+      { id:'fp15', topic:'force_principles', type:'binary', badge:'Binary Blitz', prompt:'When an object slows down (negative acceleration), this is called:', options:['Deceleration','Acceleration'], answer:0, tip:'Deceleration is a decrease in speed/velocity over time.', svg:null },
+      { id:'fp16', topic:'force_principles', type:'binary', badge:'Binary Blitz', prompt:'Does a performer\'s MASS generally stay the same during a single race?', options:['Yes — stays the same','No — doubles in sprints'], answer:0, tip:'In Cambridge 0413 mark schemes, mass generally stays constant during an activity.', svg:null },
+      { id:'fp17', topic:'force_principles', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO concepts multiplied together to calculate FORCE.', options:['Mass','Acceleration','Gravity','Friction'], answer:[0,1], tip:'Force = mass × acceleration.', svg:{ type:'equation', lhs:'Force', r1:'?1', r2:'?2' } },
+      { id:'fp18', topic:'force_principles', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sporting actions that clearly apply a PUSH force.', options:['Pushing in a rugby scrum','Pushing off sprint blocks','Pulling an oar in rowing','Pulling up on a chin-up bar'], answer:[0,1], tip:'Scrums and driving off blocks apply push forces; rowing and chin-ups apply pull forces.', svg:null },
+      { id:'fp19', topic:'force_principles', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO true statements about the relationship between force, mass, and acceleration.', options:['Greater force gives greater acceleration','Bigger mass needs more force to move','Mass increases as speed increases','Force equals mass divided by speed'], answer:[0,1], tip:'F = m × a: more force = more acceleration; bigger mass = more force needed.', svg:null },
+      { id:'fp20', topic:'force_principles', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which equation for calculating force or its components is INCORRECT?', options:['Force = Mass ÷ Acceleration','Force = Mass × Acceleration','Acceleration = Force ÷ Mass','Mass = Force ÷ Acceleration'], answer:0, tip:'Never divide mass by acceleration—Force is always Mass MULTIPLIED by Acceleration!', svg:null },
+
+      // ===================== 2. FORCES ON PERFORMERS (20) =====================
+      { id:'pe01', topic:'forces_performers', type:'mcq', badge:'Sprint Start', prompt:'As a 100m sprinter pushes backwards and downwards into the blocks, which force pushes them upwards and forwards?', options:['Ground reaction force','Air resistance (drag)','Gravitational pull','Magnetic friction'], answer:0, tip:'Ground reaction force is equal and opposite to the sprinter\'s push into the blocks/track.', svg:{ type:'focus_card', label:'Forces on Performers' } },
+      { id:'pe02', topic:'forces_performers', type:'mcq', badge:'Sprint Start', prompt:'How does GRAVITY act on a sprinter as they drive out of the starting blocks?', options:['Pulls the sprinter down towards track','Pushes the sprinter forwards quickly','Slows the sprinter via air friction','Increases grip under running spikes'], answer:0, tip:'Gravity/weight acts downwards, pulling the sprinter\'s feet back to the track.', svg:null },
+      { id:'pe03', topic:'forces_performers', type:'mcq', badge:'Sprint Start', prompt:'Why do 100m sprinters wear SPIKED running shoes on the track?', options:['Increase friction so feet do not slip','Reduce gravity during the sprint','Eliminate all air resistance','Lower the sprinter\'s body mass'], answer:0, tip:'Spikes increase friction between foot and track so muscular force drives the sprinter forward without slipping.', svg:null },
+      { id:'pe04', topic:'forces_performers', type:'mcq', badge:'Sprint Start', prompt:'How does AIR RESISTANCE act on a sprinter as they accelerate down the 100m track?', options:['Opposes motion and increases with speed','Pushes the sprinter faster from behind','Pulls the sprinter straight downwards','Decreases as the sprinter runs faster'], answer:0, tip:'Air resistance/drag acts in the opposite direction to motion and increases as speed increases.', svg:null },
+      { id:'pe05', topic:'forces_performers', type:'mcq', badge:'Cycling Forces', prompt:'In a road cycling race, how does AIR RESISTANCE affect the cyclist?', options:['Acts against motion to slow cyclist','Pulls the bicycle down to the road','Helps tyres grip around sharp corners','Increases power applied to the pedals'], answer:0, tip:'Air resistance opposes forward motion—the faster the cyclist rides, the greater the drag.', svg:null },
+      { id:'pe06', topic:'forces_performers', type:'mcq', badge:'Aerodynamics', prompt:'Why does a time-trial cyclist adopt a low, tucked body position on the bike?', options:['Reduces surface area and air resistance','Increases gravity on the front wheel','Increases friction with the tarmac','Reduces the cyclist\'s total body mass'], answer:0, tip:'A streamlined, aerodynamic position lets air flow smoothly over the body, cutting drag.', svg:null },
+      { id:'pe07', topic:'forces_performers', type:'mcq', badge:'Cycling Forces', prompt:'How does FRICTION act usefully for a road cyclist during a race?', options:['Tyres grip road and brakes slow bike','Pushes the cyclist forward on flats','Reduces air resistance at high speed','Pulls the cyclist towards the ground'], answer:0, tip:'Friction between tyres and road prevents slipping, and brake pads use friction to slow the wheels.', svg:null },
+      { id:'pe08', topic:'forces_performers', type:'mcq', badge:'Cycling Forces', prompt:'What happens if a cyclist leans too far over when cornering at speed?', options:['Gravity pulls them down into a fall','Air resistance lifts them upright','Ground reaction stops working','Muscular force disappears instantly'], answer:0, tip:'Gravity keeps the bike on the road, but leaning too far shifts the centre of gravity and causes a fall.', svg:null },
+      { id:'pe09', topic:'forces_performers', type:'mcq', badge:'Long Jump', prompt:'When a long jumper strikes the take-off board harder, what happens to GROUND REACTION FORCE?', options:['Greater reaction force lifts them higher','Smaller reaction force slows take-off','Gravity stops acting on the jumper','Air resistance drops to zero'], answer:0, tip:'The harder the jumper pushes into the board, the greater the equal and opposite ground reaction force.', svg:null },
+      { id:'pe10', topic:'forces_performers', type:'mcq', badge:'Long Jump', prompt:'Once a long jumper is airborne over the sand pit, how does GRAVITY act on them?', options:['Pulls them down into the landing pit','Pushes them forward across the pit','Opposes forward motion like drag','Increases their take-off speed'], answer:0, tip:'Gravity continuously pulls the airborne jumper downwards towards the sand pit.', svg:null },
+      { id:'pe11', topic:'forces_performers', type:'mcq', badge:'Volleyball Block', prompt:'When a volleyball player jumps vertically to block at the net, which force is applied downwards BEFORE take-off?', options:['Muscular force','Air resistance','Gravitational drag','Surface friction'], answer:0, tip:'Leg muscles generate muscular force downwards into the floor, producing upward ground reaction force.', svg:null },
+      { id:'pe12', topic:'forces_performers', type:'mcq', badge:'Diving', prompt:'Why does a diver hold a straight, streamlined body position while falling towards the pool?', options:['Air flows easily, reducing air resistance','Gravity pulls them down much slower','Increases friction with the diving board','Eliminates weight during the dive'], answer:0, tip:'A straight, streamlined shape reduces air resistance/drag as the diver moves through the air.', svg:null },
+      { id:'pe13', topic:'forces_performers', type:'binary', badge:'Binary Blitz', prompt:'As a sprinter or cyclist moves FASTER, air resistance...', options:['Increases','Decreases'], answer:0, tip:'Air resistance increases as speed increases.', svg:null },
+      { id:'pe14', topic:'forces_performers', type:'binary', badge:'Binary Blitz', prompt:'Force generated by a cyclist\'s legs pushing down on the pedals: MUSCULAR FORCE or GRAVITY?', options:['Muscular force','Gravity'], answer:0, tip:'Muscular force exerted on the pedals drives the bike forward to increase or maintain speed.', svg:null },
+      { id:'pe15', topic:'forces_performers', type:'binary', badge:'Binary Blitz', prompt:'For a horse and rider jumping a fence, the force pulling them back to the ground is:', options:['Gravity','Air resistance'], answer:0, tip:'Gravity/weight pulls the horse and rider downwards once airborne.', svg:null },
+      { id:'pe16', topic:'forces_performers', type:'binary', badge:'Binary Blitz', prompt:'Smooth, narrow road-bike tyres are designed to REDUCE or INCREASE rolling friction?', options:['Reduce','Increase'], answer:0, tip:'Smooth tyres reduce rolling resistance/friction on tarmac while still maintaining enough grip.', svg:null },
+      { id:'pe17', topic:'forces_performers', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways a road cyclist can REDUCE air resistance.', options:['Wear skin-tight clothing','Use an aerodynamic helmet','Ride upright with wide arms','Use heavy treaded tyres'], answer:[0,1], tip:'Cambridge mark scheme: aero body position, aero helmet, skin-tight clothing, shoe covers, aero bike design.', svg:null },
+      { id:'pe18', topic:'forces_performers', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO forces acting on a 100m sprinter as they leave the starting blocks.', options:['Ground reaction force','Muscular force','Synovial fluid force','Tidal volume force'], answer:[0,1], tip:'Key sprint start forces: muscular force, ground reaction force, gravity, friction, and air resistance.', svg:null },
+      { id:'pe19', topic:'forces_performers', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO forces that OPPOSE a cyclist\'s forward motion during a flat road race.', options:['Air resistance','Friction','Muscular force','Ground reaction'], answer:[0,1], tip:'Air resistance (drag) and rolling/brake friction both oppose forward motion.', svg:null },
+      { id:'pe20', topic:'forces_performers', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which item does NOT help a cyclist reduce air resistance?', options:['Loose baggy cycling jacket','Aerodynamic shaped helmet','Smooth fitted shoe covers','Low tucked body position'], answer:0, tip:'Loose clothing catches the wind and increases drag—cyclists wear skin-tight kit.', svg:null },
+
+      // ===================== 3. FORCES ON OBJECTS IN FLIGHT (20) =====================
+      { id:'fo01', topic:'forces_objects', type:'mcq', badge:'Projectile Diagram', prompt:'In the ball-in-flight diagram, which force is represented by downward arrow 1?', options:['Gravity (weight)','Air resistance','Muscular force','Ground reaction'], answer:0, tip:'Gravity always acts vertically downwards, pulling the ball back towards the ground.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo02', topic:'forces_objects', type:'mcq', badge:'Projectile Diagram', prompt:'In the ball-in-flight diagram, which force is represented by backward arrow 2 (opposing flight)?', options:['Air resistance (drag)','Gravity (weight)','Muscular force','Ground reaction'], answer:0, tip:'Air resistance/drag always acts in direct opposition to the direction of travel, slowing the ball down.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo03', topic:'forces_objects', type:'mcq', badge:'Projectile Diagram', prompt:'In the ball-in-flight diagram, which force was applied at release in the direction of arrow 3?', options:['Force applied at release','Gravity (weight)','Air resistance (drag)','Surface friction'], answer:0, tip:'Muscular force applied at release (kick/throw/hit) accelerates the object into the air.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo04', topic:'forces_objects', type:'mcq', badge:'Kicked Football', prompt:'When a footballer kicks a ball with GREATER muscular force, what happens to the ball?', options:['Greater acceleration and travel distance','Gravity stops pulling the ball down','Air resistance drops to zero','The ball\'s mass increases mid-air'], answer:0, tip:'More force at release creates greater acceleration and distance (though too much can make control harder).', svg:null },
+      { id:'fo05', topic:'forces_objects', type:'mcq', badge:'Badminton', prompt:'Why does a badminton shuttlecock experience HIGH air resistance (drag) in flight?', options:['Rough feathered shape catches air','It has a very heavy metal mass','Gravity pushes it sideways','It creates ground reaction force'], answer:0, tip:'A shuttlecock\'s non-smooth, flared skirt pushes a lot of air out of the way, creating high drag.', svg:null },
+      { id:'fo06', topic:'forces_objects', type:'mcq', badge:'Badminton', prompt:'Why does a badminton shuttlecock eventually drop sharply towards the floor?', options:['Release force fades; gravity pulls down','Air resistance pushes it straight up','Muscular force acts throughout flight','The shuttlecock gains mass in mid-air'], answer:0, tip:'As air resistance slows the shuttlecock, gravity overcomes its upward motion and pulls it down.', svg:null },
+      { id:'fo07', topic:'forces_objects', type:'mcq', badge:'Golf Flight', prompt:'When a golfer drives a golf ball, how does AIR RESISTANCE affect its flight?', options:['Slows the ball and reduces distance','Pulls the ball straight downwards','Accelerates the ball after impact','Increases the golfer\'s club speed'], answer:0, tip:'Air resistance opposes the golf ball\'s forward motion, slowing it and reducing total distance.', svg:null },
+      { id:'fo08', topic:'forces_objects', type:'mcq', badge:'Javelin Throw', prompt:'Which three forces act on a javelin from the throwing stage through its flight?', options:['Muscular force, gravity, air resistance','Gravity, ground reaction, friction','Friction, buoyancy, ground reaction','Muscular force, friction, buoyancy'], answer:0, tip:'Cambridge 0413 mark scheme for javelin: muscular force (at release), gravity, and air resistance.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo09', topic:'forces_objects', type:'mcq', badge:'Squash Ball', prompt:'When a squash player strikes the ball, which force is applied by the racket to launch it?', options:['Muscular force','Gravity (weight)','Air resistance','Ground reaction'], answer:0, tip:'Muscular force transferred through the arm and racket accelerates the squash ball.', svg:null },
+      { id:'fo10', topic:'forces_objects', type:'mcq', badge:'Surface & Drag', prompt:'How does a ROUGHER surface on a flying ball or shuttlecock affect air resistance?', options:['Creates greater air resistance (drag)','Eliminates air resistance completely','Reduces the downward pull of gravity','Increases forward acceleration in air'], answer:0, tip:'A surface that is not totally smooth creates greater air resistance/drag as it travels through air.', svg:null },
+      { id:'fo11', topic:'forces_objects', type:'mcq', badge:'Kicked Football', prompt:'What happens if a footballer applies TOO LITTLE muscular force when passing a ball?', options:['Will not reach teammate or goal','Will fly far over the crossbar','Gravity will stop acting on it','Air resistance will speed it up'], answer:0, tip:'Insufficient force at release means low acceleration, so the ball falls short of the target.', svg:null },
+      { id:'fo12', topic:'forces_objects', type:'mcq', badge:'Thrown Object', prompt:'Other than gravity and air resistance, which force affects a cricket ball when it is thrown?', options:['Force applied at release','Ground reaction force','Rolling surface friction','Centripetal pedal force'], answer:0, tip:'Force applied at release (muscular force) determines the initial speed and direction of the throw.', svg:null },
+      { id:'fo13', topic:'forces_objects', type:'binary', badge:'Binary Blitz', prompt:'Which force pulls a kicked football back down to the pitch: GRAVITY or AIR RESISTANCE?', options:['Gravity','Air resistance'], answer:0, tip:'Gravity acts vertically downwards on all projectiles.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo14', topic:'forces_objects', type:'binary', badge:'Binary Blitz', prompt:'Which force acts in direct opposition to a flying golf ball: AIR RESISTANCE or GRAVITY?', options:['Air resistance','Gravity'], answer:0, tip:'Air resistance (drag) opposes the direction of movement through the air.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo15', topic:'forces_objects', type:'binary', badge:'Binary Blitz', prompt:'The FASTER a kicked ball travels through the air, the air resistance acting on it is:', options:['Greater','Smaller'], answer:0, tip:'Higher velocity through air increases the opposing air resistance/drag.', svg:null },
+      { id:'fo16', topic:'forces_objects', type:'binary', badge:'Binary Blitz', prompt:'Does GROUND REACTION FORCE act on a football while it is flying high in mid-air?', options:['No — not touching ground','Yes — acts in mid-air'], answer:0, tip:'Ground reaction force only acts when an object or performer is in contact with the ground!', svg:null },
+      { id:'fo17', topic:'forces_objects', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO forces acting on a football while it is moving through the air.', options:['Gravity','Air resistance','Ground reaction force','Rolling friction'], answer:[0,1], tip:'In mid-air, gravity pulls the ball down and air resistance slows it down.', svg:{ type:'force_arrows', mode:'ball' } },
+      { id:'fo18', topic:'forces_objects', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO forces acting on a squash ball as it is struck by the player.', options:['Muscular force','Friction','Ground reaction force','Buoyancy force'], answer:[0,1], tip:'At impact on the racket strings: muscular force, friction, gravity, and air resistance act on the ball.', svg:null },
+      { id:'fo19', topic:'forces_objects', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO alternative names accepted by Cambridge for AIR RESISTANCE.', options:['Drag','Air friction','Weight','Muscular force'], answer:[0,1], tip:'Cambridge mark schemes accept air resistance, drag, or friction (air friction).', svg:null },
+      { id:'fo20', topic:'forces_objects', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about a football in mid-air is INCORRECT?', options:['Ground reaction force pushes it up','Gravity pulls the ball downwards','Air resistance slows the ball down','Faster flight increases air drag'], answer:0, tip:'Ground reaction force cannot act on a ball in mid-air—only when it touches the ground!', svg:null },
+
+      // ===================== 4. LEVER SYSTEMS & DIAGRAMS (20) =====================
+      { id:'ls01', topic:'lever_systems', type:'mcq', badge:'Lever Components', prompt:'What are the THREE official components of a lever system in the Cambridge 0413 syllabus?', options:['Fulcrum, resistance, effort','Fulcrum, gravity, friction','Effort, mass, acceleration','Pivot, velocity, momentum'], answer:0, tip:'Every lever has 3 components: Fulcrum (pivot), Resistance (load), and Effort (muscular force).', svg:{ type:'focus_card', label:'Lever Systems' } },
+      { id:'ls02', topic:'lever_systems', type:'mcq', badge:'Lever Diagrams', prompt:'Look at the lever diagram (Fulcrum in the middle). Which class of lever is shown?', options:['First-class lever','Second-class lever','Third-class lever','Fourth-class lever'], answer:0, tip:'1-2-3 = F-R-E in the middle! Fulcrum in the middle = First-class lever.', svg:{ type:'lever', items:['R','F','E'] } },
+      { id:'ls03', topic:'lever_systems', type:'mcq', badge:'Lever Diagrams', prompt:'Look at the lever diagram (Resistance in the middle). Which class of lever is shown?', options:['Second-class lever','First-class lever','Third-class lever','Fourth-class lever'], answer:0, tip:'1-2-3 = F-R-E in the middle! Resistance (load) in the middle = Second-class lever.', svg:{ type:'lever', items:['F','R','E'] } },
+      { id:'ls04', topic:'lever_systems', type:'mcq', badge:'Lever Diagrams', prompt:'Look at the lever diagram (Effort in the middle). Which class of lever is shown?', options:['Third-class lever','First-class lever','Second-class lever','Fourth-class lever'], answer:0, tip:'1-2-3 = F-R-E in the middle! Effort (force) in the middle = Third-class lever.', svg:{ type:'lever', items:['F','E','R'] } },
+      { id:'ls05', topic:'lever_systems', type:'mcq', badge:'Missing Component', prompt:'This is a FIRST-CLASS lever diagram. Which component is missing at the middle position (?)?', options:['Fulcrum','Resistance','Effort','Load'], answer:0, tip:'First-class lever always has the FULCRUM in the middle (Resistance – Fulcrum – Effort).', svg:{ type:'lever', items:['R','?','E'] } },
+      { id:'ls06', topic:'lever_systems', type:'mcq', badge:'Missing Component', prompt:'This is a SECOND-CLASS lever diagram. Which component is missing at the middle position (?)?', options:['Resistance','Fulcrum','Effort','Pivot'], answer:0, tip:'Second-class lever always has the RESISTANCE (load) in the middle (Fulcrum – Resistance – Effort).', svg:{ type:'lever', items:['F','?','E'] } },
+      { id:'ls07', topic:'lever_systems', type:'mcq', badge:'Missing Component', prompt:'This is a THIRD-CLASS lever diagram. Which component is missing at the middle position (?)?', options:['Effort','Fulcrum','Resistance','Load'], answer:0, tip:'Third-class lever always has the EFFORT in the middle (Fulcrum – Effort – Resistance).', svg:{ type:'lever', items:['F','?','R'] } },
+      { id:'ls08', topic:'lever_systems', type:'mcq', badge:'Bicep Curl Diagram', prompt:'In the upward bicep curl diagram, which lever component is labelled 1 (the elbow joint)?', options:['Fulcrum','Effort','Resistance','Load'], answer:0, tip:'The joint (elbow) is the pivot point = FULCRUM.', svg:{ type:'bicep_lever' } },
+      { id:'ls09', topic:'lever_systems', type:'mcq', badge:'Bicep Curl Diagram', prompt:'In the upward bicep curl diagram, which lever component is labelled 2 (biceps pulling on forearm)?', options:['Effort','Fulcrum','Resistance','Pivot'], answer:0, tip:'The contracting muscle (biceps) provides the EFFORT between the elbow and the hand.', svg:{ type:'bicep_lever' } },
+      { id:'ls10', topic:'lever_systems', type:'mcq', badge:'Bicep Curl Diagram', prompt:'In the upward bicep curl diagram, which lever component is labelled 3 (dumbbell held in hand)?', options:['Resistance','Fulcrum','Effort','Pivot'], answer:0, tip:'The weight/dumbbell being lifted in the hand is the RESISTANCE (load).', svg:{ type:'bicep_lever' } },
+      { id:'ls11', topic:'lever_systems', type:'mcq', badge:'Body Mapping', prompt:'In the human body\'s lever systems, what structure acts as the FULCRUM?', options:['The joint','The contracting muscle','The weight being lifted','The tendon attachment'], answer:0, tip:'Joint = Fulcrum; Muscle contraction = Effort; Weight of limb/object = Resistance.', svg:null },
+      { id:'ls12', topic:'lever_systems', type:'mcq', badge:'Body Mapping', prompt:'In the human body\'s lever systems, what provides the EFFORT?', options:['Muscular contraction force','The synovial joint pivot','The dumbbell or body weight','Gravity pulling downwards'], answer:0, tip:'Effort is always generated by muscular force pulling on a bone.', svg:null },
+      { id:'ls13', topic:'lever_systems', type:'binary', badge:'Binary Blitz', prompt:'In a SECOND-CLASS lever, which component sits in the middle: RESISTANCE or EFFORT?', options:['Resistance','Effort'], answer:0, tip:'Remember F-R-E for 1-2-3: 2nd class = Resistance in the middle.', svg:null },
+      { id:'ls14', topic:'lever_systems', type:'binary', badge:'Binary Blitz', prompt:'In a THIRD-CLASS lever, which component sits in the middle: EFFORT or FULCRUM?', options:['Effort','Fulcrum'], answer:0, tip:'Remember F-R-E for 1-2-3: 3rd class = Effort in the middle.', svg:null },
+      { id:'ls15', topic:'lever_systems', type:'binary', badge:'Binary Blitz', prompt:'Does reversing Effort – Resistance – Fulcrum still count as a SECOND-CLASS lever?', options:['Yes — Resistance is middle','No — must be left-to-right'], answer:0, tip:'Cambridge mark schemes accept both F–R–E and E–R–F because Resistance is still in the middle!', svg:{ type:'lever', items:['E','R','F'] } },
+      { id:'ls16', topic:'lever_systems', type:'binary', badge:'Binary Blitz', prompt:'Which lever class is the MOST COMMON in the human body: THIRD-CLASS or SECOND-CLASS?', options:['Third-class','Second-class'], answer:0, tip:'Most joints in the human body (elbow flexion, knee extension/flexion) operate as 3rd-class levers.', svg:null },
+      { id:'ls17', topic:'lever_systems', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO accepted Cambridge synonyms for RESISTANCE and FULCRUM.', options:['Load (for resistance)','Pivot (for fulcrum)','Mass (for fulcrum)','Drag (for effort)'], answer:[0,1], tip:'Cambridge accepts pivot for fulcrum, load for resistance, and muscular force for effort.', svg:null },
+      { id:'ls18', topic:'lever_systems', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components that sit at the OUTER ENDS of a second-class lever.', options:['Fulcrum','Effort','Resistance','Load'], answer:[0,1], tip:'In a 2nd-class lever, Resistance is in the middle, so Fulcrum and Effort sit at the two ends.', svg:{ type:'lever', items:['?','R','?'] } },
+      { id:'ls19', topic:'lever_systems', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components that sit at the OUTER ENDS of a third-class lever.', options:['Fulcrum','Resistance','Effort','Muscular force'], answer:[0,1], tip:'In a 3rd-class lever, Effort is in the middle, so Fulcrum and Resistance sit at the two ends.', svg:{ type:'lever', items:['?','E','?'] } },
+      { id:'ls20', topic:'lever_systems', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which pairing of lever class and MIDDLE component is INCORRECT?', options:['Second-class → Effort in middle','First-class → Fulcrum in middle','Second-class → Resistance in middle','Third-class → Effort in middle'], answer:0, tip:'Effort in the middle is THIRD-class! Second-class always has RESISTANCE in the middle.', svg:null },
+
+      // ===================== 5. LEVERS IN BODY & SPORT (20) =====================
+      { id:'lb01', topic:'levers_body', type:'mcq', badge:'Ankle Lever', prompt:'A diver rises onto their toes on a diving board (plantar flexion). Which class of lever operates at the ankle?', options:['Second-class lever','First-class lever','Third-class lever','Fixed-class lever'], answer:0, tip:'Rising onto toes: ball of foot = Fulcrum, body weight = Resistance (middle), calf muscle = Effort → 2nd class!', svg:{ type:'focus_card', label:'Levers in Sport' } },
+      { id:'lb02', topic:'levers_body', type:'mcq', badge:'Ankle Lever', prompt:'As a 100m sprinter pushes off the starting blocks, which class of lever operates at the ankle?', options:['Second-class lever','First-class lever','Third-class lever','Zero-class lever'], answer:0, tip:'Plantar flexion at the ankle pushing off sprint blocks is a classic 2nd-class lever.', svg:null },
+      { id:'lb03', topic:'levers_body', type:'mcq', badge:'Ankle Lever', prompt:'As a long jumper pushes off the take-off board, which class of lever is used at the foot/ankle?', options:['Second-class lever','First-class lever','Third-class lever','Fourth-class lever'], answer:0, tip:'Long jump take-off uses plantar flexion at the ankle—a 2nd-class lever (F–R–E).', svg:null },
+      { id:'lb04', topic:'levers_body', type:'mcq', badge:'Ankle Lever', prompt:'When a volleyball player jumps from the floor to block at the net, which class of lever operates at the ankle?', options:['Second-class lever','First-class lever','Third-class lever','Fixed-class lever'], answer:0, tip:'Any jump take-off onto the toes (plantar flexion) uses a 2nd-class lever at the ankle.', svg:null },
+      { id:'lb05', topic:'levers_body', type:'mcq', badge:'Elbow Lever', prompt:'Which class of lever is used during the UPWARD phase of a bicep curl?', options:['Third-class lever','First-class lever','Second-class lever','Fixed-class lever'], answer:0, tip:'Elbow = Fulcrum, Biceps insertion = Effort (middle), Dumbbell = Resistance → 3rd-class lever.', svg:{ type:'bicep_lever' } },
+      { id:'lb06', topic:'levers_body', type:'mcq', badge:'Knee Lever', prompt:'Which class of lever operates at a footballer\'s knee when straightening the leg to kick a ball?', options:['Third-class lever','First-class lever','Second-class lever','Fixed-class lever'], answer:0, tip:'Knee extension (kicking) and knee flexion (hamstring) are both 3rd-class levers.', svg:null },
+      { id:'lb07', topic:'levers_body', type:'mcq', badge:'Hurdles Lever', prompt:'In a sprint hurdles race, which class of lever operates at the performer\'s left knee?', options:['Third-class lever','First-class lever','Second-class lever','Fixed-class lever'], answer:0, tip:'From Nov 2024 0413/13: the knee joint during sprint hurdles acts as a 3rd-class lever.', svg:null },
+      { id:'lb08', topic:'levers_body', type:'mcq', badge:'Neck Lever', prompt:'When a footballer raises their head to head a football, which class of lever operates at the neck?', options:['First-class lever','Second-class lever','Third-class lever','Fixed-class lever'], answer:0, tip:'Heading a football: neck joint = Fulcrum in the middle, head weight = Resistance, neck muscles = Effort → 1st class.', svg:null },
+      { id:'lb09', topic:'levers_body', type:'mcq', badge:'Rowing Levers', prompt:'In rowing, compare pulling on the oar (at the oarlock) with straightening the legs during the drive.', options:['Oar: 1st class • Legs: 3rd class','Oar: 3rd class • Legs: 1st class','Oar: 2nd class • Legs: 1st class','Both actions are 2nd class'], answer:0, tip:'From MJ 2022 0413/12: pulling the oar = 1st-class lever; straightening the legs = 3rd-class lever.', svg:null },
+      { id:'lb10', topic:'levers_body', type:'mcq', badge:'Football Levers', prompt:'In football, compare heading the ball (neck) with kicking the ball (knee).', options:['Heading: 1st class • Kicking: 3rd class','Heading: 3rd class • Kicking: 1st class','Heading: 2nd class • Kicking: 3rd class','Heading: 1st class • Kicking: 2nd class'], answer:0, tip:'Heading = 1st-class lever (neck); Kicking = 3rd-class lever (knee).', svg:null },
+      { id:'lb11', topic:'levers_body', type:'mcq', badge:'Ankle Mapping', prompt:'In a 2nd-class lever at the ankle (standing on tiptoes), what acts as the FULCRUM?', options:['The ball of the foot / toes','The gastrocnemius calf muscle','The weight of the body','The kneecap (patella)'], answer:0, tip:'The toes/ball of the foot act as the pivot (fulcrum), body weight is in the middle, calf pulls at the heel.', svg:null },
+      { id:'lb12', topic:'levers_body', type:'mcq', badge:'Javelin Lever', prompt:'According to Cambridge mark schemes, releasing a javelin into the air (elbow extension) is an example of which lever class?', options:['First-class lever','Second-class lever','Third-class lever','Zero-class lever'], answer:0, tip:'In 0413 mark schemes, heading a football and elbow extension (triceps / javelin release) are classic 1st-class examples.', svg:null },
+      { id:'lb13', topic:'levers_body', type:'binary', badge:'Binary Blitz', prompt:'Rising onto tiptoes in gymnastics: SECOND-CLASS or THIRD-CLASS lever?', options:['Second-class','Third-class'], answer:0, tip:'Standing on toes (plantar flexion) is the signature 2nd-class lever in the human body.', svg:null },
+      { id:'lb14', topic:'levers_body', type:'binary', badge:'Binary Blitz', prompt:'Action of the hamstrings causing flexion at the knee: THIRD-CLASS or FIRST-CLASS lever?', options:['Third-class','First-class'], answer:0, tip:'Knee flexion (hamstrings) and knee extension (quadriceps) are both 3rd-class levers.', svg:null },
+      { id:'lb15', topic:'levers_body', type:'binary', badge:'Binary Blitz', prompt:'Heading a football at the neck joint: FIRST-CLASS or SECOND-CLASS lever?', options:['First-class','Second-class'], answer:0, tip:'The neck joint sits between the face/head load and the back neck muscles = 1st-class lever.', svg:null },
+      { id:'lb16', topic:'levers_body', type:'binary', badge:'Binary Blitz', prompt:'Bending the elbow to lift a dumbbell (bicep curl): THIRD-CLASS or SECOND-CLASS lever?', options:['Third-class','Second-class'], answer:0, tip:'Bicep curl = Fulcrum (elbow) – Effort (biceps) – Resistance (dumbbell) = 3rd-class lever.', svg:{ type:'bicep_lever' } },
+      { id:'lb17', topic:'levers_body', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sporting examples of a SECOND-CLASS lever at the ankle.', options:['Long jump take-off','Rising onto toes to dive','Upward bicep curl','Heading a football'], answer:[0,1], tip:'Any plantar flexion pushing off the toes (diving, long jump, sprint blocks, volleyball block) is 2nd class.', svg:null },
+      { id:'lb18', topic:'levers_body', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sporting examples of a THIRD-CLASS lever in the body.', options:['Upward phase of bicep curl','Kicking a football (knee)','Standing on toes to dive','Heading a football (neck)'], answer:[0,1], tip:'Bicep curl (elbow flexion) and kicking a ball (knee extension) are textbook 3rd-class levers.', svg:null },
+      { id:'lb19', topic:'levers_body', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO examples accepted by Cambridge for a FIRST-CLASS lever.', options:['Heading a football (neck)','Pulling an oar in rowing','Pushing off sprint blocks','Bending elbow in bicep curl'], answer:[0,1], tip:'Heading a football, javelin release (triceps), and pulling a rowing oar are 1st-class lever examples.', svg:null },
+      { id:'lb20', topic:'levers_body', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which sporting action is INCORRECTLY matched to its lever class?', options:['Bicep curl → Second-class lever','Long jump take-off → Second-class','Heading a football → First-class','Kicking a football → Third-class'], answer:0, tip:'A bicep curl has the effort (biceps) in the middle, making it a THIRD-class lever!', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RESET MICRO-BREAKS (Chapter 5 Biomechanics Drills)
+    // =========================================================================
+    const ACTIVE_RESETS = [
+      { emoji:'🩰', title:'2nd-Class Lever Calf Raises', prompt:'Stand up and do 10 slow calf raises onto your tiptoes! Toes = Fulcrum, body weight = Resistance (middle), calf = Effort.' },
+      { emoji:'💪', title:'3rd-Class Air Bicep Curls', prompt:'Do 10 crisp air bicep curls! Feel your elbow (Fulcrum) and biceps (Effort in the middle) lifting your hand (Resistance).' },
+      { emoji:'⚽', title:'1st-Class Neck Nods', prompt:'Gently nod your head up and down 6 times like heading a football—your neck joint is the Fulcrum right in the middle!' },
+      { emoji:'🚴', title:'Aerodynamic Cycling Tuck', prompt:'Drop into a low, streamlined cycling tuck for 15 seconds! Feel how shrinking your frontal area cuts AIR RESISTANCE (drag).' }
+    ];
+
+    // =========================================================================
+    // 3. SPOILER-FREE INLINE SVG GENERATORS (5 Clean Visuals)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'equation') {
+        const box = (x, txt) => {
+          const isQ = txt.startsWith('?');
+          return `<rect x="${x}" y="22" width="84" height="36" rx="9" fill="${isQ ? '#FBBA07' : '#FFFFFF'}" stroke="${isQ ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                  <text x="${x + 42}" y="44" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11.5">${txt}</text>`;
+        };
+        return `<svg viewBox="0 0 330 80" class="w-full max-w-[320px] h-auto" aria-label="Force Equation">
+          ${box(8, spec.lhs)}
+          <text x="108" y="45" text-anchor="middle" fill="#004587" font-weight="bold" font-size="16">=</text>
+          ${box(124, spec.r1)}
+          <text x="223" y="45" text-anchor="middle" fill="#1EB9DC" font-weight="bold" font-size="16">×</text>
+          ${box(238, spec.r2)}
+        </svg>`;
+      }
+
+      if (spec.type === 'lever') {
+        const xs = [64, 170, 276];
+        const drawItem = (x, code) => {
+          if (code === '?') {
+            return `<circle cx="${x}" cy="50" r="18" fill="#FBBA07" stroke="#D99B00" stroke-width="2.5"/>
+                    <text x="${x}" y="55" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">?</text>`;
+          }
+          if (code === 'F') {
+            return `<polygon points="${x},76 ${x - 16},104 ${x + 16},104" fill="#004587"/>
+                    <text x="${x}" y="119" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">Fulcrum</text>`;
+          }
+          if (code === 'R') {
+            return `<rect x="${x - 18}" y="38" width="36" height="28" rx="6" fill="#E73037"/>
+                    <text x="${x}" y="56" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="11">R</text>
+                    <text x="${x}" y="28" text-anchor="middle" fill="#E73037" font-weight="bold" font-size="10.5">Resistance</text>`;
+          }
+          if (code === 'E') {
+            return `<line x1="${x}" y1="30" x2="${x}" y2="62" stroke="#1EB9DC" stroke-width="4" stroke-linecap="round"/>
+                    <polygon points="${x},68 ${x - 7},56 ${x + 7},56" fill="#1EB9DC"/>
+                    <text x="${x}" y="22" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">Effort</text>`;
+          }
+          return '';
+        };
+        return `<svg viewBox="0 0 340 128" class="w-full max-w-[320px] h-auto" aria-label="Lever System Diagram">
+          <rect x="34" y="68" width="272" height="8" rx="4" fill="#334155"/>
+          ${spec.items.map((code, i) => drawItem(xs[i], code)).join('')}
+        </svg>`;
+      }
+
+      if (spec.type === 'bicep_lever') {
+        return `<svg viewBox="0 0 320 175" class="w-full max-w-[300px] h-auto" aria-label="Bicep Curl Lever Components">
+          <!-- Upper Arm -->
+          <path d="M 54 18 L 54 126 C 54 146, 94 146, 94 126 L 94 18 Z" fill="#E2E8F0" stroke="#004587" stroke-width="2.5"/>
+          <!-- Biceps Muscle Belly -->
+          <path d="M 94 42 C 118 62, 118 96, 94 112" fill="#FBBA07" fill-opacity="0.45" stroke="#D99B00" stroke-width="2"/>
+          <!-- Forearm -->
+          <path d="M 84 116 L 222 100 C 238 98, 240 124, 224 128 L 86 144 C 68 146, 66 118, 84 116 Z" fill="#E2E8F0" stroke="#004587" stroke-width="2.5"/>
+          <!-- Dumbbell -->
+          <circle cx="242" cy="112" r="18" fill="#64748B" stroke="#004587" stroke-width="2.5"/>
+          <circle cx="242" cy="112" r="7" fill="#CBD5E1"/>
+          <!-- Upward Arrow -->
+          <path d="M 225 82 C 212 42, 172 28, 138 34" fill="none" stroke="#1EB9DC" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="128,36 144,25 142,44" fill="#1EB9DC"/>
+          <!-- Numbered Callout 1 (Elbow Joint) -->
+          <circle cx="76" cy="130" r="6" fill="#004587"/>
+          <line x1="76" y1="136" x2="54" y2="158" stroke="#004587" stroke-width="2"/>
+          <circle cx="42" cy="158" r="12" fill="#004587"/><text x="42" y="162" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="12">1</text>
+          <!-- Numbered Callout 2 (Biceps Insertion) -->
+          <circle cx="118" cy="112" r="5" fill="#E73037"/>
+          <line x1="118" y1="117" x2="146" y2="158" stroke="#E73037" stroke-width="2"/>
+          <circle cx="158" cy="158" r="12" fill="#E73037"/><text x="158" y="162" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="12">2</text>
+          <!-- Numbered Callout 3 (Dumbbell / Hand) -->
+          <line x1="254" y1="126" x2="274" y2="154" stroke="#004587" stroke-width="2"/>
+          <circle cx="284" cy="158" r="12" fill="#004587"/><text x="284" y="162" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="12">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'force_arrows') {
+        return `<svg viewBox="0 0 320 155" class="w-full max-w-[300px] h-auto" aria-label="Forces on an Object in Flight">
+          <!-- Ground Line -->
+          <line x1="18" y1="142" x2="302" y2="142" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/>
+          <!-- Ball -->
+          <circle cx="160" cy="68" r="22" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
+          <path d="M 145 58 Q 160 68, 175 58 M 148 80 Q 160 70, 172 80" fill="none" stroke="#94A3B8" stroke-width="2"/>
+          <!-- Arrow 1: Downward -->
+          <line x1="160" y1="92" x2="160" y2="128" stroke="#E73037" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="160,136 153,124 167,124" fill="#E73037"/>
+          <circle cx="184" cy="116" r="12" fill="#E73037"/><text x="184" y="120" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="12">1</text>
+          <!-- Arrow 2: Backward (Opposing) -->
+          <line x1="136" y1="68" x2="76" y2="68" stroke="#FBBA07" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="68,68 80,61 80,75" fill="#FBBA07"/>
+          <circle cx="96" cy="44" r="12" fill="#FBBA07"/><text x="96" y="48" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <!-- Arrow 3: Forward / Upward (Direction of flight) -->
+          <line x1="182" y1="58" x2="246" y2="32" stroke="#1EB9DC" stroke-width="4" stroke-linecap="round"/>
+          <polygon points="254,28 240,26 246,39" fill="#1EB9DC"/>
+          <circle cx="236" cy="62" r="12" fill="#1EB9DC"/><text x="236" y="66" text-anchor="middle" fill="#FFF" font-weight="bold" font-size="12">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Biomechanics Focus'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">⚙️</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">TOPIC 1.4 FOCUS</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Simple Biomechanics'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_14';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const QUESTION_TIME = 20.0;
+
+    const TOPIC_META = [
+      { key: 'all',               label: 'All 1.4 (100 Qs)' },
+      { key: 'force_principles',  label: 'Principles of Force (20)' },
+      { key: 'forces_performers', label: 'Forces on Performers (20)' },
+      { key: 'forces_objects',    label: 'Forces on Objects in Flight (20)' },
+      { key: 'lever_systems',     label: 'Lever Systems & Diagrams (20)' },
+      { key: 'levers_body',       label: 'Levers in Body & Sport (20)' }
+    ];
+
+    const TOPIC_NAMES = {
+      force_principles: 'Principles of Force',
+      forces_performers: 'Forces on Performers',
+      forces_objects: 'Forces on Objects in Flight',
+      lever_systems: 'Lever Systems & Diagrams',
+      levers_body: 'Levers in Body & Sport'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: QUESTION_TIME,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_14_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_igcse_14_sprint', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Biomechanics Pro', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Physicist', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Mover', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN & URL PARAMS
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+      const pool = state.selectedTopic === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      const chosen = seededShuffle(pool, rng).slice(0, 12);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / QUESTION_TIME) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch (e) {
+        showToast('Copy URL from address bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const p = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
