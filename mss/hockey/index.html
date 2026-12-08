@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SEHS Resources</title>
+    
+    <!-- Added Favicon Link -->
+    <link rel="icon" type="image/png" href="/images/favicon.png">
+
+    <style>
+        /* CDL Primary & Secondary Brand Colors */
+        :root {
+            --cdl-blue: #004587;
+            --cdl-bright-blue: #1EB9DC;
+            --cdl-bright-red: #EF8162;
+        }
+
+        body {
+            /* Gotham is the primary font, falling back to standard sans-serif */
+            font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa; /* Subtle off-white for a modern canvas */
+            color: var(--cdl-blue);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Updated Header Container for Flexbox Layout */
+        .header-container {
+            width: 100%;
+            box-sizing: border-box; /* Ensures padding stays inside the 100% width */
+            background-color: #ffffff;
+            padding: 40px 40px 30px; /* Adjusted padding for the new layout */
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 30px rgba(0, 69, 135, 0.05); /* Sleek depth */
+        }
+
+        /* Side containers to keep the middle text perfectly centered */
+        .header-side {
+            flex: 1;
+            display: flex;
+        }
+
+        .header-side.left {
+            justify-content: flex-start;
+        }
+
+        .header-side.right {
+            justify-content: flex-end;
+        }
+
+        .header-center {
+            flex: 2;
+            text-align: center;
+        }
+
+        /* Class to control the size of both header images */
+        .header-img {
+            max-height: 160px; /* Doubled from 80px to 160px */
+            width: auto;
+        }
+
+        h1 {
+            margin: 0;
+            font-weight: 300; /* Gotham Light equivalent */
+            font-size: 42px;
+            color: var(--cdl-blue);
+            letter-spacing: -0.5px;
+            line-height: 1.2; /* Added line-height to ensure the stacked text looks balanced */
+        }
+
+        /* Using CDL Bright Blue for a modern text highlight */
+        .highlight {
+            color: var(--cdl-bright-blue);
+            font-weight: bold;
+        }
+
+        /* Emulating the MQ Carmen font rule for a short benefit phrase */
+        .benefit-text {
+            font-family: 'Georgia', serif; /* Fallback for MQ Carmen */
+            font-style: italic;
+            color: var(--cdl-bright-red);
+            font-size: 22px;
+            margin-top: 15px;
+        }
+
+        .container {
+            padding: 60px 20px;
+            max-width: 1000px; /* Expanded to allow single-line text */
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 18px;
+            margin-bottom: 50px;
+            color: #4a4a4a;
+            max-width: 100%; /* Removed the 600px restriction */
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .welcome-text {
+            font-size: 22px;
+            color: var(--cdl-blue);
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+        }
+
+        /* Modern Pill Buttons */
+        .btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 450px;
+            background-color: var(--cdl-blue);
+            color: #ffffff;
+            padding: 20px 35px;
+            text-decoration: none;
+            font-weight: bold; /* Gotham Bold equivalent */
+            font-size: 16px;
+            border-radius: 50px; /* Creates the pill shape */
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 69, 135, 0.15);
+        }
+
+        /* Sleek hover state using the secondary palette */
+        .btn:hover {
+            background-color: var(--cdl-bright-blue);
+            transform: translateY(-4px); /* Lift effect */
+            box-shadow: 0 15px 25px rgba(30, 185, 220, 0.25);
+        }
+
+        .btn-icon {
+            font-size: 22px;
+            transition: transform 0.3s ease;
+        }
+
+        .btn:hover .btn-icon {
+            transform: translateX(6px); /* Arrow slides right on hover */
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="header-container">
+        <!-- Left Side: Favicon -->
+        <div class="header-side left">
+            <img src="/images/favicon.png" alt="Pop-Art Juggling Spheres" class="header-img">
+        </div>
+        
+        <!-- Center: Text -->
+        <div class="header-center">
+            <h1>Physical Education <br>&<br> <span class="highlight">Sports Science</span></h1>
+            <div class="benefit-text">Theory applied, skills acquired</div>
+        </div>
+
+        <!-- Right Side: Athletics Logo -->
+        <div class="header-side right">
+            <img src="/images/athletics-logo.png" alt="Athletics Logo" class="header-img">
+        </div>
+    </div>
+
+    <div class="container">
+        <p>
+            <strong class="welcome-text">Welcome! 👋</strong>
+            Please select your course below to access syllabus materials, interactive apps, and exam training. 🧠🏆<br><br>
+            Remember Gary Player's wise words: <em>"The more I practice, the luckier I get!"</em> ⛳
+        </p>
+        
+        <div class="button-container">
+            <!-- target="_blank" and rel="noopener" added here to open in a new tab securely -->
+            <a href="/2wins/" class="btn" target="_blank" rel="noopener">
+                Sports Exercise and Health Science IB
+                <span class="btn-icon">→</span>
+            </a>
+            <a href="/igcse/" class="btn">
+                Physical Education IGCSE
+                <span class="btn-icon">→</span>
+            </a>
+            <a href="/mss/" class="btn">
+                Middle School PE — Coach's Corner 📋
+                <span class="btn-icon">→</span>
+            </a>
+            <a href="/tournament/" class="btn" target="_blank" rel="noopener">
+                Big Screen Tournament Planner 🏆
+                <span class="btn-icon">→</span>
+            </a>
+        </div>
+    </div>
+
+</body>
+</html>
