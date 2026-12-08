@@ -1,0 +1,1298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>(2.1 &amp; 2.2) Health, Well-being, Diet &amp; Energy Sources — Conditioned Game | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes goldGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(251, 186, 7, 0); }
+    }
+    .animate-gold-glow {
+      animation: goldGlow 1.8s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span class="hidden sm:inline">Back to Conditioned Games</span>
+          <span class="sm:hidden">Back</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-lg font-bold tracking-tight text-[#004587] leading-tight">
+            IGCSE <span class="text-[#1EB9DC]">Physical Education</span>
+          </div>
+          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+            Topics 2.1 &amp; 2.2 • Health, Well-being, Diet &amp; Energy Sources
+          </div>
+        </button>
+      </div>
+      <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200 shrink-0" aria-label="Toggle Sound">
+        <span id="sound-icon">🔊</span>
+        <span id="sound-label" class="hidden sm:inline">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🎮 Step 2 • 12-Question Rapid-Fire Sprint
+            </span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              (2.1 &amp; 2.2) Health, Well-being, Diet &amp; Energy Sources
+            </h1>
+            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              100 Cambridge 0413 questions. 20 seconds per question. Master WHO health, fitness &amp; lifestyle, nutrients, energy balance, and athlete diets.
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sub-Topic Filter Chips -->
+        <div class="mb-6">
+          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">Choose Your Sub-Topic Filter</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Start Button -->
+        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
+          <span>START 12-QUESTION SPRINT</span>
+          <span class="text-[#FBBA07] text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Topic</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 20s Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div class="text-xs font-bold uppercase tracking-widest text-slate-400">Final Sprint Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-6">Well-being Champ Rank</div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base shadow-lg shadow-[#004587]/20">🔄 Play Again Immediately</button>
+          <button id="active-reset-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-base">🧘 20s Active Reset</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-3 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-sm flex items-center justify-center gap-2">
+            <span>🔗 Challenge a Buddy</span>
+          </button>
+          <a id="step3-link" href="../../IGExamPractice/HealthWellbeing/" class="btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2">
+            <span>📝 Ready for Step 3? Launch 2.1 &amp; 2.2 Summative →</span>
+          </a>
+        </div>
+        <div class="mt-4">
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline">Change Sub-Topic Filter</button>
+        </div>
+      </div>
+
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Sub-Topic</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 20s ACTIVE RESET MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">⚡ 20s Active Well-being Reset</div>
+      <div id="reset-emoji" class="text-5xl my-2">💧</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Active Reset</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. 100 BALANCED CAMBRIDGE IGCSE PE (0413) TOPICS 2.1 & 2.2 QUESTIONS
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. WHO & ASPECTS OF HEALTH (20) =====================
+      { id:'wh01', topic:'who_health', type:'mcq', badge:'WHO Definition', prompt:'In the World Health Organization (WHO) health triad shown, which aspect is missing at (?)?', options:['Mental well-being','Financial well-being','Tactical well-being','Athletic well-being'], answer:0, tip:'WHO defines health as complete physical, mental, and social well-being—not merely the absence of disease or infirmity.', svg:{ type:'who_triad', mask:'mental' } },
+      { id:'wh02', topic:'who_health', type:'mcq', badge:'WHO Definition', prompt:'In the World Health Organization (WHO) health triad shown, which aspect is missing at (?)?', options:['Social well-being','Dietary well-being','Aerobic well-being','Skeletal well-being'], answer:0, tip:'The three WHO aspects of health are physical, mental, and social well-being.', svg:{ type:'who_triad', mask:'social' } },
+      { id:'wh03', topic:'who_health', type:'mcq', badge:'WHO Definition', prompt:'Complete the WHO definition: "a state of complete physical, mental and social well-being and not merely the absence of..."', options:['Disease or infirmity','Fatigue or soreness','Stress or anxiety','Weight or body fat'], answer:0, tip:'Memorise the exact WHO wording: "...and not merely the absence of disease or infirmity".', svg:{ type:'who_triad', mask:null } },
+      { id:'wh04', topic:'who_health', type:'mcq', badge:'Physical Health', prompt:'Which statement best describes a key feature of good PHYSICAL health and well-being?', options:['All body systems working well','Making new friends at a club','Controlling emotions under pressure','Feeling valued in the community'], answer:0, tip:'Physical health = body systems working well, free from illness/injury/disease, able to carry out everyday tasks.', svg:null },
+      { id:'wh05', topic:'who_health', type:'mcq', badge:'Mental Health', prompt:'Which statement best describes a key feature of good MENTAL health and well-being?', options:['Able to cope with stress','Essential human needs are met','All body systems working well','Free from muscular joint injury'], answer:0, tip:'Mental health = able to cope with stress, control emotions, feel good / high self-esteem / confidence.', svg:null },
+      { id:'wh06', topic:'who_health', type:'mcq', badge:'Social Health', prompt:'Which statement best describes a key feature of good SOCIAL health and well-being?', options:['Friendship, support, and mixing well','All body systems working properly','Releasing endorphins during exercise','Free from illness and disease'], answer:0, tip:'Social health = essential human needs met, friendship & support, value in society, ability to mix with others.', svg:null },
+      { id:'wh07', topic:'who_health', type:'mcq', badge:'Mental Health', prompt:'During a cup final, a footballer stays calm after a harsh referee call and plays on. Which mental health feature is shown?', options:['Controlling emotions','Meeting human needs','Physical mobility','Social mixing'], answer:0, tip:'Controlling emotions prevents players reacting badly to officials or letting mistakes ruin performance.', svg:{ type:'focus_card', label:'WHO Health Model' } },
+      { id:'wh08', topic:'who_health', type:'mcq', badge:'Mental Health', prompt:'How does regular physical exercise chemically improve mood and mental well-being?', options:['Releases endorphins to feel happier','Increases blood viscosity in veins','Depletes muscle glycogen stores','Raises resting heart rate daily'], answer:0, tip:'Exercise releases endorphins ("feel-good" brain chemicals) that reduce stress and lower depression risk.', svg:null },
+      { id:'wh09', topic:'who_health', type:'mcq', badge:'Social Health', prompt:'A student becomes secretary of their local sports club and feels they make a positive contribution. Which social feature is this?', options:['Having value within society','Free from chronic disease','Controlling match emotions','Coping with exam stress'], answer:0, tip:'Taking a role in a club gives a person value within society and a sense of belonging.', svg:null },
+      { id:'wh10', topic:'who_health', type:'mcq', badge:'Social Health', prompt:'Joining an extra-curricular basketball club helps a student meet people with similar interests. Which social feature is this?', options:['Ability to mix with others','Ability to cope with stress','All body systems working well','Low resting heart rate'], answer:0, tip:'Mixing with teammates and opponents builds teamwork, cooperation, and social confidence.', svg:null },
+      { id:'wh11', topic:'who_health', type:'mcq', badge:'Team vs Individual', prompt:'Which aspect of health is often HARDEST to improve through a purely individual sport like solo distance running?', options:['Social health (harder to mix)','Physical health (no aerobic gain)','Cardiovascular endurance gain','Muscular strength development'], answer:0, tip:'In individual sports, it can be harder to build team friendships or mix regularly with others.', svg:null },
+      { id:'wh12', topic:'who_health', type:'mcq', badge:'Physical Health', prompt:'Which benefit of regular exercise directly supports PHYSICAL health and well-being?', options:['Carrying out everyday tasks easily','Feeling valued as club captain','Making friends at fitness classes','Sharing experiences with teammates'], answer:0, tip:'Good physical health lets you complete everyday tasks without tiring and lowers risk of illness/disease.', svg:null },
+      { id:'wh13', topic:'who_health', type:'binary', badge:'Binary Blitz', prompt:'Improving self-esteem and confidence after achieving a training goal: MENTAL or SOCIAL health?', options:['Mental health','Social health'], answer:0, tip:'Self-esteem, confidence, and feeling good about yourself are core features of mental well-being.', svg:null },
+      { id:'wh14', topic:'who_health', type:'binary', badge:'Binary Blitz', prompt:'Developing friendships and support by joining a weekly fitness class: SOCIAL or MENTAL health?', options:['Social health','Mental health'], answer:0, tip:'Friendship and support from others belong to social health and well-being.', svg:null },
+      { id:'wh15', topic:'who_health', type:'binary', badge:'Binary Blitz', prompt:'Boosting the immune system to reduce minor illnesses: PHYSICAL or MENTAL health?', options:['Physical health','Mental health'], answer:0, tip:'Reduced frequency of illness, injury, and disease is a physical health benefit.', svg:null },
+      { id:'wh16', topic:'who_health', type:'binary', badge:'Binary Blitz', prompt:'According to WHO, is simply being free from disease enough to be considered healthy?', options:['No — needs full well-being','Yes — no disease means healthy'], answer:0, tip:'WHO stresses health is complete physical, mental, and social well-being—NOT merely the absence of disease.', svg:{ type:'who_triad', mask:null } },
+      { id:'wh17', topic:'who_health', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO syllabus requirements for good MENTAL health and well-being.', options:['Able to cope with stress','Can control emotions','Essential human needs met','All body systems work well'], answer:[0,1], tip:'Mental health: cope with stress, control emotions, feel good / self-esteem / confidence.', svg:null },
+      { id:'wh18', topic:'who_health', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO syllabus requirements for good SOCIAL health and well-being.', options:['Friendship and support','Having value in society','Releasing brain endorphins','Low risk of heart disease'], answer:[0,1], tip:'Social health: essential needs met, friendship & support, value in society, ability to mix with others.', svg:null },
+      { id:'wh19', topic:'who_health', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO syllabus requirements for good PHYSICAL health and well-being.', options:['Body systems working well','Able to do everyday tasks','Ability to mix with others','Able to control emotions'], answer:[0,1], tip:'Physical health: body systems working well, free from illness/injury/disease, able to do everyday tasks.', svg:null },
+      { id:'wh20', topic:'who_health', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which of the following is NOT one of the three WHO aspects of health?', options:['Emotional well-being','Physical well-being','Mental well-being','Social well-being'], answer:0, tip:'Always write PHYSICAL, MENTAL, and SOCIAL—never substitute "emotional" for "mental" on the 0413 exam!', svg:{ type:'who_triad', mask:null } },
+
+      // ===================== 2. FITNESS, HEALTH & LIFESTYLE (20) =====================
+      { id:'fl01', topic:'fitness_lifestyle', type:'mcq', badge:'Fitness Definition', prompt:'What is the exact Cambridge 0413 definition of FITNESS?', options:['Ability to cope with environment demands','Complete physical, mental, social health','Being free from all chronic disease','Running a marathon under three hours'], answer:0, tip:'Fitness = the ability to cope with (or meet) the demands of the environment.', svg:{ type:'focus_card', label:'Fitness & Lifestyle' } },
+      { id:'fl02', topic:'fitness_lifestyle', type:'mcq', badge:'Health & Fitness', prompt:'How does ILL HEALTH typically cause a decrease in a performer\'s fitness?', options:['Unable to train hard or regularly','Increases maximal oxygen uptake','Improves muscle hypertrophy fast','Raises daily energy expenditure'], answer:0, tip:'Ill health often prevents regular training, causing reversibility and a drop in fitness.', svg:null },
+      { id:'fl03', topic:'fitness_lifestyle', type:'mcq', badge:'Health & Fitness', prompt:'Can a performer still INCREASE their fitness despite having a form of ill health?', options:['Yes — if they are still able to train','No — ill health stops all fitness gain','Only if they stop drinking water','Only if they avoid all exercise'], answer:0, tip:'Cambridge mark scheme: fitness can increase despite ill health if the person is still able to train.', svg:null },
+      { id:'fl04', topic:'fitness_lifestyle', type:'mcq', badge:'Health & Fitness', prompt:'Which statement accurately describes the relationship between health and fitness?', options:['You can be fit yet not fully healthy','Being fit guarantees zero illness','Being healthy requires elite fitness','Health and fitness are unrelated'], answer:0, tip:'An athlete can be physically fit (e.g. high stamina) while experiencing poor mental or social health.', svg:null },
+      { id:'fl05', topic:'fitness_lifestyle', type:'mcq', badge:'Health & Fitness', prompt:'How does GOOD MENTAL HEALTH positively affect a performer\'s fitness levels?', options:['Increases motivation to train regularly','Directly builds bone marrow density','Eliminates the need for hydration','Prevents all muscle fatigue'], answer:0, tip:'Good mental health boosts motivation and resilience, helping performers stick to regular training.', svg:null },
+      { id:'fl06', topic:'fitness_lifestyle', type:'mcq', badge:'Lifestyle Choices', prompt:'How does SMOKING negatively affect a performer\'s physical health and fitness?', options:['Damages lungs and lowers aerobic fitness','Increases stroke volume during rest','Improves oxygen transport in blood','Speeds up lactic acid removal'], answer:0, tip:'Smoking damages alveoli/lungs with tar and lowers cardiovascular endurance and VO2 max.', svg:null },
+      { id:'fl07', topic:'fitness_lifestyle', type:'mcq', badge:'Lifestyle Choices', prompt:'How does drinking EXCESSIVE ALCOHOL negatively affect physical health?', options:['Risks liver problems and heart disease','Improves reaction time in games','Speeds up post-match hydration','Increases muscle glycogen storage'], answer:0, tip:'Excessive alcohol risks liver damage, heart disease, dehydration, and impaired recovery.', svg:null },
+      { id:'fl08', topic:'fitness_lifestyle', type:'mcq', badge:'Lifestyle Choices', prompt:'How does getting REGULAR, ADEQUATE SLEEP benefit a performer\'s physical health?', options:['Allows body to naturally recover','Increases resting heart rate','Raises blood pressure at rest','Decreases muscle protein repair'], answer:0, tip:'Quality sleep allows physical tissue repair, immune support, and mental recovery.', svg:null },
+      { id:'fl09', topic:'fitness_lifestyle', type:'mcq', badge:'Lifestyle Choices', prompt:'How does a SEDENTARY LIFESTYLE negatively affect physical health and fitness?', options:['Increases obesity and heart disease risk','Increases maximal cardiac output','Improves flexibility at major joints','Lowers resting pulse rate daily'], answer:0, tip:'Lack of regular activity lowers fitness and raises the risk of obesity, diabetes, and heart disease.', svg:null },
+      { id:'fl10', topic:'fitness_lifestyle', type:'mcq', badge:'Lifestyle Choices', prompt:'How does taking RECREATIONAL DRUGS affect a performer\'s physical health?', options:['Weakens immune system and heart health','Increases oxygen uptake in lungs','Improves joint stability and balance','Speeds up bone fracture healing'], answer:0, tip:'Drug misuse lowers immune efficiency and increases the risk of heart disease, stroke, or organ damage.', svg:null },
+      { id:'fl11', topic:'fitness_lifestyle', type:'mcq', badge:'Lifestyle Choices', prompt:'How does eating a BALANCED DIET support physical health and fitness?', options:['Maintains healthy weight and energy','Eliminates the need for any sleep','Prevents all sports-related sprains','Guarantees winning every match'], answer:0, tip:'A balanced diet supplies the energy needed for training and keeps body weight in a healthy range.', svg:null },
+      { id:'fl12', topic:'fitness_lifestyle', type:'mcq', badge:'Health & Fitness', prompt:'How does OBESITY affect a performer\'s ability to maintain fitness?', options:['Makes training harder, lowering fitness','Increases speed in 100m sprints','Improves agility around tight cones','Raises maximal aerobic capacity'], answer:0, tip:'Excess body weight increases joint strain and fatigue, making it harder to train effectively.', svg:null },
+      { id:'fl13', topic:'fitness_lifestyle', type:'binary', badge:'Binary Blitz', prompt:'"The ability to cope with the demands of the environment" defines: FITNESS or HEALTH?', options:['Fitness','Health'], answer:0, tip:'Fitness = meeting environmental demands; Health = complete physical, mental, and social well-being.', svg:null },
+      { id:'fl14', topic:'fitness_lifestyle', type:'binary', badge:'Binary Blitz', prompt:'Improving fitness through regular exercise has a POSITIVE or NEGATIVE effect on all three aspects of health?', options:['Positive effect','Negative effect'], answer:0, tip:'Regular exercise and improved fitness positively impact physical, mental, and social health.', svg:null },
+      { id:'fl15', topic:'fitness_lifestyle', type:'binary', badge:'Binary Blitz', prompt:'Is a person LIKELY or UNLIKELY to be completely healthy while being totally unfit?', options:['Unlikely','Likely'], answer:0, tip:'Cambridge mark scheme: it is unlikely to be healthy and not fit, though you can be fit yet unhealthy.', svg:null },
+      { id:'fl16', topic:'fitness_lifestyle', type:'binary', badge:'Binary Blitz', prompt:'Choosing to stay hydrated and avoid smoking: POSITIVE or NEGATIVE lifestyle choice?', options:['Positive choice','Negative choice'], answer:0, tip:'Hydration, balanced diet, regular exercise, good sleep, and avoiding smoking/drugs are positive choices.', svg:null },
+      { id:'fl17', topic:'fitness_lifestyle', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO positive lifestyle choices that benefit both health and fitness.', options:['Eating a balanced diet','Getting adequate sleep','Leading a sedentary life','Drinking excess alcohol'], answer:[0,1], tip:'Positive lifestyle choices: balanced diet, hydration, regular exercise, adequate sleep, no smoking/drugs.', svg:null },
+      { id:'fl18', topic:'fitness_lifestyle', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO negative lifestyle choices that can lower cardiovascular fitness.', options:['Smoking cigarettes','Sedentary lifestyle','Regular aerobic exercise','Staying well hydrated'], answer:[0,1], tip:'Smoking damages lungs and a sedentary lifestyle reduces heart efficiency and stamina.', svg:null },
+      { id:'fl19', topic:'fitness_lifestyle', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO true statements about the relationship between health and fitness.', options:['Ill health can lower fitness','Good health allows regular training','Fitness never affects mental health','Healthy people are always unfit'], answer:[0,1], tip:'Good health enables training (raising fitness), while ill health can stop training (lowering fitness).', svg:null },
+      { id:'fl20', topic:'fitness_lifestyle', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about health and fitness is INCORRECT?', options:['Fitness means absence of disease','Fitness meets environment demands','Health has three WHO aspects','Exercise improves mental health'], answer:0, tip:'Absence of disease is part of the WHO HEALTH definition (and not even all of it)—not the definition of fitness!', svg:null },
+
+      // ===================== 3. NUTRIENTS & FOOD SOURCES (20) =====================
+      { id:'nu01', topic:'nutrients', type:'mcq', badge:'Carbohydrates', prompt:'What is the PRIMARY function of CARBOHYDRATES in a performer\'s diet?', options:['Main and short-term energy source','Repairing torn muscle tissue','Insulating vital internal organs','Reducing blood viscosity fast'], answer:0, tip:'Carbohydrates are the body\'s main, immediate/short-term energy source for exercise.', svg:{ type:'focus_card', label:'Nutrient Check' } },
+      { id:'nu02', topic:'nutrients', type:'mcq', badge:'Food Sources', prompt:'Which group of foods is RICHEST in CARBOHYDRATES?', options:['Bread, pasta, rice, potatoes','Chicken, fish, eggs, pulses','Butter, oils, cheese, avocado','Water, herbal tea, squash'], answer:0, tip:'Classic Cambridge carb sources: bread, pasta, rice, potatoes, grains, and fruit.', svg:null },
+      { id:'nu03', topic:'nutrients', type:'mcq', badge:'Proteins', prompt:'What is the PRIMARY function of PROTEIN in a performer\'s diet?', options:['Muscle growth and tissue repair','Immediate energy for 100m sprints','Insulating the body against cold','Transporting waste out of cells'], answer:0, tip:'Protein builds muscle/lean tissue and repairs cell/muscle damage after training (and can be a backup energy source).', svg:null },
+      { id:'nu04', topic:'nutrients', type:'mcq', badge:'Food Sources', prompt:'Which group of foods is RICHEST in PROTEIN?', options:['Chicken, fish, eggs, lentils','Bread, pasta, rice, oats','Butter, olive oil, margarine','Apples, bananas, orange juice'], answer:0, tip:'Classic Cambridge protein sources: chicken/meat, fish, eggs, dairy, pulses/beans/lentils.', svg:null },
+      { id:'nu05', topic:'nutrients', type:'mcq', badge:'Fats', prompt:'What is a key energy function of FATS in an endurance performer\'s diet?', options:['Long-term energy when carbs run low','Immediate explosive power in jumps','Repairing damaged muscle fibres','Preventing heatstroke in hot races'], answer:0, tip:'Fats provide a concentrated, long-term energy source—especially important once carbohydrate stores run low.', svg:null },
+      { id:'nu06', topic:'nutrients', type:'mcq', badge:'Fats', prompt:'Besides providing energy, what are TWO other functions of FATS in the body?', options:['Insulation and organ protection','Hydration and oxygen transport','Muscle growth and bone density','Sweat cooling and waste removal'], answer:0, tip:'Fats insulate to maintain body temperature, protect vital organs, and store/absorb vitamins.', svg:null },
+      { id:'nu07', topic:'nutrients', type:'mcq', badge:'Food Sources', prompt:'Which group of foods is RICHEST in FATS?', options:['Butter, cooking oils, avocado','Pasta, white rice, bread','Apples, grapes, watermelon','Lean turkey breast, egg whites'], answer:0, tip:'Classic Cambridge fat sources: butter, cooking oils, cheese, avocado, nuts, red meat/bacon.', svg:null },
+      { id:'nu08', topic:'nutrients', type:'mcq', badge:'Water', prompt:'Which nutrient transports food and waste products, maintains body temperature, and prevents dehydration?', options:['Water','Protein','Carbohydrate','Saturated fat'], answer:0, tip:'Water transports nutrients/waste, regulates body temperature via sweat, and maintains healthy blood viscosity.', svg:null },
+      { id:'nu09', topic:'nutrients', type:'mcq', badge:'Water', prompt:'How does drinking enough WATER affect blood flow during exercise?', options:['Maintains low blood viscosity','Turns plasma into solid clots','Increases lactic acid in veins','Stops sweating during hot races'], answer:0, tip:'Water keeps blood fluid (lower viscosity) so the heart can pump it easily to working muscles.', svg:null },
+      { id:'nu10', topic:'nutrients', type:'mcq', badge:'Nutrient Match', prompt:'Identify the nutrient: "repairs cells and muscle tissue, helps body cells grow".', options:['Protein','Carbohydrate','Fat','Water'], answer:0, tip:'Growth and repair of cells and muscle tissue is always the signature function of PROTEIN.', svg:null },
+      { id:'nu11', topic:'nutrients', type:'mcq', badge:'Nutrient Match', prompt:'Identify the nutrient: "provides a concentrated, long-term energy supply and insulation".', options:['Fat','Protein','Carbohydrate','Water'], answer:0, tip:'Long-term energy supply + thermal insulation + organ protection = FAT.', svg:null },
+      { id:'nu12', topic:'nutrients', type:'mcq', badge:'Energy Nutrients', prompt:'Which THREE nutrients can all be used by the body to release energy?', options:['Carbohydrates, fats, proteins','Carbohydrates, water, vitamins','Fats, water, minerals','Proteins, water, fibre'], answer:0, tip:'Carbs (main), fats (long-term), and proteins (backup) can all provide energy—water provides ZERO energy.', svg:null },
+      { id:'nu13', topic:'nutrients', type:'binary', badge:'Binary Blitz', prompt:'Main source of IMMEDIATE / short-term energy for exercise: CARBOHYDRATES or FATS?', options:['Carbohydrates','Fats'], answer:0, tip:'Carbohydrates are the fast, primary fuel; fats are the slower, long-term energy store.', svg:null },
+      { id:'nu14', topic:'nutrients', type:'binary', badge:'Binary Blitz', prompt:'Main nutrient for MUSCLE GROWTH and REPAIR after weight training: PROTEIN or CARBOHYDRATE?', options:['Protein','Carbohydrate'], answer:0, tip:'Protein supplies amino acids to repair micro-tears and build lean muscle mass.', svg:null },
+      { id:'nu15', topic:'nutrients', type:'binary', badge:'Binary Blitz', prompt:'Does WATER provide calories (energy) to fuel muscle contractions?', options:['No — zero energy','Yes — main fuel'], answer:0, tip:'Water is vital for hydration, cooling, and transport, but it does NOT provide energy.', svg:null },
+      { id:'nu16', topic:'nutrients', type:'binary', badge:'Binary Blitz', prompt:'Avocado, butter, and cooking oils are rich sources of: FATS or CARBOHYDRATES?', options:['Fats','Carbohydrates'], answer:0, tip:'Oils, butter, cheese, nuts, and avocado are classic fat-rich foods.', svg:null },
+      { id:'nu17', topic:'nutrients', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO food sources that are rich in CARBOHYDRATES.', options:['Pasta','Potatoes','Butter','Eggs'], answer:[0,1], tip:'Bread, pasta, rice, potatoes, and grains are rich in carbohydrates.', svg:null },
+      { id:'nu18', topic:'nutrients', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO food sources that are rich in PROTEIN.', options:['Fish','Pulses / beans','Cooking oil','White bread'], answer:[0,1], tip:'Fish, chicken, eggs, dairy, and pulses/beans/lentils are rich in protein.', svg:null },
+      { id:'nu19', topic:'nutrients', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key functions of WATER in a performer\'s body.', options:['Regulates body temperature','Transports nutrients and waste','Provides concentrated energy','Builds new muscle fibres'], answer:[0,1], tip:'Water prevents dehydration, cools the body, transports nutrients/waste, and maintains blood viscosity.', svg:null },
+      { id:'nu20', topic:'nutrients', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which nutrient does NOT provide energy to the body?', options:['Water','Carbohydrates','Fats','Proteins'], answer:0, tip:'Water is essential for life and performance, but only carbohydrates, fats, and proteins supply energy!', svg:null },
+
+      // ===================== 4. ENERGY BALANCE & NEEDS (20) =====================
+      { id:'eb01', topic:'energy_balance', type:'mcq', badge:'Energy Balance', prompt:'Look at the balance beam (Energy Input = Energy Output). What happens to the performer\'s body weight?', options:['Body weight stays stable','Body weight increases fast','Body weight drops rapidly','Muscle mass turns to water'], answer:0, tip:'When energy intake matches energy expenditure, body weight is maintained.', svg:{ type:'energy_scale', tilt:'level' } },
+      { id:'eb02', topic:'energy_balance', type:'mcq', badge:'Energy Balance', prompt:'Look at the balance beam (Energy Input > Energy Output). What happens to the performer over time?', options:['Weight gain and excess fat','Weight loss and low energy','Faster sprint acceleration','Higher aerobic VO2 max'], answer:0, tip:'When energy input exceeds output, unused energy is stored as fat, leading to weight gain/obesity.', svg:{ type:'energy_scale', tilt:'left' } },
+      { id:'eb03', topic:'energy_balance', type:'mcq', badge:'Energy Balance', prompt:'Look at the balance beam (Energy Output > Energy Input). What happens to the performer over time?', options:['Weight loss and muscle fatigue','Weight gain and obesity','Higher glycogen storage','Increased body insulation'], answer:0, tip:'When expenditure exceeds intake, the performer loses weight and risks tiredness, muscle loss, and illness.', svg:{ type:'energy_scale', tilt:'right' } },
+      { id:'eb04', topic:'energy_balance', type:'mcq', badge:'Glucose & Glycogen', prompt:'In the carbohydrate pathway diagram, identify ?1 (fuel for energy) and ?2 (stored form).', options:['?1: Glucose • ?2: Glycogen','?1: Glycogen • ?2: Glucose','?1: Protein • ?2: Lactic acid','?1: Fat • ?2: Oxygen'], answer:0, tip:'Carbohydrates are broken down into GLUCOSE; some glucose is converted into GLYCOGEN for storage.', svg:{ type:'glucose_flow', s1:'?1', s2:'?2', s3:'Muscles / Liver' } },
+      { id:'eb05', topic:'energy_balance', type:'mcq', badge:'Glucose Storage', prompt:'In the carbohydrate pathway diagram, where (?) is glycogen stored in the body?', options:['Muscles and liver','Lungs and trachea','Bones and cartilage','Kidneys and skin'], answer:0, tip:'Glycogen is stored in the MUSCLES and LIVER, ready to be converted back into glucose when needed.', svg:{ type:'glucose_flow', s1:'Glucose', s2:'Glycogen', s3:'?' } },
+      { id:'eb06', topic:'energy_balance', type:'mcq', badge:'Glucose Storage', prompt:'What happens to EXCESS, UNUSED GLUCOSE that cannot be stored as glycogen?', options:['Stored in the body as fat','Exhaled as carbon dioxide','Turned directly into water','Stored inside red blood cells'], answer:0, tip:'Unused glucose is converted and stored as body fat, causing weight gain if input exceeds output.', svg:null },
+      { id:'eb07', topic:'energy_balance', type:'mcq', badge:'Energy Needs: Gender', prompt:'Why do MALES generally require more daily energy than females?', options:['Larger bodies and more muscle mass','Faster breathing rate at rest','Lower body temperature in winter','Higher water loss while sleeping'], answer:0, tip:'Males typically have larger overall body size and greater muscle mass, requiring more energy.', svg:{ type:'focus_card', label:'Energy Balance' } },
+      { id:'eb08', topic:'energy_balance', type:'mcq', badge:'Energy Needs: Age', prompt:'Why do TEENAGERS generally need more energy than young children?', options:['Rapid growth, bigger bodies, more active','Young children never play sport','Teenagers have zero fat stores','Young children do not use glucose'], answer:0, tip:'Teenagers have larger bodies, frequent growth phases, and more intense/structured physical activity.', svg:null },
+      { id:'eb09', topic:'energy_balance', type:'mcq', badge:'Energy Needs: Age', prompt:'Why do ELDERLY people generally need less energy than young adults?', options:['Usually less active with slower metabolism','They cannot digest carbohydrates','They have much larger muscle mass','They grow faster than teenagers'], answer:0, tip:'Energy needs typically decrease in older age due to lower activity levels and reduced muscle mass.', svg:null },
+      { id:'eb10', topic:'energy_balance', type:'mcq', badge:'Energy Needs: Lifestyle', prompt:'How do the energy needs of an ACTIVE lifestyle compare with a SEDENTARY lifestyle?', options:['Active requires much more energy','Sedentary requires much more energy','Both require identical daily energy','Active requires zero carbohydrates'], answer:0, tip:'Regular sport and physical activity burn far more calories, increasing daily energy requirements.', svg:null },
+      { id:'eb11', topic:'energy_balance', type:'mcq', badge:'Energy Needs: Climate', prompt:'Why do people living in a COLD CLIMATE often need more energy than those in a warm climate?', options:['Extra energy needed to keep warm','Cold air contains less oxygen','Muscles shrink in cold weather','Water turns into glycogen faster'], answer:0, tip:'In cold environments, the body expends extra energy to maintain its core temperature.', svg:null },
+      { id:'eb12', topic:'energy_balance', type:'mcq', badge:'Energy Needs: Job', prompt:'How does OCCUPATION affect a person\'s daily energy requirements?', options:['Manual jobs need more than desk jobs','Desk jobs need more than manual jobs','Occupation never affects energy needs','Only athletes need daily energy'], answer:0, tip:'Physically demanding jobs (e.g. builder) require far more energy than sedentary desk jobs.', svg:null },
+      { id:'eb13', topic:'energy_balance', type:'binary', badge:'Binary Blitz', prompt:'Energy INPUT exceeds energy OUTPUT over several months: WEIGHT GAIN or WEIGHT LOSS?', options:['Weight gain','Weight loss'], answer:0, tip:'More calories in than out = positive energy balance = weight gain.', svg:{ type:'energy_scale', tilt:'left' } },
+      { id:'eb14', topic:'energy_balance', type:'binary', badge:'Binary Blitz', prompt:'Energy OUTPUT exceeds energy INPUT over several months: WEIGHT LOSS or WEIGHT GAIN?', options:['Weight loss','Weight gain'], answer:0, tip:'More calories burned than eaten = negative energy balance = weight loss.', svg:{ type:'energy_scale', tilt:'right' } },
+      { id:'eb15', topic:'energy_balance', type:'binary', badge:'Binary Blitz', prompt:'Can stored GLYCOGEN in the muscles and liver be turned back into GLUCOSE during exercise?', options:['Yes — back to glucose','No — stays locked'], answer:0, tip:'When muscles need energy during exercise, stored glycogen is converted back into glucose.', svg:null },
+      { id:'eb16', topic:'energy_balance', type:'binary', badge:'Binary Blitz', prompt:'Who generally has the HIGHER daily energy requirement: a TEENAGER or a YOUNG CHILD?', options:['Teenager','Young child'], answer:0, tip:'Teenagers need more energy due to larger bodies, rapid growth, and more intense activity.', svg:null },
+      { id:'eb17', topic:'energy_balance', type:'taptwo', badge:'Tap Two', prompt:'Tap the TWO places in the body where GLYCOGEN is stored.', options:['Muscles','Liver','Lungs','Heart valves'], answer:[0,1], tip:'Glucose is stored as glycogen in both the MUSCLES and the LIVER.', svg:{ type:'glucose_flow', s1:'Glucose', s2:'Glycogen', s3:'?' } },
+      { id:'eb18', topic:'energy_balance', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO negative effects on a rugby player if their energy OUTPUT consistently exceeds INPUT.', options:['Loss of muscle mass / strength','Tiredness and lack of energy','Excess body fat / obesity','Increased glycogen stores'], answer:[0,1], tip:'Under-eating leads to weight loss, reduced muscle strength, fatigue, and higher injury/illness risk.', svg:null },
+      { id:'eb19', topic:'energy_balance', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO factors (other than type of sport) that affect a person\'s daily energy needs.', options:['Age','Climate','Hair colour','Shoe size'], answer:[0,1], tip:'Key factors: age, gender, lifestyle, occupation, climate, body size, pregnancy, and metabolism.', svg:null },
+      { id:'eb20', topic:'energy_balance', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about carbohydrate storage is INCORRECT?', options:['Glycogen is stored in the lungs','Carbs break down into glucose','Glycogen is stored in muscles','Unused glucose is stored as fat'], answer:0, tip:'Glycogen is stored in the MUSCLES and LIVER—never in the lungs!', svg:null },
+
+      // ===================== 5. ATHLETE DIETS & HYDRATION (20) =====================
+      { id:'ad01', topic:'athlete_diets', type:'mcq', badge:'Marathon Diet', prompt:'Why does a MARATHON RUNNER eat a much higher proportion of CARBOHYDRATES than a shot putter?', options:['Needs larger energy store for endurance','Needs to build heavy upper-body bulk','Needs to increase body fat mass','Needs to stop sweating during races'], answer:0, tip:'Endurance runners perform for hours and need high carbohydrate intake to maximise muscle glycogen.', svg:{ type:'focus_card', label:'Athlete Nutrition' } },
+      { id:'ad02', topic:'athlete_diets', type:'mcq', badge:'Carbo-Loading', prompt:'Why might a marathon runner CARBO-LOAD in the week leading up to a major race?', options:['Increase glycogen stores in muscles','Build bulky fast-twitch muscle mass','Reduce water stored in the body','Increase lactic acid tolerance fast'], answer:0, tip:'Carbo-loading packs extra glycogen into muscles so the runner can sustain aerobic pace for longer.', svg:null },
+      { id:'ad03', topic:'athlete_diets', type:'mcq', badge:'Shot Putter Diet', prompt:'Why does an elite SHOT PUTTER consume higher levels of PROTEIN than a marathon runner?', options:['Build muscle mass and repair damage','Store long-term aerobic glycogen','Prevent dehydration during throws','Reduce overall body weight fast'], answer:0, tip:'Explosive power events require greater muscle mass and cause heavy training micro-tears needing protein repair.', svg:null },
+      { id:'ad04', topic:'athlete_diets', type:'mcq', badge:'Marathon vs Shot Put', prompt:'Why does a marathon runner keep FAT intake relatively LOW compared to a shot putter?', options:['Avoid extra body weight slowing pace','Fats cannot be used for any energy','Fats cause instant muscle cramps','Runners never need any vitamins'], answer:0, tip:'Endurance runners use small amounts of fat as backup fuel, but avoid excess fat that adds dead weight.', svg:null },
+      { id:'ad05', topic:'athlete_diets', type:'mcq', badge:'Sprinter Diet', prompt:'How does a 200m SPRINTER\'S protein intake benefit their performance?', options:['Builds power and repairs fibres','Provides primary aerobic race fuel','Lowers blood viscosity in sprints','Replaces water lost in warm-ups'], answer:0, tip:'Sprinters use protein to build explosive muscle power for starts/speed and repair fibres between races.', svg:null },
+      { id:'ad06', topic:'athlete_diets', type:'mcq', badge:'Endurance Hydration', prompt:'Why must a marathon runner drink WATER during the race, whereas a shot putter mainly hydrates between throws?', options:['Runner sweats far more over hours','Shot putters never sweat at all','Water gives runners extra calories','Shot putters cannot drink water'], answer:0, tip:'Long-duration endurance events cause massive fluid loss through sweating, requiring constant rehydration.', svg:null },
+      { id:'ad07', topic:'athlete_diets', type:'mcq', badge:'Dehydration', prompt:'What happens to BLOOD VISCOSITY (thickness) when an athlete becomes dehydrated?', options:['Blood gets thicker; heart works harder','Blood gets thinner; heart beats slower','Blood volume doubles in arteries','Blood stops carrying carbon dioxide'], answer:0, tip:'Fluid leaves the bloodstream during dehydration, thickening blood so heart rate must rise to pump it.', svg:{ type:'focus_card', label:'Hydration Check' } },
+      { id:'ad08', topic:'athlete_diets', type:'mcq', badge:'Dehydration', prompt:'How does DEHYDRATION affect a performer\'s body temperature during a long race?', options:['Less sweating; temperature rises dangerously','More sweating; temperature drops low','Body temperature stays completely normal','Muscles freeze and stop contracting'], answer:0, tip:'Dehydration reduces sweating and temperature control, risking heat exhaustion or heat stroke.', svg:null },
+      { id:'ad09', topic:'athlete_diets', type:'mcq', badge:'Dehydration', prompt:'How does DEHYDRATION affect a games player\'s MENTAL performance during a match?', options:['Poor concentration and slower reactions','Sharper focus and faster decisions','Higher confidence and calmer mood','Improved hand-eye coordination'], answer:0, tip:'Even mild dehydration impairs cognitive function, concentration, decision-making, and reaction time.', svg:null },
+      { id:'ad10', topic:'athlete_diets', type:'mcq', badge:'Dehydration', prompt:'Which physical symptoms commonly occur in muscles when an athlete is dehydrated?', options:['Muscle cramps, weakness, and fatigue','Muscle hypertrophy and extra power','Faster lactic acid clearance','Improved joint range of movement'], answer:0, tip:'Dehydration causes muscle cramps, weakness, dizziness, headaches, and early fatigue.', svg:null },
+      { id:'ad11', topic:'athlete_diets', type:'mcq', badge:'Dehydration', prompt:'When fluid leaves the bloodstream during severe dehydration, which organ struggles to regulate mineral balance?', options:['The kidneys','The lungs','The biceps','The trachea'], answer:0, tip:'Fluid loss raises mineral concentration in the blood, putting strain on the kidneys.', svg:null },
+      { id:'ad12', topic:'athlete_diets', type:'mcq', badge:'Weight Training', prompt:'Why is a PROTEIN-RICH diet especially important for a performer doing regular weight training?', options:['Repairs tears and builds lean muscle','Provides immediate aerobic glycogen','Reduces blood pressure instantly','Prevents sweating in the gym'], answer:0, tip:'Weight training breaks down muscle fibres; protein repairs them stronger and larger (hypertrophy).', svg:null },
+      { id:'ad13', topic:'athlete_diets', type:'binary', badge:'Binary Blitz', prompt:'Who typically needs a HIGHER percentage of CARBOHYDRATES: a MARATHON RUNNER or a SHOT PUTTER?', options:['Marathon runner','Shot putter'], answer:0, tip:'Endurance athletes rely heavily on carbohydrates and glycogen stores.', svg:null },
+      { id:'ad14', topic:'athlete_diets', type:'binary', badge:'Binary Blitz', prompt:'Who typically needs a HIGHER intake of PROTEIN for muscle bulk: a SHOT PUTTER or a MARATHON RUNNER?', options:['Shot putter','Marathon runner'], answer:0, tip:'Power athletes (shot putters, sprinters) need more protein for muscle growth and repair.', svg:null },
+      { id:'ad15', topic:'athlete_diets', type:'binary', badge:'Binary Blitz', prompt:'When an athlete becomes DEHYDRATED during a race, their heart rate...', options:['Increases','Decreases'], answer:0, tip:'Thicker blood (higher viscosity) forces the heart to beat faster to maintain blood flow.', svg:null },
+      { id:'ad16', topic:'athlete_diets', type:'binary', badge:'Binary Blitz', prompt:'Does a marathon runner still need SOME protein in their diet for muscle repair?', options:['Yes — for repair','No — zero protein'], answer:0, tip:'Even endurance athletes need protein to repair muscle wear-and-tear (just less than power athletes).', svg:null },
+      { id:'ad17', topic:'athlete_diets', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO physiological effects of DEHYDRATION during a marathon.', options:['Muscle cramps and fatigue','Heat exhaustion / heat stroke','Lower resting heart rate','Improved decision making'], answer:[0,1], tip:'Dehydration leads to cramps, dizziness, fatigue, thicker blood, higher HR, and heat exhaustion/stroke.', svg:null },
+      { id:'ad18', topic:'athlete_diets', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why WATER is vital in a marathon runner\'s diet.', options:['Prevents dehydration','Regulates body temperature','Builds bulky muscle mass','Provides primary race calories'], answer:[0,1], tip:'Water prevents dehydration, controls temperature, delays fatigue, and maintains mental alertness.', svg:null },
+      { id:'ad19', topic:'athlete_diets', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO nutrients a marathon runner relies on most for ENERGY during a 2-hour race.', options:['Carbohydrates','Fats','Water','Minerals'], answer:[0,1], tip:'Carbohydrates are the primary fuel; fats become an important backup energy source as carbs run low.', svg:null },
+      { id:'ad20', topic:'athlete_diets', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about DEHYDRATION is INCORRECT?', options:['Makes blood thinner and easier to pump','Causes muscle cramps and dizziness','Reduces concentration and reactions','Raises risk of heat exhaustion'], answer:0, tip:'Dehydration makes blood THICKER (higher viscosity), forcing the heart to work harder!', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. ACTIVE RESET MICRO-BREAKS (Health, Well-being & Hydration Drills)
+    // =========================================================================
+    const ACTIVE_RESETS = [
+      { emoji:'💧', title:'Hydration Sip & Posture Check', prompt:'Take a sip of water (keep blood viscosity low!) and roll your shoulders back to reset your posture.' },
+      { emoji:'🌬️', title:'4-4-4 Stress-Relief Breathing', prompt:'Breathe in for 4s, hold for 4s, exhale slowly for 4s. Great for MENTAL well-being—coping with stress and controlling emotions!' },
+      { emoji:'🙆', title:'Desk Mobility Stretch', prompt:'Stand up, reach both arms high overhead, and gently stretch side to side to support your PHYSICAL health and mobility.' },
+      { emoji:'😊', title:'Positive Self-Talk Reset', prompt:'Name one thing you just nailed in that sprint! Building self-esteem and confidence boosts MENTAL health and motivation.' }
+    ];
+
+    // =========================================================================
+    // 3. SPOILER-FREE INLINE SVG GENERATORS (4 Clean Visuals)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'who_triad') {
+        const m = spec.mask || '';
+        const node = (cx, cy, label, isMask) => `
+          <circle cx="${cx}" cy="${cy}" r="36" fill="${isMask ? '#FBBA07' : '#FFFFFF'}" stroke="${isMask ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+          <text x="${cx}" y="${cy + 4}" text-anchor="middle" fill="#004587" font-weight="bold" font-size="${isMask ? '18' : '11'}">${isMask ? '?' : label}</text>`;
+        return `<svg viewBox="0 0 300 155" class="w-full max-w-[280px] h-auto" aria-label="WHO Health Triad">
+          <line x1="150" y1="44" x2="90" y2="112" stroke="#1EB9DC" stroke-width="3"/>
+          <line x1="150" y1="44" x2="210" y2="112" stroke="#1EB9DC" stroke-width="3"/>
+          <line x1="90" y1="112" x2="210" y2="112" stroke="#1EB9DC" stroke-width="3"/>
+          ${node(150, 44, 'Physical', m === 'physical')}
+          ${node(90, 112, 'Mental', m === 'mental')}
+          ${node(210, 112, 'Social', m === 'social')}
+        </svg>`;
+      }
+
+      if (spec.type === 'energy_scale') {
+        const rot = spec.tilt === 'left' ? -10 : spec.tilt === 'right' ? 10 : 0;
+        return `<svg viewBox="0 0 320 120" class="w-full max-w-[300px] h-auto" aria-label="Energy Balance Scale">
+          <polygon points="160,62 142,104 178,104" fill="#004587"/>
+          <g transform="rotate(${rot} 160 62)">
+            <rect x="44" y="58" width="232" height="8" rx="4" fill="#334155"/>
+            <rect x="46" y="26" width="76" height="28" rx="8" fill="#1EB9DC"/>
+            <text x="84" y="44" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="11">INPUT</text>
+            <rect x="198" y="26" width="76" height="28" rx="8" fill="#E73037"/>
+            <text x="236" y="44" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="11">OUTPUT</text>
+          </g>
+        </svg>`;
+      }
+
+      if (spec.type === 'glucose_flow') {
+        const box = (x, w, txt) => {
+          const isQ = txt.startsWith('?');
+          return `<rect x="${x}" y="24" width="${w}" height="36" rx="9" fill="${isQ ? '#FBBA07' : '#FFFFFF'}" stroke="${isQ ? '#D99B00' : '#004587'}" stroke-width="2.5"/>
+                  <text x="${x + w / 2}" y="46" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10">${txt}</text>`;
+        };
+        return `<svg viewBox="0 0 360 84" class="w-full max-w-[350px] h-auto" aria-label="Carbohydrate Storage Pathway">
+          ${box(4, 62, 'Carbs')}
+          <path d="M 68 42 L 84 42" stroke="#1EB9DC" stroke-width="3"/><polygon points="89,42 82,37 82,47" fill="#1EB9DC"/>
+          ${box(91, 68, spec.s1)}
+          <path d="M 161 42 L 177 42" stroke="#1EB9DC" stroke-width="3"/><polygon points="182,42 175,37 175,47" fill="#1EB9DC"/>
+          ${box(184, 72, spec.s2)}
+          <path d="M 258 42 L 274 42" stroke="#1EB9DC" stroke-width="3"/><polygon points="279,42 272,37 272,47" fill="#1EB9DC"/>
+          ${box(281, 75, spec.s3)}
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Health & Diet Focus'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🥗</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">TOPICS 2.1 &amp; 2.2 FOCUS</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Health & Nutrition'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const CHALLENGE_SALT = 'CDL_0413_PE_2122';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${CHALLENGE_SALT}`);
+      const xored = xorObfuscate(`${payload}|${sig}`, CHALLENGE_SALT);
+      return btoa(xored).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+        const raw = xorObfuscate(atob(b64), CHALLENGE_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${CHALLENGE_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG & LOCAL STORAGE
+    // =========================================================================
+    const QUESTION_TIME = 20.0;
+
+    const TOPIC_META = [
+      { key: 'all',               label: 'All 2.1 & 2.2 (100 Qs)' },
+      { key: 'who_health',        label: 'WHO & Aspects of Health (20)' },
+      { key: 'fitness_lifestyle', label: 'Fitness, Health & Lifestyle (20)' },
+      { key: 'nutrients',         label: 'Nutrients & Food Sources (20)' },
+      { key: 'energy_balance',    label: 'Energy Balance & Needs (20)' },
+      { key: 'athlete_diets',     label: 'Athlete Diets & Hydration (20)' }
+    ];
+
+    const TOPIC_NAMES = {
+      who_health: 'WHO & Aspects of Health',
+      fitness_lifestyle: 'Fitness, Health & Lifestyle',
+      nutrients: 'Nutrients & Food Sources',
+      energy_balance: 'Energy Balance & Needs',
+      athlete_diets: 'Athlete Diets & Hydration'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',   costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',  costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',  costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const state = {
+      selectedTopic: 'all',
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      tapTwoPicks: [],
+      timerRemaining: QUESTION_TIME,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    function getStats() {
+      try {
+        return JSON.parse(localStorage.getItem('cdl_igcse_2122_sprint')) || { highScore: 0, bestStreak: 0, runs: 0 };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0 };
+      }
+    }
+
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem('cdl_igcse_2122_sprint', JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Well-being Champ', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Nutrition Pro', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Balanced', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN & URL PARAMS
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = t.label;
+        b.onclick = () => {
+          SFX.snap();
+          state.selectedTopic = t.key;
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
+          window.history.replaceState({}, '', window.location.pathname);
+          setTimeout(() => showToast('Nice try! Challenge link was tampered with.'), 250);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. QUIZ ENGINE
+    // =========================================================================
+    function startQuiz(reuseSeed = false) {
+      SFX.init();
+      SFX.snap();
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+      const rng = mulberry32(state.seed || 2026);
+      const pool = state.selectedTopic === 'all' ? QUESTIONS.slice() : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      const chosen = seededShuffle(pool, rng).slice(0, 12);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return { ...q, options: mix.map(x => x.text), answer: ans };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = state.questions[state.currentIndex];
+      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      updateHUD();
+      startTimer();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      state.timerRemaining = QUESTION_TIME;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / QUESTION_TIME) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      clearInterval(state.timerInterval);
+      const q = state.questions[state.currentIndex];
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
+        state.topicStats[q.topic].total += 1;
+        if (ok) state.topicStats[q.topic].correct += 1;
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / QUESTION_TIME) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(q);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `Examiner Tip: ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, BUDDY CHALLENGE & ACTIVE RESET
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      $('step3-link').className = acc >= 80
+        ? 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm no-underline flex items-center justify-center gap-2 animate-gold-glow'
+        : 'btn-tactile w-full sm:w-auto px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm no-underline flex items-center justify-center gap-2';
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('🔗 Challenge link copied! Send it to a buddy.');
+      } catch (e) {
+        showToast('Copy URL from address bar.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openActiveReset() {
+      SFX.snap();
+      const p = ACTIVE_RESETS[Math.floor(Math.random() * ACTIVE_RESETS.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeActiveReset(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('active-reset-btn').onclick = openActiveReset;
+    $('reset-skip-btn').onclick = () => closeActiveReset(false);
+    $('reset-done-btn').onclick = () => closeActiveReset(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+    document.addEventListener('keydown', e => {
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
