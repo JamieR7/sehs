@@ -29,7 +29,7 @@
   <header class="cdl-header w-full">
     <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
       <div class="flex items-center gap-3">
-        <a href="../index.html" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
           <span>←</span><span class="hidden sm:inline">Back to Conditioned Games</span><span class="sm:hidden">Back</span>
         </a>
         <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
@@ -393,6 +393,77 @@
         return `<svg viewBox="0 0 340 112" class="w-full max-w-[320px] h-auto" aria-label="Stages of Learning">
           <rect x="12" y="66" width="96" height="34" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
           <text x="60" y="87" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t1}</text>
+          <rect x="122" y="42" width="96" height="58" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="170" y="68" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t2}</text>
+          <rect x="232" y="18" width="96" height="82" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="280" y="48" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t3}</text>
+        </svg>`;
+      }
+      if (cfg.type === 'guidance') {
+        const lbl = (cfg.label && cfg.label.toLowerCase().includes('feedback')) ? 'Feedback Scenario' : 'Guidance Scenario';
+        return `<svg viewBox="0 0 320 76" class="w-full max-w-[300px] h-auto" aria-label="${lbl}">
+          <rect x="10" y="10" width="300" height="56" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="38" r="16" fill="#004587"/>
+          <text x="46" y="44" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🎯</text>
+          <text x="78" y="33" fill="#64748B" font-weight="bold" font-size="9.5">COACHING FOCUS</text>
+          <text x="78" y="50" fill="#004587" font-weight="bold" font-size="13">${lbl}</text>
+        </svg>`;
+      }
+      return '';
+    }
+
+    // 4. WEB AUDIO API SYNTHESIZER
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
     // 5. SEEDED PRNG & TAMPER-RESISTANT BUDDY CHALLENGE TOKENS
     function mulberry32(a) { return () => { let t = (a += 0x6d2b79f5); t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
     function seededShuffle(arr, rng) { const c = arr.slice(); for (let i = c.length-1; i > 0; i--) { const j = Math.floor(rng()*(i+1)); [c[i], c[j]] = [c[j], c[i]]; } return c; }
@@ -494,18 +565,25 @@
     }
 
     function checkURLParams() {
-      const p = new URLSearchParams(window.location.search);
-      const token = p.get('c');
-      if (token) {
-        const decoded = decodeChallengeToken(token);
-        if (decoded) {
-          state.seed = decoded.seed;
-          state.challengeTarget = decoded.beat;
-          state.selectedTopic = decoded.topic;
-        } else {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const token = p.get('c');
+        if (token) {
+          const decoded = decodeChallengeToken(token);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            window.history.replaceState({}, '', window.location.pathname);
+            setTimeout(() => showToast('⚠️ Nice try! That challenge link looks tampered with.'), 250);
+          }
+        } else if (p.has('beat') || p.has('seed')) {
           window.history.replaceState({}, '', window.location.pathname);
-          setTimeout(() => showToast('Nice try! That challenge link looks tampered with 😉'), 250);
+          setTimeout(() => showToast('⚠️ Nice try! That challenge link looks tampered with.'), 250);
         }
+      } catch (e) {}
+    }
       } else if (p.has('beat') || p.has('seed')) {
         window.history.replaceState({}, '', window.location.pathname);
         setTimeout(() => showToast('Nice try! That challenge link looks tampered with 😉'), 250);
