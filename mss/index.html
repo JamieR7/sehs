@@ -1,1 +1,458 @@
-index
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sideline Challenge - Middle School PE - Collège du Léman</title>
+    <style>
+        /* CDL Primary & Secondary Brand Colors */
+        :root {
+            --cdl-blue: #004587;
+            --cdl-bright-blue: #1EB9DC;
+            --cdl-bright-red: #EF8162;
+            --cdl-red: #E73037;
+            --cdl-gold: #FBBA07;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f8f9fa;
+            color: var(--cdl-blue);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .header-container {
+            width: 100%;
+            background-color: #ffffff;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0, 69, 135, 0.05);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-sizing: border-box;
+            max-width: 1200px;
+            margin: 0 auto;
+            border-bottom: 4px solid var(--cdl-red);
+        }
+
+        .header-title-area {
+            text-align: left;
+            flex-grow: 1;
+        }
+
+        .header-logo-area {
+            padding-left: 20px;
+        }
+
+        .header-logo-area img {
+            height: 120px;
+            width: auto;
+            object-fit: contain;
+        }
+
+        h1 {
+            margin: 0;
+            font-weight: 300;
+            font-size: 38px;
+            color: var(--cdl-blue);
+            letter-spacing: -0.5px;
+        }
+
+        .highlight {
+            color: var(--cdl-bright-blue);
+            font-weight: bold;
+        }
+
+        .benefit-text {
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            color: var(--cdl-bright-red);
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        .container {
+            padding: 40px 20px 60px 20px;
+            max-width: 1000px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        p {
+            line-height: 1.7;
+            font-size: 17px;
+            margin-bottom: 35px;
+            color: #4a4a4a;
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .welcome-text {
+            font-size: 26px;
+            font-weight: bold;
+            color: var(--cdl-blue);
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* --- Centered Badge Divider --- */
+        .section-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 0 0 22px 0;
+        }
+
+        .section-divider-line {
+            height: 1px;
+            background-color: #dce3ea;
+            flex-grow: 1;
+            max-width: 200px;
+        }
+
+        .section-divider-badge-red {
+            font-size: 12px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--cdl-red);
+            background-color: rgba(231, 48, 55, 0.1);
+            border: 1px solid rgba(231, 48, 55, 0.3);
+            padding: 6px 16px;
+            border-radius: 50px;
+        }
+
+        .topic-section {
+            background-color: #ffffff;
+            border-radius: 16px;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 20px rgba(0, 69, 135, 0.04);
+            border: 1px solid #eaeaea;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .topic-title {
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--cdl-blue);
+            margin-bottom: 20px;
+            text-align: left;
+            padding-left: 15px;
+            border-left: 4px solid var(--cdl-bright-blue);
+        }
+
+        .button-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+
+        /* Modern Pill Buttons */
+        .btn {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 750px;
+            background-color: var(--cdl-blue);
+            color: #ffffff;
+            padding: 16px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 15px rgba(0, 69, 135, 0.1);
+            box-sizing: border-box;
+        }
+
+        .btn-text-area {
+            display: flex;
+            flex-direction: column;
+            text-align: left;
+        }
+
+        .btn-title {
+            font-weight: bold;
+            font-size: 15px;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-subtitle {
+            font-weight: 300;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .btn:hover:not(.btn-disabled) {
+            background-color: var(--cdl-bright-blue);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 20px rgba(30, 185, 220, 0.2);
+        }
+
+        .status-pill {
+            font-size: 10px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            padding: 3px 9px;
+            border-radius: 50px;
+        }
+
+        .status-live {
+            background-color: var(--cdl-gold);
+            color: var(--cdl-blue);
+        }
+
+        .status-soon {
+            background-color: #d1d5db;
+            color: #6b7280;
+        }
+
+        .btn-disabled {
+            background-color: #e5e7eb;
+            color: #9ca3af;
+            cursor: not-allowed;
+            box-shadow: none;
+            pointer-events: none;
+        }
+
+        .btn-disabled .btn-subtitle {
+            color: #9ca3af;
+        }
+
+        .btn-icon {
+            font-size: 20px;
+            transition: transform 0.3s ease;
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+
+        .btn:hover:not(.btn-disabled) .btn-icon {
+            transform: translateX(6px);
+        }
+
+        @media (max-width: 768px) {
+            .header-logo-area img {
+                height: 80px;
+            }
+            h1 {
+                font-size: 28px;
+            }
+            .btn {
+                padding: 15px 22px;
+                border-radius: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div style="width: 100%; background-color: #ffffff;">
+        <div class="header-container">
+            <div class="header-title-area">
+                <h1>Middle School <span class="highlight">Physical Education</span></h1>
+                <div class="benefit-text">Sideline Learning Hub • Collège du Léman</div>
+            </div>
+            <div class="header-logo-area">
+                <img src="../images/athletics-logo.png" alt="Collège du Léman Athletics">
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <!-- Section Divider -->
+        <div class="section-divider">
+            <div class="section-divider-line"></div>
+            <span class="section-divider-badge-red">📋 Sideline Challenge</span>
+            <div class="section-divider-line"></div>
+        </div>
+
+        <span class="welcome-text">Stay in the Game from the Sidelines ⚽</span>
+
+        <p>
+            Sitting out of PE today? Pick the sport your class is playing (or a fitness and health topic below), complete Run 1 and Run 2, and open your Reflection Diary Sheet to screenshot for your PE diary and share your Verified Score Link with your teacher.
+        </p>
+
+        <!-- Section 1: Sport Units -->
+        <div class="topic-section">
+            <div class="topic-title">Sport Units (5 Universal Lenses)</div>
+            <div class="button-container">
+
+                <a href="football/" class="btn">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            ⚽ Football (Soccer)
+                            <span class="status-pill status-live">60 Qs • Live</span>
+                        </span>
+                        <span class="btn-subtitle">Passing &amp; shooting cues, moving into space, restarts &amp; safety, cross-curricular links, and world history</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="floor-hockey/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏒 Floor Hockey
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Stickhandling with both sides of the blade, wrist shots, stick safety, passing triangles, and history</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="basketball/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏀 Basketball &amp; Invasion Games
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Benchball, Captainball, BEEF shooting, fingertip dribbling, goal-side defence, and basketball origins</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="gymnastics/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🤸 Gymnastics &amp; Acrosport (L8)
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Moves, balances, flight, inversion, Acrosport base/flyer safety, composition, and history</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="volleyball/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏐 Volleyball
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Ready position, forearm dig, overhead set, underarm serve, 3-touch rotation, and Sitting Volleyball</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="track-field/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏃 Track &amp; Field (CdL Mile &amp; 1500m)
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Sprint form, distance pacing strategy, relay handovers, jumping mechanics, and throwing safety</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="racket-discovery/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏸 Racket Discovery &amp; Creative Games (L7)
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Tennis, Badminton &amp; Pickleball grips, court recovery, scoring, kitchen rules, and game design</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="us-games/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏈 US Games
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Flag Football, Softball &amp; Kickball skills, force outs, base-running, no-contact rules, and origins</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+            </div>
+        </div>
+
+        <!-- Section 2: Fitness, Health & Sport Knowledge -->
+        <div class="topic-section">
+            <div class="topic-title">Fitness, Health &amp; Sport Knowledge</div>
+            <div class="button-container">
+
+                <a href="fitness-components/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            💪 Components of Fitness &amp; Panthers Fitness Challenge
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Stamina, strength, power, speed, agility, balance, coordination, flexibility, and Panthers challenges</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="exercise-physiology/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🫀 Basic Exercise Physiology
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Major muscles, heart &amp; breathing responses, aerobic vs. anaerobic, and warm-up / cool-down basics</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="healthy-living/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🥗 Healthy Living
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Hydration, balanced fuel, sleep &amp; recovery, mental &amp; social well-being, and active daily habits</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="history-of-sport/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏛️ History of Sport
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Ancient &amp; modern Olympics, Paralympics, how rules &amp; gear evolved, and equality milestones</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+                <a href="sports-trivia/" class="btn btn-disabled" aria-disabled="true" tabindex="-1">
+                    <div class="btn-text-area">
+                        <span class="btn-title">
+                            🏆 Sports Trivia
+                            <span class="status-pill status-soon">Coming Soon</span>
+                        </span>
+                        <span class="btn-subtitle">Olympic rings &amp; host cities, famous athletes, iconic world records, venues, and quirky rules</span>
+                    </div>
+                    <span class="btn-icon">→</span>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
