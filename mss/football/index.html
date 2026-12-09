@@ -143,6 +143,10 @@
         </button>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Bilingual Toggle (Hidden by default unless fr.js loads window.FR_DATA) -->
+        <button id="lang-toggle-btn" class="hidden btn-tactile inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white text-xs font-extrabold border border-[#004587] shadow-sm" aria-label="Toggle Language">
+          <span id="lang-label">FR</span>
+        </button>
         <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
           <span>📖</span>
           <span class="hidden sm:inline">Quick Reference Guide</span>
@@ -490,12 +494,16 @@
 
       <!-- Sheet Body -->
       <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
-        <!-- Metacognitive Timer Reflection -->
-        <div class="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3.5">
-          <label for="sh-time-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
-            ⏱️ My Time Choice
-          </label>
-          <textarea id="sh-time-reflection" rows="2" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+        <!-- 1. Gated Metacognitive Timer Reflection (Starts EMPTY) -->
+        <div id="sh-time-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ⏱️ My Time Choice
+            </label>
+            <span id="sh-time-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-time-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">Why did you choose this timer?</p>
+          <textarea id="sh-time-reflection" rows="2" placeholder="Type why you chose this timer (e.g. 40 seconds gave me time to read the diagrams carefully)..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
         </div>
 
@@ -515,23 +523,35 @@
         <!-- RUN 2 SECTION -->
         <div id="sh-run2-container"></div>
 
-        <!-- Links to Other Subjects / Sports -->
-        <div class="bg-[#1EB9DC]/10 border border-[#1EB9DC]/30 rounded-xl p-3.5">
-          <label for="sh-links-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
-            🔗 Links to Other Subjects &amp; Sports
-          </label>
-          <textarea id="sh-links-reflection" rows="3" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+        <!-- RUN 3+ EXTRA RUNS SECTION -->
+        <div id="sh-extra-runs-container"></div>
+
+        <!-- 2. Gated Links to Other Subjects & Sports (Starts EMPTY) -->
+        <div id="sh-links-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🔗 Links to Other Subjects &amp; Sports
+            </label>
+            <span id="sh-links-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
+          <textarea id="sh-links-reflection" rows="3" placeholder="e.g. Passing triangles link to angles in Maths, and moving into space links to Basketball and Floor Hockey..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
         </div>
       </div>
 
       <!-- Sheet Footer Actions (Hidden when printing) -->
-      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap gap-2">
-          <button id="print-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-xs sm:text-sm">🖨️ Print / Save as PDF</button>
-          <button id="copy-diary-text-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-xs sm:text-sm">📋 Copy Text for Diary</button>
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] space-y-2.5">
+        <div id="sh-gate-warning" class="text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2 text-center">
+          ⚠️ Complete both highlighted reflection boxes above to unlock Copy Text
         </div>
-        <button id="close-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex flex-wrap gap-2">
+            <button id="print-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-xs sm:text-sm">🖨️ Print / Save as PDF</button>
+            <button id="copy-diary-text-btn" disabled class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-xs sm:text-sm cursor-not-allowed">📋 Copy Text for Diary</button>
+          </div>
+          <button id="close-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1066,6 +1086,7 @@
     const STORAGE_KEY = 'cdl_ms_pe_01_football';
 
     const state = {
+      lang: 'en',
       selectedTopic: 'all',
       questionTime: 40,
       currentDifficulty: 'medium',
@@ -1236,7 +1257,8 @@
         tBox.appendChild(b);
       });
 
-      $('start-btn-label').textContent = `START RUN ${state.sessionRuns.length === 1 ? 2 : 1} — 12 QUESTIONS`;
+      // Dynamically increment Run number (Run 1, Run 2, Run 3, Run 4...)
+      $('start-btn-label').textContent = `START RUN ${state.sessionRuns.length + 1} — 12 QUESTIONS`;
 
       if (state.challengeTarget !== null) {
         $('challenge-banner').classList.remove('hidden');
@@ -1340,7 +1362,7 @@
     }
 
     // =========================================================================
-    // 8. SILENT ADAPTIVE 2-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
     function buildQuestionBatch(targetDiff, rng) {
       const basePool = state.selectedTopic === 'all'
@@ -1370,7 +1392,7 @@
         }
       });
 
-      // Pass 2: if still < 12 (e.g. Run 2 on a single 12-question lens), pad from remaining pool without duplicates
+      // Pass 2: if still < 12 (e.g. Run 2+ on a single 12-question lens), pad from remaining pool without duplicates
       if (picked.length < 12) {
         diffOrder.forEach(d => {
           if (picked.length >= 12) return;
@@ -1393,10 +1415,7 @@
       SFX.init();
       SFX.snap();
 
-      if (state.sessionRuns.length >= 2) {
-        resetSessionState();
-      }
-
+      // Keep Run 3, 4+ intact (only resetSessionState() when switching lenses)
       if (forcedDifficulty) {
         state.currentDifficulty = forcedDifficulty;
       } else if (state.sessionRuns.length === 0) {
@@ -1744,7 +1763,7 @@
     }
 
     // =========================================================================
-    // 9. RESULTS, REFLECTION DIARY SHEET, TEACHER LINK & SIDELINE SCOUT
+    // 9. RESULTS, GATED REFLECTION DIARY SHEET, RUN 3+, TEACHER LINK & SCOUT
     // =========================================================================
     function finishQuiz() {
       clearInterval(state.timerInterval);
@@ -1827,12 +1846,76 @@
       $('sh-links-print').textContent = $('sh-links-reflection').value;
     }
 
+    // Gate Copy Text button until BOTH reflection boxes have >= 6 characters
+    function updateDiaryGate() {
+      const timeOk = $('sh-time-reflection').value.trim().length >= 6;
+      const linksOk = $('sh-links-reflection').value.trim().length >= 6;
+
+      const setBoxStyle = (boxId, badgeId, ok) => {
+        const box = $(boxId);
+        const badge = $(badgeId);
+        if (ok) {
+          box.className = 'bg-emerald-50/50 border-2 border-emerald-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = '✓ Done';
+        } else {
+          box.className = 'bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = 'Required';
+        }
+      };
+
+      setBoxStyle('sh-time-box', 'sh-time-badge', timeOk);
+      setBoxStyle('sh-links-box', 'sh-links-badge', linksOk);
+
+      const bothOk = timeOk && linksOk;
+      const copyBtn = $('copy-diary-text-btn');
+      copyBtn.disabled = !bothOk;
+      if (bothOk) {
+        copyBtn.className = 'btn-tactile px-4 py-2.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-xs sm:text-sm shadow-sm';
+        $('sh-gate-warning').classList.add('hidden');
+      } else {
+        copyBtn.className = 'btn-tactile px-4 py-2.5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-xs sm:text-sm cursor-not-allowed';
+        $('sh-gate-warning').classList.remove('hidden');
+      }
+    }
+
+    function getExtraRunsTakeaways() {
+      if (state.sessionRuns.length < 3) return [];
+      const seen = new Set();
+      // Track takeaways already shown in Run 1 & Run 2
+      state.sessionRuns.slice(0, 2).forEach(r => {
+        r.knewList.forEach(t => seen.add(t));
+        r.learnedList.forEach(t => seen.add(t));
+      });
+      const extraLearned = [];
+      const extraAll = [];
+      state.sessionRuns.slice(2).forEach(r => {
+        r.learnedList.forEach(t => {
+          if (!extraLearned.includes(t)) extraLearned.push(t);
+          if (!seen.has(t)) {
+            extraAll.push(t);
+            seen.add(t);
+          }
+        });
+        r.knewList.forEach(t => {
+          if (!seen.has(t)) {
+            extraAll.push(t);
+            seen.add(t);
+          }
+        });
+      });
+      // Prefer brand-new takeaways; fall back to any missed items from Run 3+
+      return extraAll.length > 0 ? extraAll : extraLearned;
+    }
+
     function openDiarySheet() {
       SFX.snap();
       const studentName = ($('student-name-input').value || '').trim() || 'Student';
       const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
       const r1 = state.sessionRuns[0] || null;
       const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
 
       $('sh-name').textContent = studentName;
       $('sh-date').textContent = formatAsciiTimestamp();
@@ -1846,22 +1929,21 @@
       if (r2) {
         pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
       }
+      if (extraCount > 0) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}</span>`);
+      }
       $('sh-runs-strip').innerHTML = pills.join('');
 
-      // Preserve student-typed drafts; only pre-fill if draft is empty
-      if (!state.diaryTimeDraft) {
-        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
-          state.diaryTimeDraft = `I chose ${r1.timerSec} seconds on Run 1 and ${r2.timerSec} seconds on Run 2 because `;
-        } else {
-          const sec = r1 ? r1.timerSec : state.questionTime;
-          state.diaryTimeDraft = `I chose ${sec} seconds per question because `;
-        }
+      // Dynamic timer prompt above textarea (textarea itself starts EMPTY!)
+      if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+        $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2?`;
+      } else {
+        const sec = r1 ? r1.timerSec : state.questionTime;
+        $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer?`;
       }
-      $('sh-time-reflection').value = state.diaryTimeDraft;
 
-      if (!state.diaryLinksDraft) {
-        state.diaryLinksDraft = 'This links to [Maths / Science / Humanities / another sport] because ';
-      }
+      // Restore only what the student has actually typed (starts completely empty)
+      $('sh-time-reflection').value = state.diaryTimeDraft;
       $('sh-links-reflection').value = state.diaryLinksDraft;
 
       // Run 1 Content
@@ -1889,11 +1971,11 @@
           <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
             <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 2 Reflection</div>
             <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-emerald-800 mb-1">✅ Then in my second run, I knew that...</div>
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">🔄 Then in my second run, I knew that...</div>
               <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
             </div>
             <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-amber-900 mb-1">💡 And in my second run, I learned that...</div>
+              <div class="text-xs font-extrabold text-amber-900 mb-1">🎯 And in my second run, I learned that...</div>
               <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
             </div>
           </div>`;
@@ -1907,14 +1989,37 @@
           </div>`;
       }
 
+      // Run 3+ Extra Runs Content
+      const extraBox = $('sh-extra-runs-container');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.length > 0
+          ? extraTakeaways.slice(0, 6).map(t => `<li>${t}.</li>`).join('')
+          : '<li>I reinforced my Football knowledge and kept my score climbing!</li>';
+        extraBox.innerHTML = `
+          <div class="rounded-xl border-2 border-[#1EB9DC] p-3.5 space-y-2 bg-sky-50/60">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...
+            </div>
+            <ul id="sh-extra-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${extraItems}</ul>
+          </div>`;
+      } else {
+        extraBox.innerHTML = '';
+      }
+
       syncPrintMirrors();
+      updateDiaryGate();
       $('diary-modal').classList.remove('hidden');
     }
 
     function copyDiarySheetAsText() {
+      if ($('copy-diary-text-btn').disabled) return;
+
       const r1 = state.sessionRuns[0];
       const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
 
+      // Strip all dashes and normalize whitespace
       const clean = txt => txt.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
       const cap = txt => {
         const c = clean(txt);
@@ -1923,34 +2028,45 @@
 
       const scoreParts = [];
       if (r1) {
-        scoreParts.push(`Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
+        scoreParts.push(`📊 Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
       }
       if (r2) {
-        scoreParts.push(`Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+        scoreParts.push(`📊 Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+      }
+      if (extraCount > 0) {
+        const extraBest = Math.max(...state.sessionRuns.slice(2).map(r => r.score));
+        scoreParts.push(`🚀 Extra runs: ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'} (Best: ${extraBest.toLocaleString()} pts)`);
       }
 
       const lines = [
-        `FOOTBALL (SOCCER) REFLECTION`,
+        `⚽ FOOTBALL (SOCCER) REFLECTION`,
         ...scoreParts,
         ``,
-        `MY TIME CHOICE:`,
-        clean($('sh-time-reflection').value),
+        `⏱️ MY TIME CHOICE:`,
+        cap($('sh-time-reflection').value),
         ``
       ];
 
       if (r1) {
-        lines.push(`IN MY FIRST RUN, I KNEW THAT...`);
+        lines.push(`✅ IN MY FIRST RUN, I KNEW THAT...`);
         Array.from($('sh-r1-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
-        lines.push(``, `IN MY FIRST RUN, I LEARNED THAT...`);
+        lines.push(``, `💡 IN MY FIRST RUN, I LEARNED THAT...`);
         Array.from($('sh-r1-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
       }
       if (r2) {
-        lines.push(``, `THEN IN MY SECOND RUN, I KNEW THAT...`);
+        lines.push(``, `🔄 THEN IN MY SECOND RUN, I KNEW THAT...`);
         Array.from($('sh-r2-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
-        lines.push(``, `AND IN MY SECOND RUN, I LEARNED THAT...`);
+        lines.push(``, `🎯 AND IN MY SECOND RUN, I LEARNED THAT...`);
         Array.from($('sh-r2-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
       }
-      lines.push(``, `LINKS TO OTHER SUBJECTS & SPORTS:`, clean($('sh-links-reflection').value));
+      if (extraCount > 0) {
+        const extraList = $('sh-extra-learned-list');
+        if (extraList) {
+          lines.push(``, `🚀 I WENT ON TO DO ${extraCount} MORE ${extraCount === 1 ? 'RUN' : 'RUNS'}, I ALSO LEARNED THAT...`);
+          Array.from(extraList.querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
+        }
+      }
+      lines.push(``, `🔗 LINKS TO OTHER SUBJECTS & SPORTS:`, cap($('sh-links-reflection').value));
 
       copyTextToClipboard(lines.join('\n'), '📋 Reflection copied for your journal!');
     }
@@ -2001,7 +2117,7 @@
     }
 
     // =========================================================================
-    // 10. EVENT LISTENERS & BOOT
+    // 10. EVENT LISTENERS, BILINGUAL HOOK & BOOT
     // =========================================================================
     $('sound-toggle-btn').onclick = () => {
       SFX.enabled = !SFX.enabled;
@@ -2047,10 +2163,12 @@
     $('sh-time-reflection').addEventListener('input', e => {
       state.diaryTimeDraft = e.target.value;
       syncPrintMirrors();
+      updateDiaryGate();
     });
     $('sh-links-reflection').addEventListener('input', e => {
       state.diaryLinksDraft = e.target.value;
       syncPrintMirrors();
+      updateDiaryGate();
     });
     $('print-diary-btn').onclick = () => {
       syncPrintMirrors();
@@ -2073,6 +2191,7 @@
       showScreen('start');
     };
 
+    // Modal-guarded Space / Enter shortcut
     document.addEventListener('keydown', e => {
       const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal']
         .every(id => $(id).classList.contains('hidden'));
@@ -2082,8 +2201,25 @@
       }
     });
 
+    // Optional Bilingual fr.js Hook (stays hidden unless fr.js defines window.FR_DATA)
+    window.addEventListener('load', () => {
+      if (window.FR_DATA) {
+        const langBtn = $('lang-toggle-btn');
+        langBtn.classList.remove('hidden');
+        langBtn.onclick = () => {
+          SFX.snap();
+          state.lang = state.lang === 'en' ? 'fr' : 'en';
+          $('lang-label').textContent = state.lang === 'en' ? 'FR' : 'EN';
+          if (typeof window.FR_DATA.applyLanguage === 'function') {
+            window.FR_DATA.applyLanguage(state.lang);
+          }
+        };
+      }
+    });
+
     checkURLParams();
     renderStartScreen();
   </script>
+  <script src="fr.js" defer></script>
 </body>
 </html>
