@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Basketball — Middle School PE Coach's Corner | Collège du Léman</title>
+  <title>Basketball | Middle School PE Coach's Corner | Collège du Léman</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* CDL Brand Palette */
@@ -19,7 +19,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      font-family: 'Gotham', 'Montserrat', 'Helvetica', 'Arial', sans-serif;
       margin: 0;
       padding: 0;
       background-color: #f8f9fa;
@@ -88,6 +88,7 @@
       #ref-modal,
       #report-modal,
       #reset-modal,
+      #fullscreen-card-modal,
       #toast,
       .no-print {
         display: none !important;
@@ -129,24 +130,30 @@
       <div class="flex items-center gap-2.5 sm:gap-3">
         <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
           <span>←</span>
-          <span class="hidden md:inline">Back to Coach's Corner</span>
-          <span class="md:hidden">Hub</span>
+          <span id="hdr-back-full" class="hidden md:inline">Back to Coach's Corner</span>
+          <span id="hdr-back-short" class="md:hidden">Hub</span>
         </a>
         <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
         <button id="brand-home-btn" class="text-left focus:outline-none">
           <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
-            Basketball <span class="text-[#1EB9DC]">Coach's Corner</span>
+            <span id="hdr-module-title">Basketball</span> <span class="text-[#1EB9DC]">Coach's Corner</span>
           </div>
-          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+          <div id="hdr-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">
             Collège du Léman • Middle School PE
           </div>
         </button>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Sleek EN | FR Pill Slider Switch (Hidden by default unless fr.js loads window.FR_DATA) -->
+        <button id="lang-toggle-btn" role="switch" aria-checked="false" aria-label="Toggle Language EN / FR" class="hidden w-[72px] h-8 rounded-full p-0.5 relative inline-flex items-center bg-[#004587] border border-[#004587] shadow-sm cursor-pointer select-none focus:outline-none">
+          <span id="lang-slider-thumb" class="absolute top-0.5 left-0.5 w-[33px] h-[26px] rounded-full bg-[#FBBA07] transition-transform duration-200 shadow-sm"></span>
+          <span id="lang-opt-en" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-[#004587]">EN</span>
+          <span id="lang-opt-fr" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-white/85">FR</span>
+        </button>
         <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
           <span>📖</span>
-          <span class="hidden sm:inline">Quick Reference Guide</span>
-          <span class="sm:hidden">Guide</span>
+          <span id="hdr-ref-full" class="hidden sm:inline">Quick Reference Guide</span>
+          <span id="hdr-ref-short" class="sm:hidden">Guide</span>
         </button>
         <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
           <span id="sound-icon">🔊</span>
@@ -195,20 +202,20 @@
       <div class="cdl-card p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+            <span id="hero-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
               🏀 Coach's Corner • Adaptive 2-Run Session
             </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+            <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
               Basketball
             </h1>
-            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete Run 1, take on a second set of fresh questions in Run 2, and screenshot your Reflection Diary Sheet!
+            <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
             <div id="start-rank-icon" class="text-3xl">🌱</div>
             <div>
-              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="lbl-your-rank" class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
               <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
             </div>
           </div>
@@ -217,29 +224,29 @@
         <!-- Local Progress Stats -->
         <div class="grid grid-cols-3 gap-3 mb-6">
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="lbl-highscore" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
             <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="lbl-beststreak" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
             <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="lbl-runs" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
             <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
           </div>
         </div>
 
         <!-- 1. Lens Filter Chips -->
         <div class="mb-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="lbl-step1" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
           <div id="topic-pills" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- 2. Selectable Timer -->
+        <!-- 2. Selectable Timer (Confidence-Based, No Default) -->
         <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
-            2. ⏱️ How much time do you think you need per question?
+          <div id="lbl-step2" class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+            2. ⏱️ How sharp is your basketball knowledge? Pick your timer:
           </div>
           <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         </div>
@@ -249,31 +256,31 @@
           <div class="flex items-center gap-3">
             <span class="text-2xl sm:text-3xl shrink-0">📖</span>
             <div>
-              <div class="font-extrabold text-sm sm:text-base text-[#004587]">
+              <div id="ref-callout-title" class="font-extrabold text-sm sm:text-base text-[#004587]">
                 Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Basketball Quick Reference Playbook →
               </div>
-              <div class="text-xs text-slate-600 font-medium mt-0.5">
-                Fast, punchy cheat-sheet covering BEEF shooting, spacing, rules, STEM links &amp; peach-basket history!
+              <div id="ref-callout-sub" class="text-xs text-slate-600 font-medium mt-0.5">
+                Fast, punchy cheat-sheet covering all 5 lenses before you kick off.
               </div>
             </div>
           </div>
-          <span class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+          <span id="ref-callout-badge" class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
             CLICK TO OPEN
           </span>
         </button>
 
-        <!-- Start Button -->
-        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
-          <span id="start-btn-label">START RUN 1 — 12 QUESTIONS</span>
-          <span class="text-[#FBBA07] text-xl">→</span>
+        <!-- Start Button (Disabled until a timer is chosen) -->
+        <button id="start-quiz-btn" disabled class="btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5">
+          <span id="start-btn-label">PICK A TIMER ABOVE TO START RUN 1</span>
+          <span id="start-btn-arrow" class="text-slate-400 text-xl">→</span>
         </button>
       </div>
 
       <!-- Tactical Power-Ups Preview Strip -->
       <div class="cdl-card p-5">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
-          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+          <span id="lbl-powerups-title">⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span id="lbl-powerups-refill" class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
           <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
@@ -350,7 +357,7 @@
           <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
           <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
           <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
-            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+            <span>✌️</span> <span id="taptwo-helper-text">Select TWO answers — auto-submits on your 2nd tap!</span>
           </div>
           <div id="q-options" class="grid gap-3"></div>
         </div>
@@ -386,7 +393,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
-              🎯 Next Step • Run 2
+              🎯 Step 2 of 2 • Required to Finish
             </span>
             <h3 id="coach-rec-title" class="font-extrabold text-lg sm:text-xl m-0">Ready for Run 2!</h3>
             <p id="coach-rec-text" class="text-xs sm:text-sm text-white/90 mt-1 mb-0"></p>
@@ -425,7 +432,7 @@
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span>📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -435,28 +442,12 @@
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
           <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
-            <span>📖 Click to Review the Quick Reference Playbook</span>
+            <span id="res-open-ref-text">📖 Click to Review the Quick Reference Playbook</span>
           </button>
           <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
-            <span>🔗 Challenge a Buddy</span>
+            <span id="challenge-buddy-text">🔗 Challenge a Buddy</span>
           </button>
           <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
-        </div>
-      </div>
-
-      <!-- Student Name + Verified Teacher Score Link (Single Clean Card) -->
-      <div class="cdl-card p-6 border-2 border-[#004587]/20 bg-gradient-to-br from-white to-[#f4f7f9] space-y-3.5">
-        <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider mb-1">🔒 Proof of Work for Your Teacher</span>
-          <h3 class="font-extrabold text-base sm:text-lg text-[#004587] m-0">Enter Your Name &amp; Copy Verified Teacher Score Link</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">Your name also auto-fills your Reflection Diary Sheet. The link encodes your timer and both runs if you completed Run 2.</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="student-name-input" type="text" maxlength="32" placeholder="Your Name (e.g. Alex M.)" class="flex-1 px-4 py-3 rounded-full border-2 border-slate-200 focus:border-[#004587] focus:outline-none text-sm font-bold text-[#004587] bg-white" />
-          <button id="copy-teacher-link-btn" class="btn-tactile shrink-0 py-3 px-6 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2">
-            <span>📋 Copy Teacher Score Link</span>
-          </button>
         </div>
       </div>
 
@@ -475,7 +466,7 @@
       <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
         <div>
           <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
-          <h3 class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🏀 Basketball — Reflection Diary Sheet</h3>
+          <h3 id="sh-diary-title" class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🏀 Basketball — Build Your Screenshot Card</h3>
           <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
             <span>👤 <strong id="sh-name">Student</strong></span>
             <span>📅 <span id="sh-date">—</span></span>
@@ -490,12 +481,33 @@
 
       <!-- Sheet Body -->
       <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
-        <!-- Metacognitive Timer Reflection -->
-        <div class="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3.5">
-          <label for="sh-time-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
-            ⏱️ My Time Choice
-          </label>
-          <textarea id="sh-time-reflection" rows="2" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+        <!-- Clear Instruction Banner -->
+        <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
+          <span class="text-xl shrink-0">🎯</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+        </div>
+
+        <!-- 1. Gated Student Name Box (Starts EMPTY) -->
+        <div id="sh-name-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-name-label" for="student-name-input" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              👤 1. Your Name
+            </label>
+            <span id="sh-name-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <input id="student-name-input" type="text" maxlength="32" placeholder="Type your name (e.g. Alex M.)" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#004587]" />
+        </div>
+
+        <!-- 2. Gated Metacognitive Timer Reflection (Starts EMPTY) -->
+        <div id="sh-time-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-time-label" for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ⏱️ 2. My Time Choice
+            </label>
+            <span id="sh-time-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-time-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">Why did you choose this timer based on your confidence?</p>
+          <textarea id="sh-time-reflection" rows="2" placeholder="Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
         </div>
 
@@ -507,7 +519,7 @@
             <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
           </div>
           <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-            <div class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <div id="sh-r1-learned-title" class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
             <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
           </div>
         </div>
@@ -515,78 +527,233 @@
         <!-- RUN 2 SECTION -->
         <div id="sh-run2-container"></div>
 
-        <!-- Links to Other Subjects / Sports -->
-        <div class="bg-[#1EB9DC]/10 border border-[#1EB9DC]/30 rounded-xl p-3.5">
-          <label for="sh-links-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
-            🔗 Links to Other Subjects &amp; Sports
-          </label>
-          <textarea id="sh-links-reflection" rows="3" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+        <!-- RUN 3+ EXTRA RUNS SECTION -->
+        <div id="sh-extra-runs-container"></div>
+
+        <!-- 2. Gated Links to Other Subjects & Sports (Starts EMPTY) -->
+        <div id="sh-links-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-links-label" for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🔗 3. Links to Other Subjects &amp; Sports
+            </label>
+            <span id="sh-links-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-links-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
+          <textarea id="sh-links-reflection" rows="3" placeholder="e.g. Lay-ups off the backboard use reflection angles in Maths, and Give-and-Go links to Football and Floor Hockey..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+
+        <!-- 3. Gated Confidence Change Multiple Choice -->
+        <div id="sh-conf-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-conf-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              📈 4. How has your confidence in your basketball knowledge changed?
+            </span>
+            <span id="sh-conf-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <div id="sh-conf-row" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2"></div>
+        </div>
+
+        <!-- 4. Gated 5-Emoji Learning Rating Clicker -->
+        <div id="sh-rating-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-rating-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🧠 5. Did this help me learn?
+            </span>
+            <span id="sh-rating-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-rating-prompt" class="text-xs text-slate-600 font-semibold mb-2.5 mt-0">Tap the emoji that best matches how much this session helped you learn:</p>
+          <div id="sh-rating-row" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
         </div>
       </div>
 
-      <!-- Sheet Footer Actions (Hidden when printing) -->
-      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap gap-2">
-          <button id="print-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-xs sm:text-sm">🖨️ Print / Save as PDF</button>
-          <button id="copy-diary-text-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-xs sm:text-sm">📋 Copy Text for Diary</button>
+      <!-- Sheet Footer Actions -->
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] space-y-2.5">
+        <div id="sh-gate-warning" class="text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2 text-center">
+          ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
-        <button id="close-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        <div class="flex items-center gap-2.5">
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
+      <!-- Compact CDL Header Bar -->
+      <div class="bg-[#004587] text-white px-4 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <div id="fs-title" class="font-extrabold text-sm sm:text-base tracking-wide text-[#FBBA07]">🏀 BASKETBALL • COACH'S CORNER SUMMARY</div>
+          <div class="text-[11px] sm:text-xs text-white/90 font-semibold flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+            <span>👤 <strong id="fs-name">Student</strong></span>
+            <span>📅 <span id="fs-date">—</span></span>
+            <span>🎯 <span id="fs-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <div id="fs-header-badges" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- 2-Column Landscape Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 bg-[#f8f9fa] overflow-y-auto flex-1">
+        <!-- Left Column: What I Knew & Learned -->
+        <div id="fs-left-col" class="space-y-2.5 flex flex-col justify-between"></div>
+
+        <!-- Right Column: My Reflections & Lens Accuracy -->
+        <div class="space-y-2.5 flex flex-col justify-between">
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/15 shadow-sm">
+            <div id="fs-time-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">⏱️ My Time Choice</div>
+            <p id="fs-time-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#1EB9DC]/30 shadow-sm">
+            <div id="fs-links-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">🔗 Links to Other Subjects &amp; Sports</div>
+            <p id="fs-links-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07]/50 shadow-sm flex items-center justify-between gap-2">
+            <div id="fs-conf-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">📈 Confidence Change</div>
+            <div id="fs-conf-badge" class="px-2.5 py-1 rounded-full bg-[#FBBA07]/25 text-[#004587] font-extrabold text-[11px] sm:text-xs"></div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-slate-200 shadow-sm flex-1">
+            <div id="fs-acc-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-2">📊 Lens Accuracy (Latest Run)</div>
+            <div id="fs-acc-bars" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slim Footer Strip -->
+      <div class="bg-white border-t border-slate-200 px-4 sm:px-5 py-2 flex items-center justify-between gap-2 text-[11px] shrink-0">
+        <div class="font-bold text-slate-500">
+          Collège du Léman • Middle School PE • <span class="text-emerald-600">✅ Verified Session</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fs-rotate-hint" class="md:hidden text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">📱 Rotate to landscape for best screenshot</span>
+          <button id="close-fullscreen-card-btn" class="btn-tactile px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">✕ Close</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== QUICK REFERENCE PLAYBOOK MODAL ==================== -->
   <div id="ref-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cdl-card max-w-2xl w-full max-h-[86vh] flex flex-col animate-pop overflow-hidden">
+    <div class="cdl-card max-w-3xl w-full max-h-[88vh] flex flex-col animate-pop overflow-hidden">
       <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
         <div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Coach's Corner Cheat-Sheet</div>
-          <h3 class="font-extrabold text-lg sm:text-xl m-0">📖 Basketball Quick Reference Playbook</h3>
+          <h3 id="ref-modal-title" class="font-extrabold text-lg sm:text-xl m-0">📖 Basketball Quick Reference Playbook</h3>
         </div>
         <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
       </div>
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">1. Skills &amp; Technique — "Handle &amp; Swish"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>B.E.E.F. Shooting:</strong> <strong>B</strong>alance (feet shoulder-width), <strong>E</strong>yes (locked on the rim), <strong>E</strong>lbow (tucked straight under the ball), <strong>F</strong>ollow-through (snap your wrist like reaching into a cookie jar!).</li>
-            <li><strong>Dribbling:</strong> Push with your <strong>fingertips</strong> (never slap with your flat palm!), keep the bounce around waist height, and glance <strong>UP</strong> to read the court.</li>
-            <li><strong>Passing Toolkit:</strong> <strong>Chest pass</strong> (fast, flat to an open teammate), <strong>Bounce pass</strong> (gets under a defender's outstretched arms), <strong>Overhead pass</strong> (skips over shorter defenders).</li>
-            <li><strong>Lay-Ups &amp; Triple Threat:</strong> On a right-hand lay-up, step Right-Left, lift your right knee, and aim softly for the <strong>top corner of the backboard square</strong>. In <strong>Triple Threat</strong>, you're ready to shoot, pass, or dribble—and you can <strong>pivot</strong> by keeping one foot glued to the floor!</li>
+      <div id="ref-modal-body" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700 bg-[#f8f9fa]">
+        <!-- 1. Skills & Technique -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#004587]/20 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#004587] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🏀</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 1 • Handle &amp; Swish</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Skills &amp; Technique</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">🎯 B.E.E.F. Shooting</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">🖐️ Fingertip Dribbling</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">⚡ Chest / Bounce / Overhead</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">👟 Lay-Ups &amp; Triple Threat</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>B.E.E.F. Shooting:</strong> <strong>B</strong>alance (feet shoulder-width), <strong>E</strong>yes (on the rim), <strong>E</strong>lbow (under the ball), <strong>F</strong>ollow-through (wrist snap).</li>
+            <li>• <strong>Dribbling:</strong> Push with your <strong>fingertips</strong> (never slap with your palm), keep the bounce at waist height, and glance <strong>UP</strong>.</li>
+            <li>• <strong>Lay-Ups:</strong> Right-hand lay-up = step Right-Left, lift your right knee, and aim softly for the <strong>top corner of the backboard square</strong>.</li>
+            <li>• <strong>Triple Threat &amp; Pivot:</strong> Ready to shoot, pass, or dribble—keep one <strong>pivot foot</strong> planted to turn without travelling.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">2. Tactics &amp; Decision-Making — "Read the Floor"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>Spacing &amp; Give-and-Go:</strong> Spread out so defenders can't guard two players at once. Pass to a teammate and immediately <strong>cut</strong> hard toward the basket for a return pass!</li>
-            <li><strong>Man-to-Man vs. Zone Defence:</strong> In <strong>Man-to-Man</strong>, you guard one specific opponent; in a <strong>Zone</strong>, you guard an area of the court. Either way, stay <strong>between your opponent and the basket</strong>!</li>
-            <li><strong>Box Out &amp; Fast Breaks:</strong> When a shot goes up, pivot your back into your opponent to <strong>box them out</strong> and grab the rebound. On a <strong>2v1 fast break</strong>, draw the defender to you, then dish to your open teammate.</li>
+
+        <!-- 2. Tactics & Decision-Making -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/50 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🧠</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider">Lens 2 • Read the Floor</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Tactics &amp; Decision-Making</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">↔️ Court Spacing</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">⚡ Give-and-Go</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">🛡️ Man-to-Man vs. Zone</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">📦 Box Out &amp; 2v1</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Spacing &amp; Give-and-Go:</strong> Spread out so one defender can't guard two attackers; pass and cut hard toward the basket.</li>
+            <li>• <strong>Defence:</strong> Man-to-Man guards one player; Zone guards an area. Stay low, slide sideways, and stay <strong>between your opponent and the hoop</strong>.</li>
+            <li>• <strong>Box Out &amp; Fast Breaks:</strong> Pivot your back into your opponent to claim rebound space. On a 2v1, draw the defender then pass.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">3. Rules, Safety &amp; Fair Play — "Know the Whistle"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>Travelling &amp; Double Dribble:</strong> Walking/running without dribbling = <strong>Travelling</strong>. Dribbling with two hands at once, or dribbling again after picking the ball up = <strong>Double Dribble</strong>.</li>
-            <li><strong>Scoring Values:</strong> Free throw = <strong>1 point</strong>; any basket inside the 3-point arc = <strong>2 points</strong>; any basket from beyond the 3-point arc = <strong>3 points</strong>.</li>
-            <li><strong>Out-of-Bounds (Unlike Football!):</strong> If the ball—or the ball-carrier's foot—even <strong>touches</strong> the boundary line, it is immediately <strong>OUT</strong>!</li>
-            <li><strong>Fouls, Safety &amp; Fair Play:</strong> Reaching/slapping arms, pushing, or blocking illegally are personal fouls. Keep laces tied, remove jewellery, watch your space on rebounds, and call your own fouls honestly in PE!</li>
+
+        <!-- 3. Rules, Safety & Fair Play -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#FBBA07]/70 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#FBBA07] text-[#004587] text-2xl flex items-center justify-center shrink-0 shadow-sm">🟨</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Lens 3 • Know the Whistle</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Rules, Safety &amp; Fair Play</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">🚶 Travelling &amp; Double Dribble</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">🔢 1 / 2 / 3 Points</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">📏 Line = OUT</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">🤝 Safety &amp; Respect</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Violations:</strong> Walking without dribbling = <strong>Travelling</strong>. Two-hand dribble or dribbling again after stopping = <strong>Double Dribble</strong>.</li>
+            <li>• <strong>Scoring:</strong> Free throw = <strong>1 pt</strong>; inside the arc = <strong>2 pts</strong>; beyond the 3-point arc = <strong>3 pts</strong>.</li>
+            <li>• <strong>Out-of-Bounds:</strong> Unlike football, if the ball or your foot even <strong>touches</strong> the boundary line, it is immediately <strong>OUT</strong>.</li>
+            <li>• <strong>Safety &amp; Fair Play:</strong> Tie laces, remove jewellery, avoid slapping arms, and call your own fouls honestly in PE.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">4. Links &amp; Transfer — "Hoops Meets STEM &amp; PE"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>Maths on the Court:</strong> Tallying 1-, 2-, and 3-point shots, calculating shooting percentages (e.g., 6/10 = <strong>60%</strong>), and using <strong>reflection angles</strong> (geometry) for clean bank shots off the backboard.</li>
-            <li><strong>Science in Motion:</strong> Gravity pulls your jump shot into a curved <strong>parabolic arc</strong>; rubber soles create <strong>friction</strong> on the gym floor for sharp stops; your <strong>quads &amp; calves</strong> power vertical jumps while your <strong>triceps</strong> straighten your elbow on the follow-through.</li>
-            <li><strong>PE Transfer:</strong> Cutting into open space transfers straight to <strong>Football &amp; Floor Hockey</strong>, and explosive vertical jumping transfers straight to <strong>Volleyball</strong>!</li>
+
+        <!-- 4. Links & Transfer -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#1EB9DC]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#1EB9DC] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🔗</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 4 • Hoops Meets STEM &amp; PE</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Links &amp; Transfer</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">📐 Maths &amp; Angles</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">🔬 Science in Motion</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">⚽🏐 PE Transfer</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>📐 Maths:</strong> 1-, 2-, and 3-point totals, shooting percentages (6/10 = <strong>60%</strong>), and <strong>reflection angles</strong> off the backboard.</li>
+            <li>• <strong>🔬 Science:</strong> Gravity creates a <strong>parabolic arc</strong>, rubber soles increase <strong>friction</strong>, <strong>quads &amp; calves</strong> power jumps, and <strong>triceps</strong> straighten the elbow.</li>
+            <li>• <strong>⚽🏐 Other Sports:</strong> Give-and-Go transfers to <strong>Football &amp; Floor Hockey</strong>; vertical jumping transfers to <strong>Volleyball</strong>.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">5. History &amp; Place in Society — "From Peach Baskets to 3x3"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>1891 &amp; Peach Baskets:</strong> Canadian PE teacher <strong>Dr. James Naismith</strong> invented basketball in December 1891 in Springfield, Massachusetts using a soccer ball and two wooden <strong>peach baskets</strong>. Players had to poke the ball out with a broomstick after every score until someone finally cut out the bottoms!</li>
-            <li><strong>Women's &amp; Olympic Milestones:</strong> <strong>Senda Berenson</strong> adapted basketball for women in 1892. Men's basketball debuted at the <strong>1936</strong> Olympics, Wheelchair Basketball at the <strong>1960</strong> Paralympics, and Women's basketball at the <strong>1976</strong> Olympics.</li>
-            <li><strong>Swiss Link &amp; Streetball:</strong> <strong>3x3 Basketball</strong> debuted at the Tokyo 2020 Olympics—and <strong>FIBA</strong> (basketball's world governing body) has its global headquarters right here in <strong>Switzerland (Mies, near Geneva)</strong>! Free outdoor streetball courts make basketball one of the world's most accessible community sports.</li>
+
+        <!-- 5. History & Place in Society -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#EF8162]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#E73037] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🌍</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-[#E73037] font-extrabold text-[10px] uppercase tracking-wider">Lens 5 • From Peach Baskets to 3x3</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">History &amp; Place in Society</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-900 border border-red-200 font-bold text-xs">🍑 1891 Peach Baskets</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-900 border border-red-200 font-bold text-xs">🏅 1936 / 1960 / 1976</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-900 border border-red-200 font-bold text-xs">🇨🇭 FIBA in Mies</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>1891 Origins:</strong> <strong>Dr. James Naismith</strong> invented basketball indoors in Springfield, Massachusetts using a football and two <strong>peach baskets</strong>.</li>
+            <li>• <strong>Milestones:</strong> <strong>Senda Berenson</strong> adapted it for women in 1892; Olympic debuts: Men (<strong>1936</strong>), Wheelchair Paralympics (<strong>1960</strong>), Women (<strong>1976</strong>), <strong>3x3</strong> (Tokyo 2020).</li>
+            <li>• <strong>Swiss Link:</strong> <strong>FIBA</strong>'s global headquarters is right here in <strong>Mies, Switzerland</strong> (near Geneva).</li>
           </ul>
         </div>
       </div>
@@ -636,7 +803,7 @@
   <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
       <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">👀 20s Sideline Scout Break</div>
-      <div id="reset-emoji" class="text-5xl my-2">🏀</div>
+      <div id="reset-emoji" class="text-5xl my-2">👀</div>
       <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Sideline Scout</h3>
       <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
       <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
@@ -650,19 +817,22 @@
   </div>
 
   <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[80] bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
     <span id="toast-msg">Notification</span>
   </div>
 
+  <!-- Load optional French translation pack before main engine (silently ignored if absent) -->
+  <script src="fr.js"></script>
+
   <script>
     // =========================================================================
-    // 1. 60 MIDDLE SCHOOL PE BASKETBALL QUESTIONS (12 PER LENS: 4E, 4M, 4H)
+    // 1. 60 MIDDLE SCHOOL PE FOOTBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. SKILLS & TECHNIQUE (4E, 4M, 4H) =====================
       { id:'sk01', topic:'skills', difficulty:'easy', type:'mcq', badge:'Shooting Cues', prompt:'In the classic B.E.E.F. shooting checklist, what does the letter "F" stand for?', options:['Follow-through (hand in cookie jar)','Fast sprinting before shooting','Feet crossed tightly together','Flat palm slapping the ball'], answer:0, tip:'B = Balance, E = Eyes, E = Elbow under the ball, F = Follow-through with a relaxed wrist snap!', takeaway:'in B.E.E.F. shooting, F stands for Follow-through with a relaxed wrist snap', svg:{ type:'focus_card', label:'Skills & Technique' } },
       { id:'sk02', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling a basketball, should you push the ball with your FINGERTIPS or slap it with your FLAT PALM?', options:['Push with fingertips','Slap with flat palm'], answer:0, tip:'Using your fingertips gives you soft, precise control—slapping with your palm makes the ball bounce away wildly!', takeaway:'dribbling with your fingertips gives you far better ball control than slapping with your palm', svg:null },
-      { id:'sk03', topic:'skills', difficulty:'easy', type:'mcq', badge:'Backboard Aim', prompt:'Look at the backboard diagram. When shooting a right-hand lay-up or angled bank shot, which numbered spot is the best aiming target?', options:['Spot 1','Spot 2','Spot 3','None of the spots'], answer:0, tip:'Aiming softly for Spot 1 (the top corner of the inner backboard square) drops the ball cleanly through the hoop!', takeaway:'aiming for the top corner of the inner backboard square helps angled lay-ups drop cleanly', svg:{ type:'backboard_aim' } },
+      { id:'sk03', topic:'skills', difficulty:'easy', type:'mcq', badge:'Backboard Aim', prompt:'Look at the backboard diagram. When shooting a right-hand lay-up off the backboard, which numbered spot is the best aiming target?', options:['Spot 1','Spot 2','Spot 3','None of the spots'], answer:0, tip:'Aiming softly for Spot 1 (the top corner of the inner backboard square) drops the ball cleanly through the hoop!', takeaway:'aiming for the top corner of the inner backboard square helps angled lay-ups drop cleanly', svg:{ type:'backboard_aim' } },
       { id:'sk04', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling down the court, should your eyes glance UP to scan teammates or stay glued to the ball?', options:['Glance UP to scan','Stay glued to ball'], answer:0, tip:'Keeping your eyes up lets you spot open cutters, defenders, and passing lanes before you get trapped!', takeaway:'keeping your eyes up while dribbling lets you spot open teammates and defenders', svg:null },
 
       { id:'sk05', topic:'skills', difficulty:'medium', type:'mcq', badge:'Passing Choice', prompt:'A tall defender is standing right in front of you with their arms stretched high. Which pass is best to get the ball past them to a close teammate?', options:['A crisp bounce pass','A slow lob into their hands','A one-handed overhead throw','Rolling the ball with your foot'], answer:0, tip:'A bounce pass aimed about two-thirds of the way to your teammate slips neatly under a defender\'s high hands!', takeaway:'a crisp bounce pass gets the ball underneath a defender\'s outstretched arms', svg:null },
@@ -670,7 +840,7 @@
       { id:'sk07', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues from the B.E.E.F. shooting technique.', options:['Keep elbow tucked under ball','Lock eyes on the rim/target','Lean backwards off one foot','Push ball with both palms flat'], answer:[0,1], tip:'Keeping your shooting elbow tucked straight under the ball and your eyes locked on the target builds consistent accuracy!', takeaway:'keeping your elbow tucked under the ball and eyes locked on the rim are key B.E.E.F. cues', svg:null },
       { id:'sk08', topic:'skills', difficulty:'medium', type:'mcq', badge:'Pivoting', prompt:'When you stop dribbling and want to turn away from a defender by PIVOTING, what must you do with your pivot foot?', options:['Keep it planted on the floor','Hop on both feet at once','Drag it two metres sideways','Lift it before passing'], answer:0, tip:'Your pivot foot acts like a nail in the floor—you can spin 360° on the ball of that foot without travelling!', takeaway:'pivoting requires keeping one pivot foot planted on the floor while stepping with the other', svg:null },
 
-      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Lay-Up Footwork', prompt:'When driving for a RIGHT-HANDED lay-up, which footwork sequence launches you cleanly toward Spot 1 on the backboard?', options:['Step Right, step Left, jump off Left','Step Left, step Right, jump off Right','Jump off both feet from half court','Take four quick steps then jump'], answer:0, tip:'Right-Left-Up! Jumping off your left foot lets you drive your right knee up like a puppet string toward the hoop.', takeaway:'a right-handed lay-up uses Right-Left footwork and launches off the left foot', svg:{ type:'backboard_aim' } },
+      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Lay-Up Footwork', prompt:'When driving for a RIGHT-HANDED lay-up, which footwork sequence launches you cleanly toward Spot 1 on the backboard?', options:['Step Right, step Left, jump off Left','Step Left, step Right, jump off Right','Jump off both feet from half court','Take four quick steps then jump'], answer:0, tip:'Right-Left-Up! Jumping off your left foot lets you drive your right knee up toward the hoop for lift.', takeaway:'a right-handed lay-up uses Right-Left footwork and launches off the left foot', svg:{ type:'backboard_aim' } },
       { id:'sk10', topic:'skills', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key cues for a strong, accurate CHEST PASS.', options:['Step forward into the pass','Thumbs point down on release','Keep elbows locked behind back','Throw high into the ceiling'], answer:[0,1], tip:'Stepping toward your target adds power, and snapping your thumbs down ("thumbs to the floor") puts crisp backspin on the ball!', takeaway:'a strong chest pass steps toward the target and finishes with thumbs pointing down', svg:null },
       { id:'sk11', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about proper basketball DRIBBLING is FALSE?', options:['Bounce the ball above your head','Use your fingertips to push','Keep your eyes up to scan','Protect ball with your off-arm'], answer:0, tip:'Bouncing the ball above your head makes it super easy for defenders to steal—keep your dribble around waist height!', takeaway:'keeping your dribble around waist height protects the ball from steals', svg:null },
       { id:'sk12', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about aiming a basketball lay-up is FALSE?', options:['Aim for Spot 2 on the top edge','Aim for Spot 1 on the inner square','Use a soft touch off the glass','Lift your shooting-side knee up'], answer:0, tip:'Hitting Spot 2 (the very top outer edge of the backboard) sends the ball flying off court—aim softly for Spot 1!', takeaway:'aiming softly for the inner backboard square—not the top edge—makes lay-ups consistent', svg:{ type:'backboard_aim' } },
@@ -692,17 +862,17 @@
       { id:'ta12', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which defensive habit is INCORRECT when guarding a fast dribbler?', options:['Cross your feet while shuffling','Slide sideways with a wide base','Stay between rival and the hoop','Keep one hand up to contest shots'], answer:0, tip:'Crossing your feet makes it easy to trip or get beaten—use quick defensive slides with a wide base!', takeaway:'sliding sideways with a wide base instead of crossing your feet keeps you balanced on defence', svg:null },
 
       // ===================== 3. RULES, SAFETY & FAIR PLAY (4E, 4M, 4H) =====================
-      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'What violation is called if a player walks or runs with the basketball WITHOUT dribbling it?', options:['Travelling','Double dribble','Three-second rule','Goal tending'], answer:0, tip:'Taking extra steps without dribbling is travelling—possession goes to the other team!', takeaway:'walking or running with the ball without dribbling is a travelling violation', svg:null },
+      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'What violation is called if a player walks or runs with the basketball WITHOUT dribbling it?', options:['Travelling','Double dribble','Three-second rule','Goaltending'], answer:0, tip:'Taking extra steps without dribbling is travelling—possession goes to the other team!', takeaway:'walking or running with the ball without dribbling is a travelling violation', svg:null },
       { id:'ru02', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'If you dribble the ball, stop and hold it with both hands, and then start dribbling AGAIN, what violation have you committed?', options:['Double dribble','Travelling','Charging foul','Backcourt violation'], answer:0, tip:'Once you stop your dribble, you must pass or shoot—starting a second dribble is a double dribble!', takeaway:'dribbling again after picking up the ball—or dribbling with two hands—is a double dribble', svg:null },
       { id:'ru03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. How many points is a made basket worth if the shooter\'s feet are completely behind the arc in Zone 3?', options:['3 points','2 points','1 point','4 points'], answer:0, tip:'Any shot taken from beyond the 3-point arc (Zone 3) scores 3 points!', takeaway:'a basket scored from beyond the 3-point arc is worth 3 points', svg:{ type:'court_zones' } },
       { id:'ru04', topic:'rules_safety', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO essential PE gym safety checks before starting a basketball game.', options:['Tie shoelaces tightly','Remove loose jewellery & watches','Leave water bottles on the court','Wear loose untied hoodies'], answer:[0,1], tip:'Tied laces prevent ankle rolls, and removing jewellery protects fingers and faces during rebounds!', takeaway:'tying shoelaces tightly and removing jewellery are essential basketball safety checks', svg:null },
 
       { id:'ru05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Values', prompt:'How many points is a single FREE THROW (awarded after a shooting foul) worth?', options:['1 point','2 points','3 points','0 points'], answer:0, tip:'Each made free throw from the foul line is worth 1 point!', takeaway:'each made free throw is worth 1 point', svg:null },
       { id:'ru06', topic:'rules_safety', difficulty:'medium', type:'binary', badge:'Boundary Rule', prompt:'Unlike football, if a basketball player\'s foot even TOUCHES the sideline while holding the ball, are they OUT OF BOUNDS?', options:['Yes — touching line is OUT','No — whole ball must cross'], answer:0, tip:'Big difference from football! In basketball, the boundary lines themselves are OUT of bounds.', takeaway:'in basketball, touching the boundary line with the ball or your foot is immediately out of bounds', svg:null },
-      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. A player shoots a clean jump shot from Zone 2 (inside the 3-point arc). How many points is it worth?', options:['2 points','3 points','1 point','5 points'], answer:0, tip:'Any field goal made inside the 3-point arc (Zone 1 or Zone 2) is worth 2 points!', takeaway:'any field goal made inside the 3-point arc is worth 2 points', svg:{ type:'court_zones' } },
+      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. A player shoots a clean jump shot from Zone 2 (inside the 3-point arc). How many points is it worth?', options:['2 points','3 points','1 point','5 points'], answer:0, tip:'Any basket scored inside the 3-point arc (Zone 1 or Zone 2) is worth 2 points!', takeaway:'any basket scored inside the 3-point arc is worth 2 points', svg:{ type:'court_zones' } },
       { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great ways to show FAIR PLAY during a Middle School PE basketball game.', options:['Call your own accidental fouls','Respect the referee\'s whistle','Slap opponents\' wrists on shots','Argue loudly after every call'], answer:[0,1], tip:'Honesty when you commit a foul and respecting officials keep PE games fun and competitive for everyone!', takeaway:'calling your own fouls and respecting the referee show great basketball fair play', svg:null },
 
-      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Personal Fouls', prompt:'A defender reaches out and slaps the shooter\'s arm instead of the ball during a lay-up. What is this called?', options:['A personal (shooting) foul','A clean steal','A travelling violation','A double dribble'], answer:0, tip:'Basketball is a non-contact skill game—hitting an opponent\'s arm or wrist is a personal foul!', takeaway:'slapping or hacking an opponent\'s arm is a personal foul', svg:null },
+      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Personal Fouls', prompt:'A defender reaches out and slaps the shooter\'s arm instead of the ball during a lay-up. What is this called?', options:['A personal (shooting) foul','A clean steal','A travelling violation','A double dribble'], answer:0, tip:'Basketball is a limited-contact skill game—hitting an opponent\'s arm or wrist is a personal foul!', takeaway:'slapping or hacking an opponent\'s arm is a personal foul', svg:null },
       { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'Is dribbling the basketball with BOTH hands hitting the ball at the exact same time a DOUBLE DRIBBLE violation?', options:['Yes — illegal double dribble','No — legal two-hand bounce'], answer:0, tip:'You must dribble with one hand at a time—bouncing with both hands together is a double dribble!', takeaway:'dribbling with both hands at the exact same time is a double dribble violation', svg:null },
       { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball SCORING is FALSE?', options:['A free throw is worth 2 points','A free throw is worth 1 point','Inside the arc is worth 2 points','Beyond the arc is worth 3 points'], answer:0, tip:'Each free throw is worth 1 point (not 2)—though you often get 2 shots after a shooting foul!', takeaway:'a single free throw is worth 1 point, not 2 points', svg:{ type:'court_zones' } },
       { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball RULES is FALSE?', options:['Stepping on the sideline is IN play','Stepping on the sideline is OUT','Walking with the ball is travelling','Pushing a shooter is a foul'], answer:0, tip:'In basketball, the boundary line is OUT of bounds—unlike football where the whole ball must cross!', takeaway:'in basketball, stepping on the sideline is out of bounds, unlike football', svg:null },
@@ -716,7 +886,7 @@
       { id:'li05', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'You take 10 free throws in practice and swish 6 of them. What is your shooting percentage (Maths)?', options:['60%','40%','16%','6%'], answer:0, tip:'6 divided by 10 = 0.6, which equals 60%!', takeaway:'making 6 out of 10 free throws equals a 60% shooting percentage', svg:null },
       { id:'li06', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'When you launch a jump shot, GRAVITY pulls the ball down into a smooth curved path. What is this U-shaped curve called in Science & Maths?', options:['A parabolic arc (parabola)','A straight laser line','A zigzag bounce','A flat horizontal plane'], answer:0, tip:'A higher parabolic arc gives the ball a wider entry angle into the circular rim—making shots more forgiving!', takeaway:'gravity shapes a basketball jump shot into a curved parabolic arc', svg:null },
       { id:'li07', topic:'links', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO lower-body muscle groups that power your vertical jump for a basketball rebound (Exercise Physiology).', options:['Quadriceps','Calves','Biceps','Triceps'], answer:[0,1], tip:'Your quadriceps straighten your knees while your calves push off your toes to launch you skyward!', takeaway:'the quadriceps and calves power vertical jumping for basketball rebounds', svg:null },
-      { id:'li08', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Banking a lay-up off Spot 1 on the backboard uses which Geometry principle (Maths)?', options:['Angle of incidence = angle of reflection','Multiplying fractions by zero','Measuring perimeter of a triangle','Drawing parallel vertical lines'], answer:0, tip:'The angle the ball hits the glass equals the angle it bounces off—pure geometry dropping into the hoop!', takeaway:'bank shots use geometry: the angle of incidence equals the angle of reflection', svg:{ type:'backboard_aim' } },
+      { id:'li08', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Aiming a lay-up off Spot 1 on the backboard uses which Geometry principle (Maths)?', options:['Angle of incidence = angle of reflection','Multiplying fractions by zero','Measuring perimeter of a triangle','Drawing parallel vertical lines'], answer:0, tip:'The angle the ball hits the glass equals the angle it bounces off—pure geometry dropping into the hoop!', takeaway:'lay-ups off the backboard use geometry: the angle of incidence equals the angle of reflection', svg:{ type:'backboard_aim' } },
 
       { id:'li09', topic:'links', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'When you straighten your shooting elbow during a B.E.E.F. follow-through, which muscle on the BACK of your upper arm contracts?', options:['Triceps','Biceps','Hamstrings','Calves'], answer:0, tip:'Your triceps on the back of your upper arm extend (straighten) the elbow to power your shot and chest pass!', takeaway:'the triceps on the back of the upper arm contract to straighten the elbow on a shot', svg:null },
       { id:'li10', topic:'links', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'Team A scored 22 points (all 2-pointers). Team B made 8 three-pointers. Who won, and by how many points (Maths)?', options:['Team B by 2 points','Team A by 2 points','It was a 22–22 tie','Team B by 6 points'], answer:0, tip:'Team B scored 8 × 3 = 24 points, beating Team A (22 points) by 2 points!', takeaway:'8 three-pointers equal 24 points, beating 22 points by 2', svg:null },
@@ -725,7 +895,7 @@
 
       // ===================== 5. HISTORY & PLACE IN SOCIETY (4E, 4M, 4H) =====================
       { id:'hi01', topic:'history', difficulty:'easy', type:'mcq', badge:'Origins', prompt:'Who invented basketball in December 1891 in Springfield, Massachusetts to keep students active indoors during winter?', options:['Dr. James Naismith','Senda Berenson','Michael Jordan','Pierre de Coubertin'], answer:0, tip:'Canadian PE teacher Dr. James Naismith wrote 13 original rules and nailed two peach baskets to the gym balcony!', takeaway:'Dr. James Naismith invented basketball in December 1891 in Springfield, Massachusetts', svg:{ type:'focus_card', label:'History & Society' } },
-      { id:'hi02', topic:'history', difficulty:'easy', type:'mcq', badge:'Original Gear', prompt:'What did Dr. James Naismith nail up as the very first basketball hoops in 1891?', options:['Wooden peach baskets','Metal garbage cans','Football goal nets','Cardboard shoeboxes'], answer:0, tip:'They used wooden peach baskets and a soccer ball—and had to poke the ball out with a broomstick after every score!', takeaway:'the very first basketball hoops in 1891 were wooden peach baskets', svg:null },
+      { id:'hi02', topic:'history', difficulty:'easy', type:'mcq', badge:'Original Gear', prompt:'What did Dr. James Naismith nail up as the very first basketball hoops in 1891?', options:['Wooden peach baskets','Metal garbage cans','Football goal nets','Cardboard shoeboxes'], answer:0, tip:'They used wooden peach baskets and a football—and had to poke the ball out with a broomstick after every score!', takeaway:'the very first basketball hoops in 1891 were wooden peach baskets', svg:null },
       { id:'hi03', topic:'history', difficulty:'easy', type:'binary', badge:'Swiss Connection', prompt:'Is the global headquarters of FIBA (the International Basketball Federation) located right here in SWITZERLAND (Mies, near Geneva)?', options:['Yes — right near Geneva!','No — in Antarctica'], answer:0, tip:'FIBA\'s "House of Basketball" is in Mies, Switzerland—just minutes away from Collège du Léman!', takeaway:'FIBA\'s global headquarters is located right here in Mies, Switzerland, near Geneva', svg:null },
       { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why outdoor streetball makes basketball so accessible worldwide.', options:['Only needs a ball and a hoop','Free public courts in many cities','Requires expensive ice rinks','Needs 22 players to start'], answer:[0,1], tip:'You can play 1v1, 3x3, or 5v5 on free outdoor courts almost anywhere in the world with just a single ball!', takeaway:'free outdoor courts and minimal gear make basketball accessible worldwide', svg:null },
 
@@ -736,12 +906,12 @@
 
       { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Olympic Timeline', prompt:'Men\'s basketball debuted at the 1936 Berlin Olympics. In which year did WOMEN\'S basketball finally make its Olympic debut?', options:['1976 (Montreal)','1936 (Berlin)','1900 (Paris)','2008 (Beijing)'], answer:0, tip:'Women\'s basketball joined the Olympic programme 40 years after the men, debuting at Montreal 1976!', takeaway:'Men\'s basketball debuted at the 1936 Olympics and Women\'s basketball debuted in 1976', svg:null },
       { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'Early Quirk', prompt:'In the very first 1891 basketball games, what annoying problem happened every single time a team scored?', options:['Someone poked ball out with a pole','The ball popped on the rim','The game ended after 1 basket','The backboard shattered'], answer:0, tip:'The peach baskets still had solid wooden bottoms! It took years before someone finally cut holes in the bottom.', takeaway:'early basketball players had to poke the ball out of closed peach baskets with a pole', svg:null },
-      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball HISTORY is FALSE?', options:['It was invented outdoors on grass','James Naismith invented it in 1891','Senda Berenson adapted it in 1892','Early games used a soccer ball'], answer:0, tip:'Basketball was specifically invented INDOORS in a gym so students could stay active during cold Massachusetts winters!', takeaway:'basketball was invented indoors for winter PE, not outdoors on grass', svg:null },
+      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball HISTORY is FALSE?', options:['It was invented outdoors on grass','James Naismith invented it in 1891','Senda Berenson adapted it in 1892','Early games used a football'], answer:0, tip:'Basketball was specifically invented INDOORS in a gym so students could stay active during cold Massachusetts winters!', takeaway:'basketball was invented indoors for winter PE, not outdoors on grass', svg:null },
       { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about global basketball is FALSE?', options:['Wheelchair Basketball began in 2020','FIBA\'s HQ is in Mies, Switzerland','3x3 debuted at Tokyo 2020 Olympics','Women\'s Olympic debut was in 1976'], answer:0, tip:'Wheelchair Basketball debuted way back at the very first Paralympics in 1960 (3x3 debuted in Tokyo 2020)!', takeaway:'Wheelchair Basketball debuted at the 1960 Paralympics, while 3x3 debuted at Tokyo 2020', svg:null }
     ];
 
     // =========================================================================
-    // 2. 20s SIDELINE SCOUT BREAKS (Bench-Friendly Basketball Observations)
+    // 2. 20s SIDELINE SCOUT BREAKS (Observational, Non-Physical)
     // =========================================================================
     const SIDELINE_SCOUTS = [
       { emoji:'🎯', title:'Triple-Threat Spotter', prompt:'Watch the live game for 20 seconds: spot ONE player who catches the ball and squares up into Triple-Threat position before deciding to pass, shoot, or dribble.' },
@@ -751,7 +921,7 @@
     ];
 
     // =========================================================================
-    // 3. 4 STRICTLY SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
+    // 3. 4 SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
     // =========================================================================
     function renderSVG(spec) {
       if (!spec || !spec.type) return '';
@@ -843,7 +1013,7 @@
           <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
           <circle cx="46" cy="37" r="16" fill="#004587"/>
           <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏀</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">MIDDLE SCHOOL PE</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
           <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Basketball'}</text>
         </svg>`;
       }
@@ -1041,7 +1211,7 @@
     }
 
     // =========================================================================
-    // 6. STATE, CONFIG & LOCAL STORAGE
+    // 6. STATE, CONFIG, LOCAL STORAGE & BILINGUAL ENGINE
     // =========================================================================
     const TEACHER_ADAPTIVE_LABELS = {
       easy:   'Foundation',
@@ -1050,9 +1220,24 @@
     };
 
     const TIMER_OPTIONS = [
-      { secs: 20, icon: '⚡', label: '20s', sub: 'Quick Pace' },
-      { secs: 40, icon: '⏱️', label: '40s', sub: 'Balanced (Recommended)' },
-      { secs: 60, icon: '🧘', label: '60s', sub: 'Steady Thinker' }
+      { secs: 20, icon: '⚡', label: '20s', sub: 'Sharp & Confident', frSub: 'Très confiant' },
+      { secs: 40, icon: '⏱️', label: '40s', sub: 'Fairly Confident', frSub: 'Assez confiant' },
+      { secs: 60, icon: '🧘', label: '60s', sub: 'Building Confidence', frSub: 'En progression' }
+    ];
+
+    const LEARNING_RATINGS = [
+      { value: 1, emoji: '😵', en: 'Not at all', fr: 'Pas du tout' },
+      { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
+      { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
+      { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
+      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+    ];
+
+    const CONFIDENCE_CHANGE_OPTIONS = [
+      { value: 'much_more', emoji: '🚀', en: 'Much more confident', fr: 'Beaucoup plus confiant(e)' },
+      { value: 'bit_more',  emoji: '📈', en: 'A bit more confident', fr: 'Un peu plus confiant(e)' },
+      { value: 'same',      emoji: '➡️', en: 'About the same', fr: 'À peu près pareil' },
+      { value: 'less',      emoji: '🤔', en: 'Less confident (found gaps)', fr: 'Moins confiant(e) (points à revoir)' }
     ];
 
     const TOPIC_META = [
@@ -1080,24 +1265,29 @@
     };
 
     const STORAGE_KEY = 'cdl_ms_pe_bball_v1';
+    const LANG_STORAGE_KEY = 'cdl_ms_pe_lang';
 
     const state = {
+      lang: 'en',
       selectedTopic: 'all',
-      questionTime: 40,
+      questionTime: null,
       currentDifficulty: 'medium',
       recommendedNextDiff: 'medium',
       sessionRuns: [],
       seenQuestionIds: [],
+      studentNameDraft: '',
       diaryTimeDraft: '',
       diaryLinksDraft: '',
+      learningRating: null,
+      confidenceChange: null,
       seed: null,
       challengeTarget: null,
       questions: [],
       currentIndex: 0,
       isRedemption: false,
       missedQuestions: [],
-      runKnew: [],
-      runLearned: [],
+      runKnew: [],    // Array of { id, en }
+      runLearned: [], // Array of { id, en }
       score: 0,
       streak: 0,
       maxStreak: 0,
@@ -1105,6 +1295,8 @@
       totalMain: 12,
       topicStats: {},
       answered: false,
+      lastSelection: null,
+      lastTimedOut: false,
       tapTwoPicks: [],
       timerRemaining: 40,
       timerInterval: null,
@@ -1119,11 +1311,193 @@
     const $ = id => document.getElementById(id);
     const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
 
+    // Capture original English Playbook HTML so toggling FR -> EN restores it cleanly
+    const EN_PLAYBOOK_HTML = $('ref-modal-body').innerHTML;
+
+    function isFR() {
+      return state.lang === 'fr' && !!window.FR_DATA;
+    }
+
+    function tUI(key, fallback) {
+      if (isFR() && window.FR_DATA.ui && window.FR_DATA.ui[key] !== undefined) {
+        return window.FR_DATA.ui[key];
+      }
+      return fallback;
+    }
+
+    function getTopicLabel(key) {
+      if (isFR() && window.FR_DATA.topics && window.FR_DATA.topics[key]) {
+        return window.FR_DATA.topics[key];
+      }
+      const meta = TOPIC_META.find(t => t.key === key);
+      return meta ? meta.label : (TOPIC_NAMES[key] || key);
+    }
+
+    function getTopicShortName(key) {
+      const lbl = getTopicLabel(key);
+      return lbl.replace(/\s*\(\d+\)$/, '');
+    }
+
+    function getLocalizedQuestion(q) {
+      if (!q) return null;
+      const frQ = (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[q.id]) ? window.FR_DATA.questions[q.id] : null;
+      const order = q.optionOrder || q.options.map((_, i) => i);
+      return {
+        ...q,
+        badge: frQ ? frQ.badge : q.badge,
+        prompt: frQ ? frQ.prompt : q.prompt,
+        options: frQ ? order.map(origIdx => frQ.options[origIdx]) : q.options,
+        tip: frQ ? frQ.tip : q.tip,
+        takeaway: frQ ? frQ.takeaway : q.takeaway
+      };
+    }
+
+    function getLocalizedTakeaway(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+      if (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[item.id]) {
+        return window.FR_DATA.questions[item.id].takeaway || item.en;
+      }
+      return item.en;
+    }
+
+    function updateLangSliderUI() {
+      const btn = $('lang-toggle-btn');
+      const thumb = $('lang-slider-thumb');
+      const optEn = $('lang-opt-en');
+      const optFr = $('lang-opt-fr');
+      const fr = isFR();
+      btn.setAttribute('aria-checked', fr ? 'true' : 'false');
+      thumb.style.transform = fr ? 'translateX(33px)' : 'translateX(0px)';
+      optEn.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-white/85' : 'text-[#004587]'}`;
+      optFr.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-[#004587]' : 'text-white/85'}`;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = (lang === 'fr' && window.FR_DATA) ? 'fr' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch (e) {}
+
+      const fr = isFR();
+      document.documentElement.lang = fr ? 'fr' : 'en';
+      updateLangSliderUI();
+
+      // Header
+      $('hdr-back-full').textContent = tUI('backToHub', "Back to Coach's Corner");
+      $('hdr-back-short').textContent = tUI('backToHubShort', 'Hub');
+      $('hdr-module-title').textContent = 'Basketball';
+      $('hdr-subtitle').textContent = tUI('headerSubtitle', 'Collège du Léman • Middle School PE');
+      $('hdr-ref-full').textContent = tUI('quickRefBtn', 'Quick Reference Guide');
+      $('hdr-ref-short').textContent = 'Guide';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+
+      // Start Screen
+      $('hero-badge').textContent = tUI('heroBadge', "🏀 Coach's Corner • Adaptive 2-Run Session");
+      $('hero-title').textContent = 'Basketball';
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
+      $('lbl-highscore').textContent = tUI('highScore', 'High Score');
+      $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
+      $('lbl-runs').textContent = tUI('sprintsRun', 'Sprints Run');
+      $('lbl-step1').textContent = tUI('step1Label', '1. Choose Your Learning Lens');
+      $('lbl-step2').textContent = fr
+        ? '2. ⏱️ Quel est ton niveau de confiance en basketball ? Choisis ton chrono :'
+        : '2. ⏱️ How sharp is your basketball knowledge? Pick your timer:';
+      $('ref-callout-title').innerHTML = fr
+        ? window.FR_DATA.ui.refCalloutTitle
+        : 'Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Basketball Quick Reference Playbook →';
+      $('ref-callout-sub').textContent = tUI('refCalloutSub', 'Fast, punchy cheat-sheet covering all 5 lenses before you kick off.');
+      $('ref-callout-badge').textContent = tUI('clickToOpen', 'CLICK TO OPEN');
+      $('lbl-powerups-title').textContent = tUI('powerupsTitle', '⚡ Starting Tactical Loadout (1 of Each)');
+      $('lbl-powerups-refill').textContent = tUI('powerupsRefill', '+1 Random Refill every 5-Streak!');
+
+      // Quiz Screen static labels
+      $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
+      $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
+
+      // Results Screen static labels
+      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
+      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
+      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
+      $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
+      $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
+      $('challenge-buddy-text').textContent = tUI('challengeBuddyBtn', '🔗 Challenge a Buddy');
+      $('back-home-btn').textContent = tUI('changeLensBtn', 'Change Lens / Timer');
+      $('student-name-input').placeholder = tUI('namePlaceholder', 'Your Name (e.g. Alex M.)');
+
+      // Quick Reference Playbook Modal
+      $('ref-modal-title').textContent = fr ? '📖 Guide Rapide — Basketball' : '📖 Basketball Quick Reference Playbook';
+      $('ref-modal-body').innerHTML = fr ? window.FR_DATA.playbookHtml : EN_PLAYBOOK_HTML;
+      $('close-ref-footer-btn').textContent = fr ? 'Prêt à jouer — Fermer' : 'Ready to Play — Close';
+
+      // Diary Sheet Modal static labels
+      $('sh-diary-title').textContent = fr ? '🏀 Basketball — Créer ta Fiche Capture d\'Écran' : '🏀 Basketball — Build Your Screenshot Card';
+      $('sh-intro-text').innerHTML = fr
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+      $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
+      $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
+      $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
+      $('sh-links-label').textContent = fr ? '🔗 3. Liens avec d\'autres matières et sports' : '🔗 3. Links to Other Subjects & Sports';
+      $('sh-links-prompt').textContent = tUI('linksPrompt', 'What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?');
+      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', 'e.g. Lay-ups off the backboard use reflection angles in Maths, and Give-and-Go links to Football and Floor Hockey...');
+      $('sh-conf-label').textContent = fr ? '📈 4. Comment ta confiance en tes connaissances de basketball a-t-elle évolué ?' : '📈 4. How has your confidence in your basketball knowledge changed?';
+      $('sh-rating-label').textContent = fr ? '🧠 5. Est-ce que cela m\'a aidé à apprendre ?' : '🧠 5. Did this help me learn?';
+      $('sh-rating-prompt').textContent = fr
+        ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
+        : 'Tap the emoji that best matches how much this session helped you learn:';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
+
+      // Re-render whichever screen/modal is currently active
+      renderStartScreen();
+      if (!screens.quiz.classList.contains('hidden')) {
+        refreshActiveQuestionLanguage();
+      }
+      if (!$('diary-modal').classList.contains('hidden')) {
+        openDiarySheet(true);
+      }
+      if (!$('fullscreen-card-modal').classList.contains('hidden')) {
+        openFullscreenCard(true);
+      }
+    }
+
+    function refreshActiveQuestionLanguage() {
+      const rawQ = state.questions[state.currentIndex];
+      if (!rawQ) return;
+      const q = getLocalizedQuestion(rawQ);
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+      $('q-format-badge').textContent = q.badge;
+      $('q-prompt').textContent = q.prompt;
+      if (q.svg) {
+        $('q-visual').innerHTML = renderSVG(q.svg);
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        const txt = q.options[idx];
+        if (txt === undefined) return;
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+      });
+      if (state.answered) {
+        $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      }
+      updateHUD();
+    }
+
     function resetSessionState() {
       state.sessionRuns = [];
       state.seenQuestionIds = [];
       state.diaryTimeDraft = '';
       state.diaryLinksDraft = '';
+      state.learningRating = null;
+      state.confidenceChange = null;
+      state.currentDifficulty = 'medium';
+      state.recommendedNextDiff = 'medium';
     }
 
     function getStats() {
@@ -1211,7 +1585,7 @@
         b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
           active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
         }`;
-        b.textContent = t.label;
+        b.textContent = getTopicLabel(t.key);
         b.onclick = () => {
           SFX.snap();
           if (state.selectedTopic !== t.key) {
@@ -1223,11 +1597,12 @@
         box.appendChild(b);
       });
 
-      // 2. Timer Choice Pills
+      // 2. Timer Choice Pills (No Default Selected)
       const tBox = $('timer-pills');
       tBox.innerHTML = '';
       TIMER_OPTIONS.forEach(opt => {
         const active = state.questionTime === opt.secs;
+        const sub = isFR() ? opt.frSub : opt.sub;
         const b = document.createElement('button');
         b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
           active
@@ -1237,7 +1612,7 @@
         b.innerHTML = `
           <div>
             <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
-            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${opt.sub}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${sub}</div>
           </div>
           <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
             active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
@@ -1250,14 +1625,30 @@
         tBox.appendChild(b);
       });
 
-      const nextRunNum = state.sessionRuns.length === 0 ? 1 : state.sessionRuns.length + 1;
-      $('start-btn-label').textContent = `START RUN ${nextRunNum} — 12 QUESTIONS`;
+      // Enable/disable Start Button based on whether a timer has been picked
+      const startBtn = $('start-quiz-btn');
+      const startArrow = $('start-btn-arrow');
+      const nextRunNum = state.sessionRuns.length + 1;
+      if (state.questionTime === null) {
+        startBtn.disabled = true;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-slate-400 text-xl';
+        $('start-btn-label').textContent = isFR()
+          ? `CHOISIS UN CHRONO CI-DESSUS POUR LA MANCHE ${nextRunNum}`
+          : `PICK A TIMER ABOVE TO START RUN ${nextRunNum}`;
+      } else {
+        startBtn.disabled = false;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-[#FBBA07] text-xl';
+        const runPrefix = tUI('startRunPrefix', 'START RUN');
+        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
+      }
 
       if (state.challengeTarget !== null) {
         $('challenge-banner').classList.remove('hidden');
         $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
-        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
-        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+        $('challenge-topic-note').textContent = `• ${getTopicLabel(state.selectedTopic)}`;
       } else {
         $('challenge-banner').classList.add('hidden');
       }
@@ -1355,7 +1746,7 @@
     }
 
     // =========================================================================
-    // 8. SILENT ADAPTIVE 2-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
     function buildQuestionBatch(targetDiff, rng) {
       const basePool = state.selectedTopic === 'all'
@@ -1385,7 +1776,7 @@
         }
       });
 
-      // Pass 2: if still < 12 (e.g. Run 2 on a single 12-question lens), pad from remaining pool without duplicates
+      // Pass 2: if still < 12 (e.g. Run 2+ on a single 12-question lens), pad from remaining pool without duplicates
       if (picked.length < 12) {
         diffOrder.forEach(d => {
           if (picked.length >= 12) return;
@@ -1405,13 +1796,14 @@
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
+      if (!state.questionTime) {
+        showToast(isFR() ? '⏱️ Choisis d\'abord ton chrono !' : '⏱️ Please pick a timer first!');
+        return;
+      }
       SFX.init();
       SFX.snap();
 
-      if (state.sessionRuns.length >= 2) {
-        resetSessionState();
-      }
-
+      // Keep Run 3, 4+ intact (only resetSessionState() when switching lenses)
       if (forcedDifficulty) {
         state.currentDifficulty = forcedDifficulty;
       } else if (state.sessionRuns.length === 0) {
@@ -1433,7 +1825,12 @@
         const ans = Array.isArray(q.answer)
           ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
           : mix.findIndex(x => x.origIdx === q.answer);
-        return { ...q, options: mix.map(x => x.text), answer: ans };
+        return {
+          ...q,
+          optionOrder: mix.map(x => x.origIdx),
+          options: mix.map(x => x.text),
+          answer: ans
+        };
       });
 
       Object.assign(state, {
@@ -1468,7 +1865,7 @@
     function updateHUD() {
       const runNum = state.sessionRuns.length + 1;
       $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
-      $('hud-run-badge').textContent = `Run ${runNum}`;
+      $('hud-run-badge').textContent = `${tUI('runLabel', 'Run')} ${runNum}`;
       $('hud-score').textContent = state.score.toLocaleString();
       $('hud-streak').textContent = state.streak;
       $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
@@ -1555,11 +1952,11 @@
     }
 
     function loadQuestion() {
-      const q = state.questions[state.currentIndex];
-      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      const q = getLocalizedQuestion(state.questions[state.currentIndex]);
+      Object.assign(state, { answered: false, lastSelection: null, lastTimedOut: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
       $('feedback-drawer').classList.add('hidden');
       $('timer-freeze-overlay').classList.add('hidden');
-      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
 
       const styles = {
         mcq:    'bg-[#004587]/10 text-[#004587]',
@@ -1610,7 +2007,7 @@
 
     function startTimer() {
       clearInterval(state.timerInterval);
-      const totalSecs = state.questionTime;
+      const totalSecs = state.questionTime || 40;
       state.timerRemaining = totalSecs;
       const bar = $('timer-bar');
       bar.style.width = '100%';
@@ -1655,21 +2052,28 @@
 
     function evaluateAnswer(sel, timedOut) {
       state.answered = true;
+      state.lastSelection = sel;
+      state.lastTimedOut = timedOut;
       clearInterval(state.timerInterval);
-      const q = state.questions[state.currentIndex];
+      const rawQ = state.questions[state.currentIndex];
+      const q = getLocalizedQuestion(rawQ);
       const ok = !timedOut && (q.type === 'taptwo'
         ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
         : sel === q.answer);
 
       if (!state.isRedemption) {
-        if (!state.seenQuestionIds.includes(q.id)) state.seenQuestionIds.push(q.id);
-        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
-        state.topicStats[q.topic].total += 1;
+        if (!state.seenQuestionIds.includes(rawQ.id)) state.seenQuestionIds.push(rawQ.id);
+        if (!state.topicStats[rawQ.topic]) state.topicStats[rawQ.topic] = { correct: 0, total: 0 };
+        state.topicStats[rawQ.topic].total += 1;
         if (ok) {
-          state.topicStats[q.topic].correct += 1;
-          if (q.takeaway && !state.runKnew.includes(q.takeaway)) state.runKnew.push(q.takeaway);
+          state.topicStats[rawQ.topic].correct += 1;
+          if (rawQ.takeaway && !state.runKnew.some(x => x.id === rawQ.id)) {
+            state.runKnew.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
         } else {
-          if (q.takeaway && !state.runLearned.includes(q.takeaway)) state.runLearned.push(q.takeaway);
+          if (rawQ.takeaway && !state.runLearned.some(x => x.id === rawQ.id)) {
+            state.runLearned.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
         }
       }
 
@@ -1695,7 +2099,7 @@
           state.streak += 1;
           state.maxStreak = Math.max(state.maxStreak, state.streak);
         }
-        const base = Math.round(400 + (state.timerRemaining / state.questionTime) * 600);
+        const base = Math.round(400 + (state.timerRemaining / (state.questionTime || 40)) * 600);
         delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
         state.score += delta;
         SFX.correct(state.streak);
@@ -1718,7 +2122,7 @@
           state.score = Math.max(0, state.score - 300);
         }
         if (!state.isRedemption) {
-          state.missedQuestions.push(q);
+          state.missedQuestions.push(rawQ);
           if (state.activeShield) {
             showToast('🛡️ Streak Shield protected your multiplier!');
           } else {
@@ -1735,9 +2139,11 @@
         ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
       }`;
       $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
-      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-status-title').textContent = ok
+        ? (state.isRedemption ? tUI('redeemed', 'Redeemed!') : tUI('spotOn', 'Spot On!'))
+        : (timedOut ? tUI('timesUp', "Time's Up!") : tUI('missedIt', 'Missed It!'));
       $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
-      $('fb-tip').textContent = `Coach's Tip: ${q.tip}`;
+      $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
       updateHUD();
     }
 
@@ -1759,7 +2165,7 @@
     }
 
     // =========================================================================
-    // 9. RESULTS, REFLECTION DIARY SHEET, TEACHER LINK & SIDELINE SCOUT
+    // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
     function finishQuiz() {
       clearInterval(state.timerInterval);
@@ -1770,7 +2176,7 @@
       const runRecord = {
         runNumber: state.sessionRuns.length + 1,
         difficulty: state.currentDifficulty,
-        timerSec: state.questionTime,
+        timerSec: state.questionTime || 40,
         score: state.score,
         correct: state.correctCount,
         total: state.totalMain,
@@ -1783,17 +2189,20 @@
 
       const r = getRank(state.score);
       $('res-rank-icon').textContent = r.icon;
-      $('res-run-subtitle').textContent = `Run ${runRecord.runNumber} Final Score`;
+      $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${runRecord.runNumber} Final Score`;
       $('res-score').textContent = state.score.toLocaleString();
       $('res-rank-label').textContent = `${r.name} Rank`;
-      $('res-time-badge').textContent = `⏱️ ${state.questionTime}s Timer`;
+      $('res-time-badge').textContent = `⏱️ ${runRecord.timerSec}s Timer`;
       $('res-accuracy').textContent = `${acc}%`;
       $('res-streak').textContent = `${state.maxStreak} 🔥`;
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
-      // Silent Adaptive Logic for Run 2 (no mention of difficulty to students)
+      // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
       const recCard = $('coach-rec-card');
-      if (state.sessionRuns.length === 1) {
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      const fr = isFR();
+      if (state.sessionRuns.length < 2) {
         recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
@@ -1802,11 +2211,24 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = 'Ready for Run 2!';
-        $('coach-rec-text').textContent = 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.';
-        $('coach-rec-btn').textContent = 'Start Run 2 →';
+        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
+        $('coach-rec-text').textContent = fr
+          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
+          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
+          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
       } else {
         recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
+          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
 
       const cb = $('res-challenge-banner');
@@ -1825,7 +2247,7 @@
         const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
         return `<div>
           <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
             <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -1842,146 +2264,392 @@
       $('sh-links-print').textContent = $('sh-links-reflection').value;
     }
 
-    function openDiarySheet() {
-      SFX.snap();
-      const studentName = ($('student-name-input').value || '').trim() || 'Student';
-      const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+    // Render 5-Emoji "Did this help me learn?" Clicker
+    function renderRatingButtons() {
+      const row = $('sh-rating-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      LEARNING_RATINGS.forEach(item => {
+        const active = state.learningRating === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile p-2 rounded-xl border-2 flex flex-col items-center justify-center gap-1 text-center ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-md scale-[1.03]'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <span class="text-2xl sm:text-3xl leading-none">${item.emoji}</span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight">${fr ? item.fr : item.en}</span>
+        `;
+        b.onclick = () => {
+          SFX.snap();
+          state.learningRating = item.value;
+          renderRatingButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Render Confidence Change Multiple Choice Buttons
+    function renderConfidenceButtons() {
+      const row = $('sh-conf-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      CONFIDENCE_CHANGE_OPTIONS.forEach(item => {
+        const active = state.confidenceChange === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile px-3 py-2.5 rounded-xl border-2 text-left flex items-center gap-2 text-xs sm:text-sm font-bold ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `<span class="text-lg shrink-0">${item.emoji}</span><span class="leading-tight">${fr ? item.fr : item.en}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.confidenceChange = item.value;
+          renderConfidenceButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Gate Full-Screen Screenshot Card until ALL 5 required boxes are completed
+    function updateDiaryGate() {
+      const nameOk = $('student-name-input').value.trim().length >= 2;
+      const timeOk = $('sh-time-reflection').value.trim().length >= 6;
+      const linksOk = $('sh-links-reflection').value.trim().length >= 6;
+      const confOk = state.confidenceChange !== null;
+      const ratingOk = state.learningRating !== null;
+
+      const setBoxStyle = (boxId, badgeId, ok) => {
+        const box = $(boxId);
+        const badge = $(badgeId);
+        if (ok) {
+          box.className = 'bg-emerald-50/50 border-2 border-emerald-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('doneBadge', '✓ Done');
+        } else {
+          box.className = 'bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('requiredBadge', 'Required');
+        }
+      };
+
+      setBoxStyle('sh-name-box', 'sh-name-badge', nameOk);
+      setBoxStyle('sh-time-box', 'sh-time-badge', timeOk);
+      setBoxStyle('sh-links-box', 'sh-links-badge', linksOk);
+      setBoxStyle('sh-conf-box', 'sh-conf-badge', confOk);
+      setBoxStyle('sh-rating-box', 'sh-rating-badge', ratingOk);
+
+      const doneCount = [nameOk, timeOk, linksOk, confOk, ratingOk].filter(Boolean).length;
+      const allOk = doneCount === 5;
+      const fsBtn = $('open-fullscreen-card-btn');
+      fsBtn.disabled = !allOk;
+
+      const fr = isFR();
+      if (allOk) {
+        fsBtn.className = 'animate-soft-pulse btn-tactile flex-1 py-3.5 px-5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md';
+        $('sh-gate-warning').classList.add('hidden');
+      } else {
+        fsBtn.className = 'btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed';
+        $('sh-gate-warning').textContent = fr
+          ? `⚠️ Complète les 5 encadrés ci-dessus (${doneCount} / 5 faits) pour débloquer ta Fiche Capture d'Écran`
+          : `⚠️ Complete all 5 highlighted boxes above (${doneCount} / 5 done) to unlock your Full-Screen Screenshot Card`;
+        $('sh-gate-warning').classList.remove('hidden');
+      }
+    }
+
+    function getExtraRunsTakeaways() {
+      if (state.sessionRuns.length < 3) return [];
+      const seenIds = new Set();
+      state.sessionRuns.slice(0, 2).forEach(r => {
+        r.knewList.forEach(item => seenIds.add(item.id));
+        r.learnedList.forEach(item => seenIds.add(item.id));
+      });
+      const extraLearned = [];
+      const extraAll = [];
+      state.sessionRuns.slice(2).forEach(r => {
+        r.learnedList.forEach(item => {
+          if (!extraLearned.some(x => x.id === item.id)) extraLearned.push(item);
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+        r.knewList.forEach(item => {
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+      });
+      return extraAll.length > 0 ? extraAll : extraLearned;
+    }
+
+    function openDiarySheet(silent = false) {
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
       const r1 = state.sessionRuns[0] || null;
       const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
 
       $('sh-name').textContent = studentName;
       $('sh-date').textContent = formatAsciiTimestamp();
-      $('sh-lens').textContent = meta ? meta.label : 'All 5 Lenses';
+      $('sh-lens').textContent = getTopicLabel(state.selectedTopic);
 
       // Summary Pills Strip
       const pills = [];
       if (r1) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
       }
       if (r2) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+      }
+      if (extraCount > 0) {
+        const extraTxt = fr
+          ? `🚀 +${extraCount} manche${extraCount > 1 ? 's' : ''} supplémentaire${extraCount > 1 ? 's' : ''}`
+          : `🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}`;
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">${extraTxt}</span>`);
       }
       $('sh-runs-strip').innerHTML = pills.join('');
 
-      // Preserve student-typed drafts; only pre-fill if draft is empty
-      if (!state.diaryTimeDraft) {
+      // Dynamic confidence-based timer prompt above textarea (textarea itself starts EMPTY!)
+      if (fr) {
         if (r1 && r2 && r1.timerSec !== r2.timerSec) {
-          state.diaryTimeDraft = `I chose ${r1.timerSec} seconds on Run 1 and ${r2.timerSec} seconds on Run 2 because `;
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi ${r1.timerSec}s à la Manche 1 et ${r2.timerSec}s à la Manche 2 selon ton niveau de confiance ?`;
         } else {
-          const sec = r1 ? r1.timerSec : state.questionTime;
-          state.diaryTimeDraft = `I chose ${sec} seconds per question because `;
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi le chrono de ${sec} secondes selon ton niveau de confiance ?`;
+        }
+      } else {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2 based on your confidence?`;
+        } else {
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer based on your confidence?`;
         }
       }
-      $('sh-time-reflection').value = state.diaryTimeDraft;
 
-      if (!state.diaryLinksDraft) {
-        state.diaryLinksDraft = 'This links to [Maths / Science / another PE sport] because ';
-      }
+      // Restore only what the student has actually typed (starts completely empty)
+      $('student-name-input').value = state.studentNameDraft;
+      $('sh-time-reflection').value = state.diaryTimeDraft;
       $('sh-links-reflection').value = state.diaryLinksDraft;
 
       // Run 1 Content
       if (r1) {
-        $('sh-run1-heading').textContent = 'Run 1 Reflection';
-        $('sh-r1-knew-title').textContent = '✅ In my first run, I knew that...';
+        $('sh-run1-heading').textContent = fr ? 'Réflexion Manche 1' : 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = tUI('r1KnewTitle', '✅ In my first run, I knew that...');
+        $('sh-r1-learned-title').textContent = tUI('r1LearnedTitle', '💡 In my first run, I learned that...');
         $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
-          ? r1.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I completed my first practice run and now know which areas to review!</li>';
+          ? r1.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai terminé ma première manche et repéré les points à réviser !</li>' : '<li>I completed my first practice run and now know which areas to review!</li>');
         $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
-          ? r1.learnedList.map(t => `<li>${t}.</li>`).join('')
-          : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>';
+          ? r1.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 1 — prêt pour la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>');
       }
 
       // Run 2 Content
       const r2Box = $('sh-run2-container');
       if (r2) {
         const r2Knew = r2.knewList.length > 0
-          ? r2.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I kept practising and pushing my Basketball knowledge!</li>';
+          ? r2.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai continué à progresser en Basketball !</li>' : '<li>I kept practising and pushing my Basketball knowledge!</li>');
         const r2Learned = r2.learnedList.length > 0
-          ? r2.learnedList.map(t => `<li>${t}.</li>`).join('')
-          : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>';
+          ? r2.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 2 — super progrès !</li>' : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>');
         r2Box.innerHTML = `
           <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 2 Reflection</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Réflexion Manche 2' : 'Run 2 Reflection'}</div>
             <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-emerald-800 mb-1">✅ Then in my second run, I knew that...</div>
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">${fr ? tUI('r2KnewTitle', '🔄 Puis lors de ma deuxième manche, je savais que...') : '🔄 Then in my second run, I knew that...'}</div>
               <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
             </div>
             <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-amber-900 mb-1">💡 And in my second run, I learned that...</div>
+              <div class="text-xs font-extrabold text-amber-900 mb-1">${fr ? tUI('r2LearnedTitle', '🎯 Et lors de ma deuxième manche, j\'ai appris que...') : '🎯 And in my second run, I learned that...'}</div>
               <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
             </div>
           </div>`;
       } else {
         r2Box.innerHTML = `
           <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Run 2 Not Completed Yet</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${fr ? 'Manche 2 non terminée' : 'Run 2 Not Completed Yet'}</div>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
-              Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!
+              ${fr ? 'Termine la <strong>Manche 2</strong> pour débloquer la section de réflexion correspondante !' : 'Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!'}
             </p>
           </div>`;
       }
 
+      // Run 3+ Extra Runs Content
+      const extraBox = $('sh-extra-runs-container');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.length > 0
+          ? extraTakeaways.slice(0, 6).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai renforcé mes connaissances en Basketball et continué à progresser !</li>' : '<li>I reinforced my Basketball knowledge and kept my score climbing!</li>');
+        const extraHeading = fr
+          ? `${tUI('extraRunsPrefix', '🚀 J\'ai ensuite fait')} ${extraCount} ${tUI('extraRunsMid', 'manche(s) supplémentaire(s), et j\'ai aussi appris que...')}`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...`;
+        extraBox.innerHTML = `
+          <div class="rounded-xl border-2 border-[#1EB9DC] p-3.5 space-y-2 bg-sky-50/60">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ${extraHeading}
+            </div>
+            <ul id="sh-extra-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${extraItems}</ul>
+          </div>`;
+      } else {
+        extraBox.innerHTML = '';
+      }
+
       syncPrintMirrors();
+      renderConfidenceButtons();
+      renderRatingButtons();
+      updateDiaryGate();
       $('diary-modal').classList.remove('hidden');
     }
 
-    function copyDiarySheetAsText() {
-      const r1 = state.sessionRuns[0];
+    function openFullscreenCard(silent = false) {
+      if ($('open-fullscreen-card-btn').disabled) return;
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
+      const r1 = state.sessionRuns[0] || null;
       const r2 = state.sessionRuns[1] || null;
-      const lines = [
-        `COLLÈGE DU LÉMAN — MIDDLE SCHOOL PE COACH'S CORNER REFLECTION`,
-        `Module: Basketball | Lens: ${$('sh-lens').textContent}`,
-        `Student: ${$('sh-name').textContent} | Date: ${$('sh-date').textContent}`,
-        ``
-      ];
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
+
+      $('fs-title').textContent = fr ? '🏀 BASKETBALL • BILAN COACH\'S CORNER' : "🏀 BASKETBALL • COACH'S CORNER SUMMARY";
+      $('fs-name').textContent = studentName;
+      $('fs-date').textContent = formatAsciiTimestamp();
+      $('fs-lens').textContent = getTopicLabel(state.selectedTopic);
+
+      // Header Badges (Selected Rating + Run Scores)
+      const badges = [];
+      const ratingObj = LEARNING_RATINGS.find(x => x.value === state.learningRating);
+      if (ratingObj) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] shadow-sm">${ratingObj.emoji} ${fr ? ratingObj.fr : ratingObj.en}</span>`);
+      }
       if (r1) {
-        lines.push(`Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white font-extrabold text-[11px]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} • ${r1.accuracy}%</span>`);
       }
       if (r2) {
-        lines.push(`Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#1EB9DC]/30 border border-[#1EB9DC] text-white font-extrabold text-[11px]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} • ${r2.accuracy}%</span>`);
       }
-      lines.push(``, `MY TIME CHOICE:`, $('sh-time-reflection').value.trim(), ``);
+      if (extraCount > 0) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-emerald-500/30 border border-emerald-300 text-white font-extrabold text-[11px]">🚀 +${extraCount} ${fr ? 'manche(s)' : (extraCount === 1 ? 'run' : 'runs')}</span>`);
+      }
+      $('fs-header-badges').innerHTML = badges.join('');
 
+      // Left Column: Compact Run 1, Run 2, Run 3+
+      const capItem = txt => {
+        const c = txt.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+        return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+      };
+
+      const leftCards = [];
       if (r1) {
-        lines.push(`IN MY FIRST RUN, I KNEW THAT...`);
-        Array.from($('sh-r1-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
-        lines.push(``, `IN MY FIRST RUN, I LEARNED THAT...`);
-        Array.from($('sh-r1-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        const r1Knew = r1.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>Première manche terminée !</li>' : '<li>Completed my first practice run!</li>');
+        const r1Learned = r1.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 1 !</li>' : '<li>🎉 100% accuracy on Run 1!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/20 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 1' : 'Run 1'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '✅ Je savais que...' : '✅ I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '💡 J\'ai appris que...' : '💡 I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Learned}</ul>
+            </div>
+          </div>`);
       }
+
       if (r2) {
-        lines.push(``, `THEN IN MY SECOND RUN, I KNEW THAT...`);
-        Array.from($('sh-r2-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
-        lines.push(``, `AND IN MY SECOND RUN, I LEARNED THAT...`);
-        Array.from($('sh-r2-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        const r2Knew = r2.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai continué à progresser !</li>' : '<li>Kept building my Basketball knowledge!</li>');
+        const r2Learned = r2.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 2!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07] shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 2' : 'Run 2'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '🔄 Puis je savais que...' : '🔄 Then I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '🎯 Et j\'ai appris que...' : '🎯 And I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Learned}</ul>
+            </div>
+          </div>`);
+      } else {
+        leftCards.push(`
+          <div class="bg-white/70 rounded-xl p-3 border-2 border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">
+            ${fr ? 'Manche 2 non terminée' : 'Run 2 not completed yet'}
+          </div>`);
       }
-      lines.push(``, `LINKS TO OTHER SUBJECTS & SPORTS:`, $('sh-links-reflection').value.trim());
 
-      copyTextToClipboard(lines.join('\n'), '📋 Reflection Sheet copied as text!');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai renforcé mes connaissances en Basketball !</li>' : '<li>Reinforced my Basketball knowledge!</li>');
+        const extraHeading = fr
+          ? `🚀 J'ai ensuite fait ${extraCount} manche(s) de plus, et j'ai aussi appris...`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned...`;
+        leftCards.push(`
+          <div class="bg-sky-50/80 rounded-xl p-2.5 border-2 border-[#1EB9DC] shadow-sm">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">${extraHeading}</div>
+            <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 space-y-0.5">${extraItems}</ul>
+          </div>`);
+      }
+      $('fs-left-col').innerHTML = leftCards.join('');
+
+      // Right Column: Reflections & Accuracy Bars
+      $('fs-time-heading').textContent = fr ? '⏱️ Mon choix de chrono' : '⏱️ My Time Choice';
+      $('fs-time-text').textContent = $('sh-time-reflection').value.trim();
+      $('fs-links-heading').textContent = fr ? '🔗 Liens avec d\'autres matières et sports' : '🔗 Links to Other Subjects & Sports';
+      $('fs-links-text').textContent = $('sh-links-reflection').value.trim();
+      $('fs-conf-heading').textContent = fr ? '📈 Évolution de ma confiance' : '📈 Confidence Change';
+      const confObj = CONFIDENCE_CHANGE_OPTIONS.find(x => x.value === state.confidenceChange);
+      $('fs-conf-badge').textContent = confObj ? `${confObj.emoji} ${fr ? confObj.fr : confObj.en}` : '—';
+      $('fs-acc-heading').textContent = fr ? '📊 Précision par axe (dernière manche)' : '📊 Lens Accuracy (Latest Run)';
+
+      $('fs-acc-bars').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-[11px] font-bold mb-0.5">
+            <span class="text-slate-700 truncate pr-2">${getTopicShortName(k)}</span>
+            <span class="text-[#004587] shrink-0">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('fullscreen-card-modal').classList.remove('hidden');
     }
 
-    function copyTeacherLink() {
-      const name = ($('student-name-input').value || '').trim();
-      if (!name) {
-        showToast('⚠️ Please enter your name first!');
-        $('student-name-input').focus();
-        return;
-      }
-      const timeStr = formatAsciiTimestamp();
-      const token = encodeReportToken(name, timeStr, state.selectedTopic, state.sessionRuns, state.topicStats);
-      const url = `${window.location.origin}${window.location.pathname}?r=${token}`;
-      copyTextToClipboard(url, '🔒 Verified Teacher Score Link copied! Paste it into your diary.');
-    }
 
     function copyChallengeLink() {
       const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
       const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
-      copyTextToClipboard(url, '🔗 Buddy Challenge link copied! Send it to a classmate.');
+      copyTextToClipboard(url, isFR() ? '🔗 Lien de défi copié ! Envoie-le à un camarade.' : '🔗 Buddy Challenge link copied! Send it to a classmate.');
     }
 
     function openSidelineScout() {
       SFX.snap();
-      const p = SIDELINE_SCOUTS[Math.floor(Math.random() * SIDELINE_SCOUTS.length)];
+      const pool = (isFR() && window.FR_DATA.scouts && window.FR_DATA.scouts.length) ? window.FR_DATA.scouts : SIDELINE_SCOUTS;
+      const p = pool[Math.floor(Math.random() * pool.length)];
       $('reset-emoji').textContent = p.emoji;
       $('reset-title').textContent = p.title;
       $('reset-prompt').textContent = p.prompt;
@@ -2006,12 +2674,12 @@
     }
 
     // =========================================================================
-    // 10. EVENT LISTENERS & BOOT
+    // 10. EVENT LISTENERS, BILINGUAL SLIDER & BOOT
     // =========================================================================
     $('sound-toggle-btn').onclick = () => {
       SFX.enabled = !SFX.enabled;
       $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
-      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
       if (SFX.enabled) SFX.snap();
     };
     $('brand-home-btn').onclick = () => {
@@ -2045,23 +2713,30 @@
     $('close-report-x').onclick = closeReport;
     $('close-report-btn').onclick = closeReport;
 
-    // Reflection Diary Modal
-    $('open-diary-sheet-btn').onclick = openDiarySheet;
+    // Reflection Diary & Full-Screen Card Modals
+    $('open-diary-sheet-btn').onclick = () => openDiarySheet(false);
     $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
     $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('student-name-input').addEventListener('input', e => {
+      state.studentNameDraft = e.target.value;
+      $('sh-name').textContent = e.target.value.trim() || (isFR() ? 'Élève' : 'Student');
+      updateDiaryGate();
+    });
     $('sh-time-reflection').addEventListener('input', e => {
       state.diaryTimeDraft = e.target.value;
       syncPrintMirrors();
+      updateDiaryGate();
     });
     $('sh-links-reflection').addEventListener('input', e => {
       state.diaryLinksDraft = e.target.value;
       syncPrintMirrors();
+      updateDiaryGate();
     });
-    $('print-diary-btn').onclick = () => {
-      syncPrintMirrors();
-      window.print();
+    $('open-fullscreen-card-btn').onclick = () => openFullscreenCard(false);
+    $('close-fullscreen-card-btn').onclick = () => {
+      SFX.snap();
+      $('fullscreen-card-modal').classList.add('hidden');
     };
-    $('copy-diary-text-btn').onclick = copyDiarySheetAsText;
 
     // Quiz Flow
     $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
@@ -2071,21 +2746,36 @@
     $('sideline-scout-btn').onclick = openSidelineScout;
     $('reset-skip-btn').onclick = () => closeSidelineScout(false);
     $('reset-done-btn').onclick = () => closeSidelineScout(true);
-    $('copy-teacher-link-btn').onclick = copyTeacherLink;
     $('challenge-buddy-btn').onclick = copyChallengeLink;
     $('back-home-btn').onclick = () => {
       renderStartScreen();
       showScreen('start');
     };
 
+    // Modal-guarded Space / Enter shortcut
     document.addEventListener('keydown', e => {
-      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal']
+      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal', 'fullscreen-card-modal']
         .every(id => $(id).classList.contains('hidden'));
       if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered && noModalOpen) {
         e.preventDefault();
         nextQuestion();
       }
     });
+
+    // Bilingual EN | FR Pill Slider Switch (activates automatically when fr.js is loaded)
+    if (window.FR_DATA) {
+      const langBtn = $('lang-toggle-btn');
+      langBtn.classList.remove('hidden');
+      langBtn.onclick = () => {
+        SFX.snap();
+        applyLanguage(state.lang === 'en' ? 'fr' : 'en');
+      };
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+      } catch (e) {}
+      applyLanguage(savedLang);
+    }
 
     checkURLParams();
     renderStartScreen();
