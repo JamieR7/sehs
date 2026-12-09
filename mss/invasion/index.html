@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Invasion Games — Middle School PE Coach's Corner | Collège du Léman</title>
+  <title>Invasion Games | Middle School PE Coach's Corner | Collège du Léman</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     /* CDL Brand Palette */
@@ -19,7 +19,7 @@
       -webkit-tap-highlight-color: transparent;
     }
     body {
-      font-family: 'Gotham', 'Helvetica', 'Arial', sans-serif;
+      font-family: 'Gotham', 'Montserrat', 'Helvetica', 'Arial', sans-serif;
       margin: 0;
       padding: 0;
       background-color: #f8f9fa;
@@ -88,6 +88,7 @@
       #ref-modal,
       #report-modal,
       #reset-modal,
+      #fullscreen-card-modal,
       #toast,
       .no-print {
         display: none !important;
@@ -129,24 +130,30 @@
       <div class="flex items-center gap-2.5 sm:gap-3">
         <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
           <span>←</span>
-          <span class="hidden md:inline">Back to Coach's Corner</span>
-          <span class="md:hidden">Hub</span>
+          <span id="hdr-back-full" class="hidden md:inline">Back to Coach's Corner</span>
+          <span id="hdr-back-short" class="md:hidden">Hub</span>
         </a>
         <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
         <button id="brand-home-btn" class="text-left focus:outline-none">
           <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
-            Invasion Games <span class="text-[#1EB9DC]">Coach's Corner</span>
+            <span id="hdr-module-title">Invasion Games</span> <span class="text-[#1EB9DC]">Coach's Corner</span>
           </div>
-          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+          <div id="hdr-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">
             Collège du Léman • Middle School PE
           </div>
         </button>
       </div>
       <div class="flex items-center gap-2 shrink-0">
+        <!-- Sleek EN | FR Pill Slider Switch (Hidden by default unless fr.js loads window.FR_DATA) -->
+        <button id="lang-toggle-btn" role="switch" aria-checked="false" aria-label="Toggle Language EN / FR" class="hidden w-[72px] h-8 rounded-full p-0.5 relative inline-flex items-center bg-[#004587] border border-[#004587] shadow-sm cursor-pointer select-none focus:outline-none">
+          <span id="lang-slider-thumb" class="absolute top-0.5 left-0.5 w-[33px] h-[26px] rounded-full bg-[#FBBA07] transition-transform duration-200 shadow-sm"></span>
+          <span id="lang-opt-en" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-[#004587]">EN</span>
+          <span id="lang-opt-fr" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-white/85">FR</span>
+        </button>
         <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
           <span>📖</span>
-          <span class="hidden sm:inline">Quick Reference Guide</span>
-          <span class="sm:hidden">Guide</span>
+          <span id="hdr-ref-full" class="hidden sm:inline">Quick Reference Guide</span>
+          <span id="hdr-ref-short" class="sm:hidden">Guide</span>
         </button>
         <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
           <span id="sound-icon">🔊</span>
@@ -195,20 +202,20 @@
       <div class="cdl-card p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+            <span id="hero-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
               🗺️ Coach's Corner • Adaptive 2-Run Session
             </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+            <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
               Invasion Games
             </h1>
-            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses — from CDL sports like Football, Floor Hockey, Basketball &amp; Benchball to Aussie Rules, Ringette, Tchoukball &amp; Korfball. Complete Run 1 &amp; Run 2, then open your Reflection Diary Sheet!
+            <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
             <div id="start-rank-icon" class="text-3xl">🌱</div>
             <div>
-              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="lbl-your-rank" class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
               <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
             </div>
           </div>
@@ -217,29 +224,29 @@
         <!-- Local Progress Stats -->
         <div class="grid grid-cols-3 gap-3 mb-6">
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="lbl-highscore" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
             <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="lbl-beststreak" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
             <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="lbl-runs" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
             <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
           </div>
         </div>
 
         <!-- 1. Lens Filter Chips -->
         <div class="mb-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="lbl-step1" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
           <div id="topic-pills" class="flex flex-wrap gap-2"></div>
         </div>
 
-        <!-- 2. Selectable Timer -->
+        <!-- 2. Selectable Timer (Confidence-Based, No Default) -->
         <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
-            2. ⏱️ How much time do you think you need per question?
+          <div id="lbl-step2" class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+            2. ⏱️ How sharp is your invasion games knowledge? Pick your timer:
           </div>
           <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
         </div>
@@ -249,31 +256,31 @@
           <div class="flex items-center gap-3">
             <span class="text-2xl sm:text-3xl shrink-0">📖</span>
             <div>
-              <div class="font-extrabold text-sm sm:text-base text-[#004587]">
+              <div id="ref-callout-title" class="font-extrabold text-sm sm:text-base text-[#004587]">
                 Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Invasion Games Quick Reference Playbook →
               </div>
-              <div class="text-xs text-slate-600 font-medium mt-0.5">
-                Fast, punchy cheat-sheet covering space, goal-side defence, CDL skill transfer &amp; invasion games around the world!
+              <div id="ref-callout-sub" class="text-xs text-slate-600 font-medium mt-0.5">
+                Fast, punchy cheat-sheet covering all 5 lenses before you kick off.
               </div>
             </div>
           </div>
-          <span class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+          <span id="ref-callout-badge" class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
             CLICK TO OPEN
           </span>
         </button>
 
-        <!-- Start Button -->
-        <button id="start-quiz-btn" class="btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5">
-          <span id="start-btn-label">START RUN 1 — 12 QUESTIONS</span>
-          <span class="text-[#FBBA07] text-xl">→</span>
+        <!-- Start Button (Disabled until a timer is chosen) -->
+        <button id="start-quiz-btn" disabled class="btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5">
+          <span id="start-btn-label">PICK A TIMER ABOVE TO START RUN 1</span>
+          <span id="start-btn-arrow" class="text-slate-400 text-xl">→</span>
         </button>
       </div>
 
       <!-- Tactical Power-Ups Preview Strip -->
       <div class="cdl-card p-5">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
-          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+          <span id="lbl-powerups-title">⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span id="lbl-powerups-refill" class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
           <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
@@ -350,7 +357,7 @@
           <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
           <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
           <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
-            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+            <span>✌️</span> <span id="taptwo-helper-text">Select TWO answers — auto-submits on your 2nd tap!</span>
           </div>
           <div id="q-options" class="grid gap-3"></div>
         </div>
@@ -386,7 +393,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
-              🎯 Next Step • Run 2
+              🎯 Step 2 of 2 • Required to Finish
             </span>
             <h3 id="coach-rec-title" class="font-extrabold text-lg sm:text-xl m-0">Ready for Run 2!</h3>
             <p id="coach-rec-text" class="text-xs sm:text-sm text-white/90 mt-1 mb-0"></p>
@@ -425,7 +432,7 @@
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span>📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -435,28 +442,12 @@
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
           <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
-            <span>📖 Click to Review the Quick Reference Playbook</span>
+            <span id="res-open-ref-text">📖 Click to Review the Quick Reference Playbook</span>
           </button>
           <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
-            <span>🔗 Challenge a Buddy</span>
+            <span id="challenge-buddy-text">🔗 Challenge a Buddy</span>
           </button>
           <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
-        </div>
-      </div>
-
-      <!-- Student Name + Verified Teacher Score Link (Single Clean Card) -->
-      <div class="cdl-card p-6 border-2 border-[#004587]/20 bg-gradient-to-br from-white to-[#f4f7f9] space-y-3.5">
-        <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider mb-1">🔒 Proof of Work for Your Teacher</span>
-          <h3 class="font-extrabold text-base sm:text-lg text-[#004587] m-0">Enter Your Name &amp; Copy Verified Teacher Score Link</h3>
-          <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">Your name also auto-fills your Reflection Diary Sheet. The link encodes your timer and both runs if you completed Run 2.</p>
-        </div>
-
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input id="student-name-input" type="text" maxlength="32" placeholder="Your Name (e.g. Alex M.)" class="flex-1 px-4 py-3 rounded-full border-2 border-slate-200 focus:border-[#004587] focus:outline-none text-sm font-bold text-[#004587] bg-white" />
-          <button id="copy-teacher-link-btn" class="btn-tactile shrink-0 py-3 px-6 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2">
-            <span>📋 Copy Teacher Score Link</span>
-          </button>
         </div>
       </div>
 
@@ -475,7 +466,7 @@
       <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
         <div>
           <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
-          <h3 class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🗺️ Invasion Games — Reflection Diary Sheet</h3>
+          <h3 id="sh-diary-title" class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🗺️ Invasion Games — Build Your Screenshot Card</h3>
           <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
             <span>👤 <strong id="sh-name">Student</strong></span>
             <span>📅 <span id="sh-date">—</span></span>
@@ -490,12 +481,33 @@
 
       <!-- Sheet Body -->
       <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
-        <!-- Metacognitive Timer Reflection -->
-        <div class="bg-[#f8f9fa] border border-slate-200 rounded-xl p-3.5">
-          <label for="sh-time-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
-            ⏱️ My Time Choice
-          </label>
-          <textarea id="sh-time-reflection" rows="2" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+        <!-- Clear Instruction Banner -->
+        <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
+          <span class="text-xl shrink-0">🎯</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+        </div>
+
+        <!-- 1. Gated Student Name Box (Starts EMPTY) -->
+        <div id="sh-name-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-name-label" for="student-name-input" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              👤 1. Your Name
+            </label>
+            <span id="sh-name-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <input id="student-name-input" type="text" maxlength="32" placeholder="Type your name (e.g. Alex M.)" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#004587]" />
+        </div>
+
+        <!-- 2. Gated Metacognitive Timer Reflection (Starts EMPTY) -->
+        <div id="sh-time-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-time-label" for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ⏱️ 2. My Time Choice
+            </label>
+            <span id="sh-time-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-time-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">Why did you choose this timer based on your confidence?</p>
+          <textarea id="sh-time-reflection" rows="2" placeholder="Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
         </div>
 
@@ -507,7 +519,7 @@
             <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
           </div>
           <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-            <div class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <div id="sh-r1-learned-title" class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
             <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
           </div>
         </div>
@@ -515,78 +527,228 @@
         <!-- RUN 2 SECTION -->
         <div id="sh-run2-container"></div>
 
-        <!-- Links to Other Subjects / Sports -->
-        <div class="bg-[#1EB9DC]/10 border border-[#1EB9DC]/30 rounded-xl p-3.5">
-          <label for="sh-links-reflection" class="block text-xs font-extrabold uppercase tracking-wider text-[#004587] mb-1.5">
-            🔗 Links to Other Subjects &amp; Sports
-          </label>
-          <textarea id="sh-links-reflection" rows="3" class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+        <!-- RUN 3+ EXTRA RUNS SECTION -->
+        <div id="sh-extra-runs-container"></div>
+
+        <!-- 2. Gated Links to Other Subjects & Sports (Starts EMPTY) -->
+        <div id="sh-links-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-links-label" for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🔗 3. Links to Other Subjects &amp; Sports
+            </label>
+            <span id="sh-links-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-links-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
+          <textarea id="sh-links-reflection" rows="3" placeholder="e.g. Passing triangles link to Geometry in Maths, and goal-side defending transfers across Football, Floor Hockey, and Basketball..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+
+        <!-- 3. Gated Confidence Change Multiple Choice -->
+        <div id="sh-conf-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-conf-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              📈 4. How has your confidence in your invasion games knowledge changed?
+            </span>
+            <span id="sh-conf-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <div id="sh-conf-row" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2"></div>
+        </div>
+
+        <!-- 4. Gated 5-Emoji Learning Rating Clicker -->
+        <div id="sh-rating-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-rating-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🧠 5. Did this help me learn?
+            </span>
+            <span id="sh-rating-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-rating-prompt" class="text-xs text-slate-600 font-semibold mb-2.5 mt-0">Tap the emoji that best matches how much this session helped you learn:</p>
+          <div id="sh-rating-row" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
         </div>
       </div>
 
-      <!-- Sheet Footer Actions (Hidden when printing) -->
-      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap gap-2">
-          <button id="print-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-xs sm:text-sm">🖨️ Print / Save as PDF</button>
-          <button id="copy-diary-text-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-xs sm:text-sm">📋 Copy Text for Diary</button>
+      <!-- Sheet Footer Actions -->
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] space-y-2.5">
+        <div id="sh-gate-warning" class="text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2 text-center">
+          ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
-        <button id="close-diary-btn" class="btn-tactile px-4 py-2.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        <div class="flex items-center gap-2.5">
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
+      <!-- Compact CDL Header Bar -->
+      <div class="bg-[#004587] text-white px-4 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <div id="fs-title" class="font-extrabold text-sm sm:text-base tracking-wide text-[#FBBA07]">🗺️ INVASION GAMES • COACH'S CORNER SUMMARY</div>
+          <div class="text-[11px] sm:text-xs text-white/90 font-semibold flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+            <span>👤 <strong id="fs-name">Student</strong></span>
+            <span>📅 <span id="fs-date">—</span></span>
+            <span>🎯 <span id="fs-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <div id="fs-header-badges" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- 2-Column Landscape Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 bg-[#f8f9fa] overflow-y-auto flex-1">
+        <!-- Left Column: What I Knew & Learned -->
+        <div id="fs-left-col" class="space-y-2.5 flex flex-col justify-between"></div>
+
+        <!-- Right Column: My Reflections & Lens Accuracy -->
+        <div class="space-y-2.5 flex flex-col justify-between">
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/15 shadow-sm">
+            <div id="fs-time-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">⏱️ My Time Choice</div>
+            <p id="fs-time-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#1EB9DC]/30 shadow-sm">
+            <div id="fs-links-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">🔗 Links to Other Subjects &amp; Sports</div>
+            <p id="fs-links-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07]/50 shadow-sm flex items-center justify-between gap-2">
+            <div id="fs-conf-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">📈 Confidence Change</div>
+            <div id="fs-conf-badge" class="px-2.5 py-1 rounded-full bg-[#FBBA07]/25 text-[#004587] font-extrabold text-[11px] sm:text-xs"></div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-slate-200 shadow-sm flex-1">
+            <div id="fs-acc-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-2">📊 Lens Accuracy (Latest Run)</div>
+            <div id="fs-acc-bars" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slim Footer Strip -->
+      <div class="bg-white border-t border-slate-200 px-4 sm:px-5 py-2 flex items-center justify-between gap-2 text-[11px] shrink-0">
+        <div class="font-bold text-slate-500">
+          Collège du Léman • Middle School PE • <span class="text-emerald-600">✅ Verified Session</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fs-rotate-hint" class="md:hidden text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">📱 Rotate to landscape for best screenshot</span>
+          <button id="close-fullscreen-card-btn" class="btn-tactile px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">✕ Close</button>
+        </div>
       </div>
     </div>
   </div>
 
   <!-- ==================== QUICK REFERENCE PLAYBOOK MODAL ==================== -->
   <div id="ref-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="cdl-card max-w-2xl w-full max-h-[86vh] flex flex-col animate-pop overflow-hidden">
+    <div class="cdl-card max-w-3xl w-full max-h-[88vh] flex flex-col animate-pop overflow-hidden">
       <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
         <div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Coach's Corner Cheat-Sheet</div>
-          <h3 class="font-extrabold text-lg sm:text-xl m-0">📖 Invasion Games Quick Reference Playbook</h3>
+          <h3 id="ref-modal-title" class="font-extrabold text-lg sm:text-xl m-0">📖 Invasion Games Quick Reference Playbook</h3>
         </div>
         <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
       </div>
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">1. What Are Invasion Games? — "Territory Battles"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>The Core Idea:</strong> Two teams share the same pitch or court and try to <strong>invade</strong> the opponent's territory to score in a goal, hoop, endzone, or bench—while defending their own!</li>
-            <li><strong>The 3 Phases:</strong> Every invasion game flips non-stop between <strong>Attack</strong> (you have the ball), <strong>Defence</strong> (they have it), and <strong>Transition</strong> (the split-second possession changes!).</li>
-            <li><strong>Spot the Category:</strong> <strong>Invasion</strong> (Football, Floor Hockey, Basketball, Benchball, Flag Football) vs. <strong>Net/Wall</strong> (Volleyball, Badminton, Pickleball — divided by a net) vs. <strong>Striking/Fielding</strong> (Softball, Cricket — bat &amp; bases) vs. <strong>Target</strong> (Archery, Golf).</li>
+      <div id="ref-modal-body" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700 bg-[#f8f9fa]">
+        <!-- 1. What Are Invasion Games? -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#004587]/20 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#004587] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🗺️</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 1 • Territory Battles</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">What Are Invasion Games?</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">🏟️ Shared Space</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">🔄 Attack / Defence / Transition</span>
+            <span class="px-2.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-bold text-xs">🎯 4 PE Game Categories</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>The Core Idea:</strong> Two teams share the same pitch or court and try to <strong>invade</strong> rival territory to score in a goal, hoop, endzone, or bench—while defending their own.</li>
+            <li>• <strong>The 3 Phases:</strong> Every invasion game flips non-stop between <strong>Attack</strong> (you have the ball), <strong>Defence</strong> (they have it), and <strong>Transition</strong> (the instant possession changes).</li>
+            <li>• <strong>Spot the Category:</strong> <strong>Invasion</strong> (Football, Floor Hockey, Basketball, Benchball, Flag Football) vs. <strong>Net/Wall</strong> (Volleyball, Badminton, Pickleball) vs. <strong>Striking/Fielding</strong> (Softball, Cricket) vs. <strong>Target</strong> (Archery, Golf).</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">2. Attacking &amp; Creating Space — "Escape the Bee-Hive"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>No "bee-hive" bunching:</strong> Spread out with <strong>width</strong> (sideline to sideline) and <strong>depth</strong> (forward and back) so one defender can't guard two attackers.</li>
-            <li><strong>Passing Triangles &amp; Give-and-Go:</strong> Form triangles around the ball carrier so they always have <strong>two angled passing options</strong>. After you pass, immediately move into open space!</li>
-            <li><strong>Switch Play &amp; 2v1 Overloads:</strong> One side packed? Switch the ball to the quiet wing. In a <strong>2v1</strong>, draw the lone defender toward you, then pass to your wide-open teammate.</li>
+
+        <!-- 2. Attacking & Creating Space -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/50 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">⚡</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider">Lens 2 • Escape the Bee-Hive</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Attacking &amp; Creating Space</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">↔️ Width &amp; Depth</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">🔺 Passing Triangles</span>
+            <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 font-bold text-xs">🔀 Switch Play &amp; 2v1</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>No "Bee-Hive" Bunching:</strong> Spread out with <strong>width</strong> (side-to-side) and <strong>depth</strong> (front-to-back) so one defender cannot guard two attackers.</li>
+            <li>• <strong>Triangles &amp; Give-and-Go:</strong> Form triangles so the ball carrier has <strong>two angled passing options</strong>; pass and immediately move into open space.</li>
+            <li>• <strong>Switch Play &amp; 2v1s:</strong> Switch the ball away from crowded zones to the quiet wing; in a <strong>2v1</strong>, commit the defender before passing.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">3. Defending &amp; Transitions — "Protect the Target"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>Defend Goal-Side:</strong> Always stay <strong>between your opponent and the goal/target</strong> you are protecting—never chase from behind!</li>
-            <li><strong>Jockey &amp; Delay:</strong> Stay low and slow the attacker down instead of diving in recklessly and getting beaten.</li>
-            <li><strong>Person-to-Person vs. Zone:</strong> <strong>Person-to-Person</strong> = guard one specific player; <strong>Zone</strong> = guard an area of the court. Talk loudly ("I've got ball!", "Switch!") and react instantly during <strong>transitions</strong>!</li>
+
+        <!-- 3. Defending & Transitions -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#FBBA07]/70 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#FBBA07] text-[#004587] text-2xl flex items-center justify-center shrink-0 shadow-sm">🛡️</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Lens 3 • Protect the Target</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Defending &amp; Transitions</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">🚧 Goal-Side</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">🐢 Jockey &amp; Delay</span>
+            <span class="px-2.5 py-1 rounded-full bg-amber-50 text-amber-900 border border-amber-200 font-bold text-xs">🗣️ Person vs. Zone</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Defend Goal-Side:</strong> Stay <strong>between your opponent and the goal/target</strong>—never chase from behind.</li>
+            <li>• <strong>Jockey &amp; Channel:</strong> Stay low to slow the attacker down and push them toward the sideline instead of diving in recklessly.</li>
+            <li>• <strong>Person vs. Zone &amp; Transitions:</strong> <strong>Person-to-Person</strong> guards one player; <strong>Zone</strong> guards an area. Communicate clearly and react immediately when possession flips.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">4. CDL Sports &amp; Skill Transfer — "One Brain, Five Sports"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>What Transfers 100%:</strong> Head-up scanning, moving into open space, passing triangles, goal-side defending, communication, and mixing <strong>aerobic jogging + anaerobic sprints</strong> work across <strong>Football, Floor Hockey, Basketball, Benchball, and Flag Football</strong>!</li>
-            <li><strong>What Changes:</strong> Only the equipment (sticks, balls, flags), body part used (feet vs. hands), and target (goal, hoop, endzone, or bench).</li>
-            <li><strong>STEM Links:</strong> Passing triangles use <strong>geometry &amp; angles</strong> (Maths), while heart rate rises to clear CO₂ and deliver oxygen during fast transitions (Science).</li>
+
+        <!-- 4. CDL Sports & Skill Transfer -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#1EB9DC]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#1EB9DC] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🔗</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 4 • One Brain, Five Sports</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">CDL Sports &amp; Skill Transfer</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">⚽🏒🏀🏈 CDL Invasion Units</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">📐 Geometry &amp; Angles</span>
+            <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">🫀 Aerobic + Anaerobic</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>What Transfers:</strong> Head-up scanning, open space, passing triangles, goal-side defending, and communication work across <strong>Football, Floor Hockey, Basketball, Benchball &amp; Flag Football</strong>.</li>
+            <li>• <strong>What Changes:</strong> Only the equipment (sticks, balls, flags), body part used, and scoring target.</li>
+            <li>• <strong>STEM Links:</strong> Triangles &amp; bank passes use <strong>Maths geometry</strong>; fast transitions mix <strong>aerobic jogging + anaerobic sprints</strong> and raise HR to clear CO₂.</li>
           </ul>
         </div>
-        <div>
-          <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">5. Invasion Games Around the World — "Global Playbook"</h4>
-          <ul class="list-disc pl-5 space-y-1.5 m-0">
-            <li><strong>Australian Rules Football (Aussie Rules):</strong> Played on a huge <strong>oval pitch</strong> with <strong>4 goalposts</strong> at each end (<strong>6 points</strong> for a goal between the tall middle posts, <strong>1 point</strong> for a behind). Players must <strong>bounce the oval ball</strong> every 15 metres while running!</li>
-            <li><strong>Ringette (Canada):</strong> Fast-paced ice invasion game played with a <strong>straight stick</strong> (no blade!) and a <strong>blue rubber ring</strong>—teams MUST pass the ring across every blue line, forcing constant teamwork!</li>
-            <li><strong>Tchoukball (Geneva, Switzerland!):</strong> Invented right down the road in Geneva in the 1970s by Dr. Hermann Brandt—zero contact, zero interceptions, and players score by bouncing the ball off angled rebound frames!</li>
-            <li><strong>Korfball (Netherlands) &amp; Netball:</strong> <strong>Korfball</strong> is the world's only fully mixed-gender team invasion sport (4 women + 4 men, no dribbling). <strong>Netball</strong> uses strict court zones, no dribbling, and a <strong>3-second</strong> pass limit.</li>
-            <li><strong>More Global Classics:</strong> <strong>Lacrosse</strong> (Indigenous North America — netted sticks), <strong>Ultimate Frisbee</strong> (self-refereed under <em>"Spirit of the Game"</em>), <strong>Handball</strong> (3 steps + crease leap), <strong>Gaelic Football</strong> (Ireland), <strong>Water Polo</strong> (treading water!), and Paralympic <strong>Wheelchair Rugby</strong>.</li>
+
+        <!-- 5. Invasion Games Around the World -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#EF8162]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#E73037] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🌍</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-[#E73037] font-extrabold text-[10px] uppercase tracking-wider">Lens 5 • Global Playbook</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Invasion Games Around the World</h4>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 mb-3">
+            <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-900 border border-red-200 font-bold text-xs">🇨🇭 Tchoukball (Geneva)</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-900 border border-red-200 font-bold text-xs">🇦🇺 Aussie Rules &amp; 🇨🇦 Ringette</span>
+            <span class="px-2.5 py-1 rounded-full bg-red-50 text-red-900 border border-red-200 font-bold text-xs">🇳🇱 Korfball &amp; 🥏 Ultimate</span>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Tchoukball (Geneva, 1970s):</strong> Invented by Dr. Hermann Brandt—zero tackling or interceptions; score off angled rebound frames.</li>
+            <li>• <strong>Aussie Rules &amp; Ringette:</strong> <strong>Aussie Rules</strong> uses an oval pitch, 4 posts (6 pts goal / 1 pt behind), and a bounce every 15m; <strong>Ringette</strong> (Canada) uses straight sticks, a blue ring, and mandatory blue-line passes.</li>
+            <li>• <strong>Global Classics:</strong> <strong>Korfball</strong> (Netherlands, 4W+4M mixed, no dribbling), <strong>Netball</strong> (3s pass limit), <strong>Lacrosse</strong> (Indigenous North America), <strong>Ultimate Frisbee</strong> (self-refereed), <strong>Handball</strong>, <strong>Gaelic Football</strong>, <strong>Water Polo</strong> &amp; <strong>Wheelchair Rugby</strong>.</li>
           </ul>
         </div>
       </div>
@@ -636,7 +798,7 @@
   <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
       <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">👀 20s Sideline Scout Break</div>
-      <div id="reset-emoji" class="text-5xl my-2">🗺️</div>
+      <div id="reset-emoji" class="text-5xl my-2">👀</div>
       <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Sideline Scout</h3>
       <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
       <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
@@ -650,20 +812,23 @@
   </div>
 
   <!-- ==================== TOAST ==================== -->
-  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-50 bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[80] bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
     <span id="toast-msg">Notification</span>
   </div>
 
+  <!-- Load optional French translation pack before main engine (silently ignored if absent) -->
+  <script src="fr.js"></script>
+
   <script>
     // =========================================================================
-    // 1. 60 MIDDLE SCHOOL PE INVASION GAMES QUESTIONS (12 PER LENS: 4E, 4M, 4H)
+    // 1. 60 MIDDLE SCHOOL PE INVASION GAMES QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. WHAT ARE INVASION GAMES? (4E, 4M, 4H) =====================
       { id:'wa01', topic:'what_are', difficulty:'easy', type:'mcq', badge:'Core Definition', prompt:'What is the main goal of every INVASION GAME in PE?', options:['Invade rival territory to score & defend yours','Hit a ball over a high centre net','Run around four bases after batting','Shoot arrows at a stationary bullseye'], answer:0, tip:'Invasion games are territory battles: you move into the opponent\'s half to score while protecting your own goal or zone!', takeaway:'invasion games involve invading an opponent\'s territory to score while defending your own', svg:{ type:'focus_card', label:'What Are Invasion Games?' } },
       { id:'wa02', topic:'what_are', difficulty:'easy', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents an INVASION GAME (shared space with a goal at each end)?', options:['Layout 1','Layout 2','Layout 3','None of the layouts'], answer:0, tip:'Layout 1 shows a shared playing area with a goal at each end—classic Invasion Game setup!', takeaway:'invasion games use a shared playing space with a scoring target at each end', svg:{ type:'game_categories' } },
       { id:'wa03', topic:'what_are', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In an Invasion Game, do both teams SHARE the same playing space at the same time?', options:['Yes — shared space','No — separated by a net'], answer:0, tip:'Unlike Volleyball or Badminton, Invasion Games put attackers and defenders in the exact same space!', takeaway:'unlike net/wall games, both teams share the same playing space in invasion games', svg:null },
-      { id:'wa04', topic:'what_are', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sports that are classic INVASION GAMES.', options:['Football (Soccer)','Basketball','Badminton','Archery'], answer:[0,1], tip:'Football and Basketball are both invasion games; Badminton is Net/Wall and Archery is a Target game!', takeaway:'Football and Basketball are invasion games, whereas Badminton is Net/Wall and Archery is Target', svg:null },
+      { id:'wa04', topic:'what_are', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sports that are classic INVASION GAMES.', options:['Football','Basketball','Badminton','Archery'], answer:[0,1], tip:'Football and Basketball are both invasion games; Badminton is Net/Wall and Archery is a Target game!', takeaway:'Football and Basketball are invasion games, whereas Badminton is Net/Wall and Archery is Target', svg:null },
 
       { id:'wa05', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents a NET/WALL game (like Volleyball, Badminton, or Pickleball)?', options:['Layout 2','Layout 1','Layout 3','All three layouts'], answer:0, tip:'Layout 2 is divided down the middle by a net so teams stay on their own side—that\'s a Net/Wall game!', takeaway:'Net/Wall games like Volleyball and Badminton divide teams with a central net', svg:{ type:'game_categories' } },
       { id:'wa06', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Three Phases', prompt:'Every Invasion Game flips non-stop between THREE main phases of play. What are they?', options:['Attack, Defence & Transition','Warm-up, Halftime & Shower','Batting, Bowling & Catching','Serving, Rallying & Sitting'], answer:0, tip:'You are either Attacking (with the ball), Defending (without it), or in Transition (the split-second it changes hands)!', takeaway:'the three phases of every invasion game are Attack, Defence, and Transition', svg:null },
@@ -672,7 +837,7 @@
 
       { id:'wa09', topic:'what_are', difficulty:'hard', type:'mcq', badge:'Target vs Invasion', prompt:'How is a TARGET GAME (like Golf or Archery) different from an INVASION GAME?', options:['Target games have no live defenders','Target games use 11 players per side','Invasion games have no scoring target','Target games always use a hockey stick'], answer:0, tip:'In Target games you focus on pure accuracy without defenders actively trying to steal or block you!', takeaway:'target games like Golf and Archery have no live defenders trying to steal possession', svg:null },
       { id:'wa10', topic:'what_are', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'Can an Invasion Game be played WITHOUT any physical tackling or body contact?', options:['Yes — like Flag Football & Netball','No — tackling is required'], answer:0, tip:'Many invasion games—like Flag Football, Netball, Ultimate Frisbee, and Tchoukball—are strictly non-contact!', takeaway:'many invasion games like Flag Football, Netball, and Ultimate Frisbee are non-contact', svg:null },
-      { id:'wa11', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which sport is NOT an Invasion Game?', options:['Volleyball','Football (Soccer)','Swiss Floor Hockey','Flag Football'], answer:0, tip:'Volleyball separates teams with a net (Net/Wall game)—teams never invade the other side\'s court!', takeaway:'Volleyball is a Net/Wall game, not an invasion game', svg:null },
+      { id:'wa11', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which sport is NOT an Invasion Game?', options:['Volleyball','Football','Swiss Floor Hockey','Flag Football'], answer:0, tip:'Volleyball separates teams with a net (Net/Wall game)—teams never invade the other side\'s court!', takeaway:'Volleyball is a Net/Wall game, not an invasion game', svg:null },
       { id:'wa12', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about INVASION GAMES is FALSE?', options:['Teams stay separated by a high net','Both teams share the playing space','Play flips between attack & defence','Scoring targets sit in rival territory'], answer:0, tip:'A central dividing net belongs to Net/Wall games—Invasion Games share one open pitch or court!', takeaway:'invasion games share one playing space rather than separating teams with a net', svg:null },
 
       // ===================== 2. ATTACKING & CREATING SPACE (4E, 4M, 4H) =====================
@@ -687,13 +852,13 @@
       { id:'as08', topic:'attacking', difficulty:'medium', type:'mcq', badge:'2v1 Overload', prompt:'You and a teammate have a 2v1 breakaway against one lone defender. When is the BEST moment to pass?', options:['Once the defender commits to you','Before you even cross half court','Never — dribble into the defender','After you run out of bounds'], answer:0, tip:'Draw the defender toward you first—the second they step to stop you, your teammate is wide open!', takeaway:'in a 2v1 overload, passing once the defender commits leaves your teammate wide open', svg:null },
 
       { id:'as09', topic:'attacking', difficulty:'hard', type:'mcq', badge:'Possession', prompt:'Your teammate is tightly marked near the goal, with no safe forward pass. What is the smartest decision to PROTECT POSSESSION?', options:['Play a safe drop pass to a supporter','Blindly lob it into 3 defenders','Close your eyes and shoot anyway','Drop the ball and walk away'], answer:0, tip:'Keeping possession with a calm sideways or backward ("drop") pass resets the attack instead of giving the ball away!', takeaway:'playing a safe drop pass protects possession when forward lanes are blocked', svg:null },
-      { id:'as10', topic:'attacking', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why moving OFF THE BALL is just as important as having the ball.', options:['Pulls defenders away from teammates','Opens up new passing triangles','Lets you rest in the corner','Prevents any goals being scored'], answer:[0,1], tip:'You spend over 85% of an invasion game WITHOUT the ball—smart off-the-ball runs create space for everyone!', takeaway:'smart off-the-ball movement pulls defenders away and opens new passing triangles', svg:null },
+      { id:'as10', topic:'attacking', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why moving OFF THE BALL is just as important as having the ball.', options:['Pulls defenders away from teammates','Opens up new passing triangles','Lets you rest in the corner','Prevents any goals being scored'], answer:[0,1], tip:'You spend most of an invasion game WITHOUT the ball—smart off-the-ball runs create space for everyone!', takeaway:'smart off-the-ball movement pulls defenders away and opens new passing triangles', svg:null },
       { id:'as11', topic:'attacking', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Look at the invasion field diagram. Which statement about Spots 1, 2, and 3 is FALSE?', options:['Spot 2 is the best wide-open wing','Spot 3 has a clear passing lane','Spot 1 is blocked by a red defender','Spot 2 is crowded right next to BALL'], answer:0, tip:'Spot 2 is bunched right next to your teammate with the ball—Spot 3 is the wide-open passing lane!', takeaway:'avoiding crowded spots right next to the ball carrier opens up clean passing lanes', svg:{ type:'invasion_space' } },
       { id:'as12', topic:'attacking', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which attacking habit is INCORRECT in invasion games?', options:['Always force passes into traffic','Use width to stretch defenders','Pass and move into open space','Commit the defender in a 2v1'], answer:0, tip:'Forcing passes into a crowd causes turnovers—keep the ball moving into open lanes instead!', takeaway:'forcing passes into traffic causes turnovers; always look for open passing lanes', svg:null },
 
       // ===================== 3. DEFENDING & TRANSITIONS (4E, 4M, 4H) =====================
       { id:'dt01', topic:'defending', difficulty:'easy', type:'mcq', badge:'Goal-Side Defence', prompt:'Look at the defending diagram. Attacker (A) is trying to score in the goal on the left. Which numbered defender is in the best GOAL-SIDE position?', options:['Defender 1','Defender 2','Defender 3','None of the defenders'], answer:0, tip:'Defender 1 is positioned directly between Attacker A and the goal—blocking the direct path to score!', takeaway:'defending goal-side means positioning yourself between the attacker and your own goal', svg:{ type:'goal_side' } },
-      { id:'dt02', topic:'defending', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When your team suddenly LOSES the ball, should you react immediately to defend (Transition) or jog back slowly?', options:['React immediately to defend','Jog back slowly'], answer:0, tip:'The first 3 seconds after losing the ball are when teams are most vulnerable—fast transitions stop easy counter-attacks!', takeaway:'reacting immediately during transitions stops fast counter-attacks', svg:null },
+      { id:'dt02', topic:'defending', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When your team suddenly LOSES the ball, should you react immediately to defend (Transition) or jog back slowly?', options:['React immediately to defend','Jog back slowly'], answer:0, tip:'The first few seconds after losing the ball are when teams are most vulnerable—fast transitions stop easy counter-attacks!', takeaway:'reacting immediately during transitions stops fast counter-attacks', svg:null },
       { id:'dt03', topic:'defending', difficulty:'easy', type:'mcq', badge:'Jockeying', prompt:'When an attacker is dribbling straight at you, what does JOCKEYING mean?', options:['Stay low, back up & delay them','Dive recklessly at their feet','Turn your back and run away','Stand straight up with locked knees'], answer:0, tip:'Jockeying slows the attacker down and buys precious time for your teammates to get back and help!', takeaway:'jockeying slows down an attacker and buys time for teammates to recover', svg:null },
       { id:'dt04', topic:'defending', difficulty:'easy', type:'mcq', badge:'Communication', prompt:'Why is clear COMMUNICATION ("I\'ve got ball!", "Watch left!") so important for defenders?', options:['Stops two defenders chasing same player','Confuses your own goalkeeper','Makes the game much slower','Breaks the fair-play rules'], answer:0, tip:'Talking loudly keeps defenders organised so no attacker is left unmarked in front of goal!', takeaway:'clear defensive communication stops players from leaving attackers unmarked', svg:null },
 
@@ -711,7 +876,7 @@
       { id:'ct01', topic:'cdl_transfer', difficulty:'easy', type:'mcq', badge:'Skill Transfer', prompt:'You learn "head-up scanning" while dribbling in Football. Which other CDL PE sports use this EXACT same habit?', options:['Basketball & Swiss Floor Hockey','Solo 1500m & Shot Put','Gymnastics vault & Beam','High Jump & Long Jump'], answer:0, tip:'Whether you\'re dribbling with feet, hands, or a Unihockey stick, keeping your head up lets you read the whole game!', takeaway:'head-up scanning transfers directly across Football, Basketball, and Floor Hockey', svg:{ type:'focus_card', label:'CDL Sports & Transfer' } },
       { id:'ct02', topic:'cdl_transfer', difficulty:'easy', type:'mcq', badge:'CDL Benchball', prompt:'In Middle School PE, open-court BENCHBALL is an awesome invasion game. How does your team score in Benchball?', options:['Pass to a teammate standing on bench','Kick a ball into a hockey net','Hit a shuttlecock over a net','Run around four softball bases'], answer:0, tip:'In open-court Benchball, you invade the other half and pass cleanly to a teammate standing on the bench—pure spacing and teamwork!', takeaway:'open-court Benchball is a CDL invasion game where teams score by passing to a teammate on the bench', svg:null },
       { id:'ct03', topic:'cdl_transfer', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Does the "Give-and-Go" (pass and move) tactic from Basketball work just as well in Football and Floor Hockey?', options:['Yes — works in all three','No — only in Basketball'], answer:0, tip:'Pass-and-move is a universal invasion-game superpower—it works in every single invasion sport!', takeaway:'the Give-and-Go tactic transfers seamlessly across Basketball, Football, and Floor Hockey', svg:null },
-      { id:'ct04', topic:'cdl_transfer', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that CHANGE from one CDL invasion sport to another (while tactics stay the same).', options:['Equipment (stick, ball, or flags)','Scoring target (hoop, goal, or bench)','The need to find open space','The need to communicate clearly'], answer:[0,1], tip:'Equipment and targets change, but open space, triangles, and communication transfer 100%!', takeaway:'equipment and scoring targets change between invasion sports, while core tactics transfer', svg:null },
+      { id:'ct04', topic:'cdl_transfer', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that CHANGE from one CDL invasion sport to another (while tactics stay the same).', options:['Equipment (stick, ball, or flags)','Scoring target (hoop, goal, or bench)','The need to find open space','The need to communicate clearly'], answer:[0,1], tip:'Equipment and targets change, but open space, triangles, and communication transfer straight across!', takeaway:'equipment and scoring targets change between invasion sports, while core tactics transfer', svg:null },
 
       { id:'ct05', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Flag Football', prompt:'In CDL Flag Football, how do you stop an attacker from invading your endzone safely without tackling?', options:['Pull a flag off their waist belt','Slide-tackle their ankles','Push them over the sideline','Block them with a hockey stick'], answer:0, tip:'Flag Football keeps all the invasion tactics of American Football—spacing, routes, and goal-side defence—with zero tackling!', takeaway:'Flag Football uses flag-pulling for safe, non-contact invasion defence', svg:null },
       { id:'ct06', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Creating passing triangles and banking passes off Floor Hockey boards or Basketball backboards connect PE directly to:', options:['Geometry & angles (Maths)','Memorising historical dates','Painting watercolours','Chemical periodic tables'], answer:0, tip:'Angles of reflection and triangular passing lanes are pure Maths in action on the court and pitch!', takeaway:'passing triangles and bank shots connect invasion games directly to Geometry in Maths', svg:null },
@@ -720,7 +885,7 @@
 
       { id:'ct09', topic:'cdl_transfer', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'During a fast-paced Benchball or Floor Hockey transition, why do your heart rate and breathing speed up (Science)?', options:['Clear rising CO₂ & deliver fresh O₂','To stop blood from reaching legs','To make your shoes grip better','Because gravity increases indoors'], answer:0, tip:'Working muscles produce extra CO₂, triggering faster breathing while your heart pumps harder to clear waste and deliver fresh O₂!', takeaway:'heart rate and breathing rise during invasion transitions to clear rising CO₂ and deliver fresh O₂', svg:null },
       { id:'ct10', topic:'cdl_transfer', difficulty:'hard', type:'mcq', badge:'Rule Contrast', prompt:'Compare Basketball and Football boundary rules: what happens when the ball TOUCHES the sideline?', options:['Basketball = OUT; Football = IN play','Football = OUT; Basketball = IN play','Both are immediately OUT','Both stay IN play forever'], answer:0, tip:'Tricky contrast! In Basketball touching the line is OUT; in Football the WHOLE ball must cross the line!', takeaway:'touching the sideline is OUT in Basketball, whereas the whole ball must cross in Football', svg:null },
-      { id:'ct11', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which skill from Football does NOT transfer directly to Basketball?', options:['Kicking passes with your feet','Scanning with your head up','Forming passing triangles','Defending goal-side / basket-side'], answer:0, tip:'In Basketball kicking the ball is a violation—whereas vision, triangles, and goal-side defending transfer 100%!', takeaway:'vision, triangles, and goal-side defending transfer from Football to Basketball, but kicking does not', svg:null },
+      { id:'ct11', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which skill from Football does NOT transfer directly to Basketball?', options:['Kicking passes with your feet','Scanning with your head up','Forming passing triangles','Defending goal-side / basket-side'], answer:0, tip:'In Basketball kicking the ball is a violation—whereas vision, triangles, and goal-side defending transfer straight across!', takeaway:'vision, triangles, and goal-side defending transfer from Football to Basketball, but kicking does not', svg:null },
       { id:'ct12', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about CDL PE invasion games is FALSE?', options:['Tactics only work in one sport','Benchball uses invasion spacing','Flag Football is non-contact','Floor Hockey uses passing triangles'], answer:0, tip:'The whole magic of invasion games is that tactical IQ transfers from one sport straight to the next!', takeaway:'tactical invasion-game skills transfer across multiple PE sports rather than just one', svg:null },
 
       // ===================== 5. INVASION GAMES AROUND THE WORLD (4E, 4M, 4H) =====================
@@ -741,7 +906,7 @@
     ];
 
     // =========================================================================
-    // 2. 20s SIDELINE SCOUT BREAKS (Bench-Friendly Invasion Game Observations)
+    // 2. 20s SIDELINE SCOUT BREAKS (Observational, Non-Physical)
     // =========================================================================
     const SIDELINE_SCOUTS = [
       { emoji:'👀', title:'Space Detective', prompt:'Watch the live game for 20 seconds: spot ONE player who moves into open space WITHOUT the ball to create an easy passing lane.' },
@@ -751,16 +916,16 @@
     ];
 
     // =========================================================================
-    // 3. 4 STRICTLY SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
+    // 3. 4 SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
     // =========================================================================
     function renderSVG(spec) {
       if (!spec || !spec.type) return '';
 
       if (spec.type === 'invasion_space') {
-        // Shared pitch with "ATTACKING THIS WAY →", blue BALL carrier, two red X defenders, and 3 IDENTICAL neutral white/navy numbered spots (1, 2, 3)
+        const bannerTxt = state.lang === 'fr' ? 'ATTAQUE VERS LA DROITE →' : 'ATTACKING THIS WAY →';
         return `<svg viewBox="0 0 360 195" class="w-full max-w-[350px] h-auto" aria-label="Invasion Game Open Space Diagram">
           <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
-          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">ATTACKING THIS WAY →</text>
+          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">${bannerTxt}</text>
           <rect x="12" y="32" width="336" height="154" rx="12" fill="#E0F2FE" stroke="#004587" stroke-width="3.5"/>
           <line x1="180" y1="32" x2="180" y2="186" stroke="#004587" stroke-width="2" stroke-dasharray="5 4" opacity="0.45"/>
           <circle cx="180" cy="109" r="22" fill="none" stroke="#004587" stroke-width="2" opacity="0.45"/>
@@ -787,7 +952,6 @@
       }
 
       if (spec.type === 'game_categories') {
-        // 3 IDENTICAL neutral white/navy mini-court cards numbered 1, 2, 3, ZERO category names printed
         return `<svg viewBox="0 0 340 124" class="w-full max-w-[330px] h-auto" aria-label="Three PE Game Category Layouts">
           <!-- Card 1: Invasion (shared rectangular court with goal at each end) -->
           <rect x="16" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
@@ -816,12 +980,12 @@
       }
 
       if (spec.type === 'goal_side') {
-        // Goal on the left, red attacker with ball, and 3 IDENTICAL neutral white/navy numbered spots (1, 2, 3)
+        const goalTxt = state.lang === 'fr' ? 'BUT' : 'GOAL';
         return `<svg viewBox="0 0 360 178" class="w-full max-w-[350px] h-auto" aria-label="Goal-Side Defending Diagram">
           <rect x="16" y="16" width="328" height="146" rx="12" fill="#E0F2FE" stroke="#004587" stroke-width="3.5"/>
           <!-- Defended Goal on Left -->
           <rect x="16" y="54" width="22" height="70" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
-          <text x="27" y="93" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9" transform="rotate(-90 27 89)">GOAL</text>
+          <text x="27" y="93" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9" transform="rotate(-90 27 89)">${goalTxt}</text>
           <!-- Red Attacker A with Ball -->
           <circle cx="206" cy="89" r="16" fill="#E73037" stroke="#FFFFFF" stroke-width="2.5"/>
           <text x="206" y="94" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">A</text>
@@ -839,11 +1003,12 @@
       }
 
       if (spec.type === 'focus_card') {
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE';
         return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Invasion Games Focus'}">
           <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
           <circle cx="46" cy="37" r="16" fill="#004587"/>
           <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🗺️</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">MIDDLE SCHOOL PE</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${sub}</text>
           <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Invasion Games'}</text>
         </svg>`;
       }
@@ -1041,7 +1206,7 @@
     }
 
     // =========================================================================
-    // 6. STATE, CONFIG & LOCAL STORAGE
+    // 6. STATE, CONFIG, LOCAL STORAGE & BILINGUAL ENGINE
     // =========================================================================
     const TEACHER_ADAPTIVE_LABELS = {
       easy:   'Foundation',
@@ -1050,9 +1215,24 @@
     };
 
     const TIMER_OPTIONS = [
-      { secs: 20, icon: '⚡', label: '20s', sub: 'Quick Pace' },
-      { secs: 40, icon: '⏱️', label: '40s', sub: 'Balanced (Recommended)' },
-      { secs: 60, icon: '🧘', label: '60s', sub: 'Steady Thinker' }
+      { secs: 20, icon: '⚡', label: '20s', sub: 'Sharp & Confident', frSub: 'Très confiant' },
+      { secs: 40, icon: '⏱️', label: '40s', sub: 'Fairly Confident', frSub: 'Assez confiant' },
+      { secs: 60, icon: '🧘', label: '60s', sub: 'Building Confidence', frSub: 'En progression' }
+    ];
+
+    const LEARNING_RATINGS = [
+      { value: 1, emoji: '😵', en: 'Not at all', fr: 'Pas du tout' },
+      { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
+      { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
+      { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
+      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+    ];
+
+    const CONFIDENCE_CHANGE_OPTIONS = [
+      { value: 'much_more', emoji: '🚀', en: 'Much more confident', fr: 'Beaucoup plus confiant(e)' },
+      { value: 'bit_more',  emoji: '📈', en: 'A bit more confident', fr: 'Un peu plus confiant(e)' },
+      { value: 'same',      emoji: '➡️', en: 'About the same', fr: 'À peu près pareil' },
+      { value: 'less',      emoji: '🤔', en: 'Less confident (found gaps)', fr: 'Moins confiant(e) (points à revoir)' }
     ];
 
     const TOPIC_META = [
@@ -1080,24 +1260,29 @@
     };
 
     const STORAGE_KEY = 'cdl_ms_pe_inv_v1';
+    const LANG_STORAGE_KEY = 'cdl_ms_pe_lang';
 
     const state = {
+      lang: 'en',
       selectedTopic: 'all',
-      questionTime: 40,
+      questionTime: null,
       currentDifficulty: 'medium',
       recommendedNextDiff: 'medium',
       sessionRuns: [],
       seenQuestionIds: [],
+      studentNameDraft: '',
       diaryTimeDraft: '',
       diaryLinksDraft: '',
+      learningRating: null,
+      confidenceChange: null,
       seed: null,
       challengeTarget: null,
       questions: [],
       currentIndex: 0,
       isRedemption: false,
       missedQuestions: [],
-      runKnew: [],
-      runLearned: [],
+      runKnew: [],    // Array of { id, en }
+      runLearned: [], // Array of { id, en }
       score: 0,
       streak: 0,
       maxStreak: 0,
@@ -1105,6 +1290,8 @@
       totalMain: 12,
       topicStats: {},
       answered: false,
+      lastSelection: null,
+      lastTimedOut: false,
       tapTwoPicks: [],
       timerRemaining: 40,
       timerInterval: null,
@@ -1119,11 +1306,193 @@
     const $ = id => document.getElementById(id);
     const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
 
+    // Capture original English Playbook HTML so toggling FR -> EN restores it cleanly
+    const EN_PLAYBOOK_HTML = $('ref-modal-body').innerHTML;
+
+    function isFR() {
+      return state.lang === 'fr' && !!window.FR_DATA;
+    }
+
+    function tUI(key, fallback) {
+      if (isFR() && window.FR_DATA.ui && window.FR_DATA.ui[key] !== undefined) {
+        return window.FR_DATA.ui[key];
+      }
+      return fallback;
+    }
+
+    function getTopicLabel(key) {
+      if (isFR() && window.FR_DATA.topics && window.FR_DATA.topics[key]) {
+        return window.FR_DATA.topics[key];
+      }
+      const meta = TOPIC_META.find(t => t.key === key);
+      return meta ? meta.label : (TOPIC_NAMES[key] || key);
+    }
+
+    function getTopicShortName(key) {
+      const lbl = getTopicLabel(key);
+      return lbl.replace(/\s*\(\d+\)$/, '');
+    }
+
+    function getLocalizedQuestion(q) {
+      if (!q) return null;
+      const frQ = (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[q.id]) ? window.FR_DATA.questions[q.id] : null;
+      const order = q.optionOrder || q.options.map((_, i) => i);
+      return {
+        ...q,
+        badge: frQ ? frQ.badge : q.badge,
+        prompt: frQ ? frQ.prompt : q.prompt,
+        options: frQ ? order.map(origIdx => frQ.options[origIdx]) : q.options,
+        tip: frQ ? frQ.tip : q.tip,
+        takeaway: frQ ? frQ.takeaway : q.takeaway
+      };
+    }
+
+    function getLocalizedTakeaway(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+      if (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[item.id]) {
+        return window.FR_DATA.questions[item.id].takeaway || item.en;
+      }
+      return item.en;
+    }
+
+    function updateLangSliderUI() {
+      const btn = $('lang-toggle-btn');
+      const thumb = $('lang-slider-thumb');
+      const optEn = $('lang-opt-en');
+      const optFr = $('lang-opt-fr');
+      const fr = isFR();
+      btn.setAttribute('aria-checked', fr ? 'true' : 'false');
+      thumb.style.transform = fr ? 'translateX(33px)' : 'translateX(0px)';
+      optEn.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-white/85' : 'text-[#004587]'}`;
+      optFr.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-[#004587]' : 'text-white/85'}`;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = (lang === 'fr' && window.FR_DATA) ? 'fr' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch (e) {}
+
+      const fr = isFR();
+      document.documentElement.lang = fr ? 'fr' : 'en';
+      updateLangSliderUI();
+
+      // Header
+      $('hdr-back-full').textContent = tUI('backToHub', "Back to Coach's Corner");
+      $('hdr-back-short').textContent = tUI('backToHubShort', 'Hub');
+      $('hdr-module-title').textContent = fr ? 'Jeux d\'Invasion' : 'Invasion Games';
+      $('hdr-subtitle').textContent = tUI('headerSubtitle', 'Collège du Léman • Middle School PE');
+      $('hdr-ref-full').textContent = tUI('quickRefBtn', 'Quick Reference Guide');
+      $('hdr-ref-short').textContent = 'Guide';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+
+      // Start Screen
+      $('hero-badge').textContent = tUI('heroBadge', "🗺️ Coach's Corner • Adaptive 2-Run Session");
+      $('hero-title').textContent = fr ? 'Jeux d\'Invasion' : 'Invasion Games';
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
+      $('lbl-highscore').textContent = tUI('highScore', 'High Score');
+      $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
+      $('lbl-runs').textContent = tUI('sprintsRun', 'Sprints Run');
+      $('lbl-step1').textContent = tUI('step1Label', '1. Choose Your Learning Lens');
+      $('lbl-step2').textContent = fr
+        ? '2. ⏱️ Quel est ton niveau de confiance en jeux d\'invasion ? Choisis ton chrono :'
+        : '2. ⏱️ How sharp is your invasion games knowledge? Pick your timer:';
+      $('ref-callout-title').innerHTML = fr
+        ? window.FR_DATA.ui.refCalloutTitle
+        : 'Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Invasion Games Quick Reference Playbook →';
+      $('ref-callout-sub').textContent = tUI('refCalloutSub', 'Fast, punchy cheat-sheet covering all 5 lenses before you kick off.');
+      $('ref-callout-badge').textContent = tUI('clickToOpen', 'CLICK TO OPEN');
+      $('lbl-powerups-title').textContent = tUI('powerupsTitle', '⚡ Starting Tactical Loadout (1 of Each)');
+      $('lbl-powerups-refill').textContent = tUI('powerupsRefill', '+1 Random Refill every 5-Streak!');
+
+      // Quiz Screen static labels
+      $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
+      $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
+
+      // Results Screen static labels
+      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
+      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
+      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
+      $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
+      $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
+      $('challenge-buddy-text').textContent = tUI('challengeBuddyBtn', '🔗 Challenge a Buddy');
+      $('back-home-btn').textContent = tUI('changeLensBtn', 'Change Lens / Timer');
+      $('student-name-input').placeholder = tUI('namePlaceholder', 'Your Name (e.g. Alex M.)');
+
+      // Quick Reference Playbook Modal
+      $('ref-modal-title').textContent = fr ? '📖 Guide Rapide — Jeux d\'Invasion' : '📖 Invasion Games Quick Reference Playbook';
+      $('ref-modal-body').innerHTML = fr ? window.FR_DATA.playbookHtml : EN_PLAYBOOK_HTML;
+      $('close-ref-footer-btn').textContent = fr ? 'Prêt à jouer — Fermer' : 'Ready to Play — Close';
+
+      // Diary Sheet Modal static labels
+      $('sh-diary-title').textContent = fr ? '🗺️ Jeux d\'Invasion — Créer ta Fiche Capture d\'Écran' : '🗺️ Invasion Games — Build Your Screenshot Card';
+      $('sh-intro-text').innerHTML = fr
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+      $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
+      $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
+      $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
+      $('sh-links-label').textContent = fr ? '🔗 3. Liens avec d\'autres matières et sports' : '🔗 3. Links to Other Subjects & Sports';
+      $('sh-links-prompt').textContent = tUI('linksPrompt', 'What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?');
+      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', 'e.g. Passing triangles link to Geometry in Maths, and goal-side defending transfers across Football, Floor Hockey, and Basketball...');
+      $('sh-conf-label').textContent = fr ? '📈 4. Comment ta confiance en tes connaissances des jeux d\'invasion a-t-elle évolué ?' : '📈 4. How has your confidence in your invasion games knowledge changed?';
+      $('sh-rating-label').textContent = fr ? '🧠 5. Est-ce que cela m\'a aidé à apprendre ?' : '🧠 5. Did this help me learn?';
+      $('sh-rating-prompt').textContent = fr
+        ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
+        : 'Tap the emoji that best matches how much this session helped you learn:';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
+
+      // Re-render whichever screen/modal is currently active
+      renderStartScreen();
+      if (!screens.quiz.classList.contains('hidden')) {
+        refreshActiveQuestionLanguage();
+      }
+      if (!$('diary-modal').classList.contains('hidden')) {
+        openDiarySheet(true);
+      }
+      if (!$('fullscreen-card-modal').classList.contains('hidden')) {
+        openFullscreenCard(true);
+      }
+    }
+
+    function refreshActiveQuestionLanguage() {
+      const rawQ = state.questions[state.currentIndex];
+      if (!rawQ) return;
+      const q = getLocalizedQuestion(rawQ);
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+      $('q-format-badge').textContent = q.badge;
+      $('q-prompt').textContent = q.prompt;
+      if (q.svg) {
+        $('q-visual').innerHTML = renderSVG(q.svg);
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        const txt = q.options[idx];
+        if (txt === undefined) return;
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+      });
+      if (state.answered) {
+        $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      }
+      updateHUD();
+    }
+
     function resetSessionState() {
       state.sessionRuns = [];
       state.seenQuestionIds = [];
       state.diaryTimeDraft = '';
       state.diaryLinksDraft = '';
+      state.learningRating = null;
+      state.confidenceChange = null;
+      state.currentDifficulty = 'medium';
+      state.recommendedNextDiff = 'medium';
     }
 
     function getStats() {
@@ -1211,7 +1580,7 @@
         b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
           active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
         }`;
-        b.textContent = t.label;
+        b.textContent = getTopicLabel(t.key);
         b.onclick = () => {
           SFX.snap();
           if (state.selectedTopic !== t.key) {
@@ -1223,11 +1592,12 @@
         box.appendChild(b);
       });
 
-      // 2. Timer Choice Pills
+      // 2. Timer Choice Pills (No Default Selected)
       const tBox = $('timer-pills');
       tBox.innerHTML = '';
       TIMER_OPTIONS.forEach(opt => {
         const active = state.questionTime === opt.secs;
+        const sub = isFR() ? opt.frSub : opt.sub;
         const b = document.createElement('button');
         b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
           active
@@ -1237,7 +1607,7 @@
         b.innerHTML = `
           <div>
             <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
-            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${opt.sub}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${sub}</div>
           </div>
           <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
             active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
@@ -1250,14 +1620,30 @@
         tBox.appendChild(b);
       });
 
-      const nextRunNum = state.sessionRuns.length === 0 ? 1 : state.sessionRuns.length + 1;
-      $('start-btn-label').textContent = `START RUN ${nextRunNum} — 12 QUESTIONS`;
+      // Enable/disable Start Button based on whether a timer has been picked
+      const startBtn = $('start-quiz-btn');
+      const startArrow = $('start-btn-arrow');
+      const nextRunNum = state.sessionRuns.length + 1;
+      if (state.questionTime === null) {
+        startBtn.disabled = true;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-slate-400 text-xl';
+        $('start-btn-label').textContent = isFR()
+          ? `CHOISIS UN CHRONO CI-DESSUS POUR LA MANCHE ${nextRunNum}`
+          : `PICK A TIMER ABOVE TO START RUN ${nextRunNum}`;
+      } else {
+        startBtn.disabled = false;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-[#FBBA07] text-xl';
+        const runPrefix = tUI('startRunPrefix', 'START RUN');
+        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
+      }
 
       if (state.challengeTarget !== null) {
         $('challenge-banner').classList.remove('hidden');
         $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
-        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
-        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+        $('challenge-topic-note').textContent = `• ${getTopicLabel(state.selectedTopic)}`;
       } else {
         $('challenge-banner').classList.add('hidden');
       }
@@ -1355,7 +1741,7 @@
     }
 
     // =========================================================================
-    // 8. SILENT ADAPTIVE 2-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
     function buildQuestionBatch(targetDiff, rng) {
       const basePool = state.selectedTopic === 'all'
@@ -1385,7 +1771,7 @@
         }
       });
 
-      // Pass 2: if still < 12 (e.g. Run 2 on a single 12-question lens), pad from remaining pool without duplicates
+      // Pass 2: if still < 12 (e.g. Run 2+ on a single 12-question lens), pad from remaining pool without duplicates
       if (picked.length < 12) {
         diffOrder.forEach(d => {
           if (picked.length >= 12) return;
@@ -1405,13 +1791,14 @@
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
+      if (!state.questionTime) {
+        showToast(isFR() ? '⏱️ Choisis d\'abord ton chrono !' : '⏱️ Please pick a timer first!');
+        return;
+      }
       SFX.init();
       SFX.snap();
 
-      if (state.sessionRuns.length >= 2) {
-        resetSessionState();
-      }
-
+      // Keep Run 3, 4+ intact (only resetSessionState() when switching lenses)
       if (forcedDifficulty) {
         state.currentDifficulty = forcedDifficulty;
       } else if (state.sessionRuns.length === 0) {
@@ -1433,7 +1820,12 @@
         const ans = Array.isArray(q.answer)
           ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
           : mix.findIndex(x => x.origIdx === q.answer);
-        return { ...q, options: mix.map(x => x.text), answer: ans };
+        return {
+          ...q,
+          optionOrder: mix.map(x => x.origIdx),
+          options: mix.map(x => x.text),
+          answer: ans
+        };
       });
 
       Object.assign(state, {
@@ -1468,7 +1860,7 @@
     function updateHUD() {
       const runNum = state.sessionRuns.length + 1;
       $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
-      $('hud-run-badge').textContent = `Run ${runNum}`;
+      $('hud-run-badge').textContent = `${tUI('runLabel', 'Run')} ${runNum}`;
       $('hud-score').textContent = state.score.toLocaleString();
       $('hud-streak').textContent = state.streak;
       $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
@@ -1555,11 +1947,11 @@
     }
 
     function loadQuestion() {
-      const q = state.questions[state.currentIndex];
-      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      const q = getLocalizedQuestion(state.questions[state.currentIndex]);
+      Object.assign(state, { answered: false, lastSelection: null, lastTimedOut: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
       $('feedback-drawer').classList.add('hidden');
       $('timer-freeze-overlay').classList.add('hidden');
-      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
 
       const styles = {
         mcq:    'bg-[#004587]/10 text-[#004587]',
@@ -1610,7 +2002,7 @@
 
     function startTimer() {
       clearInterval(state.timerInterval);
-      const totalSecs = state.questionTime;
+      const totalSecs = state.questionTime || 40;
       state.timerRemaining = totalSecs;
       const bar = $('timer-bar');
       bar.style.width = '100%';
@@ -1655,21 +2047,28 @@
 
     function evaluateAnswer(sel, timedOut) {
       state.answered = true;
+      state.lastSelection = sel;
+      state.lastTimedOut = timedOut;
       clearInterval(state.timerInterval);
-      const q = state.questions[state.currentIndex];
+      const rawQ = state.questions[state.currentIndex];
+      const q = getLocalizedQuestion(rawQ);
       const ok = !timedOut && (q.type === 'taptwo'
         ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
         : sel === q.answer);
 
       if (!state.isRedemption) {
-        if (!state.seenQuestionIds.includes(q.id)) state.seenQuestionIds.push(q.id);
-        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
-        state.topicStats[q.topic].total += 1;
+        if (!state.seenQuestionIds.includes(rawQ.id)) state.seenQuestionIds.push(rawQ.id);
+        if (!state.topicStats[rawQ.topic]) state.topicStats[rawQ.topic] = { correct: 0, total: 0 };
+        state.topicStats[rawQ.topic].total += 1;
         if (ok) {
-          state.topicStats[q.topic].correct += 1;
-          if (q.takeaway && !state.runKnew.includes(q.takeaway)) state.runKnew.push(q.takeaway);
+          state.topicStats[rawQ.topic].correct += 1;
+          if (rawQ.takeaway && !state.runKnew.some(x => x.id === rawQ.id)) {
+            state.runKnew.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
         } else {
-          if (q.takeaway && !state.runLearned.includes(q.takeaway)) state.runLearned.push(q.takeaway);
+          if (rawQ.takeaway && !state.runLearned.some(x => x.id === rawQ.id)) {
+            state.runLearned.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
         }
       }
 
@@ -1695,7 +2094,7 @@
           state.streak += 1;
           state.maxStreak = Math.max(state.maxStreak, state.streak);
         }
-        const base = Math.round(400 + (state.timerRemaining / state.questionTime) * 600);
+        const base = Math.round(400 + (state.timerRemaining / (state.questionTime || 40)) * 600);
         delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
         state.score += delta;
         SFX.correct(state.streak);
@@ -1718,7 +2117,7 @@
           state.score = Math.max(0, state.score - 300);
         }
         if (!state.isRedemption) {
-          state.missedQuestions.push(q);
+          state.missedQuestions.push(rawQ);
           if (state.activeShield) {
             showToast('🛡️ Streak Shield protected your multiplier!');
           } else {
@@ -1735,9 +2134,11 @@
         ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
       }`;
       $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
-      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-status-title').textContent = ok
+        ? (state.isRedemption ? tUI('redeemed', 'Redeemed!') : tUI('spotOn', 'Spot On!'))
+        : (timedOut ? tUI('timesUp', "Time's Up!") : tUI('missedIt', 'Missed It!'));
       $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
-      $('fb-tip').textContent = `Coach's Tip: ${q.tip}`;
+      $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
       updateHUD();
     }
 
@@ -1759,7 +2160,7 @@
     }
 
     // =========================================================================
-    // 9. RESULTS, REFLECTION DIARY SHEET, TEACHER LINK & SIDELINE SCOUT
+    // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
     function finishQuiz() {
       clearInterval(state.timerInterval);
@@ -1770,7 +2171,7 @@
       const runRecord = {
         runNumber: state.sessionRuns.length + 1,
         difficulty: state.currentDifficulty,
-        timerSec: state.questionTime,
+        timerSec: state.questionTime || 40,
         score: state.score,
         correct: state.correctCount,
         total: state.totalMain,
@@ -1783,17 +2184,20 @@
 
       const r = getRank(state.score);
       $('res-rank-icon').textContent = r.icon;
-      $('res-run-subtitle').textContent = `Run ${runRecord.runNumber} Final Score`;
+      $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${runRecord.runNumber} Final Score`;
       $('res-score').textContent = state.score.toLocaleString();
       $('res-rank-label').textContent = `${r.name} Rank`;
-      $('res-time-badge').textContent = `⏱️ ${state.questionTime}s Timer`;
+      $('res-time-badge').textContent = `⏱️ ${runRecord.timerSec}s Timer`;
       $('res-accuracy').textContent = `${acc}%`;
       $('res-streak').textContent = `${state.maxStreak} 🔥`;
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
-      // Silent Adaptive Logic for Run 2 (no mention of difficulty to students)
+      // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
       const recCard = $('coach-rec-card');
-      if (state.sessionRuns.length === 1) {
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      const fr = isFR();
+      if (state.sessionRuns.length < 2) {
         recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
@@ -1802,11 +2206,24 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = 'Ready for Run 2!';
-        $('coach-rec-text').textContent = 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.';
-        $('coach-rec-btn').textContent = 'Start Run 2 →';
+        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
+        $('coach-rec-text').textContent = fr
+          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
+          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
+          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
       } else {
         recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
+          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
 
       const cb = $('res-challenge-banner');
@@ -1825,7 +2242,7 @@
         const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
         return `<div>
           <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
             <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -1842,146 +2259,392 @@
       $('sh-links-print').textContent = $('sh-links-reflection').value;
     }
 
-    function openDiarySheet() {
-      SFX.snap();
-      const studentName = ($('student-name-input').value || '').trim() || 'Student';
-      const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+    // Render 5-Emoji "Did this help me learn?" Clicker
+    function renderRatingButtons() {
+      const row = $('sh-rating-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      LEARNING_RATINGS.forEach(item => {
+        const active = state.learningRating === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile p-2 rounded-xl border-2 flex flex-col items-center justify-center gap-1 text-center ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-md scale-[1.03]'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <span class="text-2xl sm:text-3xl leading-none">${item.emoji}</span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight">${fr ? item.fr : item.en}</span>
+        `;
+        b.onclick = () => {
+          SFX.snap();
+          state.learningRating = item.value;
+          renderRatingButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Render Confidence Change Multiple Choice Buttons
+    function renderConfidenceButtons() {
+      const row = $('sh-conf-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      CONFIDENCE_CHANGE_OPTIONS.forEach(item => {
+        const active = state.confidenceChange === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile px-3 py-2.5 rounded-xl border-2 text-left flex items-center gap-2 text-xs sm:text-sm font-bold ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `<span class="text-lg shrink-0">${item.emoji}</span><span class="leading-tight">${fr ? item.fr : item.en}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.confidenceChange = item.value;
+          renderConfidenceButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Gate Full-Screen Screenshot Card until ALL 5 required boxes are completed
+    function updateDiaryGate() {
+      const nameOk = $('student-name-input').value.trim().length >= 2;
+      const timeOk = $('sh-time-reflection').value.trim().length >= 6;
+      const linksOk = $('sh-links-reflection').value.trim().length >= 6;
+      const confOk = state.confidenceChange !== null;
+      const ratingOk = state.learningRating !== null;
+
+      const setBoxStyle = (boxId, badgeId, ok) => {
+        const box = $(boxId);
+        const badge = $(badgeId);
+        if (ok) {
+          box.className = 'bg-emerald-50/50 border-2 border-emerald-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('doneBadge', '✓ Done');
+        } else {
+          box.className = 'bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('requiredBadge', 'Required');
+        }
+      };
+
+      setBoxStyle('sh-name-box', 'sh-name-badge', nameOk);
+      setBoxStyle('sh-time-box', 'sh-time-badge', timeOk);
+      setBoxStyle('sh-links-box', 'sh-links-badge', linksOk);
+      setBoxStyle('sh-conf-box', 'sh-conf-badge', confOk);
+      setBoxStyle('sh-rating-box', 'sh-rating-badge', ratingOk);
+
+      const doneCount = [nameOk, timeOk, linksOk, confOk, ratingOk].filter(Boolean).length;
+      const allOk = doneCount === 5;
+      const fsBtn = $('open-fullscreen-card-btn');
+      fsBtn.disabled = !allOk;
+
+      const fr = isFR();
+      if (allOk) {
+        fsBtn.className = 'animate-soft-pulse btn-tactile flex-1 py-3.5 px-5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md';
+        $('sh-gate-warning').classList.add('hidden');
+      } else {
+        fsBtn.className = 'btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed';
+        $('sh-gate-warning').textContent = fr
+          ? `⚠️ Complète les 5 encadrés ci-dessus (${doneCount} / 5 faits) pour débloquer ta Fiche Capture d'Écran`
+          : `⚠️ Complete all 5 highlighted boxes above (${doneCount} / 5 done) to unlock your Full-Screen Screenshot Card`;
+        $('sh-gate-warning').classList.remove('hidden');
+      }
+    }
+
+    function getExtraRunsTakeaways() {
+      if (state.sessionRuns.length < 3) return [];
+      const seenIds = new Set();
+      state.sessionRuns.slice(0, 2).forEach(r => {
+        r.knewList.forEach(item => seenIds.add(item.id));
+        r.learnedList.forEach(item => seenIds.add(item.id));
+      });
+      const extraLearned = [];
+      const extraAll = [];
+      state.sessionRuns.slice(2).forEach(r => {
+        r.learnedList.forEach(item => {
+          if (!extraLearned.some(x => x.id === item.id)) extraLearned.push(item);
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+        r.knewList.forEach(item => {
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+      });
+      return extraAll.length > 0 ? extraAll : extraLearned;
+    }
+
+    function openDiarySheet(silent = false) {
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
       const r1 = state.sessionRuns[0] || null;
       const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
 
       $('sh-name').textContent = studentName;
       $('sh-date').textContent = formatAsciiTimestamp();
-      $('sh-lens').textContent = meta ? meta.label : 'All 5 Lenses';
+      $('sh-lens').textContent = getTopicLabel(state.selectedTopic);
 
       // Summary Pills Strip
       const pills = [];
       if (r1) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
       }
       if (r2) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+      }
+      if (extraCount > 0) {
+        const extraTxt = fr
+          ? `🚀 +${extraCount} manche${extraCount > 1 ? 's' : ''} supplémentaire${extraCount > 1 ? 's' : ''}`
+          : `🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}`;
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">${extraTxt}</span>`);
       }
       $('sh-runs-strip').innerHTML = pills.join('');
 
-      // Preserve student-typed drafts; only pre-fill if draft is empty
-      if (!state.diaryTimeDraft) {
+      // Dynamic confidence-based timer prompt above textarea (textarea itself starts EMPTY!)
+      if (fr) {
         if (r1 && r2 && r1.timerSec !== r2.timerSec) {
-          state.diaryTimeDraft = `I chose ${r1.timerSec} seconds on Run 1 and ${r2.timerSec} seconds on Run 2 because `;
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi ${r1.timerSec}s à la Manche 1 et ${r2.timerSec}s à la Manche 2 selon ton niveau de confiance ?`;
         } else {
-          const sec = r1 ? r1.timerSec : state.questionTime;
-          state.diaryTimeDraft = `I chose ${sec} seconds per question because `;
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi le chrono de ${sec} secondes selon ton niveau de confiance ?`;
+        }
+      } else {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2 based on your confidence?`;
+        } else {
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer based on your confidence?`;
         }
       }
-      $('sh-time-reflection').value = state.diaryTimeDraft;
 
-      if (!state.diaryLinksDraft) {
-        state.diaryLinksDraft = 'This links to [another PE sport / Geography / Maths / Science / History] because ';
-      }
+      // Restore only what the student has actually typed (starts completely empty)
+      $('student-name-input').value = state.studentNameDraft;
+      $('sh-time-reflection').value = state.diaryTimeDraft;
       $('sh-links-reflection').value = state.diaryLinksDraft;
 
       // Run 1 Content
       if (r1) {
-        $('sh-run1-heading').textContent = 'Run 1 Reflection';
-        $('sh-r1-knew-title').textContent = '✅ In my first run, I knew that...';
+        $('sh-run1-heading').textContent = fr ? 'Réflexion Manche 1' : 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = tUI('r1KnewTitle', '✅ In my first run, I knew that...');
+        $('sh-r1-learned-title').textContent = tUI('r1LearnedTitle', '💡 In my first run, I learned that...');
         $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
-          ? r1.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I completed my first practice run and now know which areas to review!</li>';
+          ? r1.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai terminé ma première manche et repéré les points à réviser !</li>' : '<li>I completed my first practice run and now know which areas to review!</li>');
         $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
-          ? r1.learnedList.map(t => `<li>${t}.</li>`).join('')
-          : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>';
+          ? r1.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 1 — prêt pour la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>');
       }
 
       // Run 2 Content
       const r2Box = $('sh-run2-container');
       if (r2) {
         const r2Knew = r2.knewList.length > 0
-          ? r2.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I kept practising and pushing my Invasion Games knowledge!</li>';
+          ? r2.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai continué à progresser en Jeux d\'Invasion !</li>' : '<li>I kept practising and pushing my Invasion Games knowledge!</li>');
         const r2Learned = r2.learnedList.length > 0
-          ? r2.learnedList.map(t => `<li>${t}.</li>`).join('')
-          : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>';
+          ? r2.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 2 — super progrès !</li>' : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>');
         r2Box.innerHTML = `
           <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 2 Reflection</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Réflexion Manche 2' : 'Run 2 Reflection'}</div>
             <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-emerald-800 mb-1">✅ Then in my second run, I knew that...</div>
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">${fr ? tUI('r2KnewTitle', '🔄 Puis lors de ma deuxième manche, je savais que...') : '🔄 Then in my second run, I knew that...'}</div>
               <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
             </div>
             <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-amber-900 mb-1">💡 And in my second run, I learned that...</div>
+              <div class="text-xs font-extrabold text-amber-900 mb-1">${fr ? tUI('r2LearnedTitle', '🎯 Et lors de ma deuxième manche, j\'ai appris que...') : '🎯 And in my second run, I learned that...'}</div>
               <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
             </div>
           </div>`;
       } else {
         r2Box.innerHTML = `
           <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Run 2 Not Completed Yet</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${fr ? 'Manche 2 non terminée' : 'Run 2 Not Completed Yet'}</div>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
-              Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!
+              ${fr ? 'Termine la <strong>Manche 2</strong> pour débloquer la section de réflexion correspondante !' : 'Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!'}
             </p>
           </div>`;
       }
 
+      // Run 3+ Extra Runs Content
+      const extraBox = $('sh-extra-runs-container');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.length > 0
+          ? extraTakeaways.slice(0, 6).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai renforcé mes connaissances en Jeux d\'Invasion et continué à progresser !</li>' : '<li>I reinforced my Invasion Games knowledge and kept my score climbing!</li>');
+        const extraHeading = fr
+          ? `${tUI('extraRunsPrefix', '🚀 J\'ai ensuite fait')} ${extraCount} ${tUI('extraRunsMid', 'manche(s) supplémentaire(s), et j\'ai aussi appris que...')}`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...`;
+        extraBox.innerHTML = `
+          <div class="rounded-xl border-2 border-[#1EB9DC] p-3.5 space-y-2 bg-sky-50/60">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ${extraHeading}
+            </div>
+            <ul id="sh-extra-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${extraItems}</ul>
+          </div>`;
+      } else {
+        extraBox.innerHTML = '';
+      }
+
       syncPrintMirrors();
+      renderConfidenceButtons();
+      renderRatingButtons();
+      updateDiaryGate();
       $('diary-modal').classList.remove('hidden');
     }
 
-    function copyDiarySheetAsText() {
-      const r1 = state.sessionRuns[0];
+    function openFullscreenCard(silent = false) {
+      if ($('open-fullscreen-card-btn').disabled) return;
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
+      const r1 = state.sessionRuns[0] || null;
       const r2 = state.sessionRuns[1] || null;
-      const lines = [
-        `COLLÈGE DU LÉMAN — MIDDLE SCHOOL PE COACH'S CORNER REFLECTION`,
-        `Module: Invasion Games | Lens: ${$('sh-lens').textContent}`,
-        `Student: ${$('sh-name').textContent} | Date: ${$('sh-date').textContent}`,
-        ``
-      ];
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
+
+      $('fs-title').textContent = fr ? '🗺️ JEUX D\'INVASION • BILAN COACH\'S CORNER' : "🗺️ INVASION GAMES • COACH'S CORNER SUMMARY";
+      $('fs-name').textContent = studentName;
+      $('fs-date').textContent = formatAsciiTimestamp();
+      $('fs-lens').textContent = getTopicLabel(state.selectedTopic);
+
+      // Header Badges (Selected Rating + Run Scores)
+      const badges = [];
+      const ratingObj = LEARNING_RATINGS.find(x => x.value === state.learningRating);
+      if (ratingObj) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] shadow-sm">${ratingObj.emoji} ${fr ? ratingObj.fr : ratingObj.en}</span>`);
+      }
       if (r1) {
-        lines.push(`Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white font-extrabold text-[11px]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} • ${r1.accuracy}%</span>`);
       }
       if (r2) {
-        lines.push(`Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#1EB9DC]/30 border border-[#1EB9DC] text-white font-extrabold text-[11px]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} • ${r2.accuracy}%</span>`);
       }
-      lines.push(``, `MY TIME CHOICE:`, $('sh-time-reflection').value.trim(), ``);
+      if (extraCount > 0) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-emerald-500/30 border border-emerald-300 text-white font-extrabold text-[11px]">🚀 +${extraCount} ${fr ? 'manche(s)' : (extraCount === 1 ? 'run' : 'runs')}</span>`);
+      }
+      $('fs-header-badges').innerHTML = badges.join('');
 
+      // Left Column: Compact Run 1, Run 2, Run 3+
+      const capItem = txt => {
+        const c = txt.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+        return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+      };
+
+      const leftCards = [];
       if (r1) {
-        lines.push(`IN MY FIRST RUN, I KNEW THAT...`);
-        Array.from($('sh-r1-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
-        lines.push(``, `IN MY FIRST RUN, I LEARNED THAT...`);
-        Array.from($('sh-r1-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        const r1Knew = r1.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>Première manche terminée !</li>' : '<li>Completed my first practice run!</li>');
+        const r1Learned = r1.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 1 !</li>' : '<li>🎉 100% accuracy on Run 1!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/20 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 1' : 'Run 1'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '✅ Je savais que...' : '✅ I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '💡 J\'ai appris que...' : '💡 I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Learned}</ul>
+            </div>
+          </div>`);
       }
+
       if (r2) {
-        lines.push(``, `THEN IN MY SECOND RUN, I KNEW THAT...`);
-        Array.from($('sh-r2-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
-        lines.push(``, `AND IN MY SECOND RUN, I LEARNED THAT...`);
-        Array.from($('sh-r2-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${li.textContent}`));
+        const r2Knew = r2.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai continué à progresser !</li>' : '<li>Kept building my Invasion Games knowledge!</li>');
+        const r2Learned = r2.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 2!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07] shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 2' : 'Run 2'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '🔄 Puis je savais que...' : '🔄 Then I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '🎯 Et j\'ai appris que...' : '🎯 And I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Learned}</ul>
+            </div>
+          </div>`);
+      } else {
+        leftCards.push(`
+          <div class="bg-white/70 rounded-xl p-3 border-2 border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">
+            ${fr ? 'Manche 2 non terminée' : 'Run 2 not completed yet'}
+          </div>`);
       }
-      lines.push(``, `LINKS TO OTHER SUBJECTS & SPORTS:`, $('sh-links-reflection').value.trim());
 
-      copyTextToClipboard(lines.join('\n'), '📋 Reflection Sheet copied as text!');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai renforcé mes connaissances en Jeux d\'Invasion !</li>' : '<li>Reinforced my Invasion Games knowledge!</li>');
+        const extraHeading = fr
+          ? `🚀 J'ai ensuite fait ${extraCount} manche(s) de plus, et j'ai aussi appris...`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned...`;
+        leftCards.push(`
+          <div class="bg-sky-50/80 rounded-xl p-2.5 border-2 border-[#1EB9DC] shadow-sm">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">${extraHeading}</div>
+            <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 space-y-0.5">${extraItems}</ul>
+          </div>`);
+      }
+      $('fs-left-col').innerHTML = leftCards.join('');
+
+      // Right Column: Reflections & Accuracy Bars
+      $('fs-time-heading').textContent = fr ? '⏱️ Mon choix de chrono' : '⏱️ My Time Choice';
+      $('fs-time-text').textContent = $('sh-time-reflection').value.trim();
+      $('fs-links-heading').textContent = fr ? '🔗 Liens avec d\'autres matières et sports' : '🔗 Links to Other Subjects & Sports';
+      $('fs-links-text').textContent = $('sh-links-reflection').value.trim();
+      $('fs-conf-heading').textContent = fr ? '📈 Évolution de ma confiance' : '📈 Confidence Change';
+      const confObj = CONFIDENCE_CHANGE_OPTIONS.find(x => x.value === state.confidenceChange);
+      $('fs-conf-badge').textContent = confObj ? `${confObj.emoji} ${fr ? confObj.fr : confObj.en}` : '—';
+      $('fs-acc-heading').textContent = fr ? '📊 Précision par axe (dernière manche)' : '📊 Lens Accuracy (Latest Run)';
+
+      $('fs-acc-bars').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-[11px] font-bold mb-0.5">
+            <span class="text-slate-700 truncate pr-2">${getTopicShortName(k)}</span>
+            <span class="text-[#004587] shrink-0">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('fullscreen-card-modal').classList.remove('hidden');
     }
 
-    function copyTeacherLink() {
-      const name = ($('student-name-input').value || '').trim();
-      if (!name) {
-        showToast('⚠️ Please enter your name first!');
-        $('student-name-input').focus();
-        return;
-      }
-      const timeStr = formatAsciiTimestamp();
-      const token = encodeReportToken(name, timeStr, state.selectedTopic, state.sessionRuns, state.topicStats);
-      const url = `${window.location.origin}${window.location.pathname}?r=${token}`;
-      copyTextToClipboard(url, '🔒 Verified Teacher Score Link copied! Paste it into your diary.');
-    }
 
     function copyChallengeLink() {
       const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
       const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
-      copyTextToClipboard(url, '🔗 Buddy Challenge link copied! Send it to a classmate.');
+      copyTextToClipboard(url, isFR() ? '🔗 Lien de défi copié ! Envoie-le à un camarade.' : '🔗 Buddy Challenge link copied! Send it to a classmate.');
     }
 
     function openSidelineScout() {
       SFX.snap();
-      const p = SIDELINE_SCOUTS[Math.floor(Math.random() * SIDELINE_SCOUTS.length)];
+      const pool = (isFR() && window.FR_DATA.scouts && window.FR_DATA.scouts.length) ? window.FR_DATA.scouts : SIDELINE_SCOUTS;
+      const p = pool[Math.floor(Math.random() * pool.length)];
       $('reset-emoji').textContent = p.emoji;
       $('reset-title').textContent = p.title;
       $('reset-prompt').textContent = p.prompt;
@@ -2006,12 +2669,12 @@
     }
 
     // =========================================================================
-    // 10. EVENT LISTENERS & BOOT
+    // 10. EVENT LISTENERS, BILINGUAL SLIDER & BOOT
     // =========================================================================
     $('sound-toggle-btn').onclick = () => {
       SFX.enabled = !SFX.enabled;
       $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
-      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
       if (SFX.enabled) SFX.snap();
     };
     $('brand-home-btn').onclick = () => {
@@ -2045,23 +2708,30 @@
     $('close-report-x').onclick = closeReport;
     $('close-report-btn').onclick = closeReport;
 
-    // Reflection Diary Modal
-    $('open-diary-sheet-btn').onclick = openDiarySheet;
+    // Reflection Diary & Full-Screen Card Modals
+    $('open-diary-sheet-btn').onclick = () => openDiarySheet(false);
     $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
     $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('student-name-input').addEventListener('input', e => {
+      state.studentNameDraft = e.target.value;
+      $('sh-name').textContent = e.target.value.trim() || (isFR() ? 'Élève' : 'Student');
+      updateDiaryGate();
+    });
     $('sh-time-reflection').addEventListener('input', e => {
       state.diaryTimeDraft = e.target.value;
       syncPrintMirrors();
+      updateDiaryGate();
     });
     $('sh-links-reflection').addEventListener('input', e => {
       state.diaryLinksDraft = e.target.value;
       syncPrintMirrors();
+      updateDiaryGate();
     });
-    $('print-diary-btn').onclick = () => {
-      syncPrintMirrors();
-      window.print();
+    $('open-fullscreen-card-btn').onclick = () => openFullscreenCard(false);
+    $('close-fullscreen-card-btn').onclick = () => {
+      SFX.snap();
+      $('fullscreen-card-modal').classList.add('hidden');
     };
-    $('copy-diary-text-btn').onclick = copyDiarySheetAsText;
 
     // Quiz Flow
     $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
@@ -2071,21 +2741,36 @@
     $('sideline-scout-btn').onclick = openSidelineScout;
     $('reset-skip-btn').onclick = () => closeSidelineScout(false);
     $('reset-done-btn').onclick = () => closeSidelineScout(true);
-    $('copy-teacher-link-btn').onclick = copyTeacherLink;
     $('challenge-buddy-btn').onclick = copyChallengeLink;
     $('back-home-btn').onclick = () => {
       renderStartScreen();
       showScreen('start');
     };
 
+    // Modal-guarded Space / Enter shortcut
     document.addEventListener('keydown', e => {
-      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal']
+      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal', 'fullscreen-card-modal']
         .every(id => $(id).classList.contains('hidden'));
       if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered && noModalOpen) {
         e.preventDefault();
         nextQuestion();
       }
     });
+
+    // Bilingual EN | FR Pill Slider Switch (activates automatically when fr.js is loaded)
+    if (window.FR_DATA) {
+      const langBtn = $('lang-toggle-btn');
+      langBtn.classList.remove('hidden');
+      langBtn.onclick = () => {
+        SFX.snap();
+        applyLanguage(state.lang === 'en' ? 'fr' : 'en');
+      };
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+      } catch (e) {}
+      applyLanguage(savedLang);
+    }
 
     checkURLParams();
     renderStartScreen();
