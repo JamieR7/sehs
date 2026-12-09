@@ -129,28 +129,30 @@
       <div class="flex items-center gap-2.5 sm:gap-3">
         <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
           <span>←</span>
-          <span class="hidden md:inline">Back to Coach's Corner</span>
-          <span class="md:hidden">Hub</span>
+          <span id="hdr-back-full" class="hidden md:inline">Back to Coach's Corner</span>
+          <span id="hdr-back-short" class="md:hidden">Hub</span>
         </a>
         <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
         <button id="brand-home-btn" class="text-left focus:outline-none">
           <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
-            Football (Soccer) <span class="text-[#1EB9DC]">Coach's Corner</span>
+            <span id="hdr-module-title">Football (Soccer)</span> <span class="text-[#1EB9DC]">Coach's Corner</span>
           </div>
-          <div class="text-[11px] text-slate-500 font-medium leading-tight">
+          <div id="hdr-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">
             Collège du Léman • Middle School PE
           </div>
         </button>
       </div>
       <div class="flex items-center gap-2 shrink-0">
-        <!-- Bilingual Toggle (Hidden by default unless fr.js loads window.FR_DATA) -->
-        <button id="lang-toggle-btn" class="hidden btn-tactile inline-flex items-center gap-1 px-3 py-2 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white text-xs font-extrabold border border-[#004587] shadow-sm" aria-label="Toggle Language">
-          <span id="lang-label">FR</span>
+        <!-- Sleek EN | FR Pill Slider Switch (Hidden by default unless fr.js loads window.FR_DATA) -->
+        <button id="lang-toggle-btn" role="switch" aria-checked="false" aria-label="Toggle Language EN / FR" class="hidden w-[72px] h-8 rounded-full p-0.5 relative inline-flex items-center bg-[#004587] border border-[#004587] shadow-sm cursor-pointer select-none focus:outline-none">
+          <span id="lang-slider-thumb" class="absolute top-0.5 left-0.5 w-[33px] h-[26px] rounded-full bg-[#FBBA07] transition-transform duration-200 shadow-sm"></span>
+          <span id="lang-opt-en" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-[#004587]">EN</span>
+          <span id="lang-opt-fr" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-white/85">FR</span>
         </button>
         <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
           <span>📖</span>
-          <span class="hidden sm:inline">Quick Reference Guide</span>
-          <span class="sm:hidden">Guide</span>
+          <span id="hdr-ref-full" class="hidden sm:inline">Quick Reference Guide</span>
+          <span id="hdr-ref-short" class="sm:hidden">Guide</span>
         </button>
         <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
           <span id="sound-icon">🔊</span>
@@ -199,20 +201,20 @@
       <div class="cdl-card p-6 sm:p-8">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           <div>
-            <span class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+            <span id="hero-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
               ⚽ Coach's Corner • Adaptive 2-Run Session
             </span>
-            <h1 class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+            <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
               Football (Soccer)
             </h1>
-            <p class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+            <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
               60 Middle School PE questions across 5 lenses. Complete Run 1, take on a second set of fresh questions in Run 2, and screenshot your Reflection Diary Sheet!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
             <div id="start-rank-icon" class="text-3xl">🌱</div>
             <div>
-              <div class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="lbl-your-rank" class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
               <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
             </div>
           </div>
@@ -221,28 +223,28 @@
         <!-- Local Progress Stats -->
         <div class="grid grid-cols-3 gap-3 mb-6">
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="lbl-highscore" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
             <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="lbl-beststreak" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
             <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
-            <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="lbl-runs" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
             <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
           </div>
         </div>
 
         <!-- 1. Lens Filter Chips -->
         <div class="mb-5">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="lbl-step1" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
           <div id="topic-pills" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- 2. Selectable Timer -->
         <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
-          <div class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+          <div id="lbl-step2" class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
             2. ⏱️ How much time do you think you need per question?
           </div>
           <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
@@ -253,15 +255,15 @@
           <div class="flex items-center gap-3">
             <span class="text-2xl sm:text-3xl shrink-0">📖</span>
             <div>
-              <div class="font-extrabold text-sm sm:text-base text-[#004587]">
+              <div id="ref-callout-title" class="font-extrabold text-sm sm:text-base text-[#004587]">
                 Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Football Quick Reference Playbook →
               </div>
-              <div class="text-xs text-slate-600 font-medium mt-0.5">
+              <div id="ref-callout-sub" class="text-xs text-slate-600 font-medium mt-0.5">
                 Fast, punchy cheat-sheet covering all 5 lenses before you kick off.
               </div>
             </div>
           </div>
-          <span class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+          <span id="ref-callout-badge" class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
             CLICK TO OPEN
           </span>
         </button>
@@ -276,8 +278,8 @@
       <!-- Tactical Power-Ups Preview Strip -->
       <div class="cdl-card p-5">
         <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
-          <span>⚡ Starting Tactical Loadout (1 of Each)</span>
-          <span class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+          <span id="lbl-powerups-title">⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span id="lbl-powerups-refill" class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
           <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
@@ -354,7 +356,7 @@
           <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
           <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
           <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
-            <span>✌️</span> Select TWO answers — auto-submits on your 2nd tap!
+            <span>✌️</span> <span id="taptwo-helper-text">Select TWO answers — auto-submits on your 2nd tap!</span>
           </div>
           <div id="q-options" class="grid gap-3"></div>
         </div>
@@ -429,7 +431,7 @@
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span>📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -439,10 +441,10 @@
 
         <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
           <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
-            <span>📖 Click to Review the Quick Reference Playbook</span>
+            <span id="res-open-ref-text">📖 Click to Review the Quick Reference Playbook</span>
           </button>
           <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
-            <span>🔗 Challenge a Buddy</span>
+            <span id="challenge-buddy-text">🔗 Challenge a Buddy</span>
           </button>
           <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
         </div>
@@ -459,7 +461,7 @@
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input id="student-name-input" type="text" maxlength="32" placeholder="Your Name (e.g. Alex M.)" class="flex-1 px-4 py-3 rounded-full border-2 border-slate-200 focus:border-[#004587] focus:outline-none text-sm font-bold text-[#004587] bg-white" />
           <button id="copy-teacher-link-btn" class="btn-tactile shrink-0 py-3 px-6 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm shadow-sm flex items-center justify-center gap-2">
-            <span>📋 Copy Teacher Score Link</span>
+            <span id="copy-teacher-link-text">📋 Copy Teacher Score Link</span>
           </button>
         </div>
       </div>
@@ -479,7 +481,7 @@
       <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
         <div>
           <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
-          <h3 class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">⚽ Football (Soccer) — Reflection Diary Sheet</h3>
+          <h3 id="sh-diary-title" class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">⚽ Football (Soccer) — Reflection Diary Sheet</h3>
           <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
             <span>👤 <strong id="sh-name">Student</strong></span>
             <span>📅 <span id="sh-date">—</span></span>
@@ -497,7 +499,7 @@
         <!-- 1. Gated Metacognitive Timer Reflection (Starts EMPTY) -->
         <div id="sh-time-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <label for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+            <label id="sh-time-label" for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
               ⏱️ My Time Choice
             </label>
             <span id="sh-time-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
@@ -515,7 +517,7 @@
             <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
           </div>
           <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-            <div class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <div id="sh-r1-learned-title" class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
             <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
           </div>
         </div>
@@ -529,12 +531,12 @@
         <!-- 2. Gated Links to Other Subjects & Sports (Starts EMPTY) -->
         <div id="sh-links-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
           <div class="flex items-center justify-between gap-2 mb-1">
-            <label for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+            <label id="sh-links-label" for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
               🔗 Links to Other Subjects &amp; Sports
             </label>
             <span id="sh-links-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
           </div>
-          <p class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
+          <p id="sh-links-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
           <textarea id="sh-links-reflection" rows="3" placeholder="e.g. Passing triangles link to angles in Maths, and moving into space links to Basketball and Floor Hockey..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
           <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
         </div>
@@ -562,11 +564,11 @@
       <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
         <div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Coach's Corner Cheat-Sheet</div>
-          <h3 class="font-extrabold text-lg sm:text-xl m-0">📖 Football Quick Reference Playbook</h3>
+          <h3 id="ref-modal-title" class="font-extrabold text-lg sm:text-xl m-0">📖 Football Quick Reference Playbook</h3>
         </div>
         <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
       </div>
-      <div class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
+      <div id="ref-modal-body" class="p-5 sm:p-6 overflow-y-auto space-y-5 text-sm text-slate-700 leading-relaxed">
         <div>
           <h4 class="font-extrabold text-[#004587] text-sm uppercase tracking-wider mb-1.5 border-l-4 border-[#1EB9DC] pl-2.5">1. Skills &amp; Technique — "Boss the Ball"</h4>
           <ul class="list-disc pl-5 space-y-1.5 m-0">
@@ -676,6 +678,9 @@
     <span id="toast-msg">Notification</span>
   </div>
 
+  <!-- Load optional French translation pack before main engine (silently ignored if absent) -->
+  <script src="fr.js"></script>
+
   <script>
     // =========================================================================
     // 1. 60 MIDDLE SCHOOL PE FOOTBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
@@ -779,10 +784,10 @@
       if (!spec || !spec.type) return '';
 
       if (spec.type === 'pitch_space') {
-        // Spots 1, 2, 3 styled identically (white circles, navy border & numbers), NO yellow arrow or gold ring
+        const bannerTxt = state.lang === 'fr' ? 'ATTAQUE VERS LA DROITE →' : 'ATTACKING THIS WAY →';
         return `<svg viewBox="0 0 360 195" class="w-full max-w-[350px] h-auto" aria-label="Moving Into Open Space Diagram">
           <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
-          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">ATTACKING THIS WAY →</text>
+          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">${bannerTxt}</text>
           <rect x="12" y="32" width="336" height="154" rx="10" fill="#16A34A" stroke="#004587" stroke-width="3"/>
           <line x1="180" y1="32" x2="180" y2="186" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
           <circle cx="180" cy="109" r="24" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
@@ -843,11 +848,12 @@
       }
 
       if (spec.type === 'focus_card') {
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE';
         return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Football Focus'}">
           <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
           <circle cx="46" cy="37" r="16" fill="#004587"/>
           <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">⚽</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">MIDDLE SCHOOL PE</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${sub}</text>
           <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Football (Soccer)'}</text>
         </svg>`;
       }
@@ -1045,7 +1051,7 @@
     }
 
     // =========================================================================
-    // 6. STATE, CONFIG & LOCAL STORAGE
+    // 6. STATE, CONFIG, LOCAL STORAGE & BILINGUAL ENGINE
     // =========================================================================
     const TEACHER_ADAPTIVE_LABELS = {
       easy:   'Foundation',
@@ -1084,6 +1090,7 @@
     };
 
     const STORAGE_KEY = 'cdl_ms_pe_01_football';
+    const LANG_STORAGE_KEY = 'cdl_ms_pe_lang';
 
     const state = {
       lang: 'en',
@@ -1101,8 +1108,8 @@
       currentIndex: 0,
       isRedemption: false,
       missedQuestions: [],
-      runKnew: [],
-      runLearned: [],
+      runKnew: [],    // Array of { id, en }
+      runLearned: [], // Array of { id, en }
       score: 0,
       streak: 0,
       maxStreak: 0,
@@ -1110,6 +1117,8 @@
       totalMain: 12,
       topicStats: {},
       answered: false,
+      lastSelection: null,
+      lastTimedOut: false,
       tapTwoPicks: [],
       timerRemaining: 40,
       timerInterval: null,
@@ -1123,6 +1132,173 @@
 
     const $ = id => document.getElementById(id);
     const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    // Capture original English Playbook HTML so toggling FR -> EN restores it cleanly
+    const EN_PLAYBOOK_HTML = $('ref-modal-body').innerHTML;
+
+    function isFR() {
+      return state.lang === 'fr' && !!window.FR_DATA;
+    }
+
+    function tUI(key, fallback) {
+      if (isFR() && window.FR_DATA.ui && window.FR_DATA.ui[key] !== undefined) {
+        return window.FR_DATA.ui[key];
+      }
+      return fallback;
+    }
+
+    function getTopicLabel(key) {
+      if (isFR() && window.FR_DATA.topics && window.FR_DATA.topics[key]) {
+        return window.FR_DATA.topics[key];
+      }
+      const meta = TOPIC_META.find(t => t.key === key);
+      return meta ? meta.label : (TOPIC_NAMES[key] || key);
+    }
+
+    function getTopicShortName(key) {
+      const lbl = getTopicLabel(key);
+      return lbl.replace(/\s*\(\d+\)$/, '');
+    }
+
+    function getLocalizedQuestion(q) {
+      if (!q) return null;
+      const frQ = (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[q.id]) ? window.FR_DATA.questions[q.id] : null;
+      const order = q.optionOrder || q.options.map((_, i) => i);
+      return {
+        ...q,
+        badge: frQ ? frQ.badge : q.badge,
+        prompt: frQ ? frQ.prompt : q.prompt,
+        options: frQ ? order.map(origIdx => frQ.options[origIdx]) : q.options,
+        tip: frQ ? frQ.tip : q.tip,
+        takeaway: frQ ? frQ.takeaway : q.takeaway
+      };
+    }
+
+    function getLocalizedTakeaway(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+      if (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[item.id]) {
+        return window.FR_DATA.questions[item.id].takeaway || item.en;
+      }
+      return item.en;
+    }
+
+    function updateLangSliderUI() {
+      const btn = $('lang-toggle-btn');
+      const thumb = $('lang-slider-thumb');
+      const optEn = $('lang-opt-en');
+      const optFr = $('lang-opt-fr');
+      const fr = isFR();
+      btn.setAttribute('aria-checked', fr ? 'true' : 'false');
+      thumb.style.transform = fr ? 'translateX(33px)' : 'translateX(0px)';
+      optEn.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-white/85' : 'text-[#004587]'}`;
+      optFr.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-[#004587]' : 'text-white/85'}`;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = (lang === 'fr' && window.FR_DATA) ? 'fr' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch (e) {}
+
+      const fr = isFR();
+      document.documentElement.lang = fr ? 'fr' : 'en';
+      updateLangSliderUI();
+
+      // Header
+      $('hdr-back-full').textContent = tUI('backToHub', "Back to Coach's Corner");
+      $('hdr-back-short').textContent = tUI('backToHubShort', 'Hub');
+      $('hdr-module-title').textContent = fr ? window.FR_DATA.moduleTitle : 'Football (Soccer)';
+      $('hdr-subtitle').textContent = tUI('headerSubtitle', 'Collège du Léman • Middle School PE');
+      $('hdr-ref-full').textContent = tUI('quickRefBtn', 'Quick Reference Guide');
+      $('hdr-ref-short').textContent = fr ? 'Guide' : 'Guide';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+
+      // Start Screen
+      $('hero-badge').textContent = tUI('heroBadge', "⚽ Coach's Corner • Adaptive 2-Run Session");
+      $('hero-title').textContent = fr ? window.FR_DATA.moduleTitle : 'Football (Soccer)';
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete Run 1, take on a second set of fresh questions in Run 2, and screenshot your Reflection Diary Sheet!');
+      $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
+      $('lbl-highscore').textContent = tUI('highScore', 'High Score');
+      $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
+      $('lbl-runs').textContent = tUI('sprintsRun', 'Sprints Run');
+      $('lbl-step1').textContent = tUI('step1Label', '1. Choose Your Learning Lens');
+      $('lbl-step2').textContent = tUI('step2Label', '2. ⏱️ How much time do you think you need per question?');
+      $('ref-callout-title').innerHTML = fr
+        ? window.FR_DATA.ui.refCalloutTitle
+        : 'Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Football Quick Reference Playbook →';
+      $('ref-callout-sub').textContent = tUI('refCalloutSub', 'Fast, punchy cheat-sheet covering all 5 lenses before you kick off.');
+      $('ref-callout-badge').textContent = tUI('clickToOpen', 'CLICK TO OPEN');
+      $('lbl-powerups-title').textContent = tUI('powerupsTitle', '⚡ Starting Tactical Loadout (1 of Each)');
+      $('lbl-powerups-refill').textContent = tUI('powerupsRefill', '+1 Random Refill every 5-Streak!');
+
+      // Quiz Screen static labels
+      $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
+      $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
+
+      // Results Screen static labels
+      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
+      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
+      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
+      $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
+      $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
+      $('challenge-buddy-text').textContent = tUI('challengeBuddyBtn', '🔗 Challenge a Buddy');
+      $('back-home-btn').textContent = tUI('changeLensBtn', 'Change Lens / Timer');
+      $('student-name-input').placeholder = tUI('namePlaceholder', 'Your Name (e.g. Alex M.)');
+      $('copy-teacher-link-text').textContent = tUI('copyTeacherLinkBtn', '📋 Copy Teacher Score Link');
+
+      // Quick Reference Playbook Modal
+      $('ref-modal-title').textContent = fr ? `📖 Guide Rapide — ${window.FR_DATA.moduleTitle}` : '📖 Football Quick Reference Playbook';
+      $('ref-modal-body').innerHTML = fr ? window.FR_DATA.playbookHtml : EN_PLAYBOOK_HTML;
+      $('close-ref-footer-btn').textContent = fr ? 'Prêt à jouer — Fermer' : 'Ready to Play — Close';
+
+      // Diary Sheet Modal static labels
+      $('sh-diary-title').textContent = tUI('diaryHeader', '⚽ Football (Soccer) — Reflection Diary Sheet');
+      $('sh-time-label').textContent = tUI('timeChoiceLabel', '⏱️ My Time Choice');
+      $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer (e.g. 40 seconds gave me time to read the diagrams carefully)...');
+      $('sh-links-label').textContent = tUI('linksLabel', '🔗 Links to Other Subjects & Sports');
+      $('sh-links-prompt').textContent = tUI('linksPrompt', 'What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?');
+      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', 'e.g. Passing triangles link to angles in Maths, and moving into space links to Basketball and Floor Hockey...');
+      $('sh-gate-warning').textContent = tUI('unlockHint', '⚠️ Complete both highlighted reflection boxes above to unlock Copy Text');
+      $('print-diary-btn').textContent = tUI('printBtn', '🖨️ Print / Save as PDF');
+      $('copy-diary-text-btn').textContent = tUI('copyDiaryBtn', '📋 Copy Text for Diary');
+      $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
+
+      // Re-render whichever screen/modal is currently active
+      renderStartScreen();
+      if (!screens.quiz.classList.contains('hidden')) {
+        refreshActiveQuestionLanguage();
+      }
+      if (!$('diary-modal').classList.contains('hidden')) {
+        openDiarySheet(true);
+      }
+    }
+
+    function refreshActiveQuestionLanguage() {
+      const rawQ = state.questions[state.currentIndex];
+      if (!rawQ) return;
+      const q = getLocalizedQuestion(rawQ);
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+      $('q-format-badge').textContent = q.badge;
+      $('q-prompt').textContent = q.prompt;
+      if (q.svg) {
+        $('q-visual').innerHTML = renderSVG(q.svg);
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        const txt = q.options[idx];
+        if (txt === undefined) return;
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+      });
+      if (state.answered) {
+        $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      }
+      updateHUD();
+    }
 
     function resetSessionState() {
       state.sessionRuns = [];
@@ -1218,7 +1394,7 @@
         b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
           active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
         }`;
-        b.textContent = t.label;
+        b.textContent = getTopicLabel(t.key);
         b.onclick = () => {
           SFX.snap();
           if (state.selectedTopic !== t.key) {
@@ -1235,6 +1411,9 @@
       tBox.innerHTML = '';
       TIMER_OPTIONS.forEach(opt => {
         const active = state.questionTime === opt.secs;
+        const frOpt = (isFR() && window.FR_DATA.ui && window.FR_DATA.ui.timerOpts && window.FR_DATA.ui.timerOpts[opt.secs]) || null;
+        const lbl = frOpt ? frOpt.label : opt.label;
+        const sub = frOpt ? frOpt.sub : opt.sub;
         const b = document.createElement('button');
         b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
           active
@@ -1243,8 +1422,8 @@
         }`;
         b.innerHTML = `
           <div>
-            <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
-            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${opt.sub}</div>
+            <div class="font-extrabold text-sm">${opt.icon} ${lbl}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${sub}</div>
           </div>
           <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
             active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
@@ -1258,13 +1437,14 @@
       });
 
       // Dynamically increment Run number (Run 1, Run 2, Run 3, Run 4...)
-      $('start-btn-label').textContent = `START RUN ${state.sessionRuns.length + 1} — 12 QUESTIONS`;
+      const runPrefix = tUI('startRunPrefix', 'START RUN');
+      const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+      $('start-btn-label').textContent = `${runPrefix} ${state.sessionRuns.length + 1} — ${qLabel}`;
 
       if (state.challengeTarget !== null) {
         $('challenge-banner').classList.remove('hidden');
         $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
-        const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
-        $('challenge-topic-note').textContent = meta ? `• ${meta.label}` : '';
+        $('challenge-topic-note').textContent = `• ${getTopicLabel(state.selectedTopic)}`;
       } else {
         $('challenge-banner').classList.add('hidden');
       }
@@ -1437,7 +1617,12 @@
         const ans = Array.isArray(q.answer)
           ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
           : mix.findIndex(x => x.origIdx === q.answer);
-        return { ...q, options: mix.map(x => x.text), answer: ans };
+        return {
+          ...q,
+          optionOrder: mix.map(x => x.origIdx),
+          options: mix.map(x => x.text),
+          answer: ans
+        };
       });
 
       Object.assign(state, {
@@ -1472,7 +1657,7 @@
     function updateHUD() {
       const runNum = state.sessionRuns.length + 1;
       $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
-      $('hud-run-badge').textContent = `Run ${runNum}`;
+      $('hud-run-badge').textContent = `${tUI('runLabel', 'Run')} ${runNum}`;
       $('hud-score').textContent = state.score.toLocaleString();
       $('hud-streak').textContent = state.streak;
       $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
@@ -1559,11 +1744,11 @@
     }
 
     function loadQuestion() {
-      const q = state.questions[state.currentIndex];
-      Object.assign(state, { answered: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      const q = getLocalizedQuestion(state.questions[state.currentIndex]);
+      Object.assign(state, { answered: false, lastSelection: null, lastTimedOut: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
       $('feedback-drawer').classList.add('hidden');
       $('timer-freeze-overlay').classList.add('hidden');
-      $('hud-topic-badge').textContent = TOPIC_NAMES[q.topic] || q.topic;
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
 
       const styles = {
         mcq:    'bg-[#004587]/10 text-[#004587]',
@@ -1659,21 +1844,28 @@
 
     function evaluateAnswer(sel, timedOut) {
       state.answered = true;
+      state.lastSelection = sel;
+      state.lastTimedOut = timedOut;
       clearInterval(state.timerInterval);
-      const q = state.questions[state.currentIndex];
+      const rawQ = state.questions[state.currentIndex];
+      const q = getLocalizedQuestion(rawQ);
       const ok = !timedOut && (q.type === 'taptwo'
         ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
         : sel === q.answer);
 
       if (!state.isRedemption) {
-        if (!state.seenQuestionIds.includes(q.id)) state.seenQuestionIds.push(q.id);
-        if (!state.topicStats[q.topic]) state.topicStats[q.topic] = { correct: 0, total: 0 };
-        state.topicStats[q.topic].total += 1;
+        if (!state.seenQuestionIds.includes(rawQ.id)) state.seenQuestionIds.push(rawQ.id);
+        if (!state.topicStats[rawQ.topic]) state.topicStats[rawQ.topic] = { correct: 0, total: 0 };
+        state.topicStats[rawQ.topic].total += 1;
         if (ok) {
-          state.topicStats[q.topic].correct += 1;
-          if (q.takeaway && !state.runKnew.includes(q.takeaway)) state.runKnew.push(q.takeaway);
+          state.topicStats[rawQ.topic].correct += 1;
+          if (rawQ.takeaway && !state.runKnew.some(x => x.id === rawQ.id)) {
+            state.runKnew.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
         } else {
-          if (q.takeaway && !state.runLearned.includes(q.takeaway)) state.runLearned.push(q.takeaway);
+          if (rawQ.takeaway && !state.runLearned.some(x => x.id === rawQ.id)) {
+            state.runLearned.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
         }
       }
 
@@ -1722,7 +1914,7 @@
           state.score = Math.max(0, state.score - 300);
         }
         if (!state.isRedemption) {
-          state.missedQuestions.push(q);
+          state.missedQuestions.push(rawQ);
           if (state.activeShield) {
             showToast('🛡️ Streak Shield protected your multiplier!');
           } else {
@@ -1739,9 +1931,11 @@
         ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
       }`;
       $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
-      $('fb-status-title').textContent = ok ? (state.isRedemption ? 'Redeemed!' : 'Spot On!') : (timedOut ? "Time's Up!" : 'Missed It!');
+      $('fb-status-title').textContent = ok
+        ? (state.isRedemption ? tUI('redeemed', 'Redeemed!') : tUI('spotOn', 'Spot On!'))
+        : (timedOut ? tUI('timesUp', "Time's Up!") : tUI('missedIt', 'Missed It!'));
       $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
-      $('fb-tip').textContent = `Coach's Tip: ${q.tip}`;
+      $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
       updateHUD();
     }
 
@@ -1787,7 +1981,7 @@
 
       const r = getRank(state.score);
       $('res-rank-icon').textContent = r.icon;
-      $('res-run-subtitle').textContent = `Run ${runRecord.runNumber} Final Score`;
+      $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${runRecord.runNumber} Final Score`;
       $('res-score').textContent = state.score.toLocaleString();
       $('res-rank-label').textContent = `${r.name} Rank`;
       $('res-time-badge').textContent = `⏱️ ${state.questionTime}s Timer`;
@@ -1806,9 +2000,9 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = 'Ready for Run 2!';
-        $('coach-rec-text').textContent = 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.';
-        $('coach-rec-btn').textContent = 'Start Run 2 →';
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
+        $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
       } else {
         recCard.classList.add('hidden');
       }
@@ -1829,7 +2023,7 @@
         const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
         return `<div>
           <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
             <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
           </div>
           <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
@@ -1857,11 +2051,11 @@
         if (ok) {
           box.className = 'bg-emerald-50/50 border-2 border-emerald-400 rounded-xl p-3.5 transition-colors';
           badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider';
-          badge.textContent = '✓ Done';
+          badge.textContent = tUI('doneBadge', '✓ Done');
         } else {
           box.className = 'bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors';
           badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider';
-          badge.textContent = 'Required';
+          badge.textContent = tUI('requiredBadge', 'Required');
         }
       };
 
@@ -1882,64 +2076,75 @@
 
     function getExtraRunsTakeaways() {
       if (state.sessionRuns.length < 3) return [];
-      const seen = new Set();
-      // Track takeaways already shown in Run 1 & Run 2
+      const seenIds = new Set();
       state.sessionRuns.slice(0, 2).forEach(r => {
-        r.knewList.forEach(t => seen.add(t));
-        r.learnedList.forEach(t => seen.add(t));
+        r.knewList.forEach(item => seenIds.add(item.id));
+        r.learnedList.forEach(item => seenIds.add(item.id));
       });
       const extraLearned = [];
       const extraAll = [];
       state.sessionRuns.slice(2).forEach(r => {
-        r.learnedList.forEach(t => {
-          if (!extraLearned.includes(t)) extraLearned.push(t);
-          if (!seen.has(t)) {
-            extraAll.push(t);
-            seen.add(t);
+        r.learnedList.forEach(item => {
+          if (!extraLearned.some(x => x.id === item.id)) extraLearned.push(item);
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
           }
         });
-        r.knewList.forEach(t => {
-          if (!seen.has(t)) {
-            extraAll.push(t);
-            seen.add(t);
+        r.knewList.forEach(item => {
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
           }
         });
       });
-      // Prefer brand-new takeaways; fall back to any missed items from Run 3+
       return extraAll.length > 0 ? extraAll : extraLearned;
     }
 
-    function openDiarySheet() {
-      SFX.snap();
-      const studentName = ($('student-name-input').value || '').trim() || 'Student';
-      const meta = TOPIC_META.find(t => t.key === state.selectedTopic);
+    function openDiarySheet(silent = false) {
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
       const r1 = state.sessionRuns[0] || null;
       const r2 = state.sessionRuns[1] || null;
       const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
 
       $('sh-name').textContent = studentName;
       $('sh-date').textContent = formatAsciiTimestamp();
-      $('sh-lens').textContent = meta ? meta.label : 'All 5 Lenses';
+      $('sh-lens').textContent = getTopicLabel(state.selectedTopic);
 
       // Summary Pills Strip
       const pills = [];
       if (r1) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
       }
       if (r2) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
       }
       if (extraCount > 0) {
-        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}</span>`);
+        const extraTxt = fr
+          ? `🚀 +${extraCount} manche${extraCount > 1 ? 's' : ''} supplémentaire${extraCount > 1 ? 's' : ''}`
+          : `🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}`;
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">${extraTxt}</span>`);
       }
       $('sh-runs-strip').innerHTML = pills.join('');
 
       // Dynamic timer prompt above textarea (textarea itself starts EMPTY!)
-      if (r1 && r2 && r1.timerSec !== r2.timerSec) {
-        $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2?`;
+      if (fr) {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi ${r1.timerSec}s à la Manche 1 et ${r2.timerSec}s à la Manche 2 ?`;
+        } else {
+          const sec = r1 ? r1.timerSec : state.questionTime;
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi le chrono de ${sec} secondes ?`;
+        }
       } else {
-        const sec = r1 ? r1.timerSec : state.questionTime;
-        $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer?`;
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2?`;
+        } else {
+          const sec = r1 ? r1.timerSec : state.questionTime;
+          $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer?`;
+        }
       }
 
       // Restore only what the student has actually typed (starts completely empty)
@@ -1948,43 +2153,44 @@
 
       // Run 1 Content
       if (r1) {
-        $('sh-run1-heading').textContent = 'Run 1 Reflection';
-        $('sh-r1-knew-title').textContent = '✅ In my first run, I knew that...';
+        $('sh-run1-heading').textContent = fr ? 'Réflexion Manche 1' : 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = tUI('r1KnewTitle', '✅ In my first run, I knew that...');
+        $('sh-r1-learned-title').textContent = tUI('r1LearnedTitle', '💡 In my first run, I learned that...');
         $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
-          ? r1.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I completed my first practice run and now know which areas to review!</li>';
+          ? r1.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai terminé ma première manche et repéré les points à réviser !</li>' : '<li>I completed my first practice run and now know which areas to review!</li>');
         $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
-          ? r1.learnedList.map(t => `<li>${t}.</li>`).join('')
-          : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>';
+          ? r1.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 1 — prêt pour la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>');
       }
 
       // Run 2 Content
       const r2Box = $('sh-run2-container');
       if (r2) {
         const r2Knew = r2.knewList.length > 0
-          ? r2.knewList.slice(0, 5).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I kept practising and pushing my Football knowledge!</li>';
+          ? r2.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai continué à progresser en Football !</li>' : '<li>I kept practising and pushing my Football knowledge!</li>');
         const r2Learned = r2.learnedList.length > 0
-          ? r2.learnedList.map(t => `<li>${t}.</li>`).join('')
-          : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>';
+          ? r2.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 2 — super progrès !</li>' : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>');
         r2Box.innerHTML = `
           <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 2 Reflection</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Réflexion Manche 2' : 'Run 2 Reflection'}</div>
             <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-emerald-800 mb-1">🔄 Then in my second run, I knew that...</div>
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">${fr ? tUI('r2KnewTitle', '🔄 Puis lors de ma deuxième manche, je savais que...') : '🔄 Then in my second run, I knew that...'}</div>
               <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
             </div>
             <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
-              <div class="text-xs font-extrabold text-amber-900 mb-1">🎯 And in my second run, I learned that...</div>
+              <div class="text-xs font-extrabold text-amber-900 mb-1">${fr ? tUI('r2LearnedTitle', '🎯 Et lors de ma deuxième manche, j\'ai appris que...') : '🎯 And in my second run, I learned that...'}</div>
               <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
             </div>
           </div>`;
       } else {
         r2Box.innerHTML = `
           <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
-            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Run 2 Not Completed Yet</div>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${fr ? 'Manche 2 non terminée' : 'Run 2 Not Completed Yet'}</div>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
-              Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!
+              ${fr ? 'Termine la <strong>Manche 2</strong> pour débloquer la section de réflexion correspondante !' : 'Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!'}
             </p>
           </div>`;
       }
@@ -1994,12 +2200,15 @@
       if (extraCount > 0) {
         const extraTakeaways = getExtraRunsTakeaways();
         const extraItems = extraTakeaways.length > 0
-          ? extraTakeaways.slice(0, 6).map(t => `<li>${t}.</li>`).join('')
-          : '<li>I reinforced my Football knowledge and kept my score climbing!</li>';
+          ? extraTakeaways.slice(0, 6).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai renforcé mes connaissances en Football et continué à progresser !</li>' : '<li>I reinforced my Football knowledge and kept my score climbing!</li>');
+        const extraHeading = fr
+          ? `${tUI('extraRunsPrefix', '🚀 J\'ai ensuite fait')} ${extraCount} ${tUI('extraRunsMid', 'manche(s) supplémentaire(s), et j\'ai aussi appris que...')}`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...`;
         extraBox.innerHTML = `
           <div class="rounded-xl border-2 border-[#1EB9DC] p-3.5 space-y-2 bg-sky-50/60">
             <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
-              🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...
+              ${extraHeading}
             </div>
             <ul id="sh-extra-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${extraItems}</ul>
           </div>`;
@@ -2015,9 +2224,11 @@
     function copyDiarySheetAsText() {
       if ($('copy-diary-text-btn').disabled) return;
 
+      const fr = isFR();
       const r1 = state.sessionRuns[0];
       const r2 = state.sessionRuns[1] || null;
       const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
 
       // Strip all dashes and normalize whitespace
       const clean = txt => txt.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -2028,71 +2239,78 @@
 
       const scoreParts = [];
       if (r1) {
-        scoreParts.push(`📊 Run 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
+        scoreParts.push(`📊 ${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts | ${r1.correct}/${r1.total} (${r1.accuracy}%)`);
       }
       if (r2) {
-        scoreParts.push(`📊 Run 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
+        scoreParts.push(`📊 ${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts | ${r2.correct}/${r2.total} (${r2.accuracy}%)`);
       }
       if (extraCount > 0) {
         const extraBest = Math.max(...state.sessionRuns.slice(2).map(r => r.score));
-        scoreParts.push(`🚀 Extra runs: ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'} (Best: ${extraBest.toLocaleString()} pts)`);
+        scoreParts.push(fr
+          ? `🚀 Manches supplémentaires: ${extraCount} de plus (Meilleur: ${extraBest.toLocaleString()} pts)`
+          : `🚀 Extra runs: ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'} (Best: ${extraBest.toLocaleString()} pts)`
+        );
       }
 
       const lines = [
-        `⚽ FOOTBALL (SOCCER) REFLECTION`,
+        `⚽ ${fr ? window.FR_DATA.reflectionTitle : 'FOOTBALL (SOCCER) REFLECTION'}`,
         ...scoreParts,
         ``,
-        `⏱️ MY TIME CHOICE:`,
+        fr ? `⏱️ MON CHOIX DE CHRONO:` : `⏱️ MY TIME CHOICE:`,
         cap($('sh-time-reflection').value),
         ``
       ];
 
       if (r1) {
-        lines.push(`✅ IN MY FIRST RUN, I KNEW THAT...`);
+        lines.push(fr ? `✅ LORS DE MA PREMIÈRE MANCHE, JE SAVAIS QUE...` : `✅ IN MY FIRST RUN, I KNEW THAT...`);
         Array.from($('sh-r1-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
-        lines.push(``, `💡 IN MY FIRST RUN, I LEARNED THAT...`);
+        lines.push(``, fr ? `💡 LORS DE MA PREMIÈRE MANCHE, J'AI APPRIS QUE...` : `💡 IN MY FIRST RUN, I LEARNED THAT...`);
         Array.from($('sh-r1-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
       }
       if (r2) {
-        lines.push(``, `🔄 THEN IN MY SECOND RUN, I KNEW THAT...`);
+        lines.push(``, fr ? `🔄 PUIS LORS DE MA DEUXIÈME MANCHE, JE SAVAIS QUE...` : `🔄 THEN IN MY SECOND RUN, I KNEW THAT...`);
         Array.from($('sh-r2-knew-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
-        lines.push(``, `🎯 AND IN MY SECOND RUN, I LEARNED THAT...`);
+        lines.push(``, fr ? `🎯 ET LORS DE MA DEUXIÈME MANCHE, J'AI APPRIS QUE...` : `🎯 AND IN MY SECOND RUN, I LEARNED THAT...`);
         Array.from($('sh-r2-learned-list').querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
       }
       if (extraCount > 0) {
         const extraList = $('sh-extra-learned-list');
         if (extraList) {
-          lines.push(``, `🚀 I WENT ON TO DO ${extraCount} MORE ${extraCount === 1 ? 'RUN' : 'RUNS'}, I ALSO LEARNED THAT...`);
+          lines.push(``, fr
+            ? `🚀 J'AI ENSUITE FAIT ${extraCount} MANCHE(S) SUPPLÉMENTAIRE(S), ET J'AI AUSSI APPRIS QUE...`
+            : `🚀 I WENT ON TO DO ${extraCount} MORE ${extraCount === 1 ? 'RUN' : 'RUNS'}, I ALSO LEARNED THAT...`
+          );
           Array.from(extraList.querySelectorAll('li')).forEach(li => lines.push(`• ${cap(li.textContent)}`));
         }
       }
-      lines.push(``, `🔗 LINKS TO OTHER SUBJECTS & SPORTS:`, cap($('sh-links-reflection').value));
+      lines.push(``, fr ? `🔗 LIENS AVEC D'AUTRES MATIÈRES ET SPORTS:` : `🔗 LINKS TO OTHER SUBJECTS & SPORTS:`, cap($('sh-links-reflection').value));
 
-      copyTextToClipboard(lines.join('\n'), '📋 Reflection copied for your journal!');
+      copyTextToClipboard(lines.join('\n'), fr ? '📋 Réflexion copiée pour ton journal !' : '📋 Reflection copied for your journal!');
     }
 
     function copyTeacherLink() {
       const name = ($('student-name-input').value || '').trim();
       if (!name) {
-        showToast('⚠️ Please enter your name first!');
+        showToast(isFR() ? '⚠️ Entre ton nom d\'abord !' : '⚠️ Please enter your name first!');
         $('student-name-input').focus();
         return;
       }
       const timeStr = formatAsciiTimestamp();
       const token = encodeReportToken(name, timeStr, state.selectedTopic, state.sessionRuns, state.topicStats);
       const url = `${window.location.origin}${window.location.pathname}?r=${token}`;
-      copyTextToClipboard(url, '🔒 Verified Teacher Score Link copied! Paste it into your diary.');
+      copyTextToClipboard(url, isFR() ? '🔒 Lien vérifié copié ! Colle-le dans ton journal.' : '🔒 Verified Teacher Score Link copied! Paste it into your diary.');
     }
 
     function copyChallengeLink() {
       const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
       const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
-      copyTextToClipboard(url, '🔗 Buddy Challenge link copied! Send it to a classmate.');
+      copyTextToClipboard(url, isFR() ? '🔗 Lien de défi copié ! Envoie-le à un camarade.' : '🔗 Buddy Challenge link copied! Send it to a classmate.');
     }
 
     function openSidelineScout() {
       SFX.snap();
-      const p = SIDELINE_SCOUTS[Math.floor(Math.random() * SIDELINE_SCOUTS.length)];
+      const pool = (isFR() && window.FR_DATA.scouts && window.FR_DATA.scouts.length) ? window.FR_DATA.scouts : SIDELINE_SCOUTS;
+      const p = pool[Math.floor(Math.random() * pool.length)];
       $('reset-emoji').textContent = p.emoji;
       $('reset-title').textContent = p.title;
       $('reset-prompt').textContent = p.prompt;
@@ -2117,12 +2335,12 @@
     }
 
     // =========================================================================
-    // 10. EVENT LISTENERS, BILINGUAL HOOK & BOOT
+    // 10. EVENT LISTENERS, BILINGUAL SLIDER & BOOT
     // =========================================================================
     $('sound-toggle-btn').onclick = () => {
       SFX.enabled = !SFX.enabled;
       $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
-      $('sound-label').textContent = SFX.enabled ? 'Sound On' : 'Muted';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
       if (SFX.enabled) SFX.snap();
     };
     $('brand-home-btn').onclick = () => {
@@ -2157,7 +2375,7 @@
     $('close-report-btn').onclick = closeReport;
 
     // Reflection Diary Modal
-    $('open-diary-sheet-btn').onclick = openDiarySheet;
+    $('open-diary-sheet-btn').onclick = () => openDiarySheet(false);
     $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
     $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
     $('sh-time-reflection').addEventListener('input', e => {
@@ -2201,25 +2419,23 @@
       }
     });
 
-    // Optional Bilingual fr.js Hook (stays hidden unless fr.js defines window.FR_DATA)
-    window.addEventListener('load', () => {
-      if (window.FR_DATA) {
-        const langBtn = $('lang-toggle-btn');
-        langBtn.classList.remove('hidden');
-        langBtn.onclick = () => {
-          SFX.snap();
-          state.lang = state.lang === 'en' ? 'fr' : 'en';
-          $('lang-label').textContent = state.lang === 'en' ? 'FR' : 'EN';
-          if (typeof window.FR_DATA.applyLanguage === 'function') {
-            window.FR_DATA.applyLanguage(state.lang);
-          }
-        };
-      }
-    });
+    // Bilingual EN | FR Pill Slider Switch (activates automatically when fr.js is loaded)
+    if (window.FR_DATA) {
+      const langBtn = $('lang-toggle-btn');
+      langBtn.classList.remove('hidden');
+      langBtn.onclick = () => {
+        SFX.snap();
+        applyLanguage(state.lang === 'en' ? 'fr' : 'en');
+      };
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+      } catch (e) {}
+      applyLanguage(savedLang);
+    }
 
     checkURLParams();
     renderStartScreen();
   </script>
-  <script src="fr.js" defer></script>
 </body>
 </html>
