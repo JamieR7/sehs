@@ -1485,7 +1485,6 @@
 
     function resetSessionState() {
       state.sessionRuns = [];
-      state.seenQuestionIds = [];
       state.diaryTimeDraft = '';
       state.diaryLinksDraft = '';
       state.learningRating = null;
@@ -1496,10 +1495,19 @@
 
     function getStats() {
       try {
-        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || { highScore: 0, bestStreak: 0, runs: 0 };
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        return { highScore: s.highScore || 0, bestStreak: s.bestStreak || 0, runs: s.runs || 0, seenIds: Array.isArray(s.seenIds) ? s.seenIds : [] };
       } catch (e) {
-        return { highScore: 0, bestStreak: 0, runs: 0 };
+        return { highScore: 0, bestStreak: 0, runs: 0, seenIds: [] };
       }
+    }
+
+    function saveSeenIds() {
+      const s = getStats();
+      s.seenIds = state.seenQuestionIds.slice();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch (e) {}
     }
 
     function saveStats(sc, st) {
