@@ -1783,8 +1783,11 @@
         }
       });
 
-      // Pass 2: if still < 12 (e.g. Run 2+ on a single 12-question lens), pad from remaining pool without duplicates
+      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
       if (picked.length < 12) {
+        const poolIds = new Set(basePool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
         diffOrder.forEach(d => {
           if (picked.length >= 12) return;
           const candidates = seededShuffle(
