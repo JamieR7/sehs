@@ -2778,6 +2778,7 @@ if (!state.isRedemption) {
       applyLanguage(savedLang);
     }
 
+    state.seenQuestionIds = getStats().seenIds;
     checkURLParams();
     renderStartScreen();
   </script>
