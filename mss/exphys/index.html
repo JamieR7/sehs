@@ -2073,7 +2073,10 @@
         : sel === q.answer);
 
       if (!state.isRedemption) {
-        if (!state.seenQuestionIds.includes(rawQ.id)) state.seenQuestionIds.push(rawQ.id);
+        if (!state.seenQuestionIds.includes(rawQ.id)) {
+          state.seenQuestionIds.push(rawQ.id);
+          saveSeenIds();
+        }
         if (!state.topicStats[rawQ.topic]) state.topicStats[rawQ.topic] = { correct: 0, total: 0 };
         state.topicStats[rawQ.topic].total += 1;
         if (ok) {
