@@ -812,7 +812,7 @@
 
   <script>
     // =========================================================================
-    // 1. 60 MIDDLE SCHOOL PE FOOTBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
+    // 1. 60 MIDDLE SCHOOL PE COMPONENTS OF FITNESS & PANTHERS QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. HEALTH-RELATED FITNESS (4E, 4M, 4H) =====================
@@ -888,7 +888,7 @@
     const SIDELINE_SCOUTS = [
       { emoji:'👀', title:'Component Spotter', prompt:'Watch your classmates for 20 seconds: spot ONE movement and name whether it uses Health-related endurance/strength or Skill-related agility/balance.' },
       { emoji:'🧘', title:'Posture & Core Check', prompt:'Sit tall on the bench as if a hockey stick is balanced along your back—brace your core lightly and take 4 slow, steady breaths.' },
-      { emoji:'⚡', title:'Reaction Readiness', prompt:'Watch the live activity for 20 seconds: notice how a player's eyes scan early to reduce choices and react faster (Hick's Law!).' },
+      { emoji:'⚡', title:'Reaction Readiness', prompt:'Watch the live activity for 20 seconds: notice how a player\'s eyes scan early to reduce choices and react faster (Hick\'s Law!).' },
       { emoji:'📱', title:'App Checklist Review', prompt:'Mentally review your Panthers app steps: School Microsoft login → Power Apps → Read challenge info → Submit → Buddy approves in Verification Requests!' }
     ];
 
@@ -1412,7 +1412,7 @@
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
       $('sh-links-label').textContent = fr ? '🔗 3. Liens avec d\'autres matières et sports' : '🔗 3. Links to Other Subjects & Sports';
       $('sh-links-prompt').textContent = tUI('linksPrompt', 'What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?');
-      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', 'e.g. Hick's Law links to reaction time in Science and goalkeeping in Football, and Skipping links endurance with coordination...');
+      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', "e.g. Hick's Law links to reaction time in Science and goalkeeping in Football, and Skipping links endurance with coordination...");
       $('sh-conf-label').textContent = fr ? '📈 4. Comment ta confiance sur les qualités physiques a-t-elle évolué ?' : '📈 4. How has your confidence in your Components of Fitness knowledge changed?';
       $('sh-rating-label').textContent = fr ? '🧠 5. Est-ce que cela m\'a aidé à apprendre ?' : '🧠 5. Did this help me learn?';
       $('sh-rating-prompt').textContent = fr
@@ -2443,7 +2443,7 @@
       if (r2) {
         const r2Knew = r2.knewList.length > 0
           ? r2.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
-          : (fr ? '<li>J\'ai continué à progresser en Basketball !</li>' : '<li>I kept practising and pushing my Components of Fitness knowledge!</li>');
+          : (fr ? '<li>J\'ai continué à progresser sur les qualités physiques !</li>' : '<li>I kept practising and pushing my Components of Fitness knowledge!</li>');
         const r2Learned = r2.learnedList.length > 0
           ? r2.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
           : (fr ? '<li>🎉 100 % de réussite sur la Manche 2 — super progrès !</li>' : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>');
@@ -2475,7 +2475,7 @@
         const extraTakeaways = getExtraRunsTakeaways();
         const extraItems = extraTakeaways.length > 0
           ? extraTakeaways.slice(0, 6).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
-          : (fr ? '<li>J\'ai renforcé mes connaissances en Basketball et continué à progresser !</li>' : '<li>I reinforced my Components of Fitness knowledge and kept my score climbing!</li>');
+          : (fr ? '<li>J\'ai renforcé mes connaissances sur les qualités physiques et continué à progresser !</li>' : '<li>I reinforced my Components of Fitness knowledge and kept my score climbing!</li>');
         const extraHeading = fr
           ? `${tUI('extraRunsPrefix', '🚀 J\'ai ensuite fait')} ${extraCount} ${tUI('extraRunsMid', 'manche(s) supplémentaire(s), et j\'ai aussi appris que...')}`
           : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...`;
@@ -2582,7 +2582,7 @@
       if (extraCount > 0) {
         const extraTakeaways = getExtraRunsTakeaways();
         const extraItems = extraTakeaways.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
-          (fr ? '<li>J\'ai renforcé mes connaissances en Basketball !</li>' : '<li>Reinforced my Components of Fitness knowledge!</li>');
+          (fr ? '<li>J\'ai renforcé mes connaissances sur les qualités physiques !</li>' : '<li>Reinforced my Components of Fitness knowledge!</li>');
         const extraHeading = fr
           ? `🚀 J'ai ensuite fait ${extraCount} manche(s) de plus, et j'ai aussi appris...`
           : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned...`;
