@@ -1,0 +1,2744 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Racket Discovery | Middle School PE Coach's Corner | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Montserrat', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(251, 186, 7, 0); }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Clean Print Layout for Reflection Diary Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      #ref-modal,
+      #report-modal,
+      #reset-modal,
+      #fullscreen-card-modal,
+      #toast,
+      .no-print {
+        display: none !important;
+      }
+      #diary-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+      #diary-sheet-box {
+        box-shadow: none !important;
+        border: 2px solid #004587 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      #diary-sheet-body {
+        overflow: visible !important;
+      }
+      .print-hide-textarea {
+        display: none !important;
+      }
+      .print-mirror-box {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span id="hdr-back-full" class="hidden md:inline">Back to Coach's Corner</span>
+          <span id="hdr-back-short" class="md:hidden">Hub</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
+            <span id="hdr-module-title">Racket Discovery</span> <span class="text-[#1EB9DC]">Coach's Corner</span>
+          </div>
+          <div id="hdr-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">
+            Collège du Léman • Middle School PE
+          </div>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Sleek EN | FR Pill Slider Switch (Hidden by default unless fr.js loads window.FR_DATA) -->
+        <button id="lang-toggle-btn" role="switch" aria-checked="false" aria-label="Toggle Language EN / FR" class="hidden w-[72px] h-8 rounded-full p-0.5 relative inline-flex items-center bg-[#004587] border border-[#004587] shadow-sm cursor-pointer select-none focus:outline-none">
+          <span id="lang-slider-thumb" class="absolute top-0.5 left-0.5 w-[33px] h-[26px] rounded-full bg-[#FBBA07] transition-transform duration-200 shadow-sm"></span>
+          <span id="lang-opt-en" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-[#004587]">EN</span>
+          <span id="lang-opt-fr" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-white/85">FR</span>
+        </button>
+        <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
+          <span>📖</span>
+          <span id="hdr-ref-full" class="hidden sm:inline">Quick Reference Guide</span>
+          <span id="hdr-ref-short" class="sm:hidden">Guide</span>
+        </button>
+        <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden md:inline">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Tampered / Invalid Teacher Report Banner -->
+      <div id="tamper-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-red-50 text-red-900 shadow-md border-2 border-[#E73037] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🚨</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide text-[#E73037]">Tampered or Invalid Report Link</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              This score link failed verification. Please ask the student to copy a fresh link directly from their results screen.
+            </div>
+          </div>
+        </div>
+        <button id="dismiss-tamper-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#E73037]/15 hover:bg-[#E73037]/25 text-xs font-bold text-[#E73037]">Dismiss</button>
+      </div>
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span id="hero-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🏸 Coach's Corner • Adaptive 2-Run Session
+            </span>
+            <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              Racket Discovery
+            </h1>
+            <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div id="lbl-your-rank" class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div id="lbl-highscore" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div id="lbl-beststreak" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div id="lbl-runs" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- 1. Lens Filter Chips -->
+        <div class="mb-5">
+          <div id="lbl-step1" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 2. Selectable Timer (Confidence-Based, No Default) -->
+        <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
+          <div id="lbl-step2" class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+            2. ⏱️ How sharp is your Racket Discovery knowledge? Pick your timer:
+          </div>
+          <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Unmistakable Clickable Quick Reference Playbook Callout -->
+        <button id="open-ref-btn" class="btn-tactile w-full mb-4 p-4 rounded-2xl bg-gradient-to-r from-[#FBBA07]/25 via-amber-50 to-[#1EB9DC]/15 hover:from-[#FBBA07]/40 hover:to-[#1EB9DC]/25 border-2 border-[#FBBA07] text-left flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl sm:text-3xl shrink-0">📖</span>
+            <div>
+              <div id="ref-callout-title" class="font-extrabold text-sm sm:text-base text-[#004587]">
+                Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Racket Discovery Quick Reference Playbook →
+              </div>
+              <div id="ref-callout-sub" class="text-xs text-slate-600 font-medium mt-0.5">
+                Fast, punchy cheat-sheet covering all 5 lenses before you kick off.
+              </div>
+            </div>
+          </div>
+          <span id="ref-callout-badge" class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+            CLICK TO OPEN
+          </span>
+        </button>
+
+        <!-- Start Button (Disabled until a timer is chosen) -->
+        <button id="start-quiz-btn" disabled class="btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5">
+          <span id="start-btn-label">PICK A TIMER ABOVE TO START RUN 1</span>
+          <span id="start-btn-arrow" class="text-slate-400 text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span id="lbl-powerups-title">⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span id="lbl-powerups-refill" class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
+          </div>
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div id="hud-timer-pill" class="px-2.5 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs text-[#004587]">40s</div>
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            </div>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> <span id="taptwo-helper-text">Select TWO answers — auto-submits on your 2nd tap!</span>
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+
+      <!-- Coach's Adaptive Recommendation Card (Shown after Run 1) -->
+      <div id="coach-rec-card" class="hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#004587] to-[#005eb8] text-white shadow-lg border-2 border-[#FBBA07]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
+              🎯 Step 2 of 2 • Required to Finish
+            </span>
+            <h3 id="coach-rec-title" class="font-extrabold text-lg sm:text-xl m-0">Ready for Run 2!</h3>
+            <p id="coach-rec-text" class="text-xs sm:text-sm text-white/90 mt-1 mb-0"></p>
+          </div>
+          <button id="coach-rec-btn" class="btn-tactile shrink-0 px-6 py-3.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md">
+            Start Run 2 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Card -->
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div id="res-run-subtitle" class="text-xs font-bold uppercase tracking-widest text-slate-400">Run 1 Final Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap mb-6">
+          <span id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider">Captain Rank</span>
+          <span id="res-time-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider">⏱️ 40s Timer</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
+        <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#004587]/20">🔄 Play Another Run</button>
+          <button id="sideline-scout-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-sm sm:text-base">👀 20s Sideline Scout</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span id="res-open-ref-text">📖 Click to Review the Quick Reference Playbook</span>
+          </button>
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span id="challenge-buddy-text">🔗 Challenge a Buddy</span>
+          </button>
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
+        </div>
+      </div>
+
+      <!-- Accuracy Breakdown by Lens -->
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Lens (Latest Run)</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRINTABLE / SCREENSHOT REFLECTION DIARY SHEET MODAL ==================== -->
+  <div id="diary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div id="diary-sheet-box" class="cdl-card max-w-2xl w-full max-h-[92vh] flex flex-col animate-pop overflow-hidden border-2 border-[#004587]">
+      <!-- Sheet Header -->
+      <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
+          <h3 id="sh-diary-title" class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🏸 Racket Discovery — Build Your Screenshot Card</h3>
+          <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
+            <span>👤 <strong id="sh-name">Student</strong></span>
+            <span>📅 <span id="sh-date">—</span></span>
+            <span>🎯 <span id="sh-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <button id="close-diary-x" class="no-print btn-tactile w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">×</button>
+      </div>
+
+      <!-- Run Summary Pills Strip -->
+      <div id="sh-runs-strip" class="px-5 py-3 bg-[#f4f7f9] border-b border-slate-200 flex flex-wrap gap-2 items-center justify-between text-xs"></div>
+
+      <!-- Sheet Body -->
+      <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Clear Instruction Banner -->
+        <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
+          <span class="text-xl shrink-0">🎯</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
+        </div>
+
+        <!-- 1. Gated Student Name Box (Starts EMPTY) -->
+        <div id="sh-name-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-name-label" for="student-name-input" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              👤 1. Your Name
+            </label>
+            <span id="sh-name-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <input id="student-name-input" type="text" maxlength="32" placeholder="Type your name (e.g. Alex M.)" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#004587]" />
+        </div>
+
+        <!-- 2. Gated Metacognitive Timer Reflection (Starts EMPTY) -->
+        <div id="sh-time-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-time-label" for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ⏱️ 2. My Time Choice
+            </label>
+            <span id="sh-time-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-time-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">Why did you choose this timer based on your confidence?</p>
+          <textarea id="sh-time-reflection" rows="2" placeholder="Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+        <!-- RUN 1 SECTION -->
+        <div class="rounded-xl border-2 border-[#004587]/20 p-3.5 space-y-2.5 bg-white">
+          <div id="sh-run1-heading" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 1 Reflection</div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+            <div id="sh-r1-knew-title" class="text-xs font-extrabold text-emerald-800 mb-1">✅ In my first run, I knew that...</div>
+            <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+            <div id="sh-r1-learned-title" class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+        </div>
+
+        <!-- RUN 2 SECTION -->
+        <div id="sh-run2-container"></div>
+
+        <!-- RUN 3+ EXTRA RUNS SECTION -->
+        <div id="sh-extra-runs-container"></div>
+
+        <!-- 2. Gated Links to Other Subjects & Sports (Starts EMPTY) -->
+        <div id="sh-links-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-links-label" for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🔗 3. Links to Other Subjects &amp; Sports
+            </label>
+            <span id="sh-links-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-links-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
+          <textarea id="sh-links-reflection" rows="3" placeholder="e.g. Shuttlecock air drag & Magnus Effect link to Science, Arabic/French word origins (racket/raquette/l'œuf) link to Languages, and Agility & Reaction Time link to the Panthers Challenge..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+
+        <!-- 3. Gated Confidence Change Multiple Choice -->
+        <div id="sh-conf-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-conf-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              📈 4. How has your confidence in your Racket Discovery knowledge changed?
+            </span>
+            <span id="sh-conf-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <div id="sh-conf-row" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2"></div>
+        </div>
+
+        <!-- 4. Gated 5-Emoji Learning Rating Clicker -->
+        <div id="sh-rating-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-rating-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🧠 5. Did this help me learn?
+            </span>
+            <span id="sh-rating-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-rating-prompt" class="text-xs text-slate-600 font-semibold mb-2.5 mt-0">Tap the emoji that best matches how much this session helped you learn:</p>
+          <div id="sh-rating-row" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sheet Footer Actions -->
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] space-y-2.5">
+        <div id="sh-gate-warning" class="text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2 text-center">
+          ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
+          <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
+  <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
+      <!-- Compact CDL Header Bar -->
+      <div class="bg-[#004587] text-white px-4 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <div id="fs-title" class="font-extrabold text-sm sm:text-base tracking-wide text-[#FBBA07]">🏸 RACKET DISCOVERY • COACH'S CORNER SUMMARY</div>
+          <div class="text-[11px] sm:text-xs text-white/90 font-semibold flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+            <span>👤 <strong id="fs-name">Student</strong></span>
+            <span>📅 <span id="fs-date">—</span></span>
+            <span>🎯 <span id="fs-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <div id="fs-header-badges" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- 2-Column Landscape Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 bg-[#f8f9fa] overflow-y-auto flex-1">
+        <!-- Left Column: What I Knew & Learned -->
+        <div id="fs-left-col" class="space-y-2.5 flex flex-col justify-between"></div>
+
+        <!-- Right Column: My Reflections & Lens Accuracy -->
+        <div class="space-y-2.5 flex flex-col justify-between">
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/15 shadow-sm">
+            <div id="fs-time-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">⏱️ My Time Choice</div>
+            <p id="fs-time-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#1EB9DC]/30 shadow-sm">
+            <div id="fs-links-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">🔗 Links to Other Subjects &amp; Sports</div>
+            <p id="fs-links-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07]/50 shadow-sm flex items-center justify-between gap-2">
+            <div id="fs-conf-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">📈 Confidence Change</div>
+            <div id="fs-conf-badge" class="px-2.5 py-1 rounded-full bg-[#FBBA07]/25 text-[#004587] font-extrabold text-[11px] sm:text-xs"></div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-slate-200 shadow-sm flex-1">
+            <div id="fs-acc-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-2">📊 Lens Accuracy (Latest Run)</div>
+            <div id="fs-acc-bars" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slim Footer Strip -->
+      <div class="bg-white border-t border-slate-200 px-4 sm:px-5 py-2 flex items-center justify-between gap-2 text-[11px] shrink-0">
+        <div class="font-bold text-slate-500">
+          Collège du Léman • Middle School PE • <span class="text-emerald-600">✅ Verified Session</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fs-rotate-hint" class="md:hidden text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">📱 Rotate to landscape for best screenshot</span>
+          <button id="close-fullscreen-card-btn" class="btn-tactile px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">✕ Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK REFERENCE PLAYBOOK MODAL ==================== -->
+  <div id="ref-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-3xl w-full max-h-[88vh] flex flex-col animate-pop overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Coach's Corner Cheat-Sheet</div>
+          <h3 id="ref-modal-title" class="font-extrabold text-lg sm:text-xl m-0">📖 Racket Discovery Quick Reference Playbook</h3>
+        </div>
+        <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
+      </div>
+      <div id="ref-modal-body" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700 bg-[#f8f9fa]">
+        <!-- 1. Grips, Strokes & The Big 3 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#004587]/20 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#004587] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🏸</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 1 • Badminton, Tennis &amp; TT</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Grips, Strokes &amp; The Big 3</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Shared Foundations:</strong> Start with a relaxed <strong>handshake grip</strong> and time a small <strong>split-step</strong> on the balls of your feet as your opponent hits.</li>
+            <li>• <strong>Key Differences:</strong> <strong>Badminton</strong> = 0 bounces, underarm serve, forearm/wrist whip (Clear, Drop, Smash). <strong>Tennis</strong> = 0 or 1 bounce, full-body swing, 2 serve chances. <strong>Table Tennis</strong> = 1 mandatory bounce (no volleys!), 16 cm open-palm toss bouncing on your own side first, Shakehand or Penhold grip.</li>
+          </ul>
+        </div>
+
+        <!-- 2. Similarities, Differences & Tactical Transfer -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/50 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🎯</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider">Lens 2 • Universal Tactics</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Similarities, Differences &amp; Tactical Transfer</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Universal Tactics:</strong> Recover fast to your central <strong>Base / "T"</strong>, move opponents out of position (front-back &amp; side-to-side), target their weaker wing, and value consistency over wild 100% power.</li>
+            <li>• <strong>Scoring &amp; Doubles:</strong> Tennis = 15-30-40; Badminton = 21 (singles narrow, doubles wide; Attack Front-Back / Defend Side-by-Side); Table Tennis = 11 (2 serves each).</li>
+          </ul>
+        </div>
+
+        <!-- 3. Squash, Padel & The Wider Racket World -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#FBBA07]/70 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#FBBA07] text-[#004587] text-2xl flex items-center justify-center shrink-0 shadow-sm">🧱</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Lens 3 • Walls &amp; Paddles</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Squash, Padel &amp; The Wider Racket World</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Squash (LA 2028 Olympics!):</strong> 4-wall room, no net, hit above the bottom metal <strong>Tin</strong>, warm ball bounces higher, always stop &amp; call a <strong>"Let"</strong> if your opponent is in the way!</li>
+            <li>• <strong>Padel &amp; Pickleball:</strong> <strong>Padel</strong> = 2v2 doubles, bounced underarm serve, glass wall rebounds (after 1 floor bounce!), tennis scoring. <strong>Pickleball</strong> = solid paddle, perforated ball, no volleying inside the <strong>Kitchen</strong>.</li>
+          </ul>
+        </div>
+
+        <!-- 4. The Great Naming & Spelling Debates -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#1EB9DC]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#1EB9DC] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">😂</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 4 • Poking Fun at Ourselves</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">The Great Naming &amp; Spelling Debates</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>"Racket" vs. "Racquet":</strong> Both are valid in English! <strong>"Racket"</strong> is actually older AND official in ITF/BWF rulebooks (plus it's a great pun for a noisy PE gym!), while <strong>"racquet"</strong> borrows French flair. Meanwhile French smugly uses <strong>"raquette"</strong> for everything!</li>
+            <li>• <strong>No Strings Attached?!</strong> Table Tennis bats (UK: bat, US: paddle, ITTF: racket!), Padel bats, and Pickleball paddles have <strong>ZERO strings</strong>—which is why PE nerds also call this family <strong>Net &amp; Wall Games</strong>. Bonus: "Ping-Pong" was a 1901 trademark, and "love" = 0 likely comes from French <em>l'œuf</em>!</li>
+          </ul>
+        </div>
+
+        <!-- 5. Science, Safety & Swiss/World Icons -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#EF8162]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#E73037] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🌍</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-[#E73037] font-extrabold text-[10px] uppercase tracking-wider">Lens 5 • Physics, Safety &amp; Icons</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Science, Safety &amp; Swiss/World Icons</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Safety &amp; Science:</strong> Check your <strong>racket bubble</strong>, wear <strong>Padel wrist straps</strong> &amp; <strong>Squash goggles</strong>. Shuttlecocks fly cork-first (front mass + rear drag) and leave strings up to <strong>565 km/h</strong> before drag slows them; tiny 2.7g TT balls curve wildly via the <strong>Magnus Effect</strong>.</li>
+            <li>• <strong>Swiss &amp; Global Stars:</strong> <strong>Roger Federer</strong> (20 Slams), <strong>Martina Hingis</strong>, <strong>Stan Wawrinka</strong> &amp; <strong>Belinda Bencic</strong>; the 4 Tennis Grand Slams; and Panthers links to <strong>Reaction Time, Coordination &amp; Agility</strong>.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-[#f8f9fa] text-right">
+        <button id="close-ref-footer-btn" class="btn-tactile px-6 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Ready to Play — Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIFIED TEACHER REPORT CARD MODAL ==================== -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+          <span>✅</span> Verified CDL Score Report
+        </span>
+        <button id="close-report-x" class="btn-tactile w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">×</button>
+      </div>
+
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Student</div>
+        <h2 id="rpt-name" class="font-extrabold text-2xl text-[#004587] m-0">Student Name</h2>
+        <div class="text-xs text-slate-500 font-semibold mt-1">
+          <span id="rpt-module">Racket Discovery</span> • <span id="rpt-filter">All 5 Lenses</span>
+        </div>
+        <div class="text-xs text-slate-500 font-semibold mt-0.5">
+          Completed: <span id="rpt-time">—</span>
+        </div>
+      </div>
+
+      <!-- Run 1 & Run 2 Summary Cards -->
+      <div id="rpt-runs-box" class="space-y-2.5 mb-5"></div>
+      <div id="rpt-teacher-note" class="hidden mb-5 px-3.5 py-2.5 rounded-xl bg-[#004587]/5 border border-[#004587]/15 text-xs font-bold text-[#004587]"></div>
+
+      <div class="mb-6">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Latest Run — Lens Breakdown</div>
+        <div id="rpt-breakdown" class="space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <button id="close-report-btn" class="btn-tactile w-full py-3.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">
+        Close Report &amp; View Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 20s SIDELINE SCOUT MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">👀 20s Sideline Scout Break</div>
+      <div id="reset-emoji" class="text-5xl my-2">👀</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Sideline Scout</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[80] bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- Load optional French translation pack before main engine (silently ignored if absent) -->
+  <script src="fr.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. 60 MIDDLE SCHOOL PE RACKET DISCOVERY QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. GRIPS, STROKES & THE BIG 3 (4E, 4M, 4H) =====================
+      { id:'bg01', topic:'big_three', difficulty:'easy', type:'mcq', badge:'Badminton Basics', prompt:'In BADMINTON, how many times is the shuttlecock allowed to bounce on the floor before you hit it?', options:['Zero — it must be hit on the volley before touching the floor', 'Once, just like tennis', 'Twice if it hits the net', 'Three times in doubles'], answer:0, tip:'Unlike tennis and table tennis, a badminton rally ends the instant the shuttlecock touches the floor!', takeaway:'in badminton the shuttlecock is never allowed to bounce—every shot is played in the air', svg:{ type:'focus_card', label:'The Big 3: Badminton, Tennis & TT' } },
+      { id:'bg02', topic:'big_three', difficulty:'easy', type:'mcq', badge:'Handshake Grip', prompt:'Across Badminton, Tennis, and Table Tennis, what is the easiest beginner way to hold the handle for a standard forehand?', options:['"Shake hands" with the handle (relaxed grip, V between thumb & index)', 'Grip it like a frying pan with a stiff locked wrist', 'Hold the very top of the strings/blade', 'Use two hands for every single shot in all three sports'], answer:0, tip:'Shaking hands with the handle gives you a natural wrist angle to switch smoothly between forehand and backhand!', takeaway:'a relaxed "handshake" grip is the universal starting point across badminton, tennis, and table tennis', svg:null },
+      { id:'bg03', topic:'big_three', difficulty:'easy', type:'mcq', badge:'Table Tennis Serve', prompt:'How is a TABLE TENNIS serve DIFFERENT from a Tennis serve right after you strike the ball?', options:['In Table Tennis, the serve MUST bounce on your OWN side of the table first', 'In Table Tennis, you throw the ball over the net with your hand', 'In Tennis, the ball must bounce on your own side first', 'There is no difference'], answer:0, tip:'In Table Tennis, the serve bounces once on your side, clears the net, and bounces once on your opponent\'s side—whereas Tennis serves fly straight over!', takeaway:'a table tennis serve must bounce on your own side of the table first before crossing the net', svg:null },
+      { id:'bg04', topic:'big_three', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In BADMINTON, must every legal serve be hit UNDERARM (with the shuttle below waist / 1.15m height) rather than smashed overarm like tennis?', options:['Yes — badminton serves are always underarm', 'No — you can jump-smash a badminton serve'], answer:0, tip:'Badminton serves must always be hit upward/underarm below the waist (1.15m in pro rules)—overarm serves are strictly illegal!', takeaway:'all legal badminton serves are hit underarm below waist height rather than overarm', svg:null },
+      { id:'bg05', topic:'big_three', difficulty:'medium', type:'mcq', badge:'Ready Position', prompt:'Across Badminton, Tennis, and Table Tennis, what is the "SPLIT-STEP" used for right as your opponent strikes the ball or shuttle?', options:['A tiny athletic hop onto the balls of your feet so you can explode in any direction', 'Doing the full gymnastic splits mid-rally', 'Stopping completely flat-footed on your heels', 'Switching the racket into your other hand'], answer:0, tip:'Landing softly on the balls of your feet just as your opponent makes contact loads your legs like springs to react instantly!', takeaway:'the split-step is a small hop onto the balls of the feet timed with the opponent\'s strike for instant movement', svg:null },
+      { id:'bg06', topic:'big_three', difficulty:'medium', type:'mcq', badge:'Tennis vs Badminton Swing', prompt:'Why does a Tennis groundstroke use a longer, full-arm/body swing whereas Badminton relies much more on crisp FOREARM & WRIST snap?', options:['A tennis ball is ~11× heavier than a 5g shuttlecock, and a badminton racket is ultra-light', 'Badminton players are not allowed to move their shoulders', 'Tennis rackets weigh less than ping-pong balls', 'Shuttlecocks are made of solid steel'], answer:0, tip:'A ~57g tennis ball needs body rotation and follow-through; a ~5g badminton shuttle responds explosively to quick forearm/wrist whip!', takeaway:'tennis uses full-body swings for a heavier 57g ball, while badminton uses quick forearm and wrist whip for a light 5g shuttle', svg:null },
+      { id:'bg07', topic:'big_three', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO official Table Tennis serving rules that prevent sneaky "hidden" serves.', options:['Toss the ball at least 16 cm straight up from an open, flat palm', 'Keep the ball visible above the table behind the end line (no hiding with your body)', 'Drop the ball straight onto your bat without tossing', 'Serve from underneath the table'], answer:[0, 1], tip:'Tossing at least 16 cm vertically from a flat open palm behind the end line ensures your opponent can fairly see the spin!', takeaway:'table tennis serves must be tossed at least 16 cm straight up from an open palm, clearly visible behind the end line', svg:null },
+      { id:'bg08', topic:'big_three', difficulty:'medium', type:'mcq', badge:'Table Tennis Grips', prompt:'Besides the classic "Shakehand" grip, what is the other famous Table Tennis grip—especially popular among Asian champions—where you hold the bat like writing with a pen?', options:['Penhold grip', 'Fist grip', 'Two-handed baseball grip', 'Back-of-hand grip'], answer:0, tip:'The Penhold grip gives lightning-fast wrist flexibility for deadly serves and forehand loops!', takeaway:'the two classic table tennis grips are the Shakehand grip and the Penhold grip', svg:null },
+      { id:'bg09', topic:'big_three', difficulty:'hard', type:'mcq', badge:'Badminton Shot Selection', prompt:'In Badminton, what is the difference between an OVERHEAD CLEAR, a DROP SHOT, and a SMASH?', options:['Clear = high & deep to back line; Drop = soft & tight over net; Smash = fast & steep downward', 'Clear = hits the net; Drop = bounces twice; Smash = underarm serve', 'All three land in the exact same spot', 'Only used in doubles'], answer:0, tip:'Disguising all three shots with the exact same overhead preparation keeps your opponent guessing until the final millisecond!', takeaway:'in badminton, a clear goes high and deep, a drop falls softly near the net, and a smash drives steeply downward', svg:null },
+      { id:'bg10', topic:'big_three', difficulty:'hard', type:'mcq', badge:'Spin Control', prompt:'In Tennis and Table Tennis, brushing UP the back of the ball creates TOPSPIN. Why do players love topspin?', options:['Makes the ball dip down into the court faster so you can hit harder with more margin over the net', 'Makes the ball float up and land out the back', 'Stops the ball from bouncing at all', 'Slows your racket swing to zero'], answer:0, tip:'Topspin pulls the ball sharply down in bounds (Magnus Effect) and makes it kick forward off the bounce!', takeaway:'brushing upward creates topspin, pulling the ball downward in bounds so players can swing faster with higher net clearance', svg:null },
+      { id:'bg11', topic:'big_three', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which rule about THE BIG 3 (Badminton, Tennis, Table Tennis) is FALSE?', options:['In Table Tennis, you are allowed to volley the ball before it bounces on your side', 'In Tennis, you may hit a volley before the ball bounces (except on serve return)', 'In Badminton, every shot must be hit before the shuttle touches the floor', 'In all three sports, a shot touching the boundary line is IN'], answer:0, tip:'In Table Tennis, you MUST let the ball bounce ONCE on your side—hitting it on the volley over the table is a point to your opponent!', takeaway:'unlike tennis and badminton, table tennis does not allow volleys—the ball must bounce once on your side first', svg:null },
+      { id:'bg12', topic:'big_three', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about SERVING across the Big 3 is FALSE?', options:['In Tennis, you only ever get ONE serve attempt per point', 'In Tennis, you get a 1st serve and a 2nd serve if the first is a fault', 'In Badminton, you only get ONE serve attempt (no second serve)', 'In Table Tennis, players alternate serving every 2 points'], answer:0, tip:'Tennis is the odd one out with TWO serve chances per point—both Badminton and Table Tennis only give you ONE chance!', takeaway:'tennis allows a second serve on a fault, whereas badminton and table tennis allow only one serve attempt', svg:null },
+      // ===================== 2. SIMILARITIES, DIFFERENCES & TACTICAL TRANSFER (4E, 4M, 4H) =====================
+      { id:'td01', topic:'tactics_transfer', difficulty:'easy', type:'mcq', badge:'Universal Tactic #1', prompt:'Look at the half-court recovery diagram. After hitting a shot from a corner, which numbered spot should you quickly recover back toward in Badminton, Tennis, AND Squash?', options:['Spot 1 (the central "Base / T" position)', 'Spot 2 (stay stuck in the far back corner)', 'Spot 3 (stand touching the front net post)', 'Walk off the court'], answer:0, tip:'Recovering to Spot 1 (your central Base / "T") puts you equal distance from every corner for the next shot!', takeaway:'recovering quickly to the central base position ("T") after every shot is a universal racket-sport tactic', svg:{ type:'base_recovery' } },
+      { id:'td02', topic:'tactics_transfer', difficulty:'easy', type:'mcq', badge:'Creating Space', prompt:'What is the #1 attacking tactic that works across EVERY net/wall game (Badminton, Tennis, Table Tennis, Squash, and Padel)?', options:['Move your opponent around to open up empty space, then hit into the gap', 'Hit every shot straight back to your opponent\'s racket', 'Stand completely still in one corner', 'Hit as hard as possible with your eyes closed'], answer:0, tip:'Whether it\'s a 2.7m ping-pong table or a 24m tennis court, forcing your opponent out of position creates wide-open winners!', takeaway:'moving your opponent out of position to create and attack open space works in every net and wall sport', svg:{ type:'base_recovery' } },
+      { id:'td03', topic:'tactics_transfer', difficulty:'easy', type:'mcq', badge:'Scoring Compare', prompt:'Which of our Big 3 sports uses the quirky scoring sequence "Love (0) – 15 – 30 – 40 – Game"?', options:['Tennis', 'Badminton', 'Table Tennis', 'Squash'], answer:0, tip:'Tennis uses 15-30-40 (plus Deuce & Advantage), whereas Badminton plays to 21 and Table Tennis plays to 11!', takeaway:'tennis uses 15-30-40 scoring, badminton plays games to 21, and table tennis plays games to 11', svg:null },
+      { id:'td04', topic:'tactics_transfer', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Do Badminton (to 21), Table Tennis (to 11), and Squash (to 11) ALL use RALLY SCORING where EVERY rally awards a point?', options:['Yes — every rally scores a point', 'No — only the server can score'], answer:0, tip:'Modern Badminton, Table Tennis, Squash, Tennis, and Padel all award a point on every single rally!', takeaway:'modern badminton, table tennis, tennis, squash, and padel all award a point on every rally', svg:null },
+      { id:'td05', topic:'tactics_transfer', difficulty:'medium', type:'mcq', badge:'Front-to-Back Combo', prompt:'In Badminton, you hit a deep Clear to Spot 2 (pushing your opponent to the back line). Where is the SMARTEST place to hit your very next shot?', options:['Short Drop Shot to Spot 3 (front corner near the net)', 'Right back to Spot 2 where they are standing', 'Into the bottom of the net', 'Out of bounds on purpose'], answer:0, tip:'Combining deep (back) + short (front) stretches your opponent vertically across the whole court!', takeaway:'combining deep shots to the back with short drop shots to the front stretches opponents out of position', svg:{ type:'base_recovery' } },
+      { id:'td06', topic:'tactics_transfer', difficulty:'medium', type:'mcq', badge:'Shared Skill Transfer', prompt:'Why do good Badminton or Table Tennis players often pick up Tennis, Padel, or Squash much faster than total beginners?', options:['Hand-eye tracking, split-step footwork, anticipation & spatial tactics transfer directly', 'All five sports use the exact same ball', 'All five sports have the exact same court size', 'The rules are 100% identical'], answer:0, tip:'That is the whole magic of "Racket Discovery"—tracking a moving object, timing contact, and creating space transfer across every striking sport!', takeaway:'tracking, split-step footwork, anticipation, and spatial tactics transfer directly across all racket and paddle sports', svg:null },
+      { id:'td07', topic:'tactics_transfer', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO major DIFFERENCES between Badminton and Table Tennis.', options:['Badminton has 0 bounces (shuttle in air); Table Tennis requires 1 bounce on the table', 'Badminton uses a strung racket; Table Tennis uses a solid rubber-coated wooden bat', 'Badminton is played on a table; Table Tennis is played on grass', 'Table Tennis uses a feathered shuttlecock'], answer:[0, 1], tip:'Zero bounces + strung racket (Badminton) vs. 1 mandatory bounce + solid rubber bat (Table Tennis)!', takeaway:'badminton uses a strung racket with zero bounces, whereas table tennis uses a solid rubber bat with one mandatory bounce', svg:null },
+      { id:'td08', topic:'tactics_transfer', difficulty:'medium', type:'mcq', badge:'Singles vs Doubles', prompt:'In Badminton, how does the court shape change between SINGLES (1v1) and DOUBLES (2v2) rallies?', options:['Singles = narrow & long; Doubles = wide & long (using the side tramlines!)', 'Singles uses the wide tramlines; Doubles is narrower', 'Both use the exact same lines', 'Doubles removes the net'], answer:0, tip:'Remember: Badminton Singles is "long and thin," while Doubles opens up the side tramlines ("wide")—with a shorter service box on the serve!', takeaway:'in badminton, singles uses the narrow inner sidelines while doubles uses the wider outer sidelines', svg:null },
+      { id:'td09', topic:'tactics_transfer', difficulty:'hard', type:'mcq', badge:'Playing the Weaker Side', prompt:'Your opponent has a huge forehand smash in Tennis or Table Tennis, but struggles on their backhand. What is the smartest tactical plan?', options:['Direct consistent depth/spin to their backhand to force a weak return, then attack open space', 'Feed high slow balls directly to their forehand', 'Always try a risky 100%-power winner on ball 1', 'Refuse to serve'], answer:0, tip:'Targeting an opponent\'s weaker wing forces shorter, defensive returns that set up your own high-percentage winner!', takeaway:'targeting an opponent\'s weaker wing forces defensive returns that set up high-percentage attacks', svg:null },
+      { id:'td10', topic:'tactics_transfer', difficulty:'hard', type:'mcq', badge:'Doubles Positioning', prompt:'In Badminton Doubles, how do smart pairs switch formations between ATTACKING (smashing) and DEFENDING (receiving a smash)?', options:['Attack = Front-and-Back; Defend = Side-by-Side', 'Attack = Side-by-Side; Defend = Front-and-Back', 'Both players stand touching the same corner', 'One player stands off the court'], answer:0, tip:'Front-and-Back lets the back player smash while the front player kills net replies; Side-by-Side covers the whole court width when defending a smash!', takeaway:'in badminton doubles, pairs play front-and-back when attacking and switch side-by-side when defending', svg:null },
+      { id:'td11', topic:'tactics_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which comparison across Badminton, Tennis, and Table Tennis is FALSE?', options:['In Table Tennis, a game goes to 21 points and you serve 5 times in a row', 'Modern Table Tennis plays to 11 points (win by 2) switching serves every 2 points', 'Badminton plays games to 21 points (win by 2, capped at 30)', 'Tennis requires winning 6 games (by 2, or a tie-break) to win a set'], answer:0, tip:'Table Tennis switched from 21 points (5 serves) to faster 11-point games (2 serves each) back in 2001!', takeaway:'modern table tennis plays to 11 points (switching serves every 2 points), not 21 points', svg:null },
+      { id:'td12', topic:'tactics_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical idea is FALSE across net/wall sports?', options:['Hitting every shot at 100% power is always better than consistency & placement', 'Recovering toward the central base cuts down your opponent\'s angles', 'Varying pace, depth, and spin disrupts your opponent\'s rhythm', 'Forcing your opponent to hit while off-balance creates weak replies'], answer:0, tip:'Unforced errors lose far more points than winners win—smart placement and consistency beat reckless 100% swinging every time!', takeaway:'consistency, placement, and rhythm changes beat reckless 100%-power swinging in every racket sport', svg:null },
+      // ===================== 3. SQUASH, PADEL & THE WIDER RACKET WORLD (4E, 4M, 4H) =====================
+      { id:'sp01', topic:'squash_padel', difficulty:'easy', type:'mcq', badge:'Court Layouts', prompt:'Look at the 3 court diagrams. Which numbered court is SQUASH (an enclosed 4-wall room where BOTH players share the court and hit the SAME front wall)?', options:['Court 2', 'Court 1', 'Court 3', 'None of them'], answer:0, tip:'Court 1 = Open net court (Tennis/Badminton/TT); Court 2 = Enclosed 4-wall Squash court (no net!); Court 3 = Enclosed glass-wall Padel court (with a net)!', takeaway:'squash is played inside a 4-wall court with no net, where both players share the space and hit the same front wall', svg:{ type:'court_trio' } },
+      { id:'sp02', topic:'squash_padel', difficulty:'easy', type:'mcq', badge:'Padel Boom', prompt:'Look at the 3 court diagrams. Which numbered court is PADEL—the fast-growing doubles sport (huge across Geneva and Europe!) with a net AND surrounding glass rebound walls?', options:['Court 3', 'Court 1', 'Court 2', 'None of them'], answer:0, tip:'Court 3 is Padel—combining Tennis scoring and a net with Squash-style glass wall rebounds!', takeaway:'padel is played 2v2 on an enclosed court that combines a central net with surrounding glass rebound walls', svg:{ type:'court_trio' } },
+      { id:'sp03', topic:'squash_padel', difficulty:'easy', type:'mcq', badge:'Padel Format', prompt:'In standard PADEL, how many players are on court, and how must every serve be hit?', options:['2v2 (doubles) with an UNDERARM serve after bouncing the ball once', '1v1 with an overarm jump serve', '6v6 like volleyball', 'No serves allowed'], answer:0, tip:'Padel is almost always played 2v2 doubles, and every serve is hit underarm at or below waist height after one bounce!', takeaway:'standard padel is played 2v2 doubles and always starts with a bounced underarm serve', svg:null },
+      { id:'sp04', topic:'squash_padel', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In SQUASH, does the small hollow rubber ball bounce MUCH BETTER once it has warmed up during a rally?', options:['Yes — warming it up makes it bouncier', 'No — it bounces highest when ice cold'], answer:0, tip:'Cold squash balls barely bounce at all—heating the trapped air inside through hard hits increases air pressure and bounce (Physics)!', takeaway:'a hollow rubber squash ball bounces much higher once warmed up because the heated air inside increases pressure', svg:null },
+      { id:'sp05', topic:'squash_padel', difficulty:'medium', type:'mcq', badge:'Squash Rules', prompt:'In SQUASH, what is the metal panel across the bottom of the front wall (acting like the "net" in tennis) called?', options:['The Tin — hitting it loses the rally immediately', 'The Bonus Zone — hitting it scores 2 points', 'The Kitchen', 'The Service Box'], answer:0, tip:'Every shot in Squash must hit the front wall ABOVE the Tin (making a loud metallic "clang!" if you hit it too low) and below the out line!', takeaway:'in squash, every shot must hit the front wall above the bottom metal "tin," which acts like the net', svg:{ type:'court_trio' } },
+      { id:'sp06', topic:'squash_padel', difficulty:'medium', type:'mcq', badge:'Padel Wall Rule', prompt:'In PADEL, can you let the opponent\'s ball bounce ONCE on your court, rebound off your back GLASS wall, and STILL hit it back over the net?', options:['Yes — after 1 floor bounce, playing off the glass walls is a signature Padel skill!', 'No — touching any glass wall ends the rally immediately', 'Only if you catch it first', 'Only on match point'], answer:0, tip:'Letting the ball rebound off your own glass wall buys you extra time—just don\'t let it hit the glass BEFORE bouncing on the floor (that\'s OUT)!', takeaway:'in padel, once the ball bounces in bounds on the floor, players may play it off their own glass walls', svg:{ type:'court_trio' } },
+      { id:'sp07', topic:'squash_padel', difficulty:'medium', type:'mcq', badge:'Pickleball Cousin', prompt:'Another booming paddle sport is PICKLEBALL (played with a solid paddle and a perforated plastic ball). What is the "KITCHEN" near the net?', options:['The Non-Volley Zone — you cannot hit a volley while standing inside it', 'The snack bar beside the court', 'The only spot where you can smash', 'The serving area behind the baseline'], answer:0, tip:'The 7-foot "Kitchen" (Non-Volley Zone) stops tall players from parking right on top of the net and smashing everything—creating fun, clever dink rallies!', takeaway:'in pickleball, the "kitchen" is the non-volley zone near the net where players cannot volley the ball', svg:null },
+      { id:'sp08', topic:'squash_padel', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why PADEL is so beginner-friendly and social compared to full-court Tennis.', options:['Smaller court & glass walls keep rallies alive much longer', 'Short, stringless solid bat & underarm serve are easier to control early on', 'Padel uses a heavy bowling ball', 'Padel has no net'], answer:[0, 1], tip:'A smaller court, easy underarm serve, and walls that keep the ball in play mean beginners can enjoy long rallies in their very first session!', takeaway:'padel\'s smaller court, underarm serve, and rebound walls make rallies longer and very accessible for beginners', svg:null },
+      { id:'sp09', topic:'squash_padel', difficulty:'hard', type:'mcq', badge:'Olympic Debut!', prompt:'Which enclosed-court racket sport—long famous as one of the fittest, fastest sports on earth—is making its historic OLYMPIC DEBUT at Los Angeles 2028?', options:['Squash', 'Tennis (already Olympic since 1896)', 'Badminton (Olympic since 1992)', 'Table Tennis (Olympic since 1988)'], answer:0, tip:'After decades of campaigning, Squash was officially added to the LA 2028 Summer Olympics programme!', takeaway:'squash will make its historic Olympic Games debut at Los Angeles 2028', svg:null },
+      { id:'sp10', topic:'squash_padel', difficulty:'hard', type:'mcq', badge:'Squash Safety Rule', prompt:'Because both Squash players share the same enclosed room, what MUST you do if your opponent is standing directly in the line of your swing or shot?', options:['STOP immediately and call a "LET" (never hit a ball or swing into your opponent!)', 'Hit the ball straight through them for a bonus point', 'Push them out of the way with your racket', 'Close your eyes and swing full power'], answer:0, tip:'Safety first in Squash: if there is ANY risk of hitting your opponent with the ball or racket, stop and ask for a "Let"!', takeaway:'in squash, if an opponent blocks your swing or shot line, you must stop immediately and call a "let" for safety', svg:null },
+      { id:'sp11', topic:'squash_padel', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about PADEL is FALSE?', options:['In Padel, you may hit the ball directly onto your opponent\'s glass wall without it bouncing on their floor first', 'In Padel, the ball must bounce on the opponent\'s floor first before hitting their glass', 'Padel originated in Acapulco, Mexico in 1969 (Enrique Corcuera)', 'Padel uses the same 15–30–40 scoring system as Tennis'], answer:0, tip:'If your shot flies straight into the opponent\'s back glass WITHOUT bouncing on their floor first, it is OUT!', takeaway:'in padel, a shot must bounce on the opponent\'s floor before hitting their glass wall, or it is OUT', svg:null },
+      { id:'sp12', topic:'squash_padel', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about SQUASH is FALSE?', options:['In Squash, the ball is allowed to bounce TWICE on the floor before you hit it', 'In Squash, the ball may bounce at most ONCE on the floor', 'You can bounce the ball off the side walls or back wall on its way to the front wall', 'Squash balls have coloured dots (e.g., blue/red/yellow) showing how bouncy they are'], answer:0, tip:'Just like tennis, Squash allows at most ONE floor bounce—and beginners start with bouncier blue/red-dot balls before pros\' slow double-yellow dot!', takeaway:'squash allows at most one floor bounce, and coloured dots indicate how bouncy the ball is', svg:null },
+      // ===================== 4. THE GREAT NAMING & SPELLING DEBATES (4E, 4M, 4H) =====================
+      { id:'ns01', topic:'naming_debates', difficulty:'easy', type:'mcq', badge:'Spot the Strings!', prompt:'Look at the 3 implements diagram. Which numbered implement actually has STRINGS—and why do PE teachers laugh at calling this unit "Racket Games"?', options:['Only #1 has strings — #2 (Padel) and #3 (Table Tennis) are solid with ZERO strings!', 'All three have metal guitar strings', 'Only #3 (Table Tennis) has strings', 'None of them have handles'], answer:0, tip:'Busted! We call it "Racket Discovery," yet a Table Tennis bat (#3) and a Padel bat (#2) don\'t even have strings!', takeaway:'we joke about calling the unit "Racket Discovery" because table tennis bats and padel bats have no strings at all', svg:{ type:'implement_trio' } },
+      { id:'ns02', topic:'naming_debates', difficulty:'easy', type:'mcq', badge:'Spelling Showdown', prompt:'PE teachers and English classes argue endlessly: should it be spelled "RACKET" or "RACQUET"? What is the actual truth?', options:['BOTH are correct in English — "racket" is older & official in Tennis/Badminton, "racquet" looks posh!', '"Racket" is completely illegal in dictionaries', '"Racquet" is the only word allowed in sports', 'It is officially spelled "Rakket"'], answer:0, tip:'Plot twist: "racket" is actually the OLDER English spelling (and used by the ITF & BWF!), while "racquet" popped up later because people thought it looked fancier!', takeaway:'both "racket" and "racquet" are valid in English—"racket" is older and used by the ITF and BWF, while "racquet" borrows from French', svg:null },
+      { id:'ns03', topic:'naming_debates', difficulty:'easy', type:'mcq', badge:'Table Tennis Names', prompt:'Look at Implement #3 (Table Tennis). What THREE different names do English speakers argue over for this one little piece of wood and rubber?', options:['Bat (UK), Paddle (US), and Racket (official ITTF rulebook!)', 'Stick, Club, and Broom', 'Spoon, Fork, and Knife', 'Cue, Mallet, and Oar'], answer:0, tip:'Even Table Tennis can\'t make up its mind: British players say "bat," Americans say "paddle," and the official ITTF rulebook still calls it a "racket"!', takeaway:'a table tennis implement is called a bat in the UK, a paddle in the US, and officially a "racket" by the ITTF', svg:{ type:'implement_trio' } },
+      { id:'ns04', topic:'naming_debates', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In French, does ONE tidy word ("raquette") cover Tennis, Badminton, Squash, Padel, AND Table Tennis—leaving French speakers smiling at English speakers\' spelling battle?', options:['Yes — "raquette" covers them all!', 'No — French has 12 different words'], answer:0, tip:'Touché, French! While English speakers debate racket vs. racquet vs. bat vs. paddle, French simply says "raquette" and gets on with the match!', takeaway:'French neatly uses "raquette" for all five sports, avoiding English\'s bat/paddle/racket/racquet debate', svg:null },
+      { id:'ns05', topic:'naming_debates', difficulty:'medium', type:'mcq', badge:'Padel vs Paddle', prompt:'Look at Implement #2 (solid perforated face with holes, zero strings). Why do people keep mixing up the spelling "PADEL" and "PADDLE"?', options:['"Padel" is the official sport name (Spanish/Mexican origin); "paddle" is the English word for a stringless bat or canoe oar!', 'Padel is played in a swimming pool with canoe oars', 'They are both misspelled versions of "petal"', 'Padel uses a tennis racket with strings'], answer:0, tip:'In Spanish it\'s "pádel" (and the bat is called a "pala"), so English speakers constantly type "paddle"—and honestly, we\'re all guilty of it!', takeaway:'"Padel" is the official sport name (from Spanish pádel), though English speakers often mix it up with "paddle"', svg:{ type:'implement_trio' } },
+      { id:'ns06', topic:'naming_debates', difficulty:'medium', type:'mcq', badge:'Gym Pun!', prompt:'If a PE class plays Table Tennis, Badminton, and Pickleball all in the same gym at once, what is the hilarious DOUBLE MEANING of the word "RACKET"?', options:['A striking frame AND a loud, chaotic noise!', 'A quiet library whisper', 'A type of sandwich at Panthers Café', 'A warm-up stretch'], answer:0, tip:'When 30 ping-pong balls, pickleballs, and shouting students echo around the gym, you really are making a huge RACKET!', takeaway:'in English, "racket" hilariously means both a sports implement and a loud, noisy commotion in the gym', svg:null },
+      { id:'ns07', topic:'naming_debates', difficulty:'medium', type:'mcq', badge:'Ping-Pong vs TT', prompt:'Why is the Olympic sport officially called "TABLE TENNIS" instead of "PING-PONG"?', options:['"Ping-Pong" was trademarked as a private brand name in 1901 (named after the sound of the ball!)', '"Ping-Pong" is only played outdoors in snow', 'Table Tennis uses no balls', 'Ping-Pong has 10 players per side'], answer:0, tip:'Because sports company J. Jaques & Son trademarked "Ping-Pong" in 1901, rival makers and the Olympic Federation had to call the sport "Table Tennis"!', takeaway:'"Ping-Pong" was trademarked as a brand name in 1901, so the official Olympic sport is called Table Tennis', svg:null },
+      { id:'ns08', topic:'naming_debates', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'If PE teachers wanted to be 100% technically accurate and avoid the "no strings!" controversy, tap TWO umbrella names we COULD call this unit instead.', options:['Net & Wall Games', 'Racket & Paddle Sports', 'Underwater Swimming', 'Contact Invasion Games'], answer:[0, 1], tip:'"Net & Wall Games" (the classic PE curriculum category!) or "Racket & Paddle Sports" covers Badminton, Tennis, Table Tennis, Squash, Padel, and Pickleball accurately!', takeaway:'"Net & Wall Games" or "Racket & Paddle Sports" accurately covers both strung rackets and stringless bats/paddles', svg:null },
+      { id:'ns09', topic:'naming_debates', difficulty:'hard', type:'mcq', badge:'Why "Love" = Zero?', prompt:'In Tennis (and Padel!), why is a score of ZERO called "LOVE"—one of the quirkiest words in all of sport?', options:['Most likely from French "l\'œuf" (the egg, shaped like 0) or playing "for love" (no money)', 'Because players hug after every missed serve', 'Because the ball is heart-shaped', 'Because zero was banned in 1900'], answer:0, tip:'Linguists love this debate too: the top theory is French "l\'œuf" (the egg = 0) anglicized to "love," alongside "playing for love" (nothing)!', takeaway:'calling zero "love" in tennis likely comes from the French "l\'œuf" (egg = 0) or playing "for love" (nothing)', svg:null },
+      { id:'ns10', topic:'naming_debates', difficulty:'hard', type:'mcq', badge:'Etymology Nerd Alert', prompt:'Where does the English word "RACKET" (and French "raquette") originally come from centuries ago?', options:['Arabic "rāḥat" (meaning the PALM of the hand—from medieval hand-ball games!)', 'Latin for "wooden spoon"', 'Greek for "feather"', 'German for "loud noise"'], answer:0, tip:'Before anyone invented strung frames, medieval players hit balls with their bare PALMS (French "jeu de paume")—and Arabic "rāḥat" (palm) evolved into "raquette" and "racket"!', takeaway:'the word "racket" (and French "raquette") traces back to Arabic "rāḥat" (palm of the hand) from early palm-ball games', svg:null },
+      { id:'ns11', topic:'naming_debates', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about racket & paddle terminology is FALSE?', options:['The International Tennis Federation (ITF) forbids the spelling "racket"', 'Both ITF (Tennis) and BWF (Badminton) officially use the spelling "racket"', 'A Padel bat is stringless with a solid perforated foam/carbon face', 'A Badminton shuttlecock is also nicknamed a "birdie" in North America'], answer:0, tip:'Both the ITF (Tennis) and BWF (Badminton) actually use "racket" in their official rulebooks—so you can tease anyone who insists "racquet" is the only right way!', takeaway:'both the ITF (Tennis) and BWF (Badminton) officially use the spelling "racket" in their rulebooks', svg:null },
+      { id:'ns12', topic:'naming_debates', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about "stringless" racket sports is FALSE?', options:['Table Tennis bats have metal strings hidden under the rubber', 'Table Tennis bats are wooden blades covered in sponge and rubber', 'Padel bats have holes drilled through a solid composite/EVA-foam face', 'Pickleball paddles have solid composite, wood, or carbon-fibre faces'], answer:0, tip:'No hidden strings! A Table Tennis bat is layers of wood (sometimes carbon) topped with grippy rubber—yet the ITTF STILL calls it a "racket"!', takeaway:'table tennis bats, padel bats, and pickleball paddles all have solid stringless faces', svg:{ type:'implement_trio' } },
+      // ===================== 5. SCIENCE, SAFETY & SWISS/WORLD ICONS (4E, 4M, 4H) =====================
+      { id:'ss01', topic:'science_icons', difficulty:'easy', type:'mcq', badge:'Gym Safety #1', prompt:'When practising Tennis, Badminton, or Table Tennis in a busy PE hall, what is the #1 SAFETY rule before you swing?', options:['Check your "racket bubble" (arm\'s length + racket clear of classmates & walls)', 'Stand shoulder-to-shoulder with 4 friends and swing full power', 'Throw your racket in celebration after every point', 'Leave spare balls rolling across your own court'], answer:0, tip:'Always check your personal swing space ("racket bubble") and stop play immediately if a stray ball rolls onto your court!', takeaway:'always check your swing space ("racket bubble") and stop play for stray balls to keep PE racket sessions safe', svg:{ type:'focus_card', label:'Science, Safety & World Icons' } },
+      { id:'ss02', topic:'science_icons', difficulty:'easy', type:'mcq', badge:'Shuttlecock Science', prompt:'No matter how you hit a Badminton shuttlecock, why does it ALWAYS flip around mid-air and fly CORK-FIRST (Science)?', options:['Heavy cork at the front + high air drag on the skirt/feathers keeps it stabilized like a dart', 'There is a tiny magnet inside the cork', 'Gravity only pulls on the feathers', 'Badminton shuttles never spin or flip'], answer:0, tip:'The heavy cork sits at the front (centre of mass) while the wide skirt creates huge air drag behind—automatically flipping it cork-first!', takeaway:'a badminton shuttlecock always flies cork-first because its heavy front cork and high-drag skirt stabilize it like a dart', svg:null },
+      { id:'ss03', topic:'science_icons', difficulty:'easy', type:'mcq', badge:'Swiss Tennis Legends', prompt:'Switzerland has punched way above its weight in world Tennis! Which pair of Swiss icons won 20 men\'s Grand Slam singles titles and 5 women\'s Grand Slam singles titles respectively?', options:['Roger Federer & Martina Hingis', 'Marcel Hug & Nino Schurter', 'Usain Bolt & Simone Biles', 'Lionel Messi & Alexia Putellas'], answer:0, tip:'Basel\'s Roger Federer (20 Slams), Martina Hingis (5 singles + 20 doubles/mixed Slams), plus Stan Wawrinka (3 Slams) and Olympic champ Belinda Bencic put Swiss tennis on the map!', takeaway:'Swiss legends Roger Federer, Martina Hingis, Stan Wawrinka, and Belinda Bencic are icons of world tennis', svg:null },
+      { id:'ss04', topic:'science_icons', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Should players ALWAYS wear shatterproof protective EYEWEAR (goggles) when playing Squash?', options:['Yes — protects eyes from high-speed balls & rackets', 'No — sunglasses are never needed'], answer:0, tip:'A small squash ball fits straight into an eye socket at 200+ km/h—protective sports goggles are mandatory for juniors in Squash!', takeaway:'shatterproof protective eyewear is essential in squash to guard against high-speed balls and rackets', svg:null },
+      { id:'ss05', topic:'science_icons', difficulty:'medium', type:'mcq', badge:'Sweet Spot Science', prompt:'Why does hitting a ball in the "SWEET SPOT" (centre of the racket/paddle face) feel smooth and send the ball farther than an off-centre edge hit?', options:['Minimal frame twisting & vibration, transferring maximum energy into the ball', 'The strings stretch twice as wide at the edges', 'The sweet spot weighs 5 kg', 'Off-centre hits are illegal'], answer:0, tip:'Hitting off-centre twists the racket in your hand and wastes energy in vibrations; the sweet spot transfers clean kinetic energy straight into the ball!', takeaway:'striking the sweet spot minimizes twisting and vibration, transferring maximum energy cleanly into the ball', svg:null },
+      { id:'ss06', topic:'science_icons', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Panthers Fitness Challenge components that directly supercharge your Badminton, Tennis, and Table Tennis game.', options:['Reaction Time (Hick\'s Law) & Hand-Eye Coordination', 'Agility (Criss Cross) for rapid court recovery', 'Holding a 3-minute static Plank only', '1500m steady-pace pacing only'], answer:[0, 1], tip:'Racket sports are built on split-second Reaction Time, crisp Hand-Eye Coordination, and rapid Agility back to the base!', takeaway:'reaction time, hand-eye coordination, and agility from the Panthers Challenge directly boost all racket sports', svg:null },
+      { id:'ss07', topic:'science_icons', difficulty:'medium', type:'mcq', badge:'Fastest Projectile!', prompt:'Which of our Big 3 sports holds the world record for the FASTEST initial projectile speed ever recorded off a racket—an astonishing 565 km/h?!', options:['Badminton (Satwiksairaj Rankireddy\'s smash!)', 'Table Tennis', 'Tennis (pro serves top ~263 km/h)', 'Pickleball'], answer:0, tip:'Wait—BADMINTON?! Yes! A shuttlecock leaves the strings at over 500 km/h (record 565 km/h), though its huge aerodynamic drag slows it down rapidly across the net!', takeaway:'a badminton smash holds the fastest initial speed off a racket (565 km/h), before air drag rapidly slows it down', svg:null },
+      { id:'ss08', topic:'science_icons', difficulty:'medium', type:'mcq', badge:'Padel Strap Safety', prompt:'Why does every Padel bat have a WRIST STRAP attached to the bottom of the handle that is MANDATORY to wear during play?', options:['Stops the heavy solid bat from flying out of sweaty hands into a partner or glass wall', 'Measures your heart rate', 'Ties both teammates together', 'Makes the bat lighter'], answer:0, tip:'A Padel bat weighs ~360g of solid carbon/foam—wearing the wrist strap prevents broken glass and accidental hits to your partner!', takeaway:'padel bats have a mandatory wrist strap to prevent the solid bat from slipping into a partner or glass wall', svg:{ type:'implement_trio' } },
+      { id:'ss09', topic:'science_icons', difficulty:'hard', type:'mcq', badge:'Table Tennis Spin Physics', prompt:'A Table Tennis ball weighs only 2.7 grams (super light!). Why can a skilled player make it curve wildly through the air with heavy spin (Science)?', options:['Because its tiny mass means the aerodynamic Magnus Force deflects it dramatically', 'Because the table is tilted downhill', 'Because TT balls are filled with water', 'Because gravity stops over a ping-pong table'], answer:0, tip:'By Newton\'s 2nd Law (a = F/m), a tiny mass (2.7g) means even a modest aerodynamic Magnus Force produces huge sideways or downward curve!', takeaway:'a table tennis ball\'s tiny 2.7g mass allows the Magnus Force from spin to curve its flight dramatically', svg:null },
+      { id:'ss10', topic:'science_icons', difficulty:'hard', type:'mcq', badge:'Tennis Grand Slams', prompt:'Which FOUR iconic tournaments make up Tennis\'s "GRAND SLAM" (played across hard courts, clay, and grass)?', options:['Australian Open, French Open (Roland-Garros), Wimbledon & US Open', 'Geneva Open, Zurich Open, Basel Open & Bern Open', 'World Cup, Euros, Champions League & Copa América', 'Tour de France, Giro, Vuelta & Tour de Suisse'], answer:0, tip:'Hard (Australia), Clay (Roland-Garros), Grass (Wimbledon), and Hard (US Open)—each surface changes bounce height and speed!', takeaway:'the four Tennis Grand Slams are the Australian Open, French Open (Roland-Garros), Wimbledon, and the US Open', svg:null },
+      { id:'ss11', topic:'science_icons', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Physics statement about Racket Discovery sports is FALSE?', options:['A badminton shuttlecock keeps flying at 500 km/h all the way to the back line', 'Huge aerodynamic drag slows a badminton shuttlecock down rapidly after impact', 'Clay courts in tennis slow the ball down and produce a higher bounce than grass', 'Warming up a hollow squash ball increases internal air pressure and bounce'], answer:0, tip:'A badminton smash starts at 400–565 km/h right off the strings, but massive air drag slows it to ~60–80 km/h by the time it reaches the opponent!', takeaway:'high aerodynamic drag slows a badminton shuttlecock rapidly after its explosive initial smash speed', svg:null },
+      { id:'ss12', topic:'science_icons', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about global Racket & Paddle sports is FALSE?', options:['Badminton and Table Tennis have never been included in the Summer Olympics', 'Table Tennis joined the Olympics in 1988 and Badminton in 1992', 'Squash makes its Olympic debut at Los Angeles 2028', 'China and other Asian nations have been historic powerhouses in Table Tennis & Badminton'], answer:0, tip:'Table Tennis (1988) and Badminton (1992) are huge, electric Summer Olympic sports—and Squash joins the Olympic family at LA 2028!', takeaway:'table tennis (1988) and badminton (1992) are established Olympic sports, with squash debuting at LA 2028', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. 20s SIDELINE SCOUT BREAKS (Observational, Non-Physical)
+    // =========================================================================
+    const SIDELINE_SCOUTS = [
+      { emoji:'🎯', title:'Base-Recovery Scout', prompt:'Watch a court or table for 20 seconds: spot ONE player who recovers quickly back to the central "T" / ready base after every single shot!' },
+      { emoji:'🏸', title:'String-Count Detective', prompt:'Look around the gym for 20 seconds: count how many implements have STRINGS vs. how many are solid bats/paddles—then decide your verdict on "Racket Games"!' },
+      { emoji:'👀', title:'Space-Maker Spotter', prompt:'Watch a live rally for 20 seconds: notice ONE clever combination (deep then short, or left then right) that moves an opponent out of position.' },
+      { emoji:'🛡️', title:'Racket-Bubble Marshal', prompt:'Check the PE hall for 20 seconds: verify that every player has a safe swing bubble and that stray balls or shuttles are cleared promptly.' }
+    ];
+
+    // =========================================================================
+    // 3. 4 SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'implement_trio') {
+        // 3 spoiler-free silhouettes: 1 = Strung oval racket (Tennis/Badminton), 2 = Solid perforated Padel bat (holes, no strings), 3 = Solid Table Tennis bat/paddle (no strings)
+        return `<svg viewBox="0 0 340 136" class="w-full max-w-[330px] h-auto" aria-label="Three Racket and Paddle Shapes">
+          <!-- 1: Strung Oval Racket -->
+          <rect x="14" y="12" width="96" height="112" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <ellipse cx="62" cy="48" rx="18" ry="23" fill="#EFF6FF" stroke="#004587" stroke-width="3"/>
+          <path d="M 52 30 L 52 66 M 62 25 L 62 71 M 72 30 L 72 66 M 45 40 L 79 40 M 44 48 L 80 48 M 45 56 L 79 56" stroke="#1EB9DC" stroke-width="1.3"/>
+          <line x1="62" y1="71" x2="62" y2="96" stroke="#004587" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="62" cy="108" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="62" y="112" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">1</text>
+
+          <!-- 2: Solid Perforated Padel Bat (holes, no strings) -->
+          <rect x="122" y="12" width="96" height="112" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <path d="M 170 26 C 188 26 192 48 184 68 C 178 78 162 78 156 68 C 148 48 152 26 170 26 Z" fill="#FBBA07" stroke="#004587" stroke-width="2.8"/>
+          <circle cx="163" cy="42" r="2.2" fill="#004587"/><circle cx="177" cy="42" r="2.2" fill="#004587"/>
+          <circle cx="159" cy="52" r="2.2" fill="#004587"/><circle cx="170" cy="52" r="2.2" fill="#004587"/><circle cx="181" cy="52" r="2.2" fill="#004587"/>
+          <circle cx="164" cy="62" r="2.2" fill="#004587"/><circle cx="176" cy="62" r="2.2" fill="#004587"/>
+          <line x1="170" y1="76" x2="170" y2="95" stroke="#004587" stroke-width="5.5" stroke-linecap="round"/>
+          <circle cx="170" cy="108" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="170" y="112" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">2</text>
+
+          <!-- 3: Solid Table Tennis Bat/Paddle (no strings) -->
+          <rect x="230" y="12" width="96" height="112" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <circle cx="278" cy="50" r="21" fill="#E73037" stroke="#004587" stroke-width="2.8"/>
+          <rect x="273" y="70" width="10" height="24" rx="3" fill="#D97706" stroke="#004587" stroke-width="2"/>
+          <circle cx="278" cy="108" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="278" y="112" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'court_trio') {
+        // 3 spoiler-free top-down court layouts: 1 = Open net court (Tennis/Badminton/TT), 2 = 4-wall enclosed Squash box (front wall, no net), 3 = Enclosed glass-wall Padel court (with net)
+        return `<svg viewBox="0 0 340 132" class="w-full max-w-[330px] h-auto" aria-label="Three Net and Wall Court Layouts">
+          <!-- Court 1: Open Net Court -->
+          <rect x="14" y="12" width="96" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <rect x="30" y="34" width="64" height="68" fill="#DCFCE7" stroke="#004587" stroke-width="2"/>
+          <line x1="26" y1="68" x2="98" y2="68" stroke="#E73037" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="62" cy="24" r="10" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="62" y="28" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">1</text>
+
+          <!-- Court 2: 4-Wall Squash Court (thick front wall, T-line, no net) -->
+          <rect x="122" y="12" width="96" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <rect x="138" y="34" width="64" height="68" fill="#FEF3C7" stroke="#004587" stroke-width="4"/>
+          <line x1="138" y1="34" x2="202" y2="34" stroke="#E73037" stroke-width="5"/>
+          <line x1="138" y1="74" x2="202" y2="74" stroke="#004587" stroke-width="1.8"/>
+          <line x1="170" y1="74" x2="170" y2="102" stroke="#004587" stroke-width="1.8"/>
+          <circle cx="170" cy="24" r="10" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="170" y="28" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">2</text>
+
+          <!-- Court 3: Enclosed Glass-Wall Padel Court (thick glass walls + centre net) -->
+          <rect x="230" y="12" width="96" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <rect x="246" y="34" width="64" height="68" fill="#DBEAFE" stroke="#1EB9DC" stroke-width="5"/>
+          <line x1="246" y1="68" x2="310" y2="68" stroke="#E73037" stroke-width="3" stroke-dasharray="4 3"/>
+          <circle cx="278" cy="24" r="10" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="278" y="28" text-anchor="middle" fill="#004587" font-weight="bold" font-size="10.5">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'base_recovery') {
+        // Top-down half-court (Net at top): 1 = Centre Base/T, 2 = Far Back-Left Corner, 3 = Tight Front-Right Net Corner
+        return `<svg viewBox="0 0 300 168" class="w-full max-w-[290px] h-auto" aria-label="Half-Court Recovery and Space Zones">
+          <rect x="40" y="18" width="220" height="136" rx="8" fill="#DCFCE7" stroke="#004587" stroke-width="3"/>
+          <line x1="30" y1="18" x2="270" y2="18" stroke="#E73037" stroke-width="5" stroke-dasharray="6 4"/>
+          <line x1="40" y1="66" x2="260" y2="66" stroke="#004587" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <line x1="150" y1="66" x2="150" y2="154" stroke="#004587" stroke-width="1.8" stroke-dasharray="4 4"/>
+          <!-- Spot 1: Central Base / T -->
+          <circle cx="150" cy="86" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="150" y="91" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
+          <!-- Spot 2: Back-Left Corner -->
+          <circle cx="72" cy="132" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="72" y="137" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
+          <!-- Spot 3: Front-Right Net Corner -->
+          <circle cx="228" cy="42" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="228" y="47" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Racket Discovery'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏸</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Racket Discovery'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG + TAMPER-RESISTANT TOKENS (?c= BUDDY & ?r= TEACHER)
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const BUDDY_SALT = 'CDL_MS_PE_RKT_BUD';
+    const REPORT_SALT = 'CDL_MS_PE_RKT_RPT';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function toB64Url(str) {
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function fromB64Url(tok) {
+      return atob(tok.replace(/-/g, '+').replace(/_/g, '/'));
+    }
+
+    // Pure ASCII timestamp (YYYY-MM-DD HH:MM) so btoa() NEVER crashes on Safari/iOS/macOS
+    function formatAsciiTimestamp(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Buddy Challenge (?c=)
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${BUDDY_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, BUDDY_SALT));
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), BUDDY_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${BUDDY_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Teacher Verified Report (?r=)
+    function encodeReportToken(name, timeStr, topic, runsArr, latestStats) {
+      const cleanName = encodeURIComponent(name.trim().replace(/\|/g, ''));
+      const runsStr = runsArr.slice(0, 2).map(r =>
+        `${r.runNumber}:${r.difficulty}:${r.timerSec}:${r.score}:${r.correct}/${r.total}:${r.maxStreak}`
+      ).join(';');
+      const lensPairs = Object.entries(latestStats)
+        .map(([k, d]) => `${k}:${d.correct}/${d.total}`)
+        .join(',');
+      const payload = `${cleanName}|${timeStr}|${topic}|${runsStr}|${lensPairs}`;
+      const sig = djb2Hash(`${payload}|${REPORT_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, REPORT_SALT));
+    }
+
+    function decodeReportToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), REPORT_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 6) return null;
+        const [encName, timeStr, topic, runsStr, lensStr, sig] = parts;
+        const payload = parts.slice(0, 5).join('|');
+        if (djb2Hash(`${payload}|${REPORT_SALT}`) !== sig) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+
+        const runs = [];
+        runsStr.split(';').forEach(seg => {
+          const p = seg.split(':');
+          if (p.length !== 6) return;
+          const runNumber = parseInt(p[0], 10);
+          const difficulty = p[1];
+          const timerSec = parseInt(p[2], 10);
+          const score = parseInt(p[3], 10);
+          const [correct, total] = p[4].split('/').map(Number);
+          const maxStreak = parseInt(p[5], 10);
+          if (!['easy', 'medium', 'hard'].includes(difficulty)) return;
+          if (![20, 40, 60].includes(timerSec)) return;
+          if ([runNumber, score, correct, total, maxStreak].some(isNaN) || total < 1 || score < 0 || score > 45000) return;
+          runs.push({ runNumber, difficulty, timerSec, score, correct, total, maxStreak });
+        });
+        if (runs.length === 0) return null;
+
+        const lenses = {};
+        if (lensStr) {
+          lensStr.split(',').forEach(pair => {
+            const [k, frac] = pair.split(':');
+            if (k && frac) {
+              const [c, t] = frac.split('/').map(Number);
+              if (!isNaN(c) && !isNaN(t) && t > 0) lenses[k] = { correct: c, total: t };
+            }
+          });
+        }
+        return { name: decodeURIComponent(encName), timeStr, topic, runs, lenses };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG, LOCAL STORAGE & BILINGUAL ENGINE
+    // =========================================================================
+    const TEACHER_ADAPTIVE_LABELS = {
+      easy:   'Foundation',
+      medium: 'Core',
+      hard:   'Stretch'
+    };
+
+    const TIMER_OPTIONS = [
+      { secs: 20, icon: '⚡', label: '20s', sub: 'Sharp & Confident', frSub: 'Très confiant' },
+      { secs: 40, icon: '⏱️', label: '40s', sub: 'Fairly Confident', frSub: 'Assez confiant' },
+      { secs: 60, icon: '🧘', label: '60s', sub: 'Building Confidence', frSub: 'En progression' }
+    ];
+
+    const LEARNING_RATINGS = [
+      { value: 1, emoji: '😵', en: 'Not at all', fr: 'Pas du tout' },
+      { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
+      { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
+      { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
+      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+    ];
+
+    const CONFIDENCE_CHANGE_OPTIONS = [
+      { value: 'much_more', emoji: '🚀', en: 'Much more confident', fr: 'Beaucoup plus confiant(e)' },
+      { value: 'bit_more',  emoji: '📈', en: 'A bit more confident', fr: 'Un peu plus confiant(e)' },
+      { value: 'same',      emoji: '➡️', en: 'About the same', fr: 'À peu près pareil' },
+      { value: 'less',      emoji: '🤔', en: 'Less confident (found gaps)', fr: 'Moins confiant(e) (points à revoir)' }
+    ];
+
+    const TOPIC_META = [
+      { key: 'all',              label: 'All 5 Lenses (60 Qs)' },
+      { key: 'big_three',        label: '1. Grips, Strokes & The Big 3 (12)' },
+      { key: 'tactics_transfer', label: '2. Similarities, Differences & Tactics (12)' },
+      { key: 'squash_padel',     label: '3. Squash, Padel & Wider World (12)' },
+      { key: 'naming_debates',   label: '4. The Great Naming & Spelling Debates (12)' },
+      { key: 'science_icons',    label: '5. Science, Safety & World Icons (12)' }
+    ];
+
+    const TOPIC_NAMES = {
+      big_three: '1. Grips, Strokes & The Big 3',
+      tactics_transfer: '2. Similarities, Differences & Tactics',
+      squash_padel: '3. Squash, Padel & Wider World',
+      naming_debates: '4. The Great Naming & Spelling Debates',
+      science_icons: '5. Science, Safety & World Icons'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',    costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',   costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',   costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const STORAGE_KEY = 'cdl_ms_pe_racket_v1';
+    const LANG_STORAGE_KEY = 'cdl_ms_pe_lang';
+
+    const state = {
+      lang: 'en',
+      selectedTopic: 'all',
+      questionTime: null,
+      currentDifficulty: 'medium',
+      recommendedNextDiff: 'medium',
+      sessionRuns: [],
+      seenQuestionIds: [],
+      studentNameDraft: '',
+      diaryTimeDraft: '',
+      diaryLinksDraft: '',
+      learningRating: null,
+      confidenceChange: null,
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      runKnew: [],    // Array of { id, en }
+      runLearned: [], // Array of { id, en }
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      lastSelection: null,
+      lastTimedOut: false,
+      tapTwoPicks: [],
+      timerRemaining: 40,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    // Capture original English Playbook HTML so toggling FR -> EN restores it cleanly
+    const EN_PLAYBOOK_HTML = $('ref-modal-body').innerHTML;
+
+    function isFR() {
+      return state.lang === 'fr' && !!window.FR_DATA;
+    }
+
+    function tUI(key, fallback) {
+      if (isFR() && window.FR_DATA.ui && window.FR_DATA.ui[key] !== undefined) {
+        return window.FR_DATA.ui[key];
+      }
+      return fallback;
+    }
+
+    function getTopicLabel(key) {
+      if (isFR() && window.FR_DATA.topics && window.FR_DATA.topics[key]) {
+        return window.FR_DATA.topics[key];
+      }
+      const meta = TOPIC_META.find(t => t.key === key);
+      return meta ? meta.label : (TOPIC_NAMES[key] || key);
+    }
+
+    function getTopicShortName(key) {
+      const lbl = getTopicLabel(key);
+      return lbl.replace(/\s*\(\d+\)$/, '');
+    }
+
+    function getLocalizedQuestion(q) {
+      if (!q) return null;
+      const frQ = (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[q.id]) ? window.FR_DATA.questions[q.id] : null;
+      const order = q.optionOrder || q.options.map((_, i) => i);
+      return {
+        ...q,
+        badge: frQ ? frQ.badge : q.badge,
+        prompt: frQ ? frQ.prompt : q.prompt,
+        options: frQ ? order.map(origIdx => frQ.options[origIdx]) : q.options,
+        tip: frQ ? frQ.tip : q.tip,
+        takeaway: frQ ? frQ.takeaway : q.takeaway
+      };
+    }
+
+    function getLocalizedTakeaway(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+      if (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[item.id]) {
+        return window.FR_DATA.questions[item.id].takeaway || item.en;
+      }
+      return item.en;
+    }
+
+    function updateLangSliderUI() {
+      const btn = $('lang-toggle-btn');
+      const thumb = $('lang-slider-thumb');
+      const optEn = $('lang-opt-en');
+      const optFr = $('lang-opt-fr');
+      const fr = isFR();
+      btn.setAttribute('aria-checked', fr ? 'true' : 'false');
+      thumb.style.transform = fr ? 'translateX(33px)' : 'translateX(0px)';
+      optEn.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-white/85' : 'text-[#004587]'}`;
+      optFr.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-[#004587]' : 'text-white/85'}`;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = (lang === 'fr' && window.FR_DATA) ? 'fr' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch (e) {}
+
+      const fr = isFR();
+      document.documentElement.lang = fr ? 'fr' : 'en';
+      updateLangSliderUI();
+
+      // Header
+      $('hdr-back-full').textContent = tUI('backToHub', "Back to Coach's Corner");
+      $('hdr-back-short').textContent = tUI('backToHubShort', 'Hub');
+      $('hdr-module-title').textContent = fr ? 'Sports de Raquette' : 'Racket Discovery';
+      $('hdr-subtitle').textContent = tUI('headerSubtitle', 'Collège du Léman • Middle School PE');
+      $('hdr-ref-full').textContent = tUI('quickRefBtn', 'Quick Reference Guide');
+      $('hdr-ref-short').textContent = 'Guide';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+
+      // Start Screen
+      $('hero-badge').textContent = tUI('heroBadge', "🏸 Coach's Corner • Adaptive 2-Run Session");
+      $('hero-title').textContent = fr ? 'Découverte des Sports de Raquette' : 'Racket Discovery';
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
+      $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
+      $('lbl-highscore').textContent = tUI('highScore', 'High Score');
+      $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
+      $('lbl-runs').textContent = tUI('sprintsRun', 'Sprints Run');
+      $('lbl-step1').textContent = tUI('step1Label', '1. Choose Your Learning Lens');
+      $('lbl-step2').textContent = fr
+        ? '2. ⏱️ Quel est ton niveau de confiance en Sports de Raquette ? Choisis ton chrono :'
+        : '2. ⏱️ How sharp is your Racket Discovery knowledge? Pick your timer:';
+      $('ref-callout-title').innerHTML = fr
+        ? window.FR_DATA.ui.refCalloutTitle
+        : 'Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Racket Discovery Quick Reference Playbook →';
+      $('ref-callout-sub').textContent = tUI('refCalloutSub', 'Fast, punchy cheat-sheet covering all 5 lenses before you kick off.');
+      $('ref-callout-badge').textContent = tUI('clickToOpen', 'CLICK TO OPEN');
+      $('lbl-powerups-title').textContent = tUI('powerupsTitle', '⚡ Starting Tactical Loadout (1 of Each)');
+      $('lbl-powerups-refill').textContent = tUI('powerupsRefill', '+1 Random Refill every 5-Streak!');
+
+      // Quiz Screen static labels
+      $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
+      $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
+
+      // Results Screen static labels
+      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
+      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
+      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
+      $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
+      $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
+      $('challenge-buddy-text').textContent = tUI('challengeBuddyBtn', '🔗 Challenge a Buddy');
+      $('back-home-btn').textContent = tUI('changeLensBtn', 'Change Lens / Timer');
+      $('student-name-input').placeholder = tUI('namePlaceholder', 'Your Name (e.g. Alex M.)');
+
+      // Quick Reference Playbook Modal
+      $('ref-modal-title').textContent = fr ? '📖 Guide Rapide — Sports de Raquette' : '📖 Racket Discovery Quick Reference Playbook';
+      $('ref-modal-body').innerHTML = fr ? window.FR_DATA.playbookHtml : EN_PLAYBOOK_HTML;
+      $('close-ref-footer-btn').textContent = fr ? 'Prêt à jouer — Fermer' : 'Ready to Play — Close';
+
+      // Diary Sheet Modal static labels
+      $('sh-diary-title').textContent = fr ? '🏸 Sports de Raquette — Créer ta Fiche Capture d\'Écran' : '🏸 Racket Discovery — Build Your Screenshot Card';
+      $('sh-intro-text').innerHTML = fr
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
+      $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
+      $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
+      $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
+      $('sh-links-label').textContent = fr ? '🔗 3. Liens avec d\'autres matières et sports' : '🔗 3. Links to Other Subjects & Sports';
+      $('sh-links-prompt').textContent = tUI('linksPrompt', 'What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?');
+      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', "e.g. Shuttlecock air drag & Magnus Effect link to Science, Arabic/French word origins (racket/raquette/l'œuf) link to Languages, and Agility & Reaction Time link to the Panthers Challenge...");
+      $('sh-conf-label').textContent = fr ? '📈 4. Comment ta confiance en tes connaissances des Sports de Raquette a-t-elle évolué ?' : '📈 4. How has your confidence in your Racket Discovery knowledge changed?';
+      $('sh-rating-label').textContent = fr ? '🧠 5. Est-ce que cela m\'a aidé à apprendre ?' : '🧠 5. Did this help me learn?';
+      $('sh-rating-prompt').textContent = fr
+        ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
+        : 'Tap the emoji that best matches how much this session helped you learn:';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
+      $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
+
+      // Re-render whichever screen/modal is currently active
+      renderStartScreen();
+      if (!screens.quiz.classList.contains('hidden')) {
+        refreshActiveQuestionLanguage();
+      }
+      if (!$('diary-modal').classList.contains('hidden')) {
+        openDiarySheet(true);
+      }
+      if (!$('fullscreen-card-modal').classList.contains('hidden')) {
+        openFullscreenCard(true);
+      }
+    }
+
+    function refreshActiveQuestionLanguage() {
+      const rawQ = state.questions[state.currentIndex];
+      if (!rawQ) return;
+      const q = getLocalizedQuestion(rawQ);
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+      $('q-format-badge').textContent = q.badge;
+      $('q-prompt').textContent = q.prompt;
+      if (q.svg) {
+        $('q-visual').innerHTML = renderSVG(q.svg);
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        const txt = q.options[idx];
+        if (txt === undefined) return;
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+      });
+      if (state.answered) {
+        $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      }
+      updateHUD();
+    }
+
+    function resetSessionState() {
+      state.sessionRuns = [];
+      state.diaryTimeDraft = '';
+      state.diaryLinksDraft = '';
+      state.learningRating = null;
+      state.confidenceChange = null;
+      state.currentDifficulty = 'medium';
+      state.recommendedNextDiff = 'medium';
+    }
+
+    function getStats() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        return { highScore: s.highScore || 0, bestStreak: s.bestStreak || 0, runs: s.runs || 0, seenIds: Array.isArray(s.seenIds) ? s.seenIds : [] };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0, seenIds: [] };
+      }
+    }
+
+    function saveSeenIds() {
+      const s = getStats();
+      s.seenIds = state.seenQuestionIds.slice();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch (e) {}
+    }
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically — please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN, URL PARAMS & VERIFIED TEACHER REPORT VIEWER
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      // 1. Lens Filter Pills
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = getTopicLabel(t.key);
+        b.onclick = () => {
+          SFX.snap();
+          if (state.selectedTopic !== t.key) {
+            state.selectedTopic = t.key;
+            resetSessionState();
+          }
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      // 2. Timer Choice Pills (No Default Selected)
+      const tBox = $('timer-pills');
+      tBox.innerHTML = '';
+      TIMER_OPTIONS.forEach(opt => {
+        const active = state.questionTime === opt.secs;
+        const sub = isFR() ? opt.frSub : opt.sub;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <div>
+            <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${sub}</div>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
+            active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
+          }">${active ? '✓' : ''}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.questionTime = opt.secs;
+          renderStartScreen();
+        };
+        tBox.appendChild(b);
+      });
+
+      // Enable/disable Start Button based on whether a timer has been picked
+      const startBtn = $('start-quiz-btn');
+      const startArrow = $('start-btn-arrow');
+      const nextRunNum = state.sessionRuns.length + 1;
+      if (state.questionTime === null) {
+        startBtn.disabled = true;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-slate-400 text-xl';
+        $('start-btn-label').textContent = isFR()
+          ? `CHOISIS UN CHRONO CI-DESSUS POUR LA MANCHE ${nextRunNum}`
+          : `PICK A TIMER ABOVE TO START RUN ${nextRunNum}`;
+      } else {
+        startBtn.disabled = false;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-[#FBBA07] text-xl';
+        const runPrefix = tUI('startRunPrefix', 'START RUN');
+        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
+      }
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        $('challenge-topic-note').textContent = `• ${getTopicLabel(state.selectedTopic)}`;
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function openTeacherReportModal(rpt) {
+      $('rpt-name').textContent = rpt.name || 'Student';
+      const meta = TOPIC_META.find(t => t.key === rpt.topic);
+      $('rpt-filter').textContent = meta ? meta.label : rpt.topic;
+      $('rpt-time').textContent = rpt.timeStr || '—';
+
+      $('rpt-runs-box').innerHTML = rpt.runs.map(r => {
+        const acc = Math.round((r.correct / Math.max(1, r.total)) * 100);
+        return `<div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-extrabold text-xs uppercase tracking-wider text-[#004587]">Run ${r.runNumber}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1EB9DC]/15 text-[#004587]">⏱️ ${r.timerSec}s</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Score</div>
+              <div class="font-extrabold text-base text-[#004587]">${r.score.toLocaleString()}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Accuracy</div>
+              <div class="font-extrabold text-base text-emerald-600">${r.correct}/${r.total} (${acc}%)</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Streak</div>
+              <div class="font-extrabold text-base text-amber-600">${r.maxStreak} 🔥</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const teacherNoteEl = $('rpt-teacher-note');
+      const run2 = rpt.runs.find(r => r.runNumber === 2);
+      if (run2) {
+        const lvl = TEACHER_ADAPTIVE_LABELS[run2.difficulty] || 'Core';
+        teacherNoteEl.textContent = `👩‍🏫 Teacher Note — Run 2 Adaptive Level: ${lvl}`;
+        teacherNoteEl.classList.remove('hidden');
+      } else {
+        teacherNoteEl.classList.add('hidden');
+      }
+
+      $('rpt-breakdown').innerHTML = Object.entries(rpt.lenses).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('report-modal').classList.remove('hidden');
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const rToken = p.get('r');
+        const cToken = p.get('c');
+
+        if (rToken) {
+          const decoded = decodeReportToken(rToken);
+          if (decoded) {
+            openTeacherReportModal(decoded);
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+          return;
+        }
+
+        if (cToken) {
+          const decoded = decodeChallengeToken(cToken);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        } else if (p.has('beat') || p.has('seed') || p.has('score')) {
+          $('tamper-banner').classList.remove('hidden');
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // =========================================================================
+    function buildQuestionBatch(targetDiff, rng) {
+      const basePool = state.selectedTopic === 'all'
+        ? QUESTIONS.slice()
+        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+
+      const diffOrder = targetDiff === 'hard'
+        ? ['hard', 'medium', 'easy']
+        : targetDiff === 'easy'
+          ? ['easy', 'medium', 'hard']
+          : ['medium', 'easy', 'hard'];
+
+      const picked = [];
+      const pickedIds = new Set();
+
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (picked.length >= 12) return;
+        const candidates = seededShuffle(
+          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (picked.length >= 12) break;
+          picked.push(q);
+          pickedIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
+      if (picked.length < 12) {
+        const poolIds = new Set(basePool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (picked.length >= 12) return;
+          const candidates = seededShuffle(
+            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (picked.length >= 12) break;
+            picked.push(q);
+            pickedIds.add(q.id);
+          }
+        });
+      }
+
+      return seededShuffle(picked, rng);
+    }
+
+    function startQuiz(reuseSeed = false, forcedDifficulty = null) {
+      if (!state.questionTime) {
+        showToast(isFR() ? '⏱️ Choisis d\'abord ton chrono !' : '⏱️ Please pick a timer first!');
+        return;
+      }
+      SFX.init();
+      SFX.snap();
+
+      // Keep Run 3, 4+ intact (only resetSessionState() when switching lenses)
+      if (forcedDifficulty) {
+        state.currentDifficulty = forcedDifficulty;
+      } else if (state.sessionRuns.length === 0) {
+        state.currentDifficulty = 'medium';
+      } else {
+        state.currentDifficulty = state.recommendedNextDiff || 'medium';
+      }
+
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+
+      const rng = mulberry32(state.seed || 2026);
+      const chosen = buildQuestionBatch(state.currentDifficulty, rng);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return {
+          ...q,
+          optionOrder: mix.map(x => x.origIdx),
+          options: mix.map(x => x.text),
+          answer: ans
+        };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        runKnew: [],
+        runLearned: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      const runNum = state.sessionRuns.length + 1;
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-run-badge').textContent = `${tUI('runLabel', 'Run')} ${runNum}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+      $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = getLocalizedQuestion(state.questions[state.currentIndex]);
+      Object.assign(state, { answered: false, lastSelection: null, lastTimedOut: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      startTimer();
+      updateHUD();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      const totalSecs = state.questionTime || 40;
+      state.timerRemaining = totalSecs;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+      $('hud-timer-pill').textContent = `${totalSecs}s`;
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / totalSecs) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      state.lastSelection = sel;
+      state.lastTimedOut = timedOut;
+      clearInterval(state.timerInterval);
+      const rawQ = state.questions[state.currentIndex];
+      const q = getLocalizedQuestion(rawQ);
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.seenQuestionIds.includes(rawQ.id)) {
+          state.seenQuestionIds.push(rawQ.id);
+          saveSeenIds();
+        }
+        if (!state.topicStats[rawQ.topic]) state.topicStats[rawQ.topic] = { correct: 0, total: 0 };
+        state.topicStats[rawQ.topic].total += 1;
+        if (ok) {
+          state.topicStats[rawQ.topic].correct += 1;
+          if (rawQ.takeaway && !state.runKnew.some(x => x.id === rawQ.id)) {
+            state.runKnew.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
+        } else {
+          if (rawQ.takeaway && !state.runLearned.some(x => x.id === rawQ.id)) {
+            state.runLearned.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
+        }
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / (state.questionTime || 40)) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(rawQ);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok
+        ? (state.isRedemption ? tUI('redeemed', 'Redeemed!') : tUI('spotOn', 'Spot On!'))
+        : (timedOut ? tUI('timesUp', "Time's Up!") : tUI('missedIt', 'Missed It!'));
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const runRecord = {
+        runNumber: state.sessionRuns.length + 1,
+        difficulty: state.currentDifficulty,
+        timerSec: state.questionTime || 40,
+        score: state.score,
+        correct: state.correctCount,
+        total: state.totalMain,
+        accuracy: acc,
+        maxStreak: state.maxStreak,
+        knewList: state.runKnew.slice(),
+        learnedList: state.runLearned.slice()
+      };
+      state.sessionRuns.push(runRecord);
+
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${runRecord.runNumber} Final Score`;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-time-badge').textContent = `⏱️ ${runRecord.timerSec}s Timer`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      const fr = isFR();
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        if (acc >= 80) {
+          state.recommendedNextDiff = 'hard';
+        } else if (acc >= 50) {
+          state.recommendedNextDiff = 'medium';
+        } else {
+          state.recommendedNextDiff = 'easy';
+        }
+        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
+        $('coach-rec-text').textContent = fr
+          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour ton journal itslearning.'
+          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.';
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
+          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)';
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (itslearning)'
+          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)';
+      }
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function syncPrintMirrors() {
+      $('sh-time-print').textContent = $('sh-time-reflection').value;
+      $('sh-links-print').textContent = $('sh-links-reflection').value;
+    }
+
+    // Render 5-Emoji "Did this help me learn?" Clicker
+    function renderRatingButtons() {
+      const row = $('sh-rating-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      LEARNING_RATINGS.forEach(item => {
+        const active = state.learningRating === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile p-2 rounded-xl border-2 flex flex-col items-center justify-center gap-1 text-center ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-md scale-[1.03]'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <span class="text-2xl sm:text-3xl leading-none">${item.emoji}</span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight">${fr ? item.fr : item.en}</span>
+        `;
+        b.onclick = () => {
+          SFX.snap();
+          state.learningRating = item.value;
+          renderRatingButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Render Confidence Change Multiple Choice Buttons
+    function renderConfidenceButtons() {
+      const row = $('sh-conf-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      CONFIDENCE_CHANGE_OPTIONS.forEach(item => {
+        const active = state.confidenceChange === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile px-3 py-2.5 rounded-xl border-2 text-left flex items-center gap-2 text-xs sm:text-sm font-bold ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `<span class="text-lg shrink-0">${item.emoji}</span><span class="leading-tight">${fr ? item.fr : item.en}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.confidenceChange = item.value;
+          renderConfidenceButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Gate Full-Screen Screenshot Card until ALL 5 required boxes are completed
+    function updateDiaryGate() {
+      const nameOk = $('student-name-input').value.trim().length >= 2;
+      const timeOk = $('sh-time-reflection').value.trim().length >= 6;
+      const linksOk = $('sh-links-reflection').value.trim().length >= 6;
+      const confOk = state.confidenceChange !== null;
+      const ratingOk = state.learningRating !== null;
+
+      const setBoxStyle = (boxId, badgeId, ok) => {
+        const box = $(boxId);
+        const badge = $(badgeId);
+        if (ok) {
+          box.className = 'bg-emerald-50/50 border-2 border-emerald-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('doneBadge', '✓ Done');
+        } else {
+          box.className = 'bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('requiredBadge', 'Required');
+        }
+      };
+
+      setBoxStyle('sh-name-box', 'sh-name-badge', nameOk);
+      setBoxStyle('sh-time-box', 'sh-time-badge', timeOk);
+      setBoxStyle('sh-links-box', 'sh-links-badge', linksOk);
+      setBoxStyle('sh-conf-box', 'sh-conf-badge', confOk);
+      setBoxStyle('sh-rating-box', 'sh-rating-badge', ratingOk);
+
+      const doneCount = [nameOk, timeOk, linksOk, confOk, ratingOk].filter(Boolean).length;
+      const allOk = doneCount === 5;
+      const fsBtn = $('open-fullscreen-card-btn');
+      fsBtn.disabled = !allOk;
+
+      const fr = isFR();
+      if (allOk) {
+        fsBtn.className = 'animate-soft-pulse btn-tactile flex-1 py-3.5 px-5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md';
+        $('sh-gate-warning').classList.add('hidden');
+      } else {
+        fsBtn.className = 'btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed';
+        $('sh-gate-warning').textContent = fr
+          ? `⚠️ Complète les 5 encadrés ci-dessus (${doneCount} / 5 faits) pour débloquer ta Fiche Capture d'Écran`
+          : `⚠️ Complete all 5 highlighted boxes above (${doneCount} / 5 done) to unlock your Full-Screen Screenshot Card`;
+        $('sh-gate-warning').classList.remove('hidden');
+      }
+    }
+
+    function getExtraRunsTakeaways() {
+      if (state.sessionRuns.length < 3) return [];
+      const seenIds = new Set();
+      state.sessionRuns.slice(0, 2).forEach(r => {
+        r.knewList.forEach(item => seenIds.add(item.id));
+        r.learnedList.forEach(item => seenIds.add(item.id));
+      });
+      const extraLearned = [];
+      const extraAll = [];
+      state.sessionRuns.slice(2).forEach(r => {
+        r.learnedList.forEach(item => {
+          if (!extraLearned.some(x => x.id === item.id)) extraLearned.push(item);
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+        r.knewList.forEach(item => {
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+      });
+      return extraAll.length > 0 ? extraAll : extraLearned;
+    }
+
+    function openDiarySheet(silent = false) {
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
+      const r1 = state.sessionRuns[0] || null;
+      const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
+
+      $('sh-name').textContent = studentName;
+      $('sh-date').textContent = formatAsciiTimestamp();
+      $('sh-lens').textContent = getTopicLabel(state.selectedTopic);
+
+      // Summary Pills Strip
+      const pills = [];
+      if (r1) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+      }
+      if (r2) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+      }
+      if (extraCount > 0) {
+        const extraTxt = fr
+          ? `🚀 +${extraCount} manche${extraCount > 1 ? 's' : ''} supplémentaire${extraCount > 1 ? 's' : ''}`
+          : `🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}`;
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">${extraTxt}</span>`);
+      }
+      $('sh-runs-strip').innerHTML = pills.join('');
+
+      // Dynamic confidence-based timer prompt above textarea (textarea itself starts EMPTY!)
+      if (fr) {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi ${r1.timerSec}s à la Manche 1 et ${r2.timerSec}s à la Manche 2 selon ton niveau de confiance ?`;
+        } else {
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi le chrono de ${sec} secondes selon ton niveau de confiance ?`;
+        }
+      } else {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2 based on your confidence?`;
+        } else {
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer based on your confidence?`;
+        }
+      }
+
+      // Restore only what the student has actually typed (starts completely empty)
+      $('student-name-input').value = state.studentNameDraft;
+      $('sh-time-reflection').value = state.diaryTimeDraft;
+      $('sh-links-reflection').value = state.diaryLinksDraft;
+
+      // Run 1 Content
+      if (r1) {
+        $('sh-run1-heading').textContent = fr ? 'Réflexion Manche 1' : 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = tUI('r1KnewTitle', '✅ In my first run, I knew that...');
+        $('sh-r1-learned-title').textContent = tUI('r1LearnedTitle', '💡 In my first run, I learned that...');
+        $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
+          ? r1.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai terminé ma première manche et repéré les points à réviser !</li>' : '<li>I completed my first practice run and now know which areas to review!</li>');
+        $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
+          ? r1.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 1 — prêt pour la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>');
+      }
+
+      // Run 2 Content
+      const r2Box = $('sh-run2-container');
+      if (r2) {
+        const r2Knew = r2.knewList.length > 0
+          ? r2.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai continué à progresser en Sports de Raquette !</li>' : '<li>I kept practising and pushing my Racket Discovery knowledge!</li>');
+        const r2Learned = r2.learnedList.length > 0
+          ? r2.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 2 — super progrès !</li>' : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>');
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Réflexion Manche 2' : 'Run 2 Reflection'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">${fr ? tUI('r2KnewTitle', '🔄 Puis lors de ma deuxième manche, je savais que...') : '🔄 Then in my second run, I knew that...'}</div>
+              <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-amber-900 mb-1">${fr ? tUI('r2LearnedTitle', '🎯 Et lors de ma deuxième manche, j\'ai appris que...') : '🎯 And in my second run, I learned that...'}</div>
+              <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
+            </div>
+          </div>`;
+      } else {
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${fr ? 'Manche 2 non terminée' : 'Run 2 Not Completed Yet'}</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
+              ${fr ? 'Termine la <strong>Manche 2</strong> pour débloquer la section de réflexion correspondante !' : 'Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!'}
+            </p>
+          </div>`;
+      }
+
+      // Run 3+ Extra Runs Content
+      const extraBox = $('sh-extra-runs-container');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.length > 0
+          ? extraTakeaways.slice(0, 6).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai renforcé mes connaissances en Sports de Raquette et continué à progresser !</li>' : '<li>I reinforced my Racket Discovery knowledge and kept my score climbing!</li>');
+        const extraHeading = fr
+          ? `${tUI('extraRunsPrefix', '🚀 J\'ai ensuite fait')} ${extraCount} ${tUI('extraRunsMid', 'manche(s) supplémentaire(s), et j\'ai aussi appris que...')}`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...`;
+        extraBox.innerHTML = `
+          <div class="rounded-xl border-2 border-[#1EB9DC] p-3.5 space-y-2 bg-sky-50/60">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ${extraHeading}
+            </div>
+            <ul id="sh-extra-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${extraItems}</ul>
+          </div>`;
+      } else {
+        extraBox.innerHTML = '';
+      }
+
+      syncPrintMirrors();
+      renderConfidenceButtons();
+      renderRatingButtons();
+      updateDiaryGate();
+      $('diary-modal').classList.remove('hidden');
+    }
+
+    function openFullscreenCard(silent = false) {
+      if ($('open-fullscreen-card-btn').disabled) return;
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
+      const r1 = state.sessionRuns[0] || null;
+      const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
+
+      $('fs-title').textContent = fr ? '🏸 SPORTS DE RAQUETTE • BILAN COACH\'S CORNER' : "🏸 RACKET DISCOVERY • COACH'S CORNER SUMMARY";
+      $('fs-name').textContent = studentName;
+      $('fs-date').textContent = formatAsciiTimestamp();
+      $('fs-lens').textContent = getTopicLabel(state.selectedTopic);
+
+      // Header Badges (Selected Rating + Run Scores)
+      const badges = [];
+      const ratingObj = LEARNING_RATINGS.find(x => x.value === state.learningRating);
+      if (ratingObj) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] shadow-sm">${ratingObj.emoji} ${fr ? ratingObj.fr : ratingObj.en}</span>`);
+      }
+      if (r1) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white font-extrabold text-[11px]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} • ${r1.accuracy}%</span>`);
+      }
+      if (r2) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#1EB9DC]/30 border border-[#1EB9DC] text-white font-extrabold text-[11px]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} • ${r2.accuracy}%</span>`);
+      }
+      if (extraCount > 0) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-emerald-500/30 border border-emerald-300 text-white font-extrabold text-[11px]">🚀 +${extraCount} ${fr ? 'manche(s)' : (extraCount === 1 ? 'run' : 'runs')}</span>`);
+      }
+      $('fs-header-badges').innerHTML = badges.join('');
+
+      // Left Column: Compact Run 1, Run 2, Run 3+
+      const capItem = txt => {
+        const c = txt.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+        return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+      };
+
+      const leftCards = [];
+      if (r1) {
+        const r1Knew = r1.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>Première manche terminée !</li>' : '<li>Completed my first practice run!</li>');
+        const r1Learned = r1.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 1 !</li>' : '<li>🎉 100% accuracy on Run 1!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/20 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 1' : 'Run 1'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '✅ Je savais que...' : '✅ I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '💡 J\'ai appris que...' : '💡 I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Learned}</ul>
+            </div>
+          </div>`);
+      }
+
+      if (r2) {
+        const r2Knew = r2.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai continué à progresser !</li>' : '<li>Kept building my Racket Discovery knowledge!</li>');
+        const r2Learned = r2.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 2!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07] shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 2' : 'Run 2'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '🔄 Puis je savais que...' : '🔄 Then I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '🎯 Et j\'ai appris que...' : '🎯 And I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Learned}</ul>
+            </div>
+          </div>`);
+      } else {
+        leftCards.push(`
+          <div class="bg-white/70 rounded-xl p-3 border-2 border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">
+            ${fr ? 'Manche 2 non terminée' : 'Run 2 not completed yet'}
+          </div>`);
+      }
+
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai renforcé mes connaissances en Sports de Raquette !</li>' : '<li>Reinforced my Racket Discovery knowledge!</li>');
+        const extraHeading = fr
+          ? `🚀 J'ai ensuite fait ${extraCount} manche(s) de plus, et j'ai aussi appris...`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned...`;
+        leftCards.push(`
+          <div class="bg-sky-50/80 rounded-xl p-2.5 border-2 border-[#1EB9DC] shadow-sm">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">${extraHeading}</div>
+            <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 space-y-0.5">${extraItems}</ul>
+          </div>`);
+      }
+      $('fs-left-col').innerHTML = leftCards.join('');
+
+      // Right Column: Reflections & Accuracy Bars
+      $('fs-time-heading').textContent = fr ? '⏱️ Mon choix de chrono' : '⏱️ My Time Choice';
+      $('fs-time-text').textContent = $('sh-time-reflection').value.trim();
+      $('fs-links-heading').textContent = fr ? '🔗 Liens avec d\'autres matières et sports' : '🔗 Links to Other Subjects & Sports';
+      $('fs-links-text').textContent = $('sh-links-reflection').value.trim();
+      $('fs-conf-heading').textContent = fr ? '📈 Évolution de ma confiance' : '📈 Confidence Change';
+      const confObj = CONFIDENCE_CHANGE_OPTIONS.find(x => x.value === state.confidenceChange);
+      $('fs-conf-badge').textContent = confObj ? `${confObj.emoji} ${fr ? confObj.fr : confObj.en}` : '—';
+      $('fs-acc-heading').textContent = fr ? '📊 Précision par axe (dernière manche)' : '📊 Lens Accuracy (Latest Run)';
+
+      $('fs-acc-bars').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-[11px] font-bold mb-0.5">
+            <span class="text-slate-700 truncate pr-2">${getTopicShortName(k)}</span>
+            <span class="text-[#004587] shrink-0">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('fullscreen-card-modal').classList.remove('hidden');
+    }
+
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      copyTextToClipboard(url, isFR() ? '🔗 Lien de défi copié ! Envoie-le à un camarade.' : '🔗 Buddy Challenge link copied! Send it to a classmate.');
+    }
+
+    function openSidelineScout() {
+      SFX.snap();
+      const pool = (isFR() && window.FR_DATA.scouts && window.FR_DATA.scouts.length) ? window.FR_DATA.scouts : SIDELINE_SCOUTS;
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeSidelineScout(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS, BILINGUAL SLIDER & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('dismiss-tamper-btn').onclick = () => $('tamper-banner').classList.add('hidden');
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+
+    // Quick Reference Playbook Modal
+    const openRef = () => { SFX.snap(); $('ref-modal').classList.remove('hidden'); };
+    const closeRef = () => { SFX.snap(); $('ref-modal').classList.add('hidden'); };
+    $('header-ref-btn').onclick = openRef;
+    $('open-ref-btn').onclick = openRef;
+    $('res-open-ref-btn').onclick = openRef;
+    $('close-ref-btn').onclick = closeRef;
+    $('close-ref-footer-btn').onclick = closeRef;
+
+    // Teacher Report Modal
+    const closeReport = () => {
+      SFX.snap();
+      $('report-modal').classList.add('hidden');
+      window.history.replaceState({}, '', window.location.pathname);
+    };
+    $('close-report-x').onclick = closeReport;
+    $('close-report-btn').onclick = closeReport;
+
+    // Reflection Diary & Full-Screen Card Modals
+    $('open-diary-sheet-btn').onclick = () => openDiarySheet(false);
+    $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('student-name-input').addEventListener('input', e => {
+      state.studentNameDraft = e.target.value;
+      $('sh-name').textContent = e.target.value.trim() || (isFR() ? 'Élève' : 'Student');
+      updateDiaryGate();
+    });
+    $('sh-time-reflection').addEventListener('input', e => {
+      state.diaryTimeDraft = e.target.value;
+      syncPrintMirrors();
+      updateDiaryGate();
+    });
+    $('sh-links-reflection').addEventListener('input', e => {
+      state.diaryLinksDraft = e.target.value;
+      syncPrintMirrors();
+      updateDiaryGate();
+    });
+    $('open-fullscreen-card-btn').onclick = () => openFullscreenCard(false);
+    $('close-fullscreen-card-btn').onclick = () => {
+      SFX.snap();
+      $('fullscreen-card-modal').classList.add('hidden');
+    };
+
+    // Quiz Flow
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('coach-rec-btn').onclick = () => startQuiz(false, state.recommendedNextDiff);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('sideline-scout-btn').onclick = openSidelineScout;
+    $('reset-skip-btn').onclick = () => closeSidelineScout(false);
+    $('reset-done-btn').onclick = () => closeSidelineScout(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+
+    // Modal-guarded Space / Enter shortcut
+    document.addEventListener('keydown', e => {
+      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal', 'fullscreen-card-modal']
+        .every(id => $(id).classList.contains('hidden'));
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered && noModalOpen) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Bilingual EN | FR Pill Slider Switch (activates automatically when fr.js is loaded)
+    if (window.FR_DATA) {
+      const langBtn = $('lang-toggle-btn');
+      langBtn.classList.remove('hidden');
+      langBtn.onclick = () => {
+        SFX.snap();
+        applyLanguage(state.lang === 'en' ? 'fr' : 'en');
+      };
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+      } catch (e) {}
+      applyLanguage(savedLang);
+    }
+
+    state.seenQuestionIds = getStats().seenIds;
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
