@@ -1,0 +1,2741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Creative Games | Middle School PE Coach's Corner | Collège du Léman</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* CDL Brand Palette */
+    :root {
+      --cdl-blue: #004587;
+      --cdl-bright-blue: #1EB9DC;
+      --cdl-bright-red: #EF8162;
+      --cdl-red: #E73037;
+      --cdl-gold: #FBBA07;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Gotham', 'Montserrat', 'Helvetica', 'Arial', sans-serif;
+      margin: 0;
+      padding: 0;
+      background-color: #f8f9fa;
+      color: var(--cdl-blue);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .cdl-header {
+      background-color: #ffffff;
+      border-bottom: 4px solid var(--cdl-red);
+      box-shadow: 0 4px 24px rgba(0, 69, 135, 0.06);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+    .cdl-card {
+      background-color: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 6px 24px rgba(0, 69, 135, 0.06);
+      border: 1px solid #eaeef3;
+    }
+    .btn-tactile {
+      transition: transform 0.12s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .btn-tactile:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.95); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .animate-pop {
+      animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      50% { transform: translateX(6px); }
+      75% { transform: translateX(-4px); }
+    }
+    .animate-shake {
+      animation: shake 0.35s ease-in-out;
+    }
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 186, 7, 0.55); }
+      50% { box-shadow: 0 0 0 8px rgba(251, 186, 7, 0); }
+    }
+    .animate-soft-pulse {
+      animation: softPulse 2s infinite;
+    }
+    #timer-bar {
+      transition: width 0.1s linear, background-color 0.25s ease;
+    }
+    #toast {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    /* Clean Print Layout for Reflection Diary Sheet */
+    @media print {
+      body {
+        background: #ffffff !important;
+      }
+      header,
+      main,
+      #ref-modal,
+      #report-modal,
+      #reset-modal,
+      #fullscreen-card-modal,
+      #toast,
+      .no-print {
+        display: none !important;
+      }
+      #diary-modal {
+        position: static !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        inset: auto !important;
+      }
+      #diary-sheet-box {
+        box-shadow: none !important;
+        border: 2px solid #004587 !important;
+        max-height: none !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        overflow: visible !important;
+      }
+      #diary-sheet-body {
+        overflow: visible !important;
+      }
+      .print-hide-textarea {
+        display: none !important;
+      }
+      .print-mirror-box {
+        display: block !important;
+        white-space: pre-wrap !important;
+        word-break: break-word !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY CDL HEADER ==================== -->
+  <header class="cdl-header w-full">
+    <div class="max-w-4xl mx-auto px-4 py-3.5 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a href="../" class="btn-tactile inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 border-[#004587] text-[#004587] hover:bg-[#004587] hover:text-white no-underline shrink-0">
+          <span>←</span>
+          <span id="hdr-back-full" class="hidden md:inline">Back to Coach's Corner</span>
+          <span id="hdr-back-short" class="md:hidden">Hub</span>
+        </a>
+        <div class="hidden sm:block h-7 w-px bg-slate-200"></div>
+        <button id="brand-home-btn" class="text-left focus:outline-none">
+          <div class="text-sm sm:text-base font-bold tracking-tight text-[#004587] leading-tight">
+            <span id="hdr-module-title">Creative Games</span> <span class="text-[#1EB9DC]">Coach's Corner</span>
+          </div>
+          <div id="hdr-subtitle" class="text-[11px] text-slate-500 font-medium leading-tight">
+            Collège du Léman • Middle School PE
+          </div>
+        </button>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Sleek EN | FR Pill Slider Switch (Hidden by default unless fr.js loads window.FR_DATA) -->
+        <button id="lang-toggle-btn" role="switch" aria-checked="false" aria-label="Toggle Language EN / FR" class="hidden w-[72px] h-8 rounded-full p-0.5 relative inline-flex items-center bg-[#004587] border border-[#004587] shadow-sm cursor-pointer select-none focus:outline-none">
+          <span id="lang-slider-thumb" class="absolute top-0.5 left-0.5 w-[33px] h-[26px] rounded-full bg-[#FBBA07] transition-transform duration-200 shadow-sm"></span>
+          <span id="lang-opt-en" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-[#004587]">EN</span>
+          <span id="lang-opt-fr" class="z-10 flex-1 text-center text-[11px] font-extrabold transition-colors text-white/85">FR</span>
+        </button>
+        <button id="header-ref-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] text-xs font-extrabold border border-amber-300 shadow-sm">
+          <span>📖</span>
+          <span id="hdr-ref-full" class="hidden sm:inline">Quick Reference Guide</span>
+          <span id="hdr-ref-short" class="sm:hidden">Guide</span>
+        </button>
+        <button id="sound-toggle-btn" class="btn-tactile inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] text-xs font-bold border border-slate-200" aria-label="Toggle Sound">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label" class="hidden md:inline">Sound On</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTAINER ==================== -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 py-6 sm:py-8 flex flex-col">
+
+    <!-- ==================== 1. START SCREEN ==================== -->
+    <section id="screen-start" class="animate-pop space-y-5">
+
+      <!-- Tampered / Invalid Teacher Report Banner -->
+      <div id="tamper-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-red-50 text-red-900 shadow-md border-2 border-[#E73037] flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🚨</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide text-[#E73037]">Tampered or Invalid Report Link</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              This score link failed verification. Please ask the student to copy a fresh link directly from their results screen.
+            </div>
+          </div>
+        </div>
+        <button id="dismiss-tamper-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#E73037]/15 hover:bg-[#E73037]/25 text-xs font-bold text-[#E73037]">Dismiss</button>
+      </div>
+
+      <!-- Buddy Challenge Banner -->
+      <div id="challenge-banner" class="hidden rounded-2xl p-4 sm:p-5 bg-gradient-to-r from-[#FBBA07] to-amber-400 text-[#004587] shadow-md border-2 border-amber-300 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="text-3xl">🏆</div>
+          <div>
+            <div class="font-extrabold text-sm sm:text-base uppercase tracking-wide">Buddy Challenge Active!</div>
+            <div class="text-xs sm:text-sm font-semibold">
+              Target to beat: <span id="challenge-target-text" class="font-black underline">0 pts</span>
+              <span id="challenge-topic-note" class="ml-1 opacity-90"></span>
+            </div>
+          </div>
+        </div>
+        <button id="clear-challenge-btn" class="btn-tactile px-3 py-1.5 rounded-full bg-[#004587]/15 hover:bg-[#004587]/25 text-xs font-bold">Exit</button>
+      </div>
+
+      <!-- Hero Card -->
+      <div class="cdl-card p-6 sm:p-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span id="hero-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs uppercase tracking-wider mb-2">
+              🎲 Coach's Corner • Adaptive 2-Run Session
+            </span>
+            <h1 id="hero-title" class="text-2xl sm:text-3xl font-extrabold text-[#004587] tracking-tight m-0">
+              Creative Games
+            </h1>
+            <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
+              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
+            </p>
+          </div>
+          <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
+            <div id="start-rank-icon" class="text-3xl">🌱</div>
+            <div>
+              <div id="lbl-your-rank" class="text-[10px] uppercase tracking-widest font-bold text-slate-400">Your Rank</div>
+              <div id="start-rank-name" class="font-extrabold text-sm text-[#004587]">Rookie</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Local Progress Stats -->
+        <div class="grid grid-cols-3 gap-3 mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div id="lbl-highscore" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">High Score</div>
+            <div id="stat-highscore" class="font-extrabold text-xl sm:text-2xl text-[#004587] mt-0.5">0</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div id="lbl-beststreak" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Best Streak</div>
+            <div id="stat-beststreak" class="font-extrabold text-xl sm:text-2xl text-amber-600 mt-0.5">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 text-center border border-slate-200/80">
+            <div id="lbl-runs" class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Sprints Run</div>
+            <div id="stat-runs" class="font-extrabold text-xl sm:text-2xl text-[#1EB9DC] mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- 1. Lens Filter Chips -->
+        <div class="mb-5">
+          <div id="lbl-step1" class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2.5">1. Choose Your Learning Lens</div>
+          <div id="topic-pills" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- 2. Selectable Timer (Confidence-Based, No Default) -->
+        <div class="mb-5 bg-[#f8f9fa] rounded-2xl p-4 border border-slate-200/80">
+          <div id="lbl-step2" class="text-xs font-bold uppercase tracking-wider text-slate-600 mb-2.5">
+            2. ⏱️ How sharp is your Creative Games knowledge? Pick your timer:
+          </div>
+          <div id="timer-pills" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5"></div>
+        </div>
+
+        <!-- Unmistakable Clickable Quick Reference Playbook Callout -->
+        <button id="open-ref-btn" class="btn-tactile w-full mb-4 p-4 rounded-2xl bg-gradient-to-r from-[#FBBA07]/25 via-amber-50 to-[#1EB9DC]/15 hover:from-[#FBBA07]/40 hover:to-[#1EB9DC]/25 border-2 border-[#FBBA07] text-left flex items-center justify-between gap-3 shadow-sm">
+          <div class="flex items-center gap-3">
+            <span class="text-2xl sm:text-3xl shrink-0">📖</span>
+            <div>
+              <div id="ref-callout-title" class="font-extrabold text-sm sm:text-base text-[#004587]">
+                Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Creative Games Quick Reference Playbook →
+              </div>
+              <div id="ref-callout-sub" class="text-xs text-slate-600 font-medium mt-0.5">
+                Fast, punchy cheat-sheet covering all 5 lenses before you kick off.
+              </div>
+            </div>
+          </div>
+          <span id="ref-callout-badge" class="animate-soft-pulse shrink-0 px-3 py-1.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider">
+            CLICK TO OPEN
+          </span>
+        </button>
+
+        <!-- Start Button (Disabled until a timer is chosen) -->
+        <button id="start-quiz-btn" disabled class="btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5">
+          <span id="start-btn-label">PICK A TIMER ABOVE TO START RUN 1</span>
+          <span id="start-btn-arrow" class="text-slate-400 text-xl">→</span>
+        </button>
+      </div>
+
+      <!-- Tactical Power-Ups Preview Strip -->
+      <div class="cdl-card p-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-3 flex flex-wrap items-center justify-between gap-2">
+          <span id="lbl-powerups-title">⚡ Starting Tactical Loadout (1 of Each)</span>
+          <span id="lbl-powerups-refill" class="text-[#1EB9DC]">+1 Random Refill every 5-Streak!</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-left">
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">✂️ 50/50 <span class="text-[#E73037]">(-250)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Removes 2 wrong options</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">❄️ Freeze <span class="text-[#E73037]">(-150)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Pauses clock for 8s</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">🛡️ Shield <span class="text-[#E73037]">(-200)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">Protects streak on miss</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-xl p-3 border border-slate-200/70">
+            <div class="font-bold text-xs text-[#004587]">⚡ 2x Boost <span class="text-emerald-600">(FREE)</span></div>
+            <div class="text-[11px] text-slate-500 mt-0.5">2x if right, -300 if wrong</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. ACTIVE QUIZ SCREEN ==================== -->
+    <section id="screen-quiz" class="hidden flex-1 flex flex-col space-y-4">
+      <div class="cdl-card p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
+            <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
+            <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
+          </div>
+          <div class="flex items-center gap-2.5 sm:gap-3">
+            <div id="hud-timer-pill" class="px-2.5 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs text-[#004587]">40s</div>
+            <div id="hud-streak-pill" class="flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all">
+              <span>🔥</span>
+              <span id="hud-streak">0</span>
+              <span id="hud-mult" class="text-[11px] px-1.5 py-0.5 rounded-full bg-[#004587]/10 text-[#004587] ml-0.5">1x</span>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] uppercase font-bold text-slate-400 leading-none">Score</div>
+              <div id="hud-score" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-tight">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Countdown Bar -->
+        <div class="relative w-full h-3 bg-slate-200 rounded-full overflow-hidden">
+          <div id="timer-bar" class="h-full bg-[#1EB9DC] rounded-full" style="width: 100%;"></div>
+          <div id="timer-freeze-overlay" class="hidden absolute inset-0 bg-[#1EB9DC]/40 flex items-center justify-center text-[10px] font-extrabold text-[#004587] tracking-widest uppercase">❄️ CLOCK FROZEN</div>
+        </div>
+
+        <!-- Buddy Ghost Score Bar -->
+        <div id="ghost-bar-container" class="hidden pt-1">
+          <div class="flex justify-between text-[11px] font-bold text-slate-500 mb-1">
+            <span>👻 Buddy Ghost Score: <span id="ghost-target-val" class="text-[#004587]">0</span></span>
+            <span id="ghost-status-text" class="text-amber-600">Chasing...</span>
+          </div>
+          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
+            <div id="ghost-progress-bar" class="h-full bg-[#FBBA07] transition-all duration-300 rounded-full" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div id="question-card" class="cdl-card p-5 sm:p-7 flex-1 flex flex-col justify-between animate-pop">
+        <div>
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span id="q-format-badge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-[#004587]/10 text-[#004587]">Multiple Choice</span>
+            </div>
+            <div id="active-buffs" class="flex items-center gap-1.5"></div>
+          </div>
+          <h2 id="q-prompt" class="font-extrabold text-lg sm:text-xl text-[#004587] leading-snug mb-4">Loading...</h2>
+          <div id="q-visual" class="hidden mb-5 flex justify-center items-center bg-[#f8f9fa] rounded-2xl p-3 sm:p-4 border border-slate-200/80"></div>
+          <div id="taptwo-helper" class="hidden mb-3 text-xs font-bold text-[#004587] bg-[#1EB9DC]/15 px-3.5 py-1.5 rounded-full inline-flex items-center gap-1.5">
+            <span>✌️</span> <span id="taptwo-helper-text">Select TWO answers — auto-submits on your 2nd tap!</span>
+          </div>
+          <div id="q-options" class="grid gap-3"></div>
+        </div>
+
+        <!-- Instant Feedback Drawer -->
+        <div id="feedback-drawer" class="hidden mt-5 rounded-2xl p-4 border-2 animate-pop">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="space-y-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span id="fb-status-icon" class="text-xl">✅</span>
+                <span id="fb-status-title" class="font-extrabold text-base">Correct!</span>
+                <span id="fb-points-earned" class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-white/80"></span>
+              </div>
+              <p id="fb-tip" class="text-xs sm:text-sm font-medium leading-relaxed m-0"></p>
+            </div>
+            <button id="next-q-btn" class="btn-tactile shrink-0 px-6 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm tracking-wide shadow-sm">Next →</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tactical Power-Ups Tray -->
+      <div id="powerup-bar" class="cdl-card p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+        <div class="text-xs font-bold text-slate-500 uppercase tracking-wider pl-1">⚡ Tactical Power-Ups</div>
+        <div id="powerup-tray" class="grid grid-cols-2 sm:flex items-center gap-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. RESULTS SCREEN ==================== -->
+    <section id="screen-results" class="hidden animate-pop space-y-5">
+
+      <!-- Coach's Adaptive Recommendation Card (Shown after Run 1) -->
+      <div id="coach-rec-card" class="hidden rounded-2xl p-5 sm:p-6 bg-gradient-to-r from-[#004587] to-[#005eb8] text-white shadow-lg border-2 border-[#FBBA07]">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-3 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] uppercase tracking-wider mb-1.5">
+              🎯 Step 2 of 2 • Required to Finish
+            </span>
+            <h3 id="coach-rec-title" class="font-extrabold text-lg sm:text-xl m-0">Ready for Run 2!</h3>
+            <p id="coach-rec-text" class="text-xs sm:text-sm text-white/90 mt-1 mb-0"></p>
+          </div>
+          <button id="coach-rec-btn" class="btn-tactile shrink-0 px-6 py-3.5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md">
+            Start Run 2 →
+          </button>
+        </div>
+      </div>
+
+      <!-- Score Summary Card -->
+      <div class="cdl-card p-6 sm:p-8 text-center">
+        <div id="res-challenge-banner" class="hidden mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm"></div>
+        <div id="res-rank-icon" class="text-5xl mb-2">🏆</div>
+        <div id="res-run-subtitle" class="text-xs font-bold uppercase tracking-widest text-slate-400">Run 1 Final Score</div>
+        <div id="res-score" class="font-extrabold text-4xl sm:text-5xl text-[#004587] my-1">0</div>
+        <div class="flex items-center justify-center gap-2 flex-wrap mb-6">
+          <span id="res-rank-label" class="inline-block px-3.5 py-1 rounded-full bg-[#004587]/10 text-[#004587] font-extrabold text-xs uppercase tracking-wider">Captain Rank</span>
+          <span id="res-time-badge" class="inline-block px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider">⏱️ 40s Timer</span>
+        </div>
+
+        <div class="grid grid-cols-3 gap-3 max-w-md mx-auto mb-6">
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Accuracy</div>
+            <div id="res-accuracy" class="font-extrabold text-xl text-emerald-600">0%</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Max Streak</div>
+            <div id="res-streak" class="font-extrabold text-xl text-amber-600">0 🔥</div>
+          </div>
+          <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
+            <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+          </div>
+        </div>
+
+        <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
+        <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
+        </button>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
+          <button id="play-again-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm sm:text-base shadow-lg shadow-[#004587]/20">🔄 Play Another Run</button>
+          <button id="sideline-scout-btn" class="btn-tactile py-3.5 px-5 rounded-full bg-[#1EB9DC]/15 hover:bg-[#1EB9DC]/25 text-[#004587] border-2 border-[#1EB9DC]/40 font-extrabold text-sm sm:text-base">👀 20s Sideline Scout</button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 pt-1">
+          <button id="res-open-ref-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-amber-50 hover:bg-amber-100 text-[#004587] border-2 border-[#FBBA07] font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span id="res-open-ref-text">📖 Click to Review the Quick Reference Playbook</span>
+          </button>
+          <button id="challenge-buddy-btn" class="btn-tactile w-full sm:w-auto px-5 py-2.5 rounded-full bg-[#f4f7f9] hover:bg-slate-200 text-[#004587] border border-slate-300 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2">
+            <span id="challenge-buddy-text">🔗 Challenge a Buddy</span>
+          </button>
+          <button id="back-home-btn" class="text-xs font-bold text-slate-500 hover:text-[#004587] underline px-3 py-2">Change Lens / Timer</button>
+        </div>
+      </div>
+
+      <!-- Accuracy Breakdown by Lens -->
+      <div class="cdl-card p-6">
+        <h3 class="font-extrabold text-base text-[#004587] mb-4 flex items-center gap-2 m-0"><span>📊</span> Accuracy Breakdown by Lens (Latest Run)</h3>
+        <div id="res-topic-breakdown" class="space-y-3 mt-4"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PRINTABLE / SCREENSHOT REFLECTION DIARY SHEET MODAL ==================== -->
+  <div id="diary-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5">
+    <div id="diary-sheet-box" class="cdl-card max-w-2xl w-full max-h-[92vh] flex flex-col animate-pop overflow-hidden border-2 border-[#004587]">
+      <!-- Sheet Header -->
+      <div class="p-5 bg-[#004587] text-white flex items-start justify-between gap-3">
+        <div>
+          <div class="text-[10px] font-extrabold uppercase tracking-widest text-[#FBBA07]">Collège du Léman Athletics • Middle School PE</div>
+          <h3 id="sh-diary-title" class="font-extrabold text-lg sm:text-xl m-0 mt-0.5">🎲 Creative Games — Build Your Screenshot Card</h3>
+          <div class="text-xs text-white/90 mt-1.5 flex flex-wrap gap-x-3 gap-y-1 font-semibold">
+            <span>👤 <strong id="sh-name">Student</strong></span>
+            <span>📅 <span id="sh-date">—</span></span>
+            <span>🎯 <span id="sh-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <button id="close-diary-x" class="no-print btn-tactile w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white font-bold flex items-center justify-center shrink-0">×</button>
+      </div>
+
+      <!-- Run Summary Pills Strip -->
+      <div id="sh-runs-strip" class="px-5 py-3 bg-[#f4f7f9] border-b border-slate-200 flex flex-wrap gap-2 items-center justify-between text-xs"></div>
+
+      <!-- Sheet Body -->
+      <div id="diary-sheet-body" class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Clear Instruction Banner -->
+        <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
+          <span class="text-xl shrink-0">🎯</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
+        </div>
+
+        <!-- 1. Gated Student Name Box (Starts EMPTY) -->
+        <div id="sh-name-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-name-label" for="student-name-input" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              👤 1. Your Name
+            </label>
+            <span id="sh-name-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <input id="student-name-input" type="text" maxlength="32" placeholder="Type your name (e.g. Alex M.)" class="w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-bold focus:outline-none focus:border-[#004587]" />
+        </div>
+
+        <!-- 2. Gated Metacognitive Timer Reflection (Starts EMPTY) -->
+        <div id="sh-time-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-time-label" for="sh-time-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ⏱️ 2. My Time Choice
+            </label>
+            <span id="sh-time-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-time-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">Why did you choose this timer based on your confidence?</p>
+          <textarea id="sh-time-reflection" rows="2" placeholder="Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-time-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+        <!-- RUN 1 SECTION -->
+        <div class="rounded-xl border-2 border-[#004587]/20 p-3.5 space-y-2.5 bg-white">
+          <div id="sh-run1-heading" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">Run 1 Reflection</div>
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+            <div id="sh-r1-knew-title" class="text-xs font-extrabold text-emerald-800 mb-1">✅ In my first run, I knew that...</div>
+            <ul id="sh-r1-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+          <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+            <div id="sh-r1-learned-title" class="text-xs font-extrabold text-amber-900 mb-1">💡 In my first run, I learned that...</div>
+            <ul id="sh-r1-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0"></ul>
+          </div>
+        </div>
+
+        <!-- RUN 2 SECTION -->
+        <div id="sh-run2-container"></div>
+
+        <!-- RUN 3+ EXTRA RUNS SECTION -->
+        <div id="sh-extra-runs-container"></div>
+
+        <!-- 2. Gated Links to Other Subjects & Sports (Starts EMPTY) -->
+        <div id="sh-links-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <label id="sh-links-label" for="sh-links-reflection" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🔗 3. Links to Other Subjects &amp; Sports
+            </label>
+            <span id="sh-links-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-links-prompt" class="text-xs text-slate-600 font-semibold mb-2 mt-0">What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?</p>
+          <textarea id="sh-links-reflection" rows="3" placeholder="e.g. Maslow's needs & empathy link to Humanities/Psychology, Oxford's '-er' origin of 'soccer' links to English/History, and S.T.E.P. game tweaks link to all PE sports..." class="print-hide-textarea w-full p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium focus:outline-none focus:border-[#004587]"></textarea>
+          <div id="sh-links-print" class="print-mirror-box hidden p-2.5 rounded-lg border border-slate-300 bg-white text-slate-800 text-xs sm:text-sm font-medium"></div>
+        </div>
+
+
+        <!-- 3. Gated Confidence Change Multiple Choice -->
+        <div id="sh-conf-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-conf-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              📈 4. How has your confidence in your Creative Games knowledge changed?
+            </span>
+            <span id="sh-conf-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <div id="sh-conf-row" class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-2"></div>
+        </div>
+
+        <!-- 4. Gated 5-Emoji Learning Rating Clicker -->
+        <div id="sh-rating-box" class="bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span id="sh-rating-label" class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              🧠 5. Did this help me learn?
+            </span>
+            <span id="sh-rating-badge" class="px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Required</span>
+          </div>
+          <p id="sh-rating-prompt" class="text-xs text-slate-600 font-semibold mb-2.5 mt-0">Tap the emoji that best matches how much this session helped you learn:</p>
+          <div id="sh-rating-row" class="grid grid-cols-5 gap-1.5 sm:gap-2"></div>
+        </div>
+      </div>
+
+      <!-- Sheet Footer Actions -->
+      <div class="no-print p-4 border-t border-slate-200 bg-[#f8f9fa] space-y-2.5">
+        <div id="sh-gate-warning" class="text-xs font-bold text-amber-900 bg-amber-100 border border-amber-300 rounded-xl px-3.5 py-2 text-center">
+          ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
+        </div>
+        <div class="flex items-center gap-2.5">
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
+          <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
+  <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
+    <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
+      <!-- Compact CDL Header Bar -->
+      <div class="bg-[#004587] text-white px-4 sm:px-5 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2 shrink-0">
+        <div>
+          <div id="fs-title" class="font-extrabold text-sm sm:text-base tracking-wide text-[#FBBA07]">🎲 CREATIVE GAMES • COACH'S CORNER SUMMARY</div>
+          <div class="text-[11px] sm:text-xs text-white/90 font-semibold flex flex-wrap gap-x-3 gap-y-0.5 mt-0.5">
+            <span>👤 <strong id="fs-name">Student</strong></span>
+            <span>📅 <span id="fs-date">—</span></span>
+            <span>🎯 <span id="fs-lens">All 5 Lenses</span></span>
+          </div>
+        </div>
+        <div id="fs-header-badges" class="flex flex-wrap items-center gap-1.5"></div>
+      </div>
+
+      <!-- 2-Column Landscape Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 p-3.5 sm:p-4 bg-[#f8f9fa] overflow-y-auto flex-1">
+        <!-- Left Column: What I Knew & Learned -->
+        <div id="fs-left-col" class="space-y-2.5 flex flex-col justify-between"></div>
+
+        <!-- Right Column: My Reflections & Lens Accuracy -->
+        <div class="space-y-2.5 flex flex-col justify-between">
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/15 shadow-sm">
+            <div id="fs-time-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">⏱️ My Time Choice</div>
+            <p id="fs-time-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#1EB9DC]/30 shadow-sm">
+            <div id="fs-links-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">🔗 Links to Other Subjects &amp; Sports</div>
+            <p id="fs-links-text" class="text-[11px] sm:text-xs text-slate-700 font-medium leading-snug m-0"></p>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07]/50 shadow-sm flex items-center justify-between gap-2">
+            <div id="fs-conf-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">📈 Confidence Change</div>
+            <div id="fs-conf-badge" class="px-2.5 py-1 rounded-full bg-[#FBBA07]/25 text-[#004587] font-extrabold text-[11px] sm:text-xs"></div>
+          </div>
+          <div class="bg-white rounded-xl p-3 border-2 border-slate-200 shadow-sm flex-1">
+            <div id="fs-acc-heading" class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-2">📊 Lens Accuracy (Latest Run)</div>
+            <div id="fs-acc-bars" class="space-y-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slim Footer Strip -->
+      <div class="bg-white border-t border-slate-200 px-4 sm:px-5 py-2 flex items-center justify-between gap-2 text-[11px] shrink-0">
+        <div class="font-bold text-slate-500">
+          Collège du Léman • Middle School PE • <span class="text-emerald-600">✅ Verified Session</span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="fs-rotate-hint" class="md:hidden text-[10px] font-bold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">📱 Rotate to landscape for best screenshot</span>
+          <button id="close-fullscreen-card-btn" class="btn-tactile px-3 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-extrabold text-xs">✕ Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== QUICK REFERENCE PLAYBOOK MODAL ==================== -->
+  <div id="ref-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-3xl w-full max-h-[88vh] flex flex-col animate-pop overflow-hidden">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-[#004587] text-white">
+        <div>
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#FBBA07]">CDL Middle School PE • Coach's Corner Cheat-Sheet</div>
+          <h3 id="ref-modal-title" class="font-extrabold text-lg sm:text-xl m-0">📖 Creative Games Quick Reference Playbook</h3>
+        </div>
+        <button id="close-ref-btn" class="btn-tactile w-9 h-9 rounded-full bg-white/15 hover:bg-white/25 text-white font-extrabold text-lg flex items-center justify-center">×</button>
+      </div>
+      <div id="ref-modal-body" class="p-4 sm:p-6 overflow-y-auto space-y-4 text-sm text-slate-700 bg-[#f8f9fa]">
+        <!-- 1. Designing Games & Why Rules Matter -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#004587]/20 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#004587] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🎲</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 1 • Game Design</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Designing Games &amp; Why Rules Matter</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Rules Create the Fun:</strong> Philosopher <strong>Bernard Suits</strong> defined a game as <em>"a voluntary attempt to overcome unnecessary obstacles."</em> Great rules keep a game in the balanced middle <strong>Flow Zone (Zone 2)</strong>—not too easy (boring) and not too hard (frustrating).</li>
+            <li>• <strong>S.T.E.P. &amp; Playtesting:</strong> Tweak <strong>Space, Task (rules), Equipment &amp; People</strong> to fix loopholes (like goal-hugging), add risk-reward choices, and replace permanent elimination with respawns or point scoring!</li>
+          </ul>
+        </div>
+
+        <!-- 2. Toy, Puzzle, Game or Sport? -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/50 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🧩</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider">Lens 2 • Definitions &amp; Vsauce</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Toy, Puzzle, Game or Sport?</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Chris Crawford's Ladder:</strong> Movies/books = not interactive; <strong>Toy</strong> = interactive, no fixed goal; <strong>Puzzle</strong> = solo goal (Rubik's Cube); <strong>Competition</strong> = rivals can't interfere (100m sprint); <strong>Game</strong> = rivals actively interact &amp; defend!</li>
+            <li>• <strong>Sport Formula &amp; "Soccer":</strong> In PE, <strong>Sport = Competition + Physical Skill</strong> (within agreed rules). Fun fact from Vsauce: British Oxford students invented the word <strong>"soccer"</strong> in the late 1800s from As<em>soc</em>iation Football + "-er"!</li>
+          </ul>
+        </div>
+
+        <!-- 3. The Cube, Tension & Why We Care -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#FBBA07]/70 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#FBBA07] text-[#004587] text-2xl flex items-center justify-center shrink-0 shadow-sm">🧊</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Lens 3 • Empathy &amp; Suspense</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">The Cube, Tension &amp; Why We Care</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>The Cube Effect:</strong> Even tiny, silly-looking tasks (dropping a ball in a tube or stopping a clock at 10s) become thrilling when rules are crystal-clear, attempts are limited, and we feel genuine <strong>empathy</strong> for the player inside the <strong>Magic Circle</strong>!</li>
+            <li>• <strong>BIRGing &amp; CORFing:</strong> Supporting teams gives clear belonging: fans <strong>BIRG</strong> (Basking In Reflected Glory — <em>"WE won!"</em>) after wins and <strong>CORF</strong> (Cutting Off Reflected Failure — <em>"THEY lost!"</em>) after defeats.</li>
+          </ul>
+        </div>
+
+        <!-- 4. Why Humans Play Games -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#1EB9DC]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#1EB9DC] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🧠</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Lens 4 • Being Human</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Why Humans Play Games</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Universal &amp; Brain-Building:</strong> Humans (and many young mammals!) play across every culture—building coordination, creativity, resilience, and connection across any language barrier.</li>
+            <li>• <strong>Higher Needs &amp; Balance:</strong> Once basic safety is met (<strong>Maslow</strong>), games deliver fast feedback, belonging, and <strong>intrinsic motivation</strong>—and break the silly "jock vs. nerd" stereotype!</li>
+          </ul>
+        </div>
+
+        <!-- 5. Sportsmanship, Fair Play & Inclusion -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#EF8162]/60 shadow-sm">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-11 h-11 rounded-2xl bg-[#E73037] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🤝</span>
+            <div>
+              <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-[#E73037] font-extrabold text-[10px] uppercase tracking-wider">Lens 5 • Fair Play &amp; Spirit</span>
+              <h4 class="font-extrabold text-[#004587] text-base m-0">Sportsmanship, Fair Play &amp; Inclusion</h4>
+            </div>
+          </div>
+          <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
+            <li>• <strong>Why Fair Play Keeps Games Alive:</strong> Cheating skips the obstacle and ruins the win even for the cheater. A <strong>lusory attitude</strong> (willingly accepting the rules), honest self-officiating, and <strong>Spirit of the Game</strong> keep student-led games awesome.</li>
+            <li>• <strong>Inclusion &amp; Respect:</strong> Settle 50–50 calls fast (Rock–Paper–Scissors or replay), rebalance uneven teams, add multi-pass inclusion rules, win with humility, and lose with grace!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="p-4 border-t border-slate-200 bg-[#f8f9fa] text-right">
+        <button id="close-ref-footer-btn" class="btn-tactile px-6 py-2.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Ready to Play — Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERIFIED TEACHER REPORT CARD MODAL ==================== -->
+  <div id="report-modal" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 animate-pop">
+      <div class="flex items-center justify-between gap-2 mb-4">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-xs uppercase tracking-wider">
+          <span>✅</span> Verified CDL Score Report
+        </span>
+        <button id="close-report-x" class="btn-tactile w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold flex items-center justify-center">×</button>
+      </div>
+
+      <div class="mb-5">
+        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Student</div>
+        <h2 id="rpt-name" class="font-extrabold text-2xl text-[#004587] m-0">Student Name</h2>
+        <div class="text-xs text-slate-500 font-semibold mt-1">
+          <span id="rpt-module">Creative Games</span> • <span id="rpt-filter">All 5 Lenses</span>
+        </div>
+        <div class="text-xs text-slate-500 font-semibold mt-0.5">
+          Completed: <span id="rpt-time">—</span>
+        </div>
+      </div>
+
+      <!-- Run 1 & Run 2 Summary Cards -->
+      <div id="rpt-runs-box" class="space-y-2.5 mb-5"></div>
+      <div id="rpt-teacher-note" class="hidden mb-5 px-3.5 py-2.5 rounded-xl bg-[#004587]/5 border border-[#004587]/15 text-xs font-bold text-[#004587]"></div>
+
+      <div class="mb-6">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2.5">Latest Run — Lens Breakdown</div>
+        <div id="rpt-breakdown" class="space-y-2 text-xs sm:text-sm"></div>
+      </div>
+
+      <button id="close-report-btn" class="btn-tactile w-full py-3.5 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">
+        Close Report &amp; View Quiz
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 20s SIDELINE SCOUT MODAL ==================== -->
+  <div id="reset-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cdl-card max-w-md w-full p-6 sm:p-7 text-center animate-pop">
+      <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-xs uppercase tracking-wider mb-3">👀 20s Sideline Scout Break</div>
+      <div id="reset-emoji" class="text-5xl my-2">👀</div>
+      <h3 id="reset-title" class="font-extrabold text-xl text-[#004587] mb-2">Sideline Scout</h3>
+      <p id="reset-prompt" class="text-slate-600 text-sm leading-relaxed mb-5"></p>
+      <div class="w-24 h-24 rounded-full bg-[#f8f9fa] border-4 border-[#1EB9DC] mx-auto flex items-center justify-center mb-6 shadow-inner">
+        <span id="reset-timer-display" class="font-extrabold text-3xl text-[#004587]">20</span>
+      </div>
+      <div class="flex gap-3">
+        <button id="reset-skip-btn" class="btn-tactile flex-1 py-3 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm">Close</button>
+        <button id="reset-done-btn" class="btn-tactile flex-1 py-3 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-sm">Start New Sprint →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 translate-y-4 opacity-0 pointer-events-none z-[80] bg-[#004587] text-white px-5 py-2.5 rounded-full shadow-xl text-xs sm:text-sm font-bold flex items-center gap-2 border border-[#1EB9DC]/40">
+    <span id="toast-msg">Notification</span>
+  </div>
+
+  <!-- Load optional French translation pack before main engine (silently ignored if absent) -->
+  <script src="fr.js"></script>
+
+  <script>
+    // =========================================================================
+    // 1. 60 MIDDLE SCHOOL PE CREATIVE GAMES QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
+    // =========================================================================
+    const QUESTIONS = [
+      // ===================== 1. DESIGNING GAMES & WHY RULES MATTER (4E, 4M, 4H) =====================
+      { id:'rd01', topic:'rules_design', difficulty:'easy', type:'mcq', badge:'Why Rules Exist', prompt:'In football, why do we ban outfield players from picking up the ball and simply running it into an empty net?', options:['Rules create the challenge that makes the game actually fun to play!', 'Because footballs are too heavy to carry', 'Because nobody likes running', 'So games end in 3 seconds'], answer:0, tip:'Without rules and obstacles, scoring would be effortless—and completely boring! Rules create the fun challenge.', takeaway:'rules create the obstacles and challenges that make a game genuinely fun to play', svg:{ type:'focus_card', label:'Designing Games & Rules' } },
+      { id:'rd02', topic:'rules_design', difficulty:'easy', type:'mcq', badge:'The Fun Zone', prompt:'Look at the Challenge Zone diagram. Which numbered zone represents the "JUST RIGHT" sweet spot where a game is challenging enough to be exciting without feeling impossible?', options:['Zone 2 (the balanced middle sweet spot)', 'Zone 1 (way too easy → boring)', 'Zone 3 (way too hard → frustrating)', 'None of them'], answer:0, tip:'Zone 1 is too easy (boring) and Zone 3 is too hard (frustrating)—great game designers aim right for Zone 2 (the "Flow" zone)!', takeaway:'the best games sit in the balanced middle "Flow" zone—challenging enough to be exciting, not so hard they frustrate', svg:{ type:'challenge_zone' } },
+      { id:'rd03', topic:'rules_design', difficulty:'easy', type:'mcq', badge:'STEP Framework', prompt:'When PE classes invent or tweak a game, coaches use the S.T.E.P. model. What FOUR things can you adjust to make a game better?', options:['Space, Task (rules), Equipment & People (teams)', 'Shoes, T-shirts, Elevators & Pencils', 'Sleep, Toast, Exams & Popcorn', 'Songs, Tables, Erasers & Posters'], answer:0, tip:'Changing Space (bigger/smaller court), Task (rules), Equipment (ball size/type), or People (team size) fixes almost any game instantly!', takeaway:'the STEP framework lets you tweak Space, Task (rules), Equipment, and People to improve any game', svg:null },
+      { id:'rd04', topic:'rules_design', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When you invent a brand-new PE game with your group, is it completely normal to TEST it, spot a problem, and tweak the rules before playing again?', options:['Yes — playtesting & tweaking is how great games are made', 'No — rules must never change once written'], answer:0, tip:'Every classic sport—from football to basketball—was playtested and tweaked dozens of times to fix problems and improve flow!', takeaway:'playtesting and tweaking rules is an essential part of designing a great game', svg:null },
+      { id:'rd05', topic:'rules_design', difficulty:'medium', type:'mcq', badge:'Bernard Suits Quote', prompt:'In Vsauce\'s video "Why Do We Play Games?", philosopher Bernard Suits famously defined playing a game as "a voluntary attempt to overcome..." WHAT?', options:['"...unnecessary obstacles"', '"...gravity with rockets"', '"...homework assignments"', '"...sleeping in class"'], answer:0, tip:'In golf, you could just walk up and drop the ball in the hole—instead, you voluntarily use a stick from 400 metres away because overcoming unnecessary obstacles is fun!', takeaway:'philosopher Bernard Suits defined a game as "a voluntary attempt to overcome unnecessary obstacles"', svg:null },
+      { id:'rd06', topic:'rules_design', difficulty:'medium', type:'mcq', badge:'Fixing a Broken Game', prompt:'Your group invented a scoring game, but after 2 minutes the score is already 25–24 because scoring is way too easy (Zone 1). Which rule tweak best moves it into Zone 2?', options:['Make the target smaller, add a defender, or require 3 passes before scoring', 'Make the goal twice as wide', 'Remove all defenders', 'Let players score by standing still'], answer:0, tip:'When a game is stuck in Zone 1 (too easy), adding a smart constraint—like a smaller target or a 3-pass rule—instantly boosts excitement!', takeaway:'if an invented game is too easy, shrinking the target, adding defenders, or requiring passes restores exciting challenge', svg:{ type:'challenge_zone' } },
+      { id:'rd07', topic:'rules_design', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO essential things every invented PE game MUST have before the class starts playing.', options:['A clear objective (how to score/win) & clear boundaries', 'Simple, safe rules that everyone understands quickly', 'A 40-page rulebook that takes all lesson to read', 'Zero safety limits'], answer:[0, 1], tip:'Great PE games have clear boundaries, an obvious goal, and simple safe rules so classmates spend the lesson PLAYING—not arguing!', takeaway:'every well-designed PE game needs clear boundaries, a clear objective, and simple safe rules', svg:null },
+      { id:'rd08', topic:'rules_design', difficulty:'medium', type:'mcq', badge:'Spotting Loopholes', prompt:'In your invented "Protect the Cone" game, one clever team realizes they can just stand in a tight ring hugging their cone so nobody can ever hit it! What did they just find?', options:['A rule loophole (an "exploit") that needs a quick rule fix like a no-entry crease', 'The perfect way to make the game exciting', 'A brand-new Olympic sport', 'A scoring bonus'], answer:0, tip:'Playtesters are brilliant at finding loopholes! Adding a 2-metre no-entry crease around the cone solves "cone-hugging" immediately.', takeaway:'playtesting reveals rule loopholes (like goal-hugging) that can be fixed with simple constraints like a no-entry crease', svg:null },
+      { id:'rd09', topic:'rules_design', difficulty:'hard', type:'mcq', badge:'Fixing Elimination', prompt:'A classic design flaw in invented tag or dodgeball games is "early elimination" (getting out in 10 seconds and sitting bored on the bench). What is the SMARTEST game-design fix?', options:['Add a respawn/jailbreak rule, switch roles, or lose a point instead of sitting out', 'Make eliminated players sit out for 30 minutes', 'Cancel the game after 10 seconds', 'Only let 2 students play at a time'], answer:0, tip:'Keeping everyone active via respawn tasks, teammate rescues, or point-based scoring keeps energy and inclusion high for the whole class!', takeaway:'replacing permanent elimination with respawns, rescues, or point scoring keeps everyone active and engaged', svg:null },
+      { id:'rd10', topic:'rules_design', difficulty:'hard', type:'mcq', badge:'Risk vs Reward', prompt:'Why do great games often include a RISK-REWARD choice (like a 3-point line in basketball, or a harder 3-point bonus target in your invented game)?', options:['Gives players exciting tactical decisions & lets trailing teams make dramatic comebacks', 'Forces every player to do the exact same thing', 'Makes the score impossible to count', 'Removes all strategy'], answer:0, tip:'Risk-reward options add strategy and keep matches close and thrilling right down to the final seconds!', takeaway:'risk-reward scoring options create exciting tactical choices and dramatic comebacks', svg:null },
+      { id:'rd11', topic:'rules_design', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about designing Creative Games is FALSE?', options:['The more complicated and confusing the rules, the more fun the game will be', 'Simple rules with meaningful choices often create the deepest games', 'Testing and adjusting rules fixes loopholes and balances difficulty', 'STEP stands for Space, Task, Equipment, and People'], answer:0, tip:'Over-complicated rules slow everything down—the world\'s best games (like football, tag, or chess) have simple core rules that create rich strategy!', takeaway:'great games rely on clear, simple core rules that create deep choices—not overly complicated rulebooks', svg:null },
+      { id:'rd12', topic:'rules_design', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the Challenge Zone diagram is FALSE?', options:['A game with ZERO difficulty (Zone 1) stays exciting for hours', 'Zone 2 balances skill and challenge so players stay absorbed', 'If a game is stuck in Zone 3 (too hard), making the space bigger or target larger helps', 'Rules are what keep a game inside Zone 2 instead of collapsing into chaos'], answer:0, tip:'Zero challenge (Zone 1) turns boring fast—just like beating a video game with infinite invincibility cheats loses its thrill!', takeaway:'a game with zero challenge quickly becomes boring; well-tuned rules keep players in the engaging Zone 2 sweet spot', svg:{ type:'challenge_zone' } },
+      // ===================== 2. TOY, PUZZLE, GAME OR SPORT? (4E, 4M, 4H) =====================
+      { id:'gs01', topic:'what_is_game', difficulty:'easy', type:'mcq', badge:'Defining Sport', prompt:'In PE, what is the classic simple formula used to define a SPORT?', options:['Competition + Physical Skill (within agreed rules)', 'Watching TV + Eating Snacks', 'Pure Luck + Sitting Still', 'Running Alone With No Goal'], answer:0, tip:'Competition + Physical Skill (with agreed rules) is the core building block of sport—separating it from pure chance or non-physical board games!', takeaway:'a classic PE definition of sport is Competition + Physical Skill within agreed rules', svg:{ type:'focus_card', label:'Toy, Puzzle, Game or Sport?' } },
+      { id:'gs02', topic:'what_is_game', difficulty:'easy', type:'mcq', badge:'Crawford\'s Ladder', prompt:'Look at the 3 Playthings diagram (from Chris Crawford\'s ladder in Vsauce\'s video). Which numbered item is a TOY—fun and interactive, but with NO set goal or winner?', options:['Item 1 (bouncing a ball / yo-yo just for fun)', 'Item 2 (solo Rubik\'s Cube puzzle)', 'Item 3 (two players blocking & trying to score)', 'None of them'], answer:0, tip:'Item 1 = Toy (interactive, no goal), Item 2 = Puzzle (solo goal), Item 3 = Game (goal + interacting opponents)!', takeaway:'according to Chris Crawford, a toy is fun and interactive with no fixed goal, unlike a puzzle or game', svg:{ type:'crawford_ladder' } },
+      { id:'gs03', topic:'what_is_game', difficulty:'easy', type:'mcq', badge:'Why "Soccer"?', prompt:'In Vsauce\'s video, which country is ACTUALLY to blame for inventing the word "SOCCER" in the 1800s?', options:['Britain (specifically Oxford University students!)', 'The United States of America', 'Australia', 'Brazil'], answer:0, tip:'Plot twist! Oxford students in England invented "soccer" in the late 1800s by shortening AsSOCiation Football and adding "-er" (just like "rugger" for rugby)!', takeaway:'the word "soccer" was invented in Britain at Oxford University by shortening "Association Football" and adding "-er"', svg:null },
+      { id:'gs04', topic:'what_is_game', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'According to Chris Crawford\'s definition, is a MOVIE or a NOVEL considered a "game"?', options:['No — they are fun, but NOT interactive', 'Yes — every movie is a game'], answer:0, tip:'Movies and books are awesome entertainment, but you can\'t change what happens inside them—a game must be INTERACTIVE!', takeaway:'movies and novels are entertaining but are not games because they are not interactive', svg:null },
+      { id:'gs05', topic:'what_is_game', difficulty:'medium', type:'mcq', badge:'Puzzle vs Game', prompt:'Look at the 3 Playthings diagram. Why does Chris Crawford classify solving a Rubik\'s Cube alone (Item 2) as a PUZZLE rather than a full GAME (Item 3)?', options:['A puzzle is a solo challenge with no other opponent trying to interfere with you', 'A Rubik\'s Cube has no goal', 'Puzzles aren\'t interactive', 'Rubik\'s Cubes are illegal in PE'], answer:0, tip:'Add a goal to a toy → Challenge. Solo challenge → Puzzle (Item 2). Add an opponent who can actively block or interfere with you → Game (Item 3)!', takeaway:'a puzzle is a solo goal-oriented challenge, whereas a full game involves other players who can interfere with each other', svg:{ type:'crawford_ladder' } },
+      { id:'gs06', topic:'what_is_game', difficulty:'medium', type:'mcq', badge:'Competition vs Game', prompt:'In Chris Crawford\'s strict taxonomy, what is the difference between a 100m SPRINT (Competition) and BASKETBALL (Game)?', options:['In a 100m sprint you stay in your lane and CANNOT interfere with rivals; in basketball you directly defend & interfere', 'A 100m sprint has no winner', 'Basketball has no rules', 'There is no difference'], answer:0, tip:'Both are awesome sports! Crawford simply notes that lane races forbid interference ("competition"), while invasion/net games let opponents directly interact ("game").', takeaway:'in Crawford\'s taxonomy, a competition (like a 100m sprint) forbids interfering with rivals, while a game allows direct interaction', svg:null },
+      { id:'gs07', topic:'what_is_game', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Using our PE formula "Sport = Competition + Physical Skill," tap TWO activities that clearly fit BOTH parts.', options:['Badminton singles match', '1500m athletics race', 'Flipping a coin (pure luck)', 'Reading a comic book on the sofa'], answer:[0, 1], tip:'Badminton and the 1500m clearly combine head-to-head competition with trained physical skill—unlike flipping a coin (pure luck)!', takeaway:'activities like badminton and 1500m clearly combine both competition and physical skill, unlike pure luck games', svg:null },
+      { id:'gs08', topic:'what_is_game', difficulty:'medium', type:'mcq', badge:'Grey-Area Debate', prompt:'Why do people love debating whether CHESS or ESPORTS count as "sports" under the formula Competition + Physical Skill?', options:['Both have huge competition, rules & mental skill, but people debate how much "physical skill" is required', 'Neither has any rules or winners', 'Both are played on grass fields', 'Nobody has ever competed in Chess or Esports'], answer:0, tip:'That\'s why definitions spark great PE debates! Chess has intense competition (and stamina), while Esports demands lightning fine-motor reaction speed.', takeaway:'debates over whether chess or esports are sports usually hinge on how much physical skill the definition requires', svg:null },
+      { id:'gs09', topic:'what_is_game', difficulty:'hard', type:'mcq', badge:'Oxford "-er" Slang', prompt:'In 1863, London\'s Football Association standardized "Association Football." How did Oxford students turn "Association" into "SOCCER"?', options:['Took "soc" from As-SOC-iation and added the trendy Oxford "-er" suffix (just like "fiver" or "tenner")', 'Named it after wearing long socks', 'Copied it from an American TV show in 1990', 'Spelled "football" backward'], answer:0, tip:'Look right inside the word as-SOC-iation! Add the Oxford "-er" (still used in British "fiver" and "tenner") → "soccer"!', takeaway:'"soccer" came from taking "soc" out of "Association Football" and adding Oxford University\'s trendy "-er" slang suffix', svg:null },
+      { id:'gs10', topic:'what_is_game', difficulty:'hard', type:'mcq', badge:'Skill vs Luck Spectrum', prompt:'Compare Snakes & Ladders, Poker, and Badminton on a LUCK-to-SKILL spectrum. Why is Badminton at the "Skill" end?', options:['Outcome depends almost entirely on trained physical & tactical execution, not dice or random cards', 'Badminton uses two dice before every serve', 'Snakes & Ladders requires sprinting', 'Poker has no luck at all'], answer:0, tip:'Snakes & Ladders = 100% luck; Poker = blend of luck + skill; Badminton = almost pure physical & tactical skill!', takeaway:'sports sit at the skill end of the luck-to-skill spectrum because outcomes depend on trained physical and tactical execution', svg:null },
+      { id:'gs11', topic:'what_is_game', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Chris Crawford\'s ladder (from Vsauce) is FALSE?', options:['A toy MUST have a strict scorekeeper and a final winner', 'A toy is fun and interactive without a fixed goal', 'A puzzle is a solo challenge with a clear objective', 'A full game involves other players who can influence and interfere with each other'], answer:0, tip:'The moment you add a fixed goal and winner to a toy, it levels up into a puzzle, competition, or game!', takeaway:'toys are open-ended and interactive with no fixed goal or winner', svg:{ type:'crawford_ladder' } },
+      { id:'gs12', topic:'what_is_game', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the word "SOCCER" and defining sport is FALSE?', options:['Americans invented the word "soccer" in the 1970s to annoy England', 'British Oxford students coined "soccer" from Association Football in the late 1800s', 'Sport is commonly defined in PE as Competition + Physical Skill', 'Before 1863, many different village ball games all called themselves "football"'], answer:0, tip:'Americans didn\'t invent "soccer"—Britain did! The US just kept using the nickname to distinguish it from American Football.', takeaway:'British Oxford students coined "soccer" in the late 1800s; the US simply kept using the nickname alongside American football', svg:null },
+      // ===================== 3. THE CUBE, TENSION & WHY WE CARE (4E, 4M, 4H) =====================
+      { id:'ce01', topic:'cube_empathy', difficulty:'easy', type:'mcq', badge:'The Cube TV Show', prompt:'Look at the Perspex Cube diagram. On the game show "THE CUBE," contestants do tiny, seemingly silly challenges (like dropping a ball into a tube or walking a thin beam). Why do viewers get SO excited watching?', options:['Crystal-clear rules + visible pressure make us root for the player & feel genuine empathy!', 'Because the tasks require lifting a bus', 'Because nobody understands what the player is trying to do', 'Because the cube is pitch black so you can\'t see anything'], answer:0, tip:'Even dropping a ball into a cylinder becomes edge-of-your-seat drama when everyone understands the exact rule and feels the player\'s nerves!', takeaway:'on "The Cube," simple tasks create huge excitement and empathy because the rules are crystal-clear and the pressure is visible', svg:{ type:'the_cube_stage' } },
+      { id:'ce02', topic:'cube_empathy', difficulty:'easy', type:'mcq', badge:'Empathy in Games', prompt:'When a player inside "The Cube" (or a classmate taking a last-second free throw) narrowly misses by 1 centimetre, and the whole crowd groans "OOOH!", what human feeling is that?', options:['Empathy — putting ourselves in the player\'s shoes and feeling their tension!', 'Boredom', 'Hunger', 'Forgetting the rules'], answer:0, tip:'Games let us safely experience shared suspense, empathy, and celebration—even over a silly-looking 5-second challenge!', takeaway:'watching someone attempt a tight challenge sparks genuine empathy as we imagine ourselves in their shoes', svg:{ type:'the_cube_stage' } },
+      { id:'ce03', topic:'cube_empathy', difficulty:'easy', type:'mcq', badge:'Clear Feedback', prompt:'In Vsauce\'s video, why does Michael say team sports feel so satisfyingly clear compared to messy everyday life?', options:['Everyone is colour-coded into teams, the rules are exact, and feedback is instant!', 'Team sports have zero rules', 'Nobody ever keeps score', 'Matches last 10 years'], answer:0, tip:'In real life, you might wait years to know if a choice worked—in a game, colour-coded jerseys and clear rules tell you INSTANTLY!', takeaway:'games feel uniquely satisfying because clear rules, colour-coded teams, and instant feedback remove everyday uncertainty', svg:null },
+      { id:'ce04', topic:'cube_empathy', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Do you need expensive stadiums or giant equipment to create a gripping, "Cube-style" challenge in Middle School PE?', options:['No — simple gear + clear rules creates instant drama!', 'Yes — it only works with million-dollar gear'], answer:0, tip:'A cone, a tennis ball, a timer, and one clever rule can get an entire PE class cheering at the top of their lungs!', takeaway:'simple equipment paired with clear rules and stakes can create just as much excitement as a TV game show', svg:{ type:'the_cube_stage' } },
+      { id:'ce05', topic:'cube_empathy', difficulty:'medium', type:'mcq', badge:'BIRGing!', prompt:'In Vsauce\'s video, when your favourite team wins a huge trophy and fans proudly shout "WE WON!" (even though they sat on the sofa!), psychologists call this BIRGing. What does BIRG stand for?', options:['Basking In Reflected Glory', 'Basketball In Rainy Gyms', 'Big Indoor Running Games', 'Bouncing In Round Goals'], answer:0, tip:'BIRGing (Basking In Reflected Glory) is a totally normal, funny human habit—supporting a team lets us share a sense of belonging and pride!', takeaway:'BIRGing (Basking In Reflected Glory) is when fans say "WE won!" to share in their favourite team\'s success', svg:null },
+      { id:'ce06', topic:'cube_empathy', difficulty:'medium', type:'mcq', badge:'CORFing!', prompt:'What is the hilarious OPPOSITE of BIRGing (also in Vsauce\'s video)—when your team loses 5–0 and suddenly fans say "THEY played terribly... I wasn\'t even a big fan anyway"?', options:['CORFing (Cutting Off Reflected Failure)', 'Cheering louder', 'Scoring an own goal', 'Calling a timeout'], answer:0, tip:'Notice the pronoun switch! Win = "WE won!" (BIRGing). Lose = "THEY lost!" (CORFing — Cutting Off Reflected Failure)!', takeaway:'CORFing (Cutting Off Reflected Failure) is distancing yourself from a losing team ("THEY lost") after a defeat', svg:null },
+      { id:'ce07', topic:'cube_empathy', difficulty:'medium', type:'mcq', badge:'The Magic Circle', prompt:'Game designers talk about the "MAGIC CIRCLE"—the imaginary boundary of a game where a silly goal (like kicking air-filled leather between two poles) suddenly feels super important. What makes it work?', options:['Every player & spectator agrees to take the rules seriously while the game is on', 'Actual wizards cast a spell on the gym', 'The lights are turned off', 'Nobody cares about the score'], answer:0, tip:'Step inside the Magic Circle, and bouncing a ball into a cup or beating the clock genuinely matters—step outside, and we can laugh and shake hands!', takeaway:'the "Magic Circle" is the shared agreement to treat a game\'s rules and goals as meaningful while playing', svg:{ type:'the_cube_stage' } },
+      { id:'ce08', topic:'cube_empathy', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO design ingredients that make a simple "Cube-style" physical challenge feel nail-bitingly tense to watch.', options:['A ticking countdown timer or limited lives/attempts', 'A crystal-clear pass/fail target everyone can see instantly', 'Secret rules nobody in the audience knows', 'Unlimited tries with zero time limit'], answer:[0, 1], tip:'Limited lives + a visible pass/fail target turn even stacking 5 blocks into gripping drama!', takeaway:'limited attempts or a countdown timer paired with a clear visual target create high suspense in simple challenges', svg:{ type:'the_cube_stage' } },
+      { id:'ce09', topic:'cube_empathy', difficulty:'hard', type:'mcq', badge:'Why Silly Feels Real', prompt:'On "The Cube," stopping a hidden stopwatch at exactly 10.0 seconds looks silly on paper—yet players\' hands literally shake! Why?', options:['Social pressure (being watched) + high stakes trigger a real fight-or-flight adrenaline response', 'The stopwatch weighs 30 kg', 'The cube is freezing cold', 'Contestants are acting from a script'], answer:0, tip:'Our brains react to visible stakes and an audience with real adrenaline—which is why staying calm under pressure is a genuine athletic skill!', takeaway:'visible stakes and an audience trigger real adrenaline even in simple tasks, testing composure under pressure', svg:{ type:'the_cube_stage' } },
+      { id:'ce10', topic:'cube_empathy', difficulty:'hard', type:'mcq', badge:'Design for Spectators', prompt:'In your Creative Games unit, if classmates are watching your invented game from the sideline, what makes a game FUN TO WATCH as well as fun to play?', options:['Visible score/progress, close back-and-forth momentum, and easy-to-follow action', 'Everyone whispering in a huddle for 10 minutes', 'Scores kept secret until tomorrow', 'One team winning 40–0 with no comeback chance'], answer:0, tip:'Clear action, visible scoring, and close comebacks draw spectators in—making them cheer and feel empathy for the players!', takeaway:'games are exciting to watch when progress is visible, rules are easy to follow, and momentum stays close', svg:null },
+      { id:'ce11', topic:'cube_empathy', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about "The Cube," BIRGing, and CORFing is FALSE?', options:['BIRGing means refusing to admit you support a team after it WINS', 'BIRGing (Basking In Reflected Glory) is saying "WE won!" when your team wins', 'CORFing (Cutting Off Reflected Failure) is saying "THEY lost!" after a defeat', 'Simple Cube-style challenges can spark strong empathy from spectators'], answer:0, tip:'You BIRG after a WIN ("WE won!") and CORF after a LOSS ("THEY lost!")—not the other way around!', takeaway:'fans BIRG ("WE won!") after a victory and CORF ("THEY lost!") after a defeat', svg:null },
+      { id:'ce12', topic:'cube_empathy', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about why we care about games is FALSE?', options:['Because a game\'s goal is "made up," it is impossible to feel real excitement or empathy while playing', 'Clear rules and instant feedback give our brains fast psychological rewards', 'Supporting a team fulfills a real human need for belonging', 'The Magic Circle works because players voluntarily agree to care about the rules'], answer:0, tip:'Even though the goal is made up, the excitement, teamwork, and empathy we feel inside a game are 100% real!', takeaway:'even though game goals are invented, the excitement, belonging, and empathy we experience are completely real', svg:null },
+      // ===================== 4. WHY HUMANS PLAY GAMES (4E, 4M, 4H) =====================
+      { id:'hp01', topic:'human_play', difficulty:'easy', type:'mcq', badge:'Born to Play', prompt:'Are humans the ONLY creatures on Earth that play games for fun?', options:['No — puppies, dolphins, otters, crows, and many young mammals play too!', 'Yes — no animal has ever played', 'Only goldfish play games', 'Only robots play'], answer:0, tip:'Play is deeply wired into nature! Puppies play-wrestle, dolphins blow bubble rings, and humans took play even further by inventing complex rules.', takeaway:'play is natural across many mammals and birds, and humans took it further by inventing structured games and sports', svg:{ type:'focus_card', label:'Why Humans Play Games' } },
+      { id:'hp02', topic:'human_play', difficulty:'easy', type:'mcq', badge:'Play & The Brain', prompt:'According to the science discussed in Vsauce\'s video, besides keeping our bodies active, what ELSE does play help build—especially when we are young?', options:['Our brains (creativity, social skills, coordination & problem-solving)', 'Only our fingernails', 'Nothing at all', 'It shrinks our curiosity'], answer:0, tip:'Play exercises both body AND brain—teaching us to adapt, read teammates, handle surprises, and solve problems creatively!', takeaway:'play helps develop both our bodies and our brains, building coordination, creativity, and social skills', svg:null },
+      { id:'hp03', topic:'human_play', difficulty:'easy', type:'mcq', badge:'Universal Culture', prompt:'Have archaeologists and historians found games in almost EVERY human culture across history (from ancient board games to ball games)?', options:['Yes — playing games is a universal part of being human!', 'No — games were only invented in 1995', 'Only in two countries', 'Games never existed before video games'], answer:0, tip:'From ancient dice and ballcourts to playground tag and modern Olympics, every human culture has invented games to connect and have fun!', takeaway:'inventing and playing games is a universal feature of human culture across all of history', svg:null },
+      { id:'hp04', topic:'human_play', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Can playing a friendly game with someone who speaks a DIFFERENT language still bring you together immediately?', options:['Yes — play & sport are a universal language!', 'No — you can never play without speaking the same language'], answer:0, tip:'Kick a football or start a simple game of tag at an international school like CDL, and everyone connects instantly—no dictionary required!', takeaway:'games and sport act as a universal language that connects people across different languages and cultures', svg:null },
+      { id:'hp05', topic:'human_play', difficulty:'medium', type:'mcq', badge:'Human Needs (Maslow)', prompt:'In Vsauce\'s video, why do animals in the wild only play when they are safe and well-fed (linking to Abraham Maslow\'s Hierarchy of Needs)?', options:['Once basic survival needs are met, play fulfills higher needs like belonging, mastery & fun!', 'Because hungry animals love playing chess', 'Because play is only for sleeping', 'Because survival needs don\'t matter'], answer:0, tip:'Maslow showed that once safety and food are covered, humans seek higher needs—belonging, confidence, creativity, and mastery—which games deliver brilliantly!', takeaway:'once basic safety and survival needs are met, games fulfill higher human needs like belonging, mastery, and joy', svg:null },
+      { id:'hp06', topic:'human_play', difficulty:'medium', type:'mcq', badge:'Safe Practice Arena', prompt:'Why is a game such a great "safe sandbox" for handling emotions like frustration, losing, and bouncing back?', options:['You get to practise staying resilient & handling setbacks when the real-world stakes are low', 'Because nobody ever loses a game', 'Because you are allowed to shout at referees', 'Because games have no emotions'], answer:0, tip:'Losing a close PE game stings for 30 seconds, then you shake hands and try again—building real-life resilience in a safe place!', takeaway:'games give us a low-stakes, safe arena to practise resilience, emotional control, and bouncing back from setbacks', svg:null },
+      { id:'hp07', topic:'human_play', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO real psychological rewards that active group games give humans.', options:['Belonging & teamwork (connecting with teammates)', 'Competence & mastery (feeling yourself improve at a skill)', 'Guaranteed lifetime wealth', 'Never having to move a muscle'], answer:[0, 1], tip:'Self-Determination Theory highlights Belonging (relatedness), Mastery (competence), and Choice (autonomy)—all three shine in Creative Games!', takeaway:'active group games deliver belonging, teamwork, and the satisfaction of growing mastery', svg:null },
+      { id:'hp08', topic:'human_play', difficulty:'medium', type:'mcq', badge:'Breaking Stereotypes', prompt:'In Vsauce\'s video, Michael jokes about old high-school stereotypes dividing people into "jocks" (athletic) and "nerds" (intellectual). What is his real takeaway?', options:['Both athletic & intellectual games use our brains & skills—and you can enjoy BOTH!', 'You must pick only one forever', 'Athletes never use their brains', 'Smart people are banned from PE'], answer:0, tip:'Great athletes use strategy, geometry, and quick decision-making—and inventing Creative Games uses BOTH brainpower and physical skill!', takeaway:'the old "jock vs. nerd" divide is a myth—games and sports combine both physical skill and smart strategy', svg:null },
+      { id:'hp09', topic:'human_play', difficulty:'hard', type:'mcq', badge:'Games vs Real Life', prompt:'In Vsauce\'s video, why does Michael warn that games can occasionally lead to procrastination if we aren\'t mindful?', options:['Because games give faster, clearer rewards than real-life goals—so balance is key!', 'Because games make you forget how to walk', 'Because games have zero rewards', 'Because real life has no challenges'], answer:0, tip:'Games are awesome because feedback is instant—knowing that helps us enjoy games in healthy balance alongside sleep, schoolwork, and active play!', takeaway:'because games offer faster, clearer rewards than real life, enjoying them in healthy balance prevents procrastination', svg:null },
+      { id:'hp10', topic:'human_play', difficulty:'hard', type:'mcq', badge:'Intrinsic Motivation', prompt:'When you keep playing an invented PE game during break time simply because it is FUN and absorbing (with no trophy or grade attached), what type of motivation is that?', options:['Intrinsic motivation (doing it for pure enjoyment & challenge)', 'Extrinsic punishment', 'Zero motivation', 'Forced compliance'], answer:0, tip:'Intrinsic motivation—playing purely because the challenge feels great—is the secret fuel behind lifelong physical activity!', takeaway:'playing a game purely for enjoyment and challenge is intrinsic motivation, which fuels lifelong activity', svg:null },
+      { id:'hp11', topic:'human_play', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about play and being human is FALSE?', options:['Once you become an adult, play stops having any value for humans', 'Play supports brain development, creativity, and social bonding', 'Animals like young mammals play when they feel safe and well-fed', 'Clear rules and instant feedback make games psychologically rewarding'], answer:0, tip:'Adults play too—from weekend cycling, tennis, and board games to cheering at stadiums—play keeps humans healthy and connected at every age!', takeaway:'play remains valuable for health, joy, and social connection throughout adulthood—not only in childhood', svg:null },
+      { id:'hp12', topic:'human_play', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement from Vsauce\'s "Why Do We Play Games?" is FALSE?', options:['Wild animals play MOST when they are starving and in immediate danger', 'Wild animals generally play only when their basic safety & food needs are met', 'Real life often has slower, fuzzier feedback than a structured game', 'Humans invent games within life to experience clear goals and fast rewards'], answer:0, tip:'Stressed or starving animals focus on survival—play blooms when basic needs are met and higher needs can be explored!', takeaway:'animals and humans play when basic safety and survival needs are met, not during immediate crisis', svg:null },
+      // ===================== 5. SPORTSMANSHIP, FAIR PLAY & INCLUSION (4E, 4M, 4H) =====================
+      { id:'sp01', topic:'sportsmanship', difficulty:'easy', type:'mcq', badge:'Why Cheating Fails', prompt:'If you secretly cheat in an invented PE game (like stepping over the line or hiding points) and "win," why does cheating actually RUIN the game even for YOU?', options:['You skipped the obstacle—so you didn\'t actually beat the challenge or earn the win!', 'Cheating makes the game more challenging', 'Everyone loves playing with cheaters', 'It makes the rules fairer'], answer:0, tip:'Remember Bernard Suits: the whole point of a game is overcoming the obstacle! Skip the rule, and the win feels hollow.', takeaway:'cheating skips the very obstacle that makes a game meaningful, ruining the fun and achievement even for the cheater', svg:{ type:'focus_card', label:'Sportsmanship, Fair Play & Inclusion' } },
+      { id:'sp02', topic:'sportsmanship', difficulty:'easy', type:'mcq', badge:'Gracious Play', prompt:'Your team just won a super-close game of your classmate\'s newly invented sport. What is the BEST sportsmanship reaction at the final whistle?', options:['Shake hands / high-five, thank the other team for a great game & give positive feedback', 'Laugh at the other team and brag loudly', 'Kick the equipment across the gym', 'Walk off ignoring everyone'], answer:0, tip:'Winning with humility and thanking your opponents keeps the game fun for everyone—and makes people excited to play again!', takeaway:'good sportsmanship means winning with humility, shaking hands, and thanking opponents for a great game', svg:null },
+      { id:'sp03', topic:'sportsmanship', difficulty:'easy', type:'mcq', badge:'Self-Officiating', prompt:'In Creative Games, there often isn\'t an official referee—players self-officiate! If a ball barely grazes your shoe before going out and nobody else saw it, what should you do?', options:['Be honest and call it on yourself ("My touch — their ball!")', 'Pretend nothing happened and argue', 'Blame the nearest teammate', 'Stop playing and walk away'], answer:0, tip:'Calling your own line/touch fouls earns huge respect from classmates and keeps self-officiated games smooth and fair!', takeaway:'honest self-officiating—calling your own fouls and touches—builds trust and keeps student-led games fair', svg:null },
+      { id:'sp04', topic:'sportsmanship', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'If a quick rule disagreement happens during a student-invented game with no referee, is "Rock–Paper–Scissors" or replaying the point a fair, fast way to settle it?', options:['Yes — fast, fair & gets the game moving!', 'No — argue loudly for 10 minutes'], answer:0, tip:'Quick Rock–Paper–Scissors or a "Do-Over / Replay" settles 50–50 calls in 3 seconds so nobody wastes PE time arguing!', takeaway:'settling 50–50 disagreements quickly with Rock–Paper–Scissors or a replay keeps self-officiated games fair and flowing', svg:null },
+      { id:'sp05', topic:'sportsmanship', difficulty:'medium', type:'mcq', badge:'Inclusive Design', prompt:'In your invented team game, you notice two confident players are hogging the ball while quieter teammates haven\'t touched it once. Which rule tweak makes the game MORE INCLUSIVE?', options:['Require at least 3 different teammates to touch the ball before scoring (or award bonus points for team assists!)', 'Ban passing completely', 'Tell quieter players to watch from the wall', 'Give the ball hog double points'], answer:0, tip:'Smart inclusion rules (like "3 teammates must touch before scoring" or bonus points for every scorer) bring the whole team into the action!', takeaway:'inclusive rules—such as requiring multiple teammates to touch the ball before scoring—ensure everyone participates', svg:null },
+      { id:'sp06', topic:'sportsmanship', difficulty:'medium', type:'mcq', badge:'Balancing Teams', prompt:'Halfway through a PE game, Team A is winning 9–1 because the teams are uneven. What is the BEST fair-play move?', options:['Swap 1–2 players or add a fun handicap (e.g., Team A shoots with non-dominant hand) to restore excitement', 'Keep crushing them 25–1', 'Quit the lesson early', 'Make Team B play blindfolded'], answer:0, tip:'Balancing uneven teams (or adding a creative challenge for the leading side) puts BOTH teams back into the exciting Zone 2!', takeaway:'rebalancing uneven teams or adding a creative handicap puts both sides back into an exciting, fair contest', svg:{ type:'challenge_zone' } },
+      { id:'sp07', topic:'sportsmanship', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO signs of TRUE SPORTSMANSHIP when your team is LOSING a tough game.', options:['Keep trying your best & encouraging teammates without blaming anyone', 'Congratulate the winners sincerely at the end of the match', 'Throw your bib on the floor and stomp off', 'Blame the rules, the ball, and the floor'], answer:[0, 1], tip:'Anyone can smile when winning—true sportsmanship shines brightest when you stay supportive and gracious in defeat!', takeaway:'true sportsmanship in defeat means staying encouraging, avoiding blame, and congratulating the winners sincerely', svg:null },
+      { id:'sp08', topic:'sportsmanship', difficulty:'medium', type:'mcq', badge:'Spirit of the Game', prompt:'Ultimate Frisbee is played worldwide—even at World Championships—with ZERO referees, relying on "SPIRIT OF THE GAME." What does that mean?', options:['Players know the rules, play safely, and take personal responsibility for fair calls', 'There are no rules at all', 'Whoever shouts loudest wins every call', 'Only coaches can touch the disc'], answer:0, tip:'Spirit of the Game proves that Middle Schoolers and World Champions alike can run awesome, fair games when everyone owns sportsmanship!', takeaway:'"Spirit of the Game" means players take personal responsibility for knowing the rules, playing safely, and making fair calls', svg:null },
+      { id:'sp09', topic:'sportsmanship', difficulty:'hard', type:'mcq', badge:'The Lusory Attitude', prompt:'Philosopher Bernard Suits called the mindset needed to play any game fairly the "LUSORY ATTITUDE." What does that fancy phrase simply mean?', options:['Willingly accepting the rules just so the game can exist and be fun for everyone', 'Trying to break every rule to win faster', 'Refusing to play any game with rules', 'Only playing games you are guaranteed to win'], answer:0, tip:'Without a "lusory attitude" (willingly accepting the rules), a game falls apart immediately—sportsmanship is literally what keeps the game alive!', takeaway:'a "lusory attitude" means willingly accepting the rules so the game can exist and be enjoyable for everyone', svg:null },
+      { id:'sp10', topic:'sportsmanship', difficulty:'hard', type:'mcq', badge:'Constructive Feedback', prompt:'Another group just taught the class their brand-new Creative Game, and it had one confusing rule. What is the BEST way to give feedback?', options:['Share one thing that worked really well + one specific, helpful suggestion to tweak the rule', 'Say "This game is terrible" and refuse to help', 'Ignore them completely', 'Rewrite their entire game without asking'], answer:0, tip:'Kind, specific feedback ("The bonus cone was awesome—what if we add a 2m safe zone around it?") helps every designer level up!', takeaway:'constructive game-design feedback highlights what worked well and offers one specific, respectful improvement', svg:null },
+      { id:'sp11', topic:'sportsmanship', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about sportsmanship & fair play is FALSE?', options:['Sportsmanship only matters when a referee or teacher is watching you', 'True sportsmanship means following the rules even when nobody is looking', 'Checking on an opponent who falls or gets bumped shows great respect', 'Giving opponents honest credit for a great shot makes games more enjoyable'], answer:0, tip:'Real integrity and sportsmanship show up most when NO referee is watching—that\'s the heart of self-officiated PE games!', takeaway:'true sportsmanship means respecting the rules and opponents even when no referee or teacher is watching', svg:null },
+      { id:'sp12', topic:'sportsmanship', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about inclusive Creative Games is FALSE?', options:['A well-designed PE game should only be fun for the fastest 2 students in the class', 'Offering multiple ways to contribute (passing, defending, strategy, scoring) includes everyone', 'Adjusting equipment (e.g., softer foam ball) can make a game safer and more welcoming', 'Balancing teams halfway through keeps the match fun for both sides'], answer:0, tip:'The mark of a truly brilliant Creative Game is that EVERY student—regardless of size, speed, or experience—has a meaningful role and a blast playing!', takeaway:'a well-designed PE game creates meaningful, safe, and enjoyable roles for every student in the class', svg:null }
+    ];
+
+    // =========================================================================
+    // 2. 20s SIDELINE SCOUT BREAKS (Observational, Non-Physical)
+    // =========================================================================
+    const SIDELINE_SCOUTS = [
+      { emoji:'🎲', title:'S.T.E.P. Tweaker', prompt:'Watch the class game for 20 seconds: think of ONE S.T.E.P. change (Space, Task/Rule, Equipment, or People) that would make it even more fun or balanced!' },
+      { emoji:'🧊', title:'Cube Challenge Inventor', prompt:'Look at the PE gear nearby for 20 seconds: invent a silly-sounding 15-second "The Cube" challenge using just 2 objects that would make the whole class cheer!' },
+      { emoji:'🤝', title:'Sportsmanship Spotter', prompt:'Watch the class in action for 20 seconds: spot ONE awesome moment of honest self-officiating, inclusion, or encouragement!' },
+      { emoji:'🔍', title:'Loophole Detective', prompt:'Watch the active PE game for 20 seconds: can you spot any sneaky rule loophole—and a simple rule that keeps the game in the balanced "Flow" zone?' }
+    ];
+
+    // =========================================================================
+    // 3. 4 SPOILER-FREE INLINE SVG GENERATORS (NUMBERS 1, 2, 3 ONLY)
+    // =========================================================================
+    function renderSVG(spec) {
+      if (!spec || !spec.type) return '';
+
+      if (spec.type === 'challenge_zone') {
+        // Spoiler-free Skill vs Difficulty chart: 1 = Bottom-right (too easy), 2 = Diagonal middle band (just right / Flow), 3 = Top-left (too hard)
+        return `<svg viewBox="0 0 320 156" class="w-full max-w-[300px] h-auto" aria-label="Game Challenge Balance Zones">
+          <rect x="20" y="12" width="280" height="132" rx="14" fill="#F8FAFC" stroke="#004587" stroke-width="2.5"/>
+          <!-- Zone 3 (Top-left: Too Hard) -->
+          <polygon points="34,24 204,24 34,116" fill="#FEE2E2"/>
+          <!-- Zone 2 (Diagonal Middle Band: Just Right / Flow) -->
+          <polygon points="34,116 204,24 286,24 286,62 116,132 34,132" fill="#DCFCE7"/>
+          <!-- Zone 1 (Bottom-right: Too Easy) -->
+          <polygon points="116,132 286,62 286,132" fill="#FEF3C7"/>
+          <!-- Axes -->
+          <line x1="34" y1="22" x2="34" y2="132" stroke="#004587" stroke-width="2.5"/>
+          <line x1="34" y1="132" x2="288" y2="132" stroke="#004587" stroke-width="2.5"/>
+          <!-- Numbered badges -->
+          <circle cx="242" cy="108" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="242" y="113" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+          <circle cx="160" cy="78" r="14" fill="#FBBA07" stroke="#004587" stroke-width="2.5"/>
+          <text x="160" y="83" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
+          <circle cx="84" cy="52" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="84" y="57" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'crawford_ladder') {
+        // 3 spoiler-free plaything panels: 1 = Bouncing ball/yo-yo (Toy), 2 = Solo 3x3 cube grid (Puzzle), 3 = Two opposing players with a ball (Game)
+        return `<svg viewBox="0 0 340 128" class="w-full max-w-[330px] h-auto" aria-label="Three Types of Playthings">
+          <!-- 1: Toy (bouncing ball, no goal) -->
+          <rect x="14" y="12" width="96" height="104" rx="14" fill="#FEF3C7" stroke="#004587" stroke-width="2.5"/>
+          <path d="M 32 68 Q 48 36 62 68 Q 76 42 90 68" fill="none" stroke="#1EB9DC" stroke-width="2.5" stroke-dasharray="4 3"/>
+          <circle cx="62" cy="48" r="11" fill="#E73037" stroke="#004587" stroke-width="2"/>
+          <circle cx="62" cy="96" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="62" y="100" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">1</text>
+
+          <!-- 2: Puzzle (solo 3x3 Rubik's cube grid) -->
+          <rect x="122" y="12" width="96" height="104" rx="14" fill="#DBEAFE" stroke="#004587" stroke-width="2.5"/>
+          <rect x="149" y="28" width="42" height="42" rx="4" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <rect x="150" y="29" width="13" height="13" fill="#E73037"/><rect x="164" y="29" width="13" height="13" fill="#FBBA07"/><rect x="178" y="29" width="12" height="13" fill="#1EB9DC"/>
+          <rect x="150" y="43" width="13" height="13" fill="#10B981"/><rect x="164" y="43" width="13" height="13" fill="#004587"/><rect x="178" y="43" width="12" height="13" fill="#FBBA07"/>
+          <rect x="150" y="57" width="13" height="12" fill="#1EB9DC"/><rect x="164" y="57" width="13" height="12" fill="#E73037"/><rect x="178" y="57" width="12" height="12" fill="#10B981"/>
+          <circle cx="170" cy="96" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="170" y="100" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">2</text>
+
+          <!-- 3: Game (two opposing players + ball interacting) -->
+          <rect x="230" y="12" width="96" height="104" rx="14" fill="#DCFCE7" stroke="#004587" stroke-width="2.5"/>
+          <circle cx="256" cy="40" r="7" fill="#004587"/><line x1="256" y1="47" x2="256" y2="68" stroke="#004587" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="300" cy="40" r="7" fill="#E73037"/><line x1="300" y1="47" x2="300" y2="68" stroke="#E73037" stroke-width="3.5" stroke-linecap="round"/>
+          <circle cx="278" cy="54" r="6" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
+          <circle cx="278" cy="96" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="278" y="100" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">3</text>
+        </svg>`;
+      }
+
+      if (spec.type === 'the_cube_stage') {
+        // Isometric transparent Perspex Cube stage with a player and simple target pedestal inside
+        return `<svg viewBox="0 0 280 148" class="w-full max-w-[270px] h-auto" aria-label="Transparent Cube Challenge Stage">
+          <rect x="14" y="10" width="252" height="128" rx="14" fill="#0F172A" stroke="#1EB9DC" stroke-width="2.5"/>
+          <!-- Back glass face -->
+          <polygon points="88,26 192,26 192,98 88,98" fill="#1E293B" stroke="#1EB9DC" stroke-width="1.8" stroke-dasharray="4 3"/>
+          <!-- Floor -->
+          <polygon points="88,98 192,98 218,122 62,122" fill="#1EB9DC" fill-opacity="0.22" stroke="#1EB9DC" stroke-width="2"/>
+          <!-- Front glass frame -->
+          <polygon points="62,48 218,48 218,122 62,122" fill="#38BDF8" fill-opacity="0.08" stroke="#38BDF8" stroke-width="2.5"/>
+          <line x1="88" y1="26" x2="62" y2="48" stroke="#38BDF8" stroke-width="2"/>
+          <line x1="192" y1="26" x2="218" y2="48" stroke="#38BDF8" stroke-width="2"/>
+          <!-- Player silhouette -->
+          <circle cx="116" cy="68" r="7" fill="#FBBA07"/>
+          <path d="M 116 75 L 116 98 M 106 84 L 128 82 M 116 98 L 109 112 M 116 98 L 123 112" stroke="#FBBA07" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Simple target cylinder -->
+          <rect x="158" y="84" width="22" height="28" rx="3" fill="#E73037" stroke="#FFFFFF" stroke-width="1.8"/>
+          <circle cx="169" cy="64" r="5" fill="#FFFFFF"/>
+          <line x1="169" y1="71" x2="169" y2="81" stroke="#FFFFFF" stroke-width="1.8" stroke-dasharray="2 2"/>
+        </svg>`;
+      }
+
+      if (spec.type === 'focus_card') {
+        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Creative Games'}">
+          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
+          <circle cx="46" cy="37" r="16" fill="#004587"/>
+          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🎲</text>
+          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
+          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Creative Games'}</text>
+        </svg>`;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 4. WEB AUDIO API SYNTHESIZER
+    // =========================================================================
+    const SFX = {
+      enabled: true,
+      ctx: null,
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
+        } catch (e) {}
+      },
+      tone(freq, dur, type = 'sine', vol = 0.13, delay = 0) {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          if (!this.ctx) return;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, this.ctx.currentTime + delay);
+          gain.gain.setValueAtTime(vol, this.ctx.currentTime + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + delay + dur);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(this.ctx.currentTime + delay);
+          osc.stop(this.ctx.currentTime + delay + dur);
+        } catch (e) {}
+      },
+      snap() { this.tone(480, 0.05, 'sine', 0.08, 0); },
+      correct(streak) {
+        const base = 520 + Math.min(streak, 10) * 40;
+        this.tone(base, 0.11, 'triangle', 0.14, 0);
+        this.tone(base * 1.25, 0.16, 'triangle', 0.14, 0.07);
+      },
+      wrong() {
+        this.tone(200, 0.16, 'sawtooth', 0.09, 0);
+        this.tone(160, 0.22, 'sawtooth', 0.09, 0.11);
+      },
+      powerup() {
+        this.tone(620, 0.08, 'sine', 0.13, 0);
+        this.tone(840, 0.14, 'sine', 0.13, 0.06);
+      },
+      fanfare() {
+        this.tone(523, 0.1, 'triangle', 0.14, 0);
+        this.tone(659, 0.1, 'triangle', 0.14, 0.09);
+        this.tone(784, 0.1, 'triangle', 0.14, 0.18);
+        this.tone(1046, 0.28, 'triangle', 0.15, 0.27);
+      }
+    };
+
+    // =========================================================================
+    // 5. SEEDED PRNG + TAMPER-RESISTANT TOKENS (?c= BUDDY & ?r= TEACHER)
+    // =========================================================================
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6d2b79f5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function seededShuffle(arr, rng) {
+      const c = arr.slice();
+      for (let i = c.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [c[i], c[j]] = [c[j], c[i]];
+      }
+      return c;
+    }
+
+    const BUDDY_SALT = 'CDL_MS_PE_CRG_BUD';
+    const REPORT_SALT = 'CDL_MS_PE_CRG_RPT';
+
+    function djb2Hash(str) {
+      let h = 5381;
+      for (let i = 0; i < str.length; i++) {
+        h = (((h << 5) + h) ^ str.charCodeAt(i)) >>> 0;
+      }
+      return h.toString(36);
+    }
+
+    function xorObfuscate(str, key) {
+      let out = '';
+      for (let i = 0; i < str.length; i++) {
+        out += String.fromCharCode(str.charCodeAt(i) ^ key.charCodeAt(i % key.length));
+      }
+      return out;
+    }
+
+    function toB64Url(str) {
+      return btoa(str).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    }
+
+    function fromB64Url(tok) {
+      return atob(tok.replace(/-/g, '+').replace(/_/g, '/'));
+    }
+
+    // Pure ASCII timestamp (YYYY-MM-DD HH:MM) so btoa() NEVER crashes on Safari/iOS/macOS
+    function formatAsciiTimestamp(d = new Date()) {
+      const pad = n => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    // Buddy Challenge (?c=)
+    function encodeChallengeToken(seed, score, topic) {
+      const payload = `${seed}|${score}|${topic}`;
+      const sig = djb2Hash(`${payload}|${BUDDY_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, BUDDY_SALT));
+    }
+
+    function decodeChallengeToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), BUDDY_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 4) return null;
+        const [seedStr, scoreStr, topic, sig] = parts;
+        if (djb2Hash(`${seedStr}|${scoreStr}|${topic}|${BUDDY_SALT}`) !== sig) return null;
+        const seed = parseInt(seedStr, 10);
+        const beat = parseInt(scoreStr, 10);
+        if (isNaN(seed) || isNaN(beat) || beat < 0 || beat > 45000) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+        return { seed, beat, topic };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // Teacher Verified Report (?r=)
+    function encodeReportToken(name, timeStr, topic, runsArr, latestStats) {
+      const cleanName = encodeURIComponent(name.trim().replace(/\|/g, ''));
+      const runsStr = runsArr.slice(0, 2).map(r =>
+        `${r.runNumber}:${r.difficulty}:${r.timerSec}:${r.score}:${r.correct}/${r.total}:${r.maxStreak}`
+      ).join(';');
+      const lensPairs = Object.entries(latestStats)
+        .map(([k, d]) => `${k}:${d.correct}/${d.total}`)
+        .join(',');
+      const payload = `${cleanName}|${timeStr}|${topic}|${runsStr}|${lensPairs}`;
+      const sig = djb2Hash(`${payload}|${REPORT_SALT}`);
+      return toB64Url(xorObfuscate(`${payload}|${sig}`, REPORT_SALT));
+    }
+
+    function decodeReportToken(token) {
+      try {
+        const raw = xorObfuscate(fromB64Url(token), REPORT_SALT);
+        const parts = raw.split('|');
+        if (parts.length !== 6) return null;
+        const [encName, timeStr, topic, runsStr, lensStr, sig] = parts;
+        const payload = parts.slice(0, 5).join('|');
+        if (djb2Hash(`${payload}|${REPORT_SALT}`) !== sig) return null;
+        if (!TOPIC_META.some(t => t.key === topic)) return null;
+
+        const runs = [];
+        runsStr.split(';').forEach(seg => {
+          const p = seg.split(':');
+          if (p.length !== 6) return;
+          const runNumber = parseInt(p[0], 10);
+          const difficulty = p[1];
+          const timerSec = parseInt(p[2], 10);
+          const score = parseInt(p[3], 10);
+          const [correct, total] = p[4].split('/').map(Number);
+          const maxStreak = parseInt(p[5], 10);
+          if (!['easy', 'medium', 'hard'].includes(difficulty)) return;
+          if (![20, 40, 60].includes(timerSec)) return;
+          if ([runNumber, score, correct, total, maxStreak].some(isNaN) || total < 1 || score < 0 || score > 45000) return;
+          runs.push({ runNumber, difficulty, timerSec, score, correct, total, maxStreak });
+        });
+        if (runs.length === 0) return null;
+
+        const lenses = {};
+        if (lensStr) {
+          lensStr.split(',').forEach(pair => {
+            const [k, frac] = pair.split(':');
+            if (k && frac) {
+              const [c, t] = frac.split('/').map(Number);
+              if (!isNaN(c) && !isNaN(t) && t > 0) lenses[k] = { correct: c, total: t };
+            }
+          });
+        }
+        return { name: decodeURIComponent(encName), timeStr, topic, runs, lenses };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    // =========================================================================
+    // 6. STATE, CONFIG, LOCAL STORAGE & BILINGUAL ENGINE
+    // =========================================================================
+    const TEACHER_ADAPTIVE_LABELS = {
+      easy:   'Foundation',
+      medium: 'Core',
+      hard:   'Stretch'
+    };
+
+    const TIMER_OPTIONS = [
+      { secs: 20, icon: '⚡', label: '20s', sub: 'Sharp & Confident', frSub: 'Très confiant' },
+      { secs: 40, icon: '⏱️', label: '40s', sub: 'Fairly Confident', frSub: 'Assez confiant' },
+      { secs: 60, icon: '🧘', label: '60s', sub: 'Building Confidence', frSub: 'En progression' }
+    ];
+
+    const LEARNING_RATINGS = [
+      { value: 1, emoji: '😵', en: 'Not at all', fr: 'Pas du tout' },
+      { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
+      { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
+      { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
+      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+    ];
+
+    const CONFIDENCE_CHANGE_OPTIONS = [
+      { value: 'much_more', emoji: '🚀', en: 'Much more confident', fr: 'Beaucoup plus confiant(e)' },
+      { value: 'bit_more',  emoji: '📈', en: 'A bit more confident', fr: 'Un peu plus confiant(e)' },
+      { value: 'same',      emoji: '➡️', en: 'About the same', fr: 'À peu près pareil' },
+      { value: 'less',      emoji: '🤔', en: 'Less confident (found gaps)', fr: 'Moins confiant(e) (points à revoir)' }
+    ];
+
+    const TOPIC_META = [
+      { key: 'all',           label: 'All 5 Lenses (60 Qs)' },
+      { key: 'rules_design',  label: '1. Designing Games & Why Rules Matter (12)' },
+      { key: 'what_is_game',  label: '2. Toy, Puzzle, Game or Sport? (12)' },
+      { key: 'cube_empathy',  label: '3. The Cube, Tension & Why We Care (12)' },
+      { key: 'human_play',    label: '4. Why Humans Play Games (12)' },
+      { key: 'sportsmanship', label: '5. Sportsmanship, Fair Play & Inclusion (12)' }
+    ];
+
+    const TOPIC_NAMES = {
+      rules_design: '1. Designing Games & Why Rules Matter',
+      what_is_game: '2. Toy, Puzzle, Game or Sport?',
+      cube_empathy: '3. The Cube, Tension & Why We Care',
+      human_play: '4. Why Humans Play Games',
+      sportsmanship: '5. Sportsmanship, Fair Play & Inclusion'
+    };
+
+    const POWERUP_META = {
+      fifty:  { icon: '✂️', name: '50/50',    costText: '-250', cost: 250 },
+      freeze: { icon: '❄️', name: 'Freeze',   costText: '-150', cost: 150 },
+      shield: { icon: '🛡️', name: 'Shield',   costText: '-200', cost: 200 },
+      double: { icon: '⚡', name: '2x Boost', costText: 'FREE', cost: 0 }
+    };
+
+    const STORAGE_KEY = 'cdl_ms_pe_creative_v1';
+    const LANG_STORAGE_KEY = 'cdl_ms_pe_lang';
+
+    const state = {
+      lang: 'en',
+      selectedTopic: 'all',
+      questionTime: null,
+      currentDifficulty: 'medium',
+      recommendedNextDiff: 'medium',
+      sessionRuns: [],
+      seenQuestionIds: [],
+      studentNameDraft: '',
+      diaryTimeDraft: '',
+      diaryLinksDraft: '',
+      learningRating: null,
+      confidenceChange: null,
+      seed: null,
+      challengeTarget: null,
+      questions: [],
+      currentIndex: 0,
+      isRedemption: false,
+      missedQuestions: [],
+      runKnew: [],    // Array of { id, en }
+      runLearned: [], // Array of { id, en }
+      score: 0,
+      streak: 0,
+      maxStreak: 0,
+      correctCount: 0,
+      totalMain: 12,
+      topicStats: {},
+      answered: false,
+      lastSelection: null,
+      lastTimedOut: false,
+      tapTwoPicks: [],
+      timerRemaining: 40,
+      timerInterval: null,
+      frozenUntil: 0,
+      inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+      activeDouble: false,
+      activeShield: false,
+      usedFiftyThisQ: false,
+      resetInterval: null
+    };
+
+    const $ = id => document.getElementById(id);
+    const screens = { start: $('screen-start'), quiz: $('screen-quiz'), results: $('screen-results') };
+
+    // Capture original English Playbook HTML so toggling FR -> EN restores it cleanly
+    const EN_PLAYBOOK_HTML = $('ref-modal-body').innerHTML;
+
+    function isFR() {
+      return state.lang === 'fr' && !!window.FR_DATA;
+    }
+
+    function tUI(key, fallback) {
+      if (isFR() && window.FR_DATA.ui && window.FR_DATA.ui[key] !== undefined) {
+        return window.FR_DATA.ui[key];
+      }
+      return fallback;
+    }
+
+    function getTopicLabel(key) {
+      if (isFR() && window.FR_DATA.topics && window.FR_DATA.topics[key]) {
+        return window.FR_DATA.topics[key];
+      }
+      const meta = TOPIC_META.find(t => t.key === key);
+      return meta ? meta.label : (TOPIC_NAMES[key] || key);
+    }
+
+    function getTopicShortName(key) {
+      const lbl = getTopicLabel(key);
+      return lbl.replace(/\s*\(\d+\)$/, '');
+    }
+
+    function getLocalizedQuestion(q) {
+      if (!q) return null;
+      const frQ = (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[q.id]) ? window.FR_DATA.questions[q.id] : null;
+      const order = q.optionOrder || q.options.map((_, i) => i);
+      return {
+        ...q,
+        badge: frQ ? frQ.badge : q.badge,
+        prompt: frQ ? frQ.prompt : q.prompt,
+        options: frQ ? order.map(origIdx => frQ.options[origIdx]) : q.options,
+        tip: frQ ? frQ.tip : q.tip,
+        takeaway: frQ ? frQ.takeaway : q.takeaway
+      };
+    }
+
+    function getLocalizedTakeaway(item) {
+      if (!item) return '';
+      if (typeof item === 'string') return item;
+      if (isFR() && window.FR_DATA.questions && window.FR_DATA.questions[item.id]) {
+        return window.FR_DATA.questions[item.id].takeaway || item.en;
+      }
+      return item.en;
+    }
+
+    function updateLangSliderUI() {
+      const btn = $('lang-toggle-btn');
+      const thumb = $('lang-slider-thumb');
+      const optEn = $('lang-opt-en');
+      const optFr = $('lang-opt-fr');
+      const fr = isFR();
+      btn.setAttribute('aria-checked', fr ? 'true' : 'false');
+      thumb.style.transform = fr ? 'translateX(33px)' : 'translateX(0px)';
+      optEn.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-white/85' : 'text-[#004587]'}`;
+      optFr.className = `z-10 flex-1 text-center text-[11px] font-extrabold transition-colors ${fr ? 'text-[#004587]' : 'text-white/85'}`;
+    }
+
+    function applyLanguage(lang) {
+      state.lang = (lang === 'fr' && window.FR_DATA) ? 'fr' : 'en';
+      try {
+        localStorage.setItem(LANG_STORAGE_KEY, state.lang);
+      } catch (e) {}
+
+      const fr = isFR();
+      document.documentElement.lang = fr ? 'fr' : 'en';
+      updateLangSliderUI();
+
+      // Header
+      $('hdr-back-full').textContent = tUI('backToHub', "Back to Coach's Corner");
+      $('hdr-back-short').textContent = tUI('backToHubShort', 'Hub');
+      $('hdr-module-title').textContent = fr ? 'Jeux Créatifs' : 'Creative Games';
+      $('hdr-subtitle').textContent = tUI('headerSubtitle', 'Collège du Léman • Middle School PE');
+      $('hdr-ref-full').textContent = tUI('quickRefBtn', 'Quick Reference Guide');
+      $('hdr-ref-short').textContent = 'Guide';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+
+      // Start Screen
+      $('hero-badge').textContent = tUI('heroBadge', "🎲 Coach's Corner • Adaptive 2-Run Session");
+      $('hero-title').textContent = fr ? 'Jeux Créatifs' : 'Creative Games';
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
+      $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
+      $('lbl-highscore').textContent = tUI('highScore', 'High Score');
+      $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
+      $('lbl-runs').textContent = tUI('sprintsRun', 'Sprints Run');
+      $('lbl-step1').textContent = tUI('step1Label', '1. Choose Your Learning Lens');
+      $('lbl-step2').textContent = fr
+        ? '2. ⏱️ Quel est ton niveau de confiance en Jeux Créatifs ? Choisis ton chrono :'
+        : '2. ⏱️ How sharp is your Creative Games knowledge? Pick your timer:';
+      $('ref-callout-title').innerHTML = fr
+        ? window.FR_DATA.ui.refCalloutTitle
+        : 'Need a quick refresher? <span class="underline">CLICK HERE</span> to open the Creative Games Quick Reference Playbook →';
+      $('ref-callout-sub').textContent = tUI('refCalloutSub', 'Fast, punchy cheat-sheet covering all 5 lenses before you kick off.');
+      $('ref-callout-badge').textContent = tUI('clickToOpen', 'CLICK TO OPEN');
+      $('lbl-powerups-title').textContent = tUI('powerupsTitle', '⚡ Starting Tactical Loadout (1 of Each)');
+      $('lbl-powerups-refill').textContent = tUI('powerupsRefill', '+1 Random Refill every 5-Streak!');
+
+      // Quiz Screen static labels
+      $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
+      $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
+
+      // Results Screen static labels
+      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
+      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
+      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
+      $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
+      $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
+      $('challenge-buddy-text').textContent = tUI('challengeBuddyBtn', '🔗 Challenge a Buddy');
+      $('back-home-btn').textContent = tUI('changeLensBtn', 'Change Lens / Timer');
+      $('student-name-input').placeholder = tUI('namePlaceholder', 'Your Name (e.g. Alex M.)');
+
+      // Quick Reference Playbook Modal
+      $('ref-modal-title').textContent = fr ? '📖 Guide Rapide — Jeux Créatifs' : '📖 Creative Games Quick Reference Playbook';
+      $('ref-modal-body').innerHTML = fr ? window.FR_DATA.playbookHtml : EN_PLAYBOOK_HTML;
+      $('close-ref-footer-btn').textContent = fr ? 'Prêt à jouer — Fermer' : 'Ready to Play — Close';
+
+      // Diary Sheet Modal static labels
+      $('sh-diary-title').textContent = fr ? '🎲 Jeux Créatifs — Créer ta Fiche Capture d\'Écran' : '🎲 Creative Games — Build Your Screenshot Card';
+      $('sh-intro-text').innerHTML = fr
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
+      $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
+      $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
+      $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
+      $('sh-links-label').textContent = fr ? '🔗 3. Liens avec d\'autres matières et sports' : '🔗 3. Links to Other Subjects & Sports';
+      $('sh-links-prompt').textContent = tUI('linksPrompt', 'What links to other subjects (Maths, Science, Humanities) or other PE sports can you remember?');
+      $('sh-links-reflection').placeholder = tUI('linksPlaceholder', "e.g. Maslow's needs & empathy link to Humanities/Psychology, Oxford's '-er' origin of 'soccer' links to English/History, and S.T.E.P. game tweaks link to all PE sports...");
+      $('sh-conf-label').textContent = fr ? '📈 4. Comment ta confiance en tes connaissances des Jeux Créatifs a-t-elle évolué ?' : '📈 4. How has your confidence in your Creative Games knowledge changed?';
+      $('sh-rating-label').textContent = fr ? '🧠 5. Est-ce que cela m\'a aidé à apprendre ?' : '🧠 5. Did this help me learn?';
+      $('sh-rating-prompt').textContent = fr
+        ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
+        : 'Tap the emoji that best matches how much this session helped you learn:';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
+      $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
+
+      // Re-render whichever screen/modal is currently active
+      renderStartScreen();
+      if (!screens.quiz.classList.contains('hidden')) {
+        refreshActiveQuestionLanguage();
+      }
+      if (!$('diary-modal').classList.contains('hidden')) {
+        openDiarySheet(true);
+      }
+      if (!$('fullscreen-card-modal').classList.contains('hidden')) {
+        openFullscreenCard(true);
+      }
+    }
+
+    function refreshActiveQuestionLanguage() {
+      const rawQ = state.questions[state.currentIndex];
+      if (!rawQ) return;
+      const q = getLocalizedQuestion(rawQ);
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+      $('q-format-badge').textContent = q.badge;
+      $('q-prompt').textContent = q.prompt;
+      if (q.svg) {
+        $('q-visual').innerHTML = renderSVG(q.svg);
+      }
+      const letters = ['A', 'B', 'C', 'D'];
+      document.querySelectorAll('.option-btn').forEach((b, idx) => {
+        const txt = q.options[idx];
+        if (txt === undefined) return;
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+      });
+      if (state.answered) {
+        $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      }
+      updateHUD();
+    }
+
+    function resetSessionState() {
+      state.sessionRuns = [];
+      state.diaryTimeDraft = '';
+      state.diaryLinksDraft = '';
+      state.learningRating = null;
+      state.confidenceChange = null;
+      state.currentDifficulty = 'medium';
+      state.recommendedNextDiff = 'medium';
+    }
+
+    function getStats() {
+      try {
+        const s = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+        return { highScore: s.highScore || 0, bestStreak: s.bestStreak || 0, runs: s.runs || 0, seenIds: Array.isArray(s.seenIds) ? s.seenIds : [] };
+      } catch (e) {
+        return { highScore: 0, bestStreak: 0, runs: 0, seenIds: [] };
+      }
+    }
+
+    function saveSeenIds() {
+      const s = getStats();
+      s.seenIds = state.seenQuestionIds.slice();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch (e) {}
+    }
+    function saveStats(sc, st) {
+      const s = getStats();
+      s.highScore = Math.max(s.highScore, sc);
+      s.bestStreak = Math.max(s.bestStreak, st);
+      s.runs += 1;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(s));
+      } catch (e) {}
+    }
+
+    function getRank(sc) {
+      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
+      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      return { name: 'Rookie', icon: '🌱' };
+    }
+
+    function getStreakMult(st) {
+      if (st >= 8) return 3;
+      if (st >= 5) return 2;
+      if (st >= 3) return 1.5;
+      return 1;
+    }
+
+    function showScreen(name) {
+      Object.values(screens).forEach(el => el.classList.add('hidden'));
+      screens[name].classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(msg) {
+      const t = $('toast');
+      $('toast-msg').textContent = msg;
+      t.classList.remove('opacity-0', 'translate-y-4');
+      t.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-4');
+        t.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically — please copy manually.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // =========================================================================
+    // 7. START SCREEN, URL PARAMS & VERIFIED TEACHER REPORT VIEWER
+    // =========================================================================
+    function renderStartScreen() {
+      const s = getStats();
+      const r = getRank(s.highScore);
+      $('stat-highscore').textContent = s.highScore.toLocaleString();
+      $('stat-beststreak').textContent = `${s.bestStreak} 🔥`;
+      $('stat-runs').textContent = s.runs;
+      $('start-rank-icon').textContent = r.icon;
+      $('start-rank-name').textContent = r.name;
+
+      // 1. Lens Filter Pills
+      const box = $('topic-pills');
+      box.innerHTML = '';
+      TOPIC_META.forEach(t => {
+        const active = state.selectedTopic === t.key;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-3.5 py-2 rounded-full text-xs sm:text-sm font-bold border-2 ${
+          active ? 'bg-[#004587] text-white border-[#004587] shadow-sm' : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.textContent = getTopicLabel(t.key);
+        b.onclick = () => {
+          SFX.snap();
+          if (state.selectedTopic !== t.key) {
+            state.selectedTopic = t.key;
+            resetSessionState();
+          }
+          renderStartScreen();
+        };
+        box.appendChild(b);
+      });
+
+      // 2. Timer Choice Pills (No Default Selected)
+      const tBox = $('timer-pills');
+      tBox.innerHTML = '';
+      TIMER_OPTIONS.forEach(opt => {
+        const active = state.questionTime === opt.secs;
+        const sub = isFR() ? opt.frSub : opt.sub;
+        const b = document.createElement('button');
+        b.className = `btn-tactile px-4 py-3 rounded-2xl border-2 text-left flex items-center justify-between gap-2 ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-[#004587] border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <div>
+            <div class="font-extrabold text-sm">${opt.icon} ${opt.label}</div>
+            <div class="text-[11px] ${active ? 'text-[#FBBA07] font-bold' : 'text-slate-500 font-medium'}">${sub}</div>
+          </div>
+          <span class="w-5 h-5 rounded-full border-2 flex items-center justify-center text-[10px] font-black ${
+            active ? 'border-[#FBBA07] bg-[#FBBA07] text-[#004587]' : 'border-slate-300'
+          }">${active ? '✓' : ''}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.questionTime = opt.secs;
+          renderStartScreen();
+        };
+        tBox.appendChild(b);
+      });
+
+      // Enable/disable Start Button based on whether a timer has been picked
+      const startBtn = $('start-quiz-btn');
+      const startArrow = $('start-btn-arrow');
+      const nextRunNum = state.sessionRuns.length + 1;
+      if (state.questionTime === null) {
+        startBtn.disabled = true;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-slate-200 text-slate-400 font-extrabold text-base sm:text-lg tracking-wide cursor-not-allowed flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-slate-400 text-xl';
+        $('start-btn-label').textContent = isFR()
+          ? `CHOISIS UN CHRONO CI-DESSUS POUR LA MANCHE ${nextRunNum}`
+          : `PICK A TIMER ABOVE TO START RUN ${nextRunNum}`;
+      } else {
+        startBtn.disabled = false;
+        startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
+        startArrow.className = 'text-[#FBBA07] text-xl';
+        const runPrefix = tUI('startRunPrefix', 'START RUN');
+        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
+      }
+
+      if (state.challengeTarget !== null) {
+        $('challenge-banner').classList.remove('hidden');
+        $('challenge-target-text').textContent = `${state.challengeTarget.toLocaleString()} pts`;
+        $('challenge-topic-note').textContent = `• ${getTopicLabel(state.selectedTopic)}`;
+      } else {
+        $('challenge-banner').classList.add('hidden');
+      }
+    }
+
+    function openTeacherReportModal(rpt) {
+      $('rpt-name').textContent = rpt.name || 'Student';
+      const meta = TOPIC_META.find(t => t.key === rpt.topic);
+      $('rpt-filter').textContent = meta ? meta.label : rpt.topic;
+      $('rpt-time').textContent = rpt.timeStr || '—';
+
+      $('rpt-runs-box').innerHTML = rpt.runs.map(r => {
+        const acc = Math.round((r.correct / Math.max(1, r.total)) * 100);
+        return `<div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="font-extrabold text-xs uppercase tracking-wider text-[#004587]">Run ${r.runNumber}</span>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-[#1EB9DC]/15 text-[#004587]">⏱️ ${r.timerSec}s</span>
+          </div>
+          <div class="grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Score</div>
+              <div class="font-extrabold text-base text-[#004587]">${r.score.toLocaleString()}</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Accuracy</div>
+              <div class="font-extrabold text-base text-emerald-600">${r.correct}/${r.total} (${acc}%)</div>
+            </div>
+            <div class="bg-white rounded-xl p-2 border border-slate-200/80">
+              <div class="text-[10px] font-bold uppercase text-slate-400">Streak</div>
+              <div class="font-extrabold text-base text-amber-600">${r.maxStreak} 🔥</div>
+            </div>
+          </div>
+        </div>`;
+      }).join('');
+
+      const teacherNoteEl = $('rpt-teacher-note');
+      const run2 = rpt.runs.find(r => r.runNumber === 2);
+      if (run2) {
+        const lvl = TEACHER_ADAPTIVE_LABELS[run2.difficulty] || 'Core';
+        teacherNoteEl.textContent = `👩‍🏫 Teacher Note — Run 2 Adaptive Level: ${lvl}`;
+        teacherNoteEl.classList.remove('hidden');
+      } else {
+        teacherNoteEl.classList.add('hidden');
+      }
+
+      $('rpt-breakdown').innerHTML = Object.entries(rpt.lenses).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between font-bold mb-1">
+            <span class="text-slate-700">${TOPIC_NAMES[k] || k}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('report-modal').classList.remove('hidden');
+    }
+
+    function checkURLParams() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        const rToken = p.get('r');
+        const cToken = p.get('c');
+
+        if (rToken) {
+          const decoded = decodeReportToken(rToken);
+          if (decoded) {
+            openTeacherReportModal(decoded);
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+          return;
+        }
+
+        if (cToken) {
+          const decoded = decodeChallengeToken(cToken);
+          if (decoded) {
+            state.seed = decoded.seed;
+            state.challengeTarget = decoded.beat;
+            state.selectedTopic = decoded.topic;
+          } else {
+            $('tamper-banner').classList.remove('hidden');
+            window.history.replaceState({}, '', window.location.pathname);
+          }
+        } else if (p.has('beat') || p.has('seed') || p.has('score')) {
+          $('tamper-banner').classList.remove('hidden');
+          window.history.replaceState({}, '', window.location.pathname);
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
+    // =========================================================================
+    function buildQuestionBatch(targetDiff, rng) {
+      const basePool = state.selectedTopic === 'all'
+        ? QUESTIONS.slice()
+        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+
+      const diffOrder = targetDiff === 'hard'
+        ? ['hard', 'medium', 'easy']
+        : targetDiff === 'easy'
+          ? ['easy', 'medium', 'hard']
+          : ['medium', 'easy', 'hard'];
+
+      const picked = [];
+      const pickedIds = new Set();
+
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (picked.length >= 12) return;
+        const candidates = seededShuffle(
+          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (picked.length >= 12) break;
+          picked.push(q);
+          pickedIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
+      if (picked.length < 12) {
+        const poolIds = new Set(basePool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (picked.length >= 12) return;
+          const candidates = seededShuffle(
+            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (picked.length >= 12) break;
+            picked.push(q);
+            pickedIds.add(q.id);
+          }
+        });
+      }
+
+      return seededShuffle(picked, rng);
+    }
+
+    function startQuiz(reuseSeed = false, forcedDifficulty = null) {
+      if (!state.questionTime) {
+        showToast(isFR() ? '⏱️ Choisis d\'abord ton chrono !' : '⏱️ Please pick a timer first!');
+        return;
+      }
+      SFX.init();
+      SFX.snap();
+
+      // Keep Run 3, 4+ intact (only resetSessionState() when switching lenses)
+      if (forcedDifficulty) {
+        state.currentDifficulty = forcedDifficulty;
+      } else if (state.sessionRuns.length === 0) {
+        state.currentDifficulty = 'medium';
+      } else {
+        state.currentDifficulty = state.recommendedNextDiff || 'medium';
+      }
+
+      if (!reuseSeed && state.challengeTarget === null) {
+        state.seed = Math.floor(1000 + Math.random() * 9000);
+      }
+
+      const rng = mulberry32(state.seed || 2026);
+      const chosen = buildQuestionBatch(state.currentDifficulty, rng);
+
+      state.questions = chosen.map(q => {
+        const idx = q.options.map((text, origIdx) => ({ text, origIdx }));
+        const mix = seededShuffle(idx, rng);
+        const ans = Array.isArray(q.answer)
+          ? q.answer.map(a => mix.findIndex(x => x.origIdx === a))
+          : mix.findIndex(x => x.origIdx === q.answer);
+        return {
+          ...q,
+          optionOrder: mix.map(x => x.origIdx),
+          options: mix.map(x => x.text),
+          answer: ans
+        };
+      });
+
+      Object.assign(state, {
+        currentIndex: 0,
+        isRedemption: false,
+        missedQuestions: [],
+        runKnew: [],
+        runLearned: [],
+        score: 0,
+        streak: 0,
+        maxStreak: 0,
+        correctCount: 0,
+        totalMain: state.questions.length,
+        topicStats: {},
+        inv: { fifty: 1, freeze: 1, shield: 1, double: 1 },
+        activeDouble: false,
+        activeShield: false
+      });
+
+      if (state.challengeTarget !== null) {
+        $('ghost-bar-container').classList.remove('hidden');
+        $('ghost-target-val').textContent = state.challengeTarget.toLocaleString();
+        updateGhostBar();
+      } else {
+        $('ghost-bar-container').classList.add('hidden');
+      }
+
+      showScreen('quiz');
+      loadQuestion();
+    }
+
+    function updateHUD() {
+      const runNum = state.sessionRuns.length + 1;
+      $('hud-counter').textContent = `${state.currentIndex + 1} / ${state.questions.length}`;
+      $('hud-run-badge').textContent = `${tUI('runLabel', 'Run')} ${runNum}`;
+      $('hud-score').textContent = state.score.toLocaleString();
+      $('hud-streak').textContent = state.streak;
+      $('hud-mult').textContent = `${getStreakMult(state.streak)}x`;
+      $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+
+      $('hud-streak-pill').className = state.streak >= 3
+        ? 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-xs sm:text-sm text-[#004587] transition-all'
+        : 'flex items-center gap-1 px-3 py-1 rounded-full bg-[#f4f7f9] border border-slate-200 font-extrabold text-xs sm:text-sm text-slate-700 transition-all';
+
+      $('hud-redemption-badge').classList.toggle('hidden', !state.isRedemption);
+      $('powerup-bar').classList.toggle('hidden', state.isRedemption);
+      updateGhostBar();
+
+      $('active-buffs').innerHTML =
+        (state.activeDouble ? '<span class="px-2.5 py-0.5 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px]">⚡ 2x RISK ACTIVE</span>' : '') +
+        (state.activeShield ? '<span class="px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/20 text-[#004587] font-extrabold text-[11px]">🛡️ SHIELD ON</span>' : '');
+
+      renderPowerupTray();
+    }
+
+    function updateGhostBar() {
+      if (state.challengeTarget === null) return;
+      const pct = Math.min(100, Math.round((Math.max(0, state.score) / Math.max(1, state.challengeTarget)) * 100));
+      $('ghost-progress-bar').style.width = `${pct}%`;
+      const st = $('ghost-status-text');
+      if (state.score > state.challengeTarget) {
+        st.textContent = '🔥 Ahead of Buddy!';
+        st.className = 'text-emerald-600 font-extrabold';
+      } else {
+        st.textContent = `${(state.challengeTarget - state.score).toLocaleString()} pts to beat`;
+        st.className = 'text-amber-600 font-bold';
+      }
+    }
+
+    function renderPowerupTray() {
+      const tray = $('powerup-tray');
+      tray.innerHTML = '';
+      const q = state.questions[state.currentIndex];
+      if (!q) return;
+      ['fifty', 'freeze', 'shield', 'double'].forEach(k => {
+        const m = POWERUP_META[k];
+        const cnt = state.inv[k];
+        const dis = state.answered || state.isRedemption || cnt <= 0 ||
+          (k === 'fifty' && (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ)) ||
+          (k === 'double' && state.activeDouble) ||
+          (k === 'shield' && state.activeShield);
+        const b = document.createElement('button');
+        b.disabled = dis;
+        b.className = `btn-tactile px-3 py-2 rounded-xl font-bold text-xs flex items-center justify-between sm:justify-center gap-1.5 border-2 ${
+          dis ? 'bg-slate-100 text-slate-400 border-slate-200 cursor-not-allowed' : 'bg-white hover:bg-[#FBBA07]/20 text-[#004587] border-[#004587]/25 hover:border-[#FBBA07] shadow-sm'
+        }`;
+        b.innerHTML = `<span>${m.icon} ${m.name}</span><span class="text-[10px] px-1.5 py-0.5 rounded-full ${k === 'double' ? 'bg-emerald-100 text-emerald-700' : 'bg-red-50 text-[#E73037]'}">${m.costText}</span><span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-[#004587] text-white">x${cnt}</span>`;
+        b.onclick = () => activatePowerup(k);
+        tray.appendChild(b);
+      });
+    }
+
+    function activatePowerup(k) {
+      if (state.answered || state.isRedemption || state.inv[k] <= 0) return;
+      const q = state.questions[state.currentIndex];
+      const m = POWERUP_META[k];
+      if (k === 'fifty') {
+        if (q.type === 'binary' || q.type === 'taptwo' || state.usedFiftyThisQ) return;
+        Array.from(document.querySelectorAll('.option-btn'))
+          .filter((_, i) => i !== q.answer)
+          .slice(0, 2)
+          .forEach(b => {
+            b.disabled = true;
+            b.classList.add('opacity-25', 'line-through', 'pointer-events-none');
+          });
+        state.usedFiftyThisQ = true;
+      } else if (k === 'freeze') {
+        state.frozenUntil = Date.now() + 8000;
+        $('timer-freeze-overlay').classList.remove('hidden');
+      } else if (k === 'shield') {
+        state.activeShield = true;
+      } else if (k === 'double') {
+        state.activeDouble = true;
+      }
+      state.inv[k] -= 1;
+      if (m.cost > 0) state.score = Math.max(0, state.score - m.cost);
+      SFX.powerup();
+      updateHUD();
+    }
+
+    function loadQuestion() {
+      const q = getLocalizedQuestion(state.questions[state.currentIndex]);
+      Object.assign(state, { answered: false, lastSelection: null, lastTimedOut: false, tapTwoPicks: [], frozenUntil: 0, usedFiftyThisQ: false });
+      $('feedback-drawer').classList.add('hidden');
+      $('timer-freeze-overlay').classList.add('hidden');
+      $('hud-topic-badge').textContent = getTopicShortName(q.topic);
+
+      const styles = {
+        mcq:    'bg-[#004587]/10 text-[#004587]',
+        binary: 'bg-[#FBBA07]/25 text-[#004587]',
+        taptwo: 'bg-[#1EB9DC]/20 text-[#004587]',
+        trap:   'bg-[#E73037]/15 text-[#E73037]'
+      };
+      const badge = $('q-format-badge');
+      badge.textContent = q.badge;
+      badge.className = `inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider ${styles[q.type]}`;
+      $('q-prompt').textContent = q.prompt;
+
+      const vis = $('q-visual');
+      if (q.svg) {
+        vis.innerHTML = renderSVG(q.svg);
+        vis.classList.remove('hidden');
+      } else {
+        vis.innerHTML = '';
+        vis.classList.add('hidden');
+      }
+
+      $('taptwo-helper').classList.toggle('hidden', q.type !== 'taptwo');
+
+      const optBox = $('q-options');
+      optBox.innerHTML = '';
+      optBox.className = q.type === 'binary' ? 'grid grid-cols-2 gap-3.5' : 'grid grid-cols-1 sm:grid-cols-2 gap-3';
+      const letters = ['A', 'B', 'C', 'D'];
+      q.options.forEach((txt, idx) => {
+        const b = document.createElement('button');
+        b.className = q.type === 'binary'
+          ? 'option-btn btn-tactile py-7 px-4 rounded-2xl border-2 border-slate-200 bg-[#f8f9fa] hover:border-[#004587] hover:bg-[#004587]/5 font-extrabold text-base sm:text-xl text-[#004587] text-center shadow-sm'
+          : 'option-btn btn-tactile p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-[#004587] hover:bg-[#004587]/5 text-left font-semibold text-sm sm:text-base text-slate-800 flex items-center gap-3 shadow-sm';
+        b.innerHTML = q.type === 'binary'
+          ? txt
+          : `<span class="w-8 h-8 shrink-0 rounded-full bg-[#f4f7f9] border border-slate-200 flex items-center justify-center font-extrabold text-xs text-[#004587]">${letters[idx]}</span><span class="leading-snug">${txt}</span>`;
+        b.onclick = () => handleOptionClick(idx, b);
+        optBox.appendChild(b);
+      });
+
+      const card = $('question-card');
+      card.classList.remove('animate-pop');
+      void card.offsetWidth;
+      card.classList.add('animate-pop');
+
+      startTimer();
+      updateHUD();
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      const totalSecs = state.questionTime || 40;
+      state.timerRemaining = totalSecs;
+      const bar = $('timer-bar');
+      bar.style.width = '100%';
+      bar.className = 'h-full bg-[#1EB9DC] rounded-full';
+      $('hud-timer-pill').textContent = `${totalSecs}s`;
+
+      state.timerInterval = setInterval(() => {
+        if (state.answered) return clearInterval(state.timerInterval);
+        if (Date.now() < state.frozenUntil) return;
+        $('timer-freeze-overlay').classList.add('hidden');
+        state.timerRemaining = Math.max(0, state.timerRemaining - 0.1);
+        const pct = (state.timerRemaining / totalSecs) * 100;
+        bar.style.width = `${pct}%`;
+        bar.className = pct < 30 ? 'h-full bg-[#E73037] rounded-full' : pct < 60 ? 'h-full bg-[#FBBA07] rounded-full' : 'h-full bg-[#1EB9DC] rounded-full';
+        $('hud-timer-pill').textContent = `${Math.ceil(state.timerRemaining)}s`;
+        if (state.timerRemaining <= 0) {
+          clearInterval(state.timerInterval);
+          evaluateAnswer(null, true);
+        }
+      }, 100);
+    }
+
+    function handleOptionClick(idx, btn) {
+      if (state.answered) return;
+      const q = state.questions[state.currentIndex];
+      if (q.type === 'taptwo') {
+        const pos = state.tapTwoPicks.indexOf(idx);
+        if (pos !== -1) {
+          state.tapTwoPicks.splice(pos, 1);
+          btn.classList.remove('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+          SFX.snap();
+          return;
+        }
+        state.tapTwoPicks.push(idx);
+        btn.classList.add('border-[#004587]', 'bg-[#004587]/10', 'ring-2', 'ring-[#1EB9DC]');
+        SFX.snap();
+        if (state.tapTwoPicks.length === 2) evaluateAnswer(state.tapTwoPicks, false);
+      } else {
+        evaluateAnswer(idx, false);
+      }
+    }
+
+    function evaluateAnswer(sel, timedOut) {
+      state.answered = true;
+      state.lastSelection = sel;
+      state.lastTimedOut = timedOut;
+      clearInterval(state.timerInterval);
+      const rawQ = state.questions[state.currentIndex];
+      const q = getLocalizedQuestion(rawQ);
+      const ok = !timedOut && (q.type === 'taptwo'
+        ? sel.slice().sort().join(',') === q.answer.slice().sort().join(',')
+        : sel === q.answer);
+
+      if (!state.isRedemption) {
+        if (!state.seenQuestionIds.includes(rawQ.id)) {
+          state.seenQuestionIds.push(rawQ.id);
+          saveSeenIds();
+        }
+        if (!state.topicStats[rawQ.topic]) state.topicStats[rawQ.topic] = { correct: 0, total: 0 };
+        state.topicStats[rawQ.topic].total += 1;
+        if (ok) {
+          state.topicStats[rawQ.topic].correct += 1;
+          if (rawQ.takeaway && !state.runKnew.some(x => x.id === rawQ.id)) {
+            state.runKnew.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
+        } else {
+          if (rawQ.takeaway && !state.runLearned.some(x => x.id === rawQ.id)) {
+            state.runLearned.push({ id: rawQ.id, en: rawQ.takeaway });
+          }
+        }
+      }
+
+      document.querySelectorAll('.option-btn').forEach((b, i) => {
+        b.disabled = true;
+        const isR = Array.isArray(q.answer) ? q.answer.includes(i) : q.answer === i;
+        const isP = Array.isArray(sel) ? sel.includes(i) : sel === i;
+        if (isR) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+        } else if (isP) {
+          b.classList.remove('border-slate-200', 'bg-white', 'bg-[#f8f9fa]');
+          b.classList.add('border-[#E73037]', 'bg-red-50', 'text-red-900');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      let delta = 0;
+      if (ok) {
+        if (!state.isRedemption) {
+          state.correctCount += 1;
+          state.streak += 1;
+          state.maxStreak = Math.max(state.maxStreak, state.streak);
+        }
+        const base = Math.round(400 + (state.timerRemaining / (state.questionTime || 40)) * 600);
+        delta = Math.round(base * (state.isRedemption ? 0.5 : getStreakMult(state.streak)) * (state.activeDouble ? 2 : 1));
+        state.score += delta;
+        SFX.correct(state.streak);
+
+        if (!state.isRedemption && state.streak > 0 && state.streak % 5 === 0) {
+          const allKeys = ['fifty', 'freeze', 'shield', 'double'];
+          const depleted = allKeys.filter(k => state.inv[k] === 0);
+          const pool = depleted.length > 0 ? depleted : allKeys;
+          const pick = pool[Math.floor(Math.random() * pool.length)];
+          state.inv[pick] += 1;
+          SFX.fanfare();
+          showToast(`🔥 ${state.streak}-Streak Refill! +1 ${POWERUP_META[pick].icon} ${POWERUP_META[pick].name}`);
+        }
+      } else {
+        SFX.wrong();
+        $('question-card').classList.add('animate-shake');
+        setTimeout(() => $('question-card').classList.remove('animate-shake'), 380);
+        if (state.activeDouble) {
+          delta = -300;
+          state.score = Math.max(0, state.score - 300);
+        }
+        if (!state.isRedemption) {
+          state.missedQuestions.push(rawQ);
+          if (state.activeShield) {
+            showToast('🛡️ Streak Shield protected your multiplier!');
+          } else {
+            state.streak = 0;
+          }
+        }
+      }
+
+      state.activeDouble = false;
+      state.activeShield = false;
+
+      const dr = $('feedback-drawer');
+      dr.className = `mt-5 rounded-2xl p-4 border-2 animate-pop ${
+        ok ? 'bg-emerald-50 border-emerald-400 text-emerald-950' : 'bg-red-50 border-[#E73037] text-red-950'
+      }`;
+      $('fb-status-icon').textContent = ok ? '✅' : (timedOut ? '⏱️' : '❌');
+      $('fb-status-title').textContent = ok
+        ? (state.isRedemption ? tUI('redeemed', 'Redeemed!') : tUI('spotOn', 'Spot On!'))
+        : (timedOut ? tUI('timesUp', "Time's Up!") : tUI('missedIt', 'Missed It!'));
+      $('fb-points-earned').textContent = ok ? `+${delta.toLocaleString()} pts` : (delta < 0 ? `${delta} pts (2x Risk)` : '+0 pts');
+      $('fb-tip').textContent = `${tUI('coachTipPrefix', "Coach's Tip:")} ${q.tip}`;
+      updateHUD();
+    }
+
+    function nextQuestion() {
+      if (!state.answered) return;
+      SFX.snap();
+      if (state.currentIndex + 1 < state.questions.length) {
+        state.currentIndex += 1;
+        loadQuestion();
+      } else if (!state.isRedemption && state.missedQuestions.length > 0) {
+        state.isRedemption = true;
+        state.questions = state.missedQuestions.slice(0, 2);
+        state.currentIndex = 0;
+        showToast('♻️ Redemption Round! Retry up to 2 missed Qs for 50% pts.');
+        loadQuestion();
+      } else {
+        finishQuiz();
+      }
+    }
+
+    // =========================================================================
+    // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
+    // =========================================================================
+    function finishQuiz() {
+      clearInterval(state.timerInterval);
+      SFX.fanfare();
+      saveStats(state.score, state.maxStreak);
+
+      const acc = Math.round((state.correctCount / Math.max(1, state.totalMain)) * 100);
+      const runRecord = {
+        runNumber: state.sessionRuns.length + 1,
+        difficulty: state.currentDifficulty,
+        timerSec: state.questionTime || 40,
+        score: state.score,
+        correct: state.correctCount,
+        total: state.totalMain,
+        accuracy: acc,
+        maxStreak: state.maxStreak,
+        knewList: state.runKnew.slice(),
+        learnedList: state.runLearned.slice()
+      };
+      state.sessionRuns.push(runRecord);
+
+      const r = getRank(state.score);
+      $('res-rank-icon').textContent = r.icon;
+      $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${runRecord.runNumber} Final Score`;
+      $('res-score').textContent = state.score.toLocaleString();
+      $('res-rank-label').textContent = `${r.name} Rank`;
+      $('res-time-badge').textContent = `⏱️ ${runRecord.timerSec}s Timer`;
+      $('res-accuracy').textContent = `${acc}%`;
+      $('res-streak').textContent = `${state.maxStreak} 🔥`;
+      $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
+
+      // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      const fr = isFR();
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        if (acc >= 80) {
+          state.recommendedNextDiff = 'hard';
+        } else if (acc >= 50) {
+          state.recommendedNextDiff = 'medium';
+        } else {
+          state.recommendedNextDiff = 'easy';
+        }
+        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
+        $('coach-rec-text').textContent = fr
+          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour ton journal itslearning.'
+          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.';
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
+          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)';
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = fr
+          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (itslearning)'
+          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)';
+      }
+
+      const cb = $('res-challenge-banner');
+      if (state.challengeTarget !== null) {
+        const won = state.score > state.challengeTarget;
+        cb.className = `mb-4 py-2.5 px-4 rounded-2xl font-extrabold text-sm ${won ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}`;
+        cb.textContent = won
+          ? `🏆 BUDDY BEATEN! You topped ${state.challengeTarget.toLocaleString()} pts!`
+          : `👻 Close! Buddy target was ${state.challengeTarget.toLocaleString()} pts — run it back!`;
+      } else {
+        cb.classList.add('hidden');
+      }
+
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      showScreen('results');
+    }
+
+    function syncPrintMirrors() {
+      $('sh-time-print').textContent = $('sh-time-reflection').value;
+      $('sh-links-print').textContent = $('sh-links-reflection').value;
+    }
+
+    // Render 5-Emoji "Did this help me learn?" Clicker
+    function renderRatingButtons() {
+      const row = $('sh-rating-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      LEARNING_RATINGS.forEach(item => {
+        const active = state.learningRating === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile p-2 rounded-xl border-2 flex flex-col items-center justify-center gap-1 text-center ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-md scale-[1.03]'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `
+          <span class="text-2xl sm:text-3xl leading-none">${item.emoji}</span>
+          <span class="text-[10px] sm:text-[11px] font-extrabold leading-tight">${fr ? item.fr : item.en}</span>
+        `;
+        b.onclick = () => {
+          SFX.snap();
+          state.learningRating = item.value;
+          renderRatingButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Render Confidence Change Multiple Choice Buttons
+    function renderConfidenceButtons() {
+      const row = $('sh-conf-row');
+      if (!row) return;
+      row.innerHTML = '';
+      const fr = isFR();
+      CONFIDENCE_CHANGE_OPTIONS.forEach(item => {
+        const active = state.confidenceChange === item.value;
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = `btn-tactile px-3 py-2.5 rounded-xl border-2 text-left flex items-center gap-2 text-xs sm:text-sm font-bold ${
+          active
+            ? 'bg-[#004587] text-white border-[#004587] shadow-sm'
+            : 'bg-white text-slate-700 border-slate-200 hover:border-[#1EB9DC]'
+        }`;
+        b.innerHTML = `<span class="text-lg shrink-0">${item.emoji}</span><span class="leading-tight">${fr ? item.fr : item.en}</span>`;
+        b.onclick = () => {
+          SFX.snap();
+          state.confidenceChange = item.value;
+          renderConfidenceButtons();
+          updateDiaryGate();
+        };
+        row.appendChild(b);
+      });
+    }
+
+    // Gate Full-Screen Screenshot Card until ALL 5 required boxes are completed
+    function updateDiaryGate() {
+      const nameOk = $('student-name-input').value.trim().length >= 2;
+      const timeOk = $('sh-time-reflection').value.trim().length >= 6;
+      const linksOk = $('sh-links-reflection').value.trim().length >= 6;
+      const confOk = state.confidenceChange !== null;
+      const ratingOk = state.learningRating !== null;
+
+      const setBoxStyle = (boxId, badgeId, ok) => {
+        const box = $(boxId);
+        const badge = $(badgeId);
+        if (ok) {
+          box.className = 'bg-emerald-50/50 border-2 border-emerald-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('doneBadge', '✓ Done');
+        } else {
+          box.className = 'bg-amber-50/60 border-2 border-amber-400 rounded-xl p-3.5 transition-colors';
+          badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-200 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider';
+          badge.textContent = tUI('requiredBadge', 'Required');
+        }
+      };
+
+      setBoxStyle('sh-name-box', 'sh-name-badge', nameOk);
+      setBoxStyle('sh-time-box', 'sh-time-badge', timeOk);
+      setBoxStyle('sh-links-box', 'sh-links-badge', linksOk);
+      setBoxStyle('sh-conf-box', 'sh-conf-badge', confOk);
+      setBoxStyle('sh-rating-box', 'sh-rating-badge', ratingOk);
+
+      const doneCount = [nameOk, timeOk, linksOk, confOk, ratingOk].filter(Boolean).length;
+      const allOk = doneCount === 5;
+      const fsBtn = $('open-fullscreen-card-btn');
+      fsBtn.disabled = !allOk;
+
+      const fr = isFR();
+      if (allOk) {
+        fsBtn.className = 'animate-soft-pulse btn-tactile flex-1 py-3.5 px-5 rounded-full bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md';
+        $('sh-gate-warning').classList.add('hidden');
+      } else {
+        fsBtn.className = 'btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed';
+        $('sh-gate-warning').textContent = fr
+          ? `⚠️ Complète les 5 encadrés ci-dessus (${doneCount} / 5 faits) pour débloquer ta Fiche Capture d'Écran`
+          : `⚠️ Complete all 5 highlighted boxes above (${doneCount} / 5 done) to unlock your Full-Screen Screenshot Card`;
+        $('sh-gate-warning').classList.remove('hidden');
+      }
+    }
+
+    function getExtraRunsTakeaways() {
+      if (state.sessionRuns.length < 3) return [];
+      const seenIds = new Set();
+      state.sessionRuns.slice(0, 2).forEach(r => {
+        r.knewList.forEach(item => seenIds.add(item.id));
+        r.learnedList.forEach(item => seenIds.add(item.id));
+      });
+      const extraLearned = [];
+      const extraAll = [];
+      state.sessionRuns.slice(2).forEach(r => {
+        r.learnedList.forEach(item => {
+          if (!extraLearned.some(x => x.id === item.id)) extraLearned.push(item);
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+        r.knewList.forEach(item => {
+          if (!seenIds.has(item.id)) {
+            extraAll.push(item);
+            seenIds.add(item.id);
+          }
+        });
+      });
+      return extraAll.length > 0 ? extraAll : extraLearned;
+    }
+
+    function openDiarySheet(silent = false) {
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
+      const r1 = state.sessionRuns[0] || null;
+      const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
+
+      $('sh-name').textContent = studentName;
+      $('sh-date').textContent = formatAsciiTimestamp();
+      $('sh-lens').textContent = getTopicLabel(state.selectedTopic);
+
+      // Summary Pills Strip
+      const pills = [];
+      if (r1) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-extrabold text-[#004587]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} pts • ${r1.correct}/${r1.total} (${r1.accuracy}%)</span>`);
+      }
+      if (r2) {
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#FBBA07]/25 border border-[#FBBA07] font-extrabold text-[#004587]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} pts • ${r2.correct}/${r2.total} (${r2.accuracy}%)</span>`);
+      }
+      if (extraCount > 0) {
+        const extraTxt = fr
+          ? `🚀 +${extraCount} manche${extraCount > 1 ? 's' : ''} supplémentaire${extraCount > 1 ? 's' : ''}`
+          : `🚀 +${extraCount} extra ${extraCount === 1 ? 'run' : 'runs'}`;
+        pills.push(`<span class="px-3 py-1 rounded-full bg-[#1EB9DC]/20 border border-[#1EB9DC] font-extrabold text-[#004587]">${extraTxt}</span>`);
+      }
+      $('sh-runs-strip').innerHTML = pills.join('');
+
+      // Dynamic confidence-based timer prompt above textarea (textarea itself starts EMPTY!)
+      if (fr) {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi ${r1.timerSec}s à la Manche 1 et ${r2.timerSec}s à la Manche 2 selon ton niveau de confiance ?`;
+        } else {
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Pourquoi as-tu choisi le chrono de ${sec} secondes selon ton niveau de confiance ?`;
+        }
+      } else {
+        if (r1 && r2 && r1.timerSec !== r2.timerSec) {
+          $('sh-time-prompt').textContent = `Why did you choose ${r1.timerSec}s on Run 1 and ${r2.timerSec}s on Run 2 based on your confidence?`;
+        } else {
+          const sec = r1 ? r1.timerSec : (state.questionTime || 40);
+          $('sh-time-prompt').textContent = `Why did you choose the ${sec}-second timer based on your confidence?`;
+        }
+      }
+
+      // Restore only what the student has actually typed (starts completely empty)
+      $('student-name-input').value = state.studentNameDraft;
+      $('sh-time-reflection').value = state.diaryTimeDraft;
+      $('sh-links-reflection').value = state.diaryLinksDraft;
+
+      // Run 1 Content
+      if (r1) {
+        $('sh-run1-heading').textContent = fr ? 'Réflexion Manche 1' : 'Run 1 Reflection';
+        $('sh-r1-knew-title').textContent = tUI('r1KnewTitle', '✅ In my first run, I knew that...');
+        $('sh-r1-learned-title').textContent = tUI('r1LearnedTitle', '💡 In my first run, I learned that...');
+        $('sh-r1-knew-list').innerHTML = r1.knewList.length > 0
+          ? r1.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai terminé ma première manche et repéré les points à réviser !</li>' : '<li>I completed my first practice run and now know which areas to review!</li>');
+        $('sh-r1-learned-list').innerHTML = r1.learnedList.length > 0
+          ? r1.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 1 — prêt pour la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 1 — ready for Run 2!</li>');
+      }
+
+      // Run 2 Content
+      const r2Box = $('sh-run2-container');
+      if (r2) {
+        const r2Knew = r2.knewList.length > 0
+          ? r2.knewList.slice(0, 5).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai continué à progresser en Jeux Créatifs !</li>' : '<li>I kept practising and pushing my Creative Games knowledge!</li>');
+        const r2Learned = r2.learnedList.length > 0
+          ? r2.learnedList.map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>🎉 100 % de réussite sur la Manche 2 — super progrès !</li>' : '<li>🎉 100% accuracy on Run 2 — awesome progress!</li>');
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-[#FBBA07] p-3.5 space-y-2.5 bg-white">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Réflexion Manche 2' : 'Run 2 Reflection'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-emerald-800 mb-1">${fr ? tUI('r2KnewTitle', '🔄 Puis lors de ma deuxième manche, je savais que...') : '🔄 Then in my second run, I knew that...'}</div>
+              <ul id="sh-r2-knew-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg p-3">
+              <div class="text-xs font-extrabold text-amber-900 mb-1">${fr ? tUI('r2LearnedTitle', '🎯 Et lors de ma deuxième manche, j\'ai appris que...') : '🎯 And in my second run, I learned that...'}</div>
+              <ul id="sh-r2-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${r2Learned}</ul>
+            </div>
+          </div>`;
+      } else {
+        r2Box.innerHTML = `
+          <div class="rounded-xl border-2 border-dashed border-slate-300 p-4 text-center bg-slate-50">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${fr ? 'Manche 2 non terminée' : 'Run 2 Not Completed Yet'}</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 mb-0">
+              ${fr ? 'Termine la <strong>Manche 2</strong> pour débloquer la section de réflexion correspondante !' : 'Complete <strong>Run 2</strong> to unlock the "Then in my second run..." reflection section!'}
+            </p>
+          </div>`;
+      }
+
+      // Run 3+ Extra Runs Content
+      const extraBox = $('sh-extra-runs-container');
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.length > 0
+          ? extraTakeaways.slice(0, 6).map(item => `<li>${getLocalizedTakeaway(item)}.</li>`).join('')
+          : (fr ? '<li>J\'ai renforcé mes connaissances en Jeux Créatifs et continué à progresser !</li>' : '<li>I reinforced my Creative Games knowledge and kept my score climbing!</li>');
+        const extraHeading = fr
+          ? `${tUI('extraRunsPrefix', '🚀 J\'ai ensuite fait')} ${extraCount} ${tUI('extraRunsMid', 'manche(s) supplémentaire(s), et j\'ai aussi appris que...')}`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned that...`;
+        extraBox.innerHTML = `
+          <div class="rounded-xl border-2 border-[#1EB9DC] p-3.5 space-y-2 bg-sky-50/60">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-[#004587]">
+              ${extraHeading}
+            </div>
+            <ul id="sh-extra-learned-list" class="list-disc pl-5 space-y-1 text-xs sm:text-sm text-slate-800 font-medium m-0">${extraItems}</ul>
+          </div>`;
+      } else {
+        extraBox.innerHTML = '';
+      }
+
+      syncPrintMirrors();
+      renderConfidenceButtons();
+      renderRatingButtons();
+      updateDiaryGate();
+      $('diary-modal').classList.remove('hidden');
+    }
+
+    function openFullscreenCard(silent = false) {
+      if ($('open-fullscreen-card-btn').disabled) return;
+      if (!silent) SFX.snap();
+      const fr = isFR();
+      const studentName = ($('student-name-input').value || '').trim() || (fr ? 'Élève' : 'Student');
+      const r1 = state.sessionRuns[0] || null;
+      const r2 = state.sessionRuns[1] || null;
+      const extraCount = Math.max(0, state.sessionRuns.length - 2);
+      const runLbl = tUI('runLabel', 'Run');
+
+      $('fs-title').textContent = fr ? '🎲 JEUX CRÉATIFS • BILAN COACH\'S CORNER' : "🎲 CREATIVE GAMES • COACH'S CORNER SUMMARY";
+      $('fs-name').textContent = studentName;
+      $('fs-date').textContent = formatAsciiTimestamp();
+      $('fs-lens').textContent = getTopicLabel(state.selectedTopic);
+
+      // Header Badges (Selected Rating + Run Scores)
+      const badges = [];
+      const ratingObj = LEARNING_RATINGS.find(x => x.value === state.learningRating);
+      if (ratingObj) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#FBBA07] text-[#004587] font-extrabold text-[11px] shadow-sm">${ratingObj.emoji} ${fr ? ratingObj.fr : ratingObj.en}</span>`);
+      }
+      if (r1) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-white/15 border border-white/25 text-white font-extrabold text-[11px]">${runLbl} 1 (${r1.timerSec}s): ${r1.score.toLocaleString()} • ${r1.accuracy}%</span>`);
+      }
+      if (r2) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-[#1EB9DC]/30 border border-[#1EB9DC] text-white font-extrabold text-[11px]">${runLbl} 2 (${r2.timerSec}s): ${r2.score.toLocaleString()} • ${r2.accuracy}%</span>`);
+      }
+      if (extraCount > 0) {
+        badges.push(`<span class="px-2.5 py-1 rounded-full bg-emerald-500/30 border border-emerald-300 text-white font-extrabold text-[11px]">🚀 +${extraCount} ${fr ? 'manche(s)' : (extraCount === 1 ? 'run' : 'runs')}</span>`);
+      }
+      $('fs-header-badges').innerHTML = badges.join('');
+
+      // Left Column: Compact Run 1, Run 2, Run 3+
+      const capItem = txt => {
+        const c = txt.replace(/[—–-]/g, ' ').replace(/\s+/g, ' ').trim();
+        return c ? c.charAt(0).toUpperCase() + c.slice(1) : '';
+      };
+
+      const leftCards = [];
+      if (r1) {
+        const r1Knew = r1.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>Première manche terminée !</li>' : '<li>Completed my first practice run!</li>');
+        const r1Learned = r1.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 1 !</li>' : '<li>🎉 100% accuracy on Run 1!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#004587]/20 shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 1' : 'Run 1'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '✅ Je savais que...' : '✅ I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '💡 J\'ai appris que...' : '💡 I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r1Learned}</ul>
+            </div>
+          </div>`);
+      }
+
+      if (r2) {
+        const r2Knew = r2.knewList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai continué à progresser !</li>' : '<li>Kept building my Creative Games knowledge!</li>');
+        const r2Learned = r2.learnedList.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>🎉 100 % sur la Manche 2 !</li>' : '<li>🎉 100% accuracy on Run 2!</li>');
+        leftCards.push(`
+          <div class="bg-white rounded-xl p-3 border-2 border-[#FBBA07] shadow-sm space-y-1.5">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587]">${fr ? 'Manche 2' : 'Run 2'}</div>
+            <div class="bg-emerald-50/80 border border-emerald-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-emerald-800">${fr ? '🔄 Puis je savais que...' : '🔄 Then I knew that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Knew}</ul>
+            </div>
+            <div class="bg-amber-50/80 border border-amber-200 rounded-lg px-2.5 py-1.5">
+              <div class="text-[11px] font-extrabold text-amber-900">${fr ? '🎯 Et j\'ai appris que...' : '🎯 And I learned that...'}</div>
+              <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 mt-0.5 space-y-0.5">${r2Learned}</ul>
+            </div>
+          </div>`);
+      } else {
+        leftCards.push(`
+          <div class="bg-white/70 rounded-xl p-3 border-2 border-dashed border-slate-300 text-center text-xs text-slate-500 font-semibold">
+            ${fr ? 'Manche 2 non terminée' : 'Run 2 not completed yet'}
+          </div>`);
+      }
+
+      if (extraCount > 0) {
+        const extraTakeaways = getExtraRunsTakeaways();
+        const extraItems = extraTakeaways.slice(0, 3).map(item => `<li>${capItem(getLocalizedTakeaway(item))}.</li>`).join('') ||
+          (fr ? '<li>J\'ai renforcé mes connaissances en Jeux Créatifs !</li>' : '<li>Reinforced my Creative Games knowledge!</li>');
+        const extraHeading = fr
+          ? `🚀 J'ai ensuite fait ${extraCount} manche(s) de plus, et j'ai aussi appris...`
+          : `🚀 I went on to do ${extraCount} more ${extraCount === 1 ? 'run' : 'runs'}, I also learned...`;
+        leftCards.push(`
+          <div class="bg-sky-50/80 rounded-xl p-2.5 border-2 border-[#1EB9DC] shadow-sm">
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-[#004587] mb-1">${extraHeading}</div>
+            <ul class="list-disc pl-4 text-[11px] sm:text-xs text-slate-800 font-medium leading-snug m-0 space-y-0.5">${extraItems}</ul>
+          </div>`);
+      }
+      $('fs-left-col').innerHTML = leftCards.join('');
+
+      // Right Column: Reflections & Accuracy Bars
+      $('fs-time-heading').textContent = fr ? '⏱️ Mon choix de chrono' : '⏱️ My Time Choice';
+      $('fs-time-text').textContent = $('sh-time-reflection').value.trim();
+      $('fs-links-heading').textContent = fr ? '🔗 Liens avec d\'autres matières et sports' : '🔗 Links to Other Subjects & Sports';
+      $('fs-links-text').textContent = $('sh-links-reflection').value.trim();
+      $('fs-conf-heading').textContent = fr ? '📈 Évolution de ma confiance' : '📈 Confidence Change';
+      const confObj = CONFIDENCE_CHANGE_OPTIONS.find(x => x.value === state.confidenceChange);
+      $('fs-conf-badge').textContent = confObj ? `${confObj.emoji} ${fr ? confObj.fr : confObj.en}` : '—';
+      $('fs-acc-heading').textContent = fr ? '📊 Précision par axe (dernière manche)' : '📊 Lens Accuracy (Latest Run)';
+
+      $('fs-acc-bars').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-[11px] font-bold mb-0.5">
+            <span class="text-slate-700 truncate pr-2">${getTopicShortName(k)}</span>
+            <span class="text-[#004587] shrink-0">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+
+      $('fullscreen-card-modal').classList.remove('hidden');
+    }
+
+
+    function copyChallengeLink() {
+      const token = encodeChallengeToken(state.seed, state.score, state.selectedTopic);
+      const url = `${window.location.origin}${window.location.pathname}?c=${token}`;
+      copyTextToClipboard(url, isFR() ? '🔗 Lien de défi copié ! Envoie-le à un camarade.' : '🔗 Buddy Challenge link copied! Send it to a classmate.');
+    }
+
+    function openSidelineScout() {
+      SFX.snap();
+      const pool = (isFR() && window.FR_DATA.scouts && window.FR_DATA.scouts.length) ? window.FR_DATA.scouts : SIDELINE_SCOUTS;
+      const p = pool[Math.floor(Math.random() * pool.length)];
+      $('reset-emoji').textContent = p.emoji;
+      $('reset-title').textContent = p.title;
+      $('reset-prompt').textContent = p.prompt;
+      let secs = 20;
+      $('reset-timer-display').textContent = secs;
+      $('reset-modal').classList.remove('hidden');
+      clearInterval(state.resetInterval);
+      state.resetInterval = setInterval(() => {
+        secs -= 1;
+        $('reset-timer-display').textContent = secs > 0 ? secs : '✓';
+        if (secs <= 0) {
+          clearInterval(state.resetInterval);
+          SFX.fanfare();
+        }
+      }, 1000);
+    }
+
+    function closeSidelineScout(startNew = false) {
+      clearInterval(state.resetInterval);
+      $('reset-modal').classList.add('hidden');
+      if (startNew) startQuiz(false);
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS, BILINGUAL SLIDER & BOOT
+    // =========================================================================
+    $('sound-toggle-btn').onclick = () => {
+      SFX.enabled = !SFX.enabled;
+      $('sound-icon').textContent = SFX.enabled ? '🔊' : '🔇';
+      $('sound-label').textContent = SFX.enabled ? tUI('soundOn', 'Sound On') : tUI('soundOff', 'Muted');
+      if (SFX.enabled) SFX.snap();
+    };
+    $('brand-home-btn').onclick = () => {
+      clearInterval(state.timerInterval);
+      renderStartScreen();
+      showScreen('start');
+    };
+    $('dismiss-tamper-btn').onclick = () => $('tamper-banner').classList.add('hidden');
+    $('clear-challenge-btn').onclick = () => {
+      state.challengeTarget = null;
+      state.seed = null;
+      window.history.replaceState({}, '', window.location.pathname);
+      renderStartScreen();
+    };
+
+    // Quick Reference Playbook Modal
+    const openRef = () => { SFX.snap(); $('ref-modal').classList.remove('hidden'); };
+    const closeRef = () => { SFX.snap(); $('ref-modal').classList.add('hidden'); };
+    $('header-ref-btn').onclick = openRef;
+    $('open-ref-btn').onclick = openRef;
+    $('res-open-ref-btn').onclick = openRef;
+    $('close-ref-btn').onclick = closeRef;
+    $('close-ref-footer-btn').onclick = closeRef;
+
+    // Teacher Report Modal
+    const closeReport = () => {
+      SFX.snap();
+      $('report-modal').classList.add('hidden');
+      window.history.replaceState({}, '', window.location.pathname);
+    };
+    $('close-report-x').onclick = closeReport;
+    $('close-report-btn').onclick = closeReport;
+
+    // Reflection Diary & Full-Screen Card Modals
+    $('open-diary-sheet-btn').onclick = () => openDiarySheet(false);
+    $('close-diary-x').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('close-diary-btn').onclick = () => { SFX.snap(); $('diary-modal').classList.add('hidden'); };
+    $('student-name-input').addEventListener('input', e => {
+      state.studentNameDraft = e.target.value;
+      $('sh-name').textContent = e.target.value.trim() || (isFR() ? 'Élève' : 'Student');
+      updateDiaryGate();
+    });
+    $('sh-time-reflection').addEventListener('input', e => {
+      state.diaryTimeDraft = e.target.value;
+      syncPrintMirrors();
+      updateDiaryGate();
+    });
+    $('sh-links-reflection').addEventListener('input', e => {
+      state.diaryLinksDraft = e.target.value;
+      syncPrintMirrors();
+      updateDiaryGate();
+    });
+    $('open-fullscreen-card-btn').onclick = () => openFullscreenCard(false);
+    $('close-fullscreen-card-btn').onclick = () => {
+      SFX.snap();
+      $('fullscreen-card-modal').classList.add('hidden');
+    };
+
+    // Quiz Flow
+    $('start-quiz-btn').onclick = () => startQuiz(state.challengeTarget !== null);
+    $('coach-rec-btn').onclick = () => startQuiz(false, state.recommendedNextDiff);
+    $('next-q-btn').onclick = nextQuestion;
+    $('play-again-btn').onclick = () => startQuiz(false);
+    $('sideline-scout-btn').onclick = openSidelineScout;
+    $('reset-skip-btn').onclick = () => closeSidelineScout(false);
+    $('reset-done-btn').onclick = () => closeSidelineScout(true);
+    $('challenge-buddy-btn').onclick = copyChallengeLink;
+    $('back-home-btn').onclick = () => {
+      renderStartScreen();
+      showScreen('start');
+    };
+
+    // Modal-guarded Space / Enter shortcut
+    document.addEventListener('keydown', e => {
+      const noModalOpen = ['ref-modal', 'diary-modal', 'report-modal', 'reset-modal', 'fullscreen-card-modal']
+        .every(id => $(id).classList.contains('hidden'));
+      if ((e.code === 'Space' || e.code === 'Enter') && !screens.quiz.classList.contains('hidden') && state.answered && noModalOpen) {
+        e.preventDefault();
+        nextQuestion();
+      }
+    });
+
+    // Bilingual EN | FR Pill Slider Switch (activates automatically when fr.js is loaded)
+    if (window.FR_DATA) {
+      const langBtn = $('lang-toggle-btn');
+      langBtn.classList.remove('hidden');
+      langBtn.onclick = () => {
+        SFX.snap();
+        applyLanguage(state.lang === 'en' ? 'fr' : 'en');
+      };
+      let savedLang = 'en';
+      try {
+        savedLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+      } catch (e) {}
+      applyLanguage(savedLang);
+    }
+
+    state.seenQuestionIds = getStats().seenIds;
+    checkURLParams();
+    renderStartScreen();
+  </script>
+</body>
+</html>
