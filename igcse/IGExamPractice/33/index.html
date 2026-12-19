@@ -817,6 +817,12 @@
                 recentQuestions.shift();
             }
 
+            renderQuestion(currentQuestion);
+        }
+
+        function renderQuestion(qObj) {
+            currentQuestion = qObj;
+
             // Setup Traffic Light UI
             trafficBanner.classList.remove('bg-green-100', 'border-green-300', 'bg-amber-100', 'border-amber-300');
             trafficDot.classList.remove('bg-green-500', 'bg-amber-500');
@@ -840,6 +846,18 @@
             markSchemeContainer.classList.add('hidden');
             hintBox.classList.add('hidden');
             bypassActive = false;
+        }
+
+        // Direct-link support via URL parameter, e.g. ?q=17 (1-based question number)
+        function loadFromUrlParam() {
+            const params = new URLSearchParams(window.location.search);
+            const qParam = parseInt(params.get('q'), 10);
+            if (!isNaN(qParam) && qParam >= 1 && qParam <= questions.length) {
+                const targetQ = questions[qParam - 1];
+                sectionSelect.value = targetQ.section;
+                recentQuestions = [targetQ];
+                renderQuestion(targetQ);
+            }
         }
 
         function revealMarkScheme() {
@@ -871,7 +889,7 @@
             
             const msWordCount = markSchemeText.split(/\s+/).filter(word => word.length > 0).length;
             const answerWordCount = answer.split(/\s+/).filter(word => word.length > 0).length;
-            const expectedMinWords = Math.min(currentQuestion.marks * 7, msWordCount * 0.4);
+            const expectedMinWords = Math.min(currentQuestion.marks * 3, msWordCount * 0.25);
 
             if (!bypassActive && (answerWordCount < expectedMinWords)) {
                 showModal(
@@ -926,6 +944,9 @@
                 hideModal();
             }
         });
+
+        // Auto-load a specific question if linked directly via ?q=<number>
+        loadFromUrlParam();
 
     </script>
 </body>
