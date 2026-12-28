@@ -209,7 +209,7 @@
               Sports Acro / Acrosport (G8)
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,7 +426,7 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
@@ -675,7 +675,7 @@
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
             <li>• <strong>3-Second Hold:</strong> Hold every static group balance still for <strong>3 seconds</strong> (FIG deducts −0.3 per missing second!).</li>
             <li>• <strong>Counter-Tension vs. Counter-Balance:</strong> <strong>Counter-Tension</strong> = pulling away while gripping wrists; <strong>Counter-Balance</strong> = leaning inward and pushing with equal force.</li>
-            <li>• <strong>Build &amp; Dismantle:</strong> Always build <strong>bottom-up</strong> and dismantle <strong>top-down</strong>. Symmetry, clean lines, and contrasting levels beat wobbly high towers!</li>
+            <li>• <strong>Build &amp; Dismantle:</strong> Always build <strong>bottom-up</strong> and dismantle <strong>top-down</strong>. Tight body tension, heads up, lifted outside arms, and quiet 3-second stillness beat wobbly high towers!</li>
           </ul>
         </div>
 
@@ -689,8 +689,8 @@
             </div>
           </div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-            <li>• <strong>G8 Requirements:</strong> <strong>2–10 people</strong> per group, <strong>3–5 minute</strong> non-explicit song, individual &amp; group balances (<strong>everyone in a group balance</strong>), movement transitions, plus an <strong>optional trampoline skill</strong>.</li>
-            <li>• <strong>Grading &amp; Artistry (2025–2028 FIG):</strong> Scored on <strong>Performance, Participation &amp; Collaboration</strong>. Show natural walk-on, authentic expression, synchronized unity, canon waves, and formation changes timed to the music!</li>
+            <li>• <strong>G8 Requirements:</strong> <strong>2–10 people</strong> per group, <strong>3–5 minute</strong> non-explicit song, individual &amp; group balances (<strong>everyone in a group balance</strong>), movement transitions, plus an <strong>optional mini-tramp skill</strong>.</li>
+            <li>• <strong>Grading &amp; Artistry (2025–2028 FIG):</strong> Scored on <strong>Performance, Participation &amp; Collaboration</strong>. Show natural walk-on, authentic expression, synchronised unity, canon waves, and formation changes timed to the music!</li>
           </ul>
         </div>
 
@@ -799,14 +799,14 @@
       // ===================== 1. ROLES, GRIPS & SAFE WEIGHT-BEARING (4E, 4M, 4H) =====================
       { id:'rs01', topic:'roles_safety', difficulty:'easy', type:'mcq', badge:'Safe Support Zones', prompt:'Look at the tabletop Base diagram. Which numbered zone on the base\'s back is a DANGER ZONE where a flyer must NEVER place their foot or knee?', options:['Zone 2 (middle of the lower back)', 'Zone 1 (directly over shoulders/arms)', 'Zone 3 (directly over hips/thighs)', 'All three zones are safe'], answer:0, tip:'Never put weight on Zone 2 (the unsupported middle/lower spine)! Always place weight directly over bony support columns: shoulders (Zone 1) or hips (Zone 3).', takeaway:'in Acrosport, flyers must never place weight on the middle of a base\'s spine—only over supported shoulders or hips', svg:{ type:'weight_zones' } },
       { id:'rs02', topic:'roles_safety', difficulty:'easy', type:'mcq', badge:'Acrosport Roles', prompt:'Look at the Acrosport team diagram. Which numbered role is the SPOTTER (Pareur), whose primary job is to protect the flyer\'s head, neck, and shoulders?', options:['Role 3', 'Role 1', 'Role 2', 'Nobody needs a spotter'], answer:0, tip:'Role 1 is the Base (primary ground support), Role 2 is the Flyer/Top (elevated), and Role 3 is the Spotter protecting the flyer!', takeaway:'the Spotter\'s primary responsibility is staying focused and protecting the flyer\'s head, neck, and shoulders', svg:{ type:'acro_roles' } },
-      { id:'rs03', topic:'roles_safety', difficulty:'easy', type:'mcq', badge:'Acrosport Roles', prompt:'Look at the Acrosport team diagram. Which numbered person is the BASE (Porteur), providing primary ground support and stability?', options:['Role 1', 'Role 2', 'Role 3', 'None of them'], answer:0, tip:'Role 1 is the Base—staying in direct contact with the mat to support and stabilize the balance!', takeaway:'the Base (Porteur) stays grounded on the mat to provide stable primary support', svg:{ type:'acro_roles' } },
+      { id:'rs03', topic:'roles_safety', difficulty:'easy', type:'mcq', badge:'Acrosport Roles', prompt:'Look at the Acrosport team diagram. Which numbered person is the BASE (Porteur), providing primary ground support and stability?', options:['Role 1', 'Role 2', 'Role 3', 'None of them'], answer:0, tip:'Role 1 is the Base—staying in direct contact with the mat to support and stabilise the balance!', takeaway:'the Base (Porteur) stays grounded on the mat to provide stable primary support', svg:{ type:'acro_roles' } },
       { id:'rs04', topic:'roles_safety', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Should you ALWAYS practise and perform Acrosport balances barefoot (or in grippy gym shoes) rather than in slippery socks?', options:['Yes — bare feet / grippy shoes', 'No — slippery wool socks'], answer:0, tip:'Bare feet or grippy gymnastics shoes stop flyers from slipping off a base\'s thighs or shoulders!', takeaway:'bare feet or grippy gymnastics shoes prevent dangerous slips when mounting or holding balances', svg:null },
       { id:'rs05', topic:'roles_safety', difficulty:'medium', type:'mcq', badge:'Safe Grips', prompt:'When gripping a partner for a lift or counter-tension balance, which grip is MUCH safer and stronger than just hooking fingertips together?', options:['Wrist-to-wrist ("monkey grip")', 'Pinching just two fingertips', 'Grabbing loose T-shirt fabric', 'Interlocking thumbs only'], answer:0, tip:'Gripping wrist-to-wrist locks both partners\' forearms securely together so sweaty hands cannot slip apart!', takeaway:'a wrist-to-wrist grip is far stronger and safer than hooking fingertips or grabbing clothing', svg:null },
       { id:'rs06', topic:'roles_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Look at the tabletop Base diagram. Tap the TWO SAFE weight-bearing zones where a flyer may place hands, knees, or feet.', options:['Zone 1 (over shoulders / straight arms)', 'Zone 3 (over hips / pelvis / thighs)', 'Zone 2 (unsupported lower spine)', 'On top of the base\'s neck'], answer:[0, 1], tip:'Zones 1 (shoulders) and 3 (hips/pelvis) sit directly above vertical bone columns (arms and thighs), safely transferring weight into the mat!', takeaway:'the safe weight-bearing zones on a tabletop base are directly over the shoulders and the hips', svg:{ type:'weight_zones' } },
-      { id:'rs07', topic:'roles_safety', difficulty:'medium', type:'mcq', badge:'Base Alignment', prompt:'When forming a tabletop Base on hands and knees, how should your arms, thighs, and back be aligned?', options:['Arms straight under shoulders, knees under hips, flat tight back', 'Elbows bent, knees wide, belly sagging toward mat', 'Hands stretched far forward like a slide', 'Head tucked down with a curved arched back'], answer:0, tip:'Stack joints vertically like table legs—wrists under shoulders, knees under hips, and a flat braced core!', takeaway:'a safe tabletop base stacks wrists under shoulders and knees under hips with a flat, braced back', svg:{ type:'weight_zones' } },
+      { id:'rs07', topic:'roles_safety', difficulty:'medium', type:'mcq', badge:'Base Alignment', prompt:'When forming a tabletop Base on hands and knees, how should your arms, thighs, and back be aligned?', options:['Straight arms under shoulders, flat braced back', 'Elbows bent wide with belly sagging toward the mat', 'Hands stretched far forward in a long sloping slide', 'Head tucked tightly down with a rounded curved back'], answer:0, tip:'Stack joints vertically like table legs—wrists under shoulders, knees under hips, and a flat braced core!', takeaway:'a safe tabletop base stacks wrists under shoulders and knees under hips with a flat, braced back', svg:{ type:'weight_zones' } },
       { id:'rs08', topic:'roles_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key safety rules for a SPOTTER (Role 3) during an Acrosport pyramid.', options:['Stay close with hands ready near head/shoulders', 'Keep full focus—never look away or hold props', 'Stand directly underneath the flyer\'s feet', 'Chat with another group while spotting'], answer:[0, 1], tip:'Spotters must stay close, alert, and hands-free near the flyer\'s upper body—never distracted or trapped underneath!', takeaway:'spotters must stay close, completely focused, and ready to protect the flyer\'s upper body without standing directly underneath', svg:{ type:'acro_roles' } },
-      { id:'rs09', topic:'roles_safety', difficulty:'hard', type:'mcq', badge:'Safe Dismounts', prompt:'How should a Flyer dismount safely from a Base\'s thighs or shoulders at the end of a balance?', options:['Step or pop down controlled with base/spotter support, bending knees', 'Jump backward blindly without warning the base', 'Drop straight onto locked straight knees', 'Push off the base\'s head to launch higher'], answer:0, tip:'Never jump off a base without warning! Communicate, keep contact with the base or spotter, and land softly on bent knees.', takeaway:'safe dismounts are communicated clearly, assisted by the base or spotter, and absorbed with bent knees', svg:null },
-      { id:'rs10', topic:'roles_safety', difficulty:'hard', type:'mcq', badge:'Flyer Technique', prompt:'Why is it a myth that a good FLYER (Top) only needs to be the lightest person in the group?', options:['Flyers need strong core tension, balance & body awareness', 'Flyers do zero muscular work at all', 'Flyers must stay completely limp like a ragdoll', 'Only bases need core strength'], answer:0, tip:'A limp, loose flyer feels twice as heavy to hold! Tight core tension and crisp body control make a flyer stable and light for the base.', takeaway:'great flyers rely on tight core tension, balance, and body awareness—not just being light', svg:null },
+      { id:'rs09', topic:'roles_safety', difficulty:'hard', type:'mcq', badge:'Safe Dismounts', prompt:'How should a Flyer dismount safely from a Base\'s thighs or shoulders at the end of a balance?', options:['Step down smoothly with support, bending knees', 'Jump backward blindly without warning the base', 'Drop straight down onto stiff locked knees', 'Push hard off the base\'s head to launch higher'], answer:0, tip:'Never jump off a base without warning! Communicate, keep contact with the base or spotter, and land softly on bent knees.', takeaway:'safe dismounts are communicated clearly, assisted by the base or spotter, and absorbed with bent knees', svg:null },
+      { id:'rs10', topic:'roles_safety', difficulty:'hard', type:'mcq', badge:'Flyer Technique', prompt:'Why is it a myth that a good FLYER (Top) only needs to be the lightest person in the group?', options:['Flyers need core tension & body control', 'Flyers do almost zero muscular work at all', 'Flyers must stay completely limp like a ragdoll', 'Only grounded bases need strong core muscles'], answer:0, tip:'A limp, loose flyer feels twice as heavy to hold! Tight core tension and crisp body control make a flyer stable and light for the base.', takeaway:'great flyers rely on tight core tension, balance, and body awareness—not just being light', svg:null },
       { id:'rs11', topic:'roles_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Acrosport safety rule is FALSE?', options:['A base in a backbend may support a standing flyer', 'Remove all jewellery & tie long hair back', 'Leave clear mat space between neighbouring groups', 'A spotter cannot be both primary base and spotter'], answer:0, tip:'A base in a backbend/bridge or inverted position must NEVER support a flyer\'s weight—it puts extreme strain on the spine!', takeaway:'a base in a backbend or inverted position must never bear a flyer\'s weight', svg:null },
       { id:'rs12', topic:'roles_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which mounting habit is UNSAFE when climbing onto a base?', options:['Stepping heavily onto the middle of the base\'s back', 'Placing weight smoothly over shoulders or hips', 'Moving slowly while communicating clearly', 'Keeping a spotter ready beside the pyramid'], answer:0, tip:'Never step onto the middle of a base\'s back—climb smoothly onto the supported hips or shoulders!', takeaway:'never step onto the middle of a base\'s back; always mount smoothly onto shoulders or hips', svg:{ type:'weight_zones' } },
       // ===================== 2. BALANCES, PYRAMIDS & COUNTER-BALANCES (4E, 4M, 4H) =====================
@@ -814,53 +814,53 @@
       { id:'bp02', topic:'balances_pyramids', difficulty:'easy', type:'mcq', badge:'Force Types', prompt:'Look at the 2-panel balance diagram. Which numbered panel shows COUNTER-TENSION (partners gripping wrists and leaning AWAY while pulling against each other)?', options:['Panel 1', 'Panel 2', 'Neither panel', 'Both panels'], answer:0, tip:'Panel 1 is Counter-Tension (pulling away with straight arms and tight core); Panel 2 is Counter-Balance (leaning in and pushing together)!', takeaway:'Counter-Tension balances use pulling force as partners grip wrists and lean away from each other', svg:{ type:'force_types' } },
       { id:'bp03', topic:'balances_pyramids', difficulty:'easy', type:'mcq', badge:'Force Types', prompt:'Look at the 2-panel balance diagram. Which numbered panel shows COUNTER-BALANCE (partners leaning INWARD and pushing against each other to stay balanced)?', options:['Panel 2', 'Panel 1', 'Neither panel', 'Only a solo balance'], answer:0, tip:'Panel 2 shows Counter-Balance—partners push equal inward force (compression) through palms, shoulders, or feet to support each other!', takeaway:'Counter-Balance uses equal inward pushing force between partners to stay stable', svg:{ type:'force_types' } },
       { id:'bp04', topic:'balances_pyramids', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When building a group pyramid, do you build from the BOTTOM UP and dismantle from the TOP DOWN?', options:['Yes — build bottom-up, dismantle top-down', 'No — bases move away first'], answer:0, tip:'Bases set firmly first, flyers mount last; when finishing, flyers dismount safely first and bases stay locked until everyone is on the mat!', takeaway:'pyramids are always built from the bottom up and dismantled in reverse order from the top down', svg:null },
-      { id:'bp05', topic:'balances_pyramids', difficulty:'medium', type:'mcq', badge:'Partner Balances', prompt:'In a classic PLANK PYRAMID (from the FIG Development Program), the Base lies on their back with knees bent and feet flat on the floor. Where does the Top place their hands?', options:['On the Base\'s knees (or ankles/shins) in a tight plank', 'On the Base\'s stomach', 'On the Base\'s face', 'Behind their own back'], answer:0, tip:'In a Plank Pyramid, the Base lies flat with bent knees as strong pillars, and the Top holds a crisp straight plank on the Base\'s knees and shins!', takeaway:'in a Plank Pyramid, the grounded base bends their knees to form solid vertical pillars for the top\'s straight plank', svg:null },
-      { id:'bp06', topic:'balances_pyramids', difficulty:'medium', type:'mcq', badge:'Safe Height', prompt:'The cartoon on our G8 slide shows a 4-tier pyramid, but in real Middle School PE lessons, why do we keep pyramids lower (usually 2 to 2.5 tiers high) with spotters?', options:['Prevents high falls & protects bases from excessive load', 'Taller pyramids are impossible to see', 'Music stops if a pyramid is too tall', 'Spotters cannot count past 2'], answer:0, tip:'Cartoons are fun inspiration, but real PE safety limits height to safe 2-level (or tightly spotted low) formations so bases aren\'t overloaded!', takeaway:'school PE Acrosport limits pyramid height and uses spotters to prevent high falls and base overload', svg:null },
+      { id:'bp05', topic:'balances_pyramids', difficulty:'medium', type:'mcq', badge:'Partner Balances', prompt:'In a classic PLANK PYRAMID (from the FIG Development Program), the Base lies on their back with knees bent and feet flat on the floor. Where does the Top place their hands?', options:['On the Base\'s knees or shins in a plank', 'Flat on the middle of the Base\'s stomach', 'Balanced carefully on the Base\'s shoulders', 'Tucked behind the Flyer\'s own lower back'], answer:0, tip:'In a Plank Pyramid, the Base lies flat with bent knees as strong pillars, and the Top holds a crisp straight plank on the Base\'s knees and shins!', takeaway:'in a Plank Pyramid, the grounded base bends their knees to form solid vertical pillars for the top\'s straight plank', svg:null },
+      { id:'bp06', topic:'balances_pyramids', difficulty:'medium', type:'mcq', badge:'Safe Height', prompt:'The cartoon on our G8 slide shows a 4-tier pyramid, but in real Middle School PE lessons, why do we keep pyramids lower (usually 2 to 2.5 tiers high) with spotters?', options:['Limits fall height & protects bases', 'Taller pyramids are impossible to see', 'Music stops if a pyramid is too tall', 'Spotters are not allowed above two tiers'], answer:0, tip:'Cartoons are fun inspiration, but real PE safety limits height to safe 2-level (or tightly spotted low) formations so bases aren\'t overloaded!', takeaway:'school PE Acrosport limits pyramid height and uses spotters to prevent high falls and base overload', svg:null },
       { id:'bp07', topic:'balances_pyramids', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO beginner-friendly partner or group Acrosport balances that look impressive while staying safe.', options:['Double-base Thigh Stand (with spotter)', 'Supported Handstand on floor & Counter-Tension V', '4-person-high tower with zero mats', 'Blindfolded flip over 3 standing bases'], answer:[0, 1], tip:'Thigh stands, supported handstands, plank pyramids, and counter-tension V-shapes look awesome when held cleanly for 3 seconds!', takeaway:'thigh stands, supported handstands, and counter-tension balances look impressive while staying safe', svg:{ type:'force_types' } },
-      { id:'bp08', topic:'balances_pyramids', difficulty:'medium', type:'mcq', badge:'Balance vs Dynamic', prompt:'In FIG Acrobatic Gymnastics, what is the difference between a BALANCE element and a DYNAMIC element?', options:['Balance = static 3s hold; Dynamic = flight/catch/pitch', 'Balance = running fast; Dynamic = sleeping on mat', 'Balance = solo only; Dynamic = 10 people only', 'There is no difference'], answer:0, tip:'Balance elements showcase static strength, flexibility, and 3-second holds; Dynamic elements involve flight, catches, or optional trampoline skills!', takeaway:'Balance elements highlight static control and 3-second holds, whereas Dynamic elements involve flight or catches', svg:null },
-      { id:'bp09', topic:'balances_pyramids', difficulty:'hard', type:'mcq', badge:'FIG 2025–2028 Rule', prompt:'In the 2025–2028 FIG Acrobatic Gymnastics Code of Points, what penalty applies if a group holds a declared 3-second static balance for only 1 second?', options:['Time-fault penalty (−0.3 per missing second = −0.6)', 'Bonus +1.0 for speed', 'No penalty at all', 'Instant disqualification from the venue'], answer:0, tip:'Cutting a 3-second hold short costs −0.3 per missing second in FIG scoring—so count a steady "1-Mississippi, 2-Mississippi, 3-Mississippi"!', takeaway:'in the 2025–2028 FIG Code of Points, cutting a 3-second hold short incurs a −0.3 per second time-fault penalty', svg:null },
-      { id:'bp10', topic:'balances_pyramids', difficulty:'hard', type:'mcq', badge:'Visual Impact', prompt:'How can a 6-person group make a SAFE, low-height pyramid look dramatic and Gala-worthy to the audience?', options:['Use symmetry, contrasting levels, clean extensions & pointed toes', 'Stack all 6 people vertically on one person\'s shoulders', 'Hide the pyramid facing the back wall', 'Collapse immediately after 0.5 seconds'], answer:0, tip:'Symmetry, contrasting high/medium/low levels, crisp extensions, and a rock-solid 3-second hold look way better than a wobbly high tower!', takeaway:'symmetry, contrasting levels, clean extensions, and a steady 3-second hold make safe pyramids look dramatic', svg:null },
+      { id:'bp08', topic:'balances_pyramids', difficulty:'medium', type:'mcq', badge:'Balance vs Dynamic', prompt:'In FIG Acrobatic Gymnastics, what is the difference between a BALANCE element and a DYNAMIC element?', options:['Balance = static 3s hold; Dynamic = flight/catch/pitch', 'Balance = running fast; Dynamic = sleeping on mat', 'Balance = solo only; Dynamic = 10 people only', 'There is no difference'], answer:0, tip:'Balance elements showcase static strength, flexibility, and 3-second holds; Dynamic elements involve flight, catches, or optional mini-tramp skills!', takeaway:'Balance elements highlight static control and 3-second holds, whereas Dynamic elements involve flight or catches', svg:null },
+      { id:'bp09', topic:'balances_pyramids', difficulty:'hard', type:'mcq', badge:'FIG 2025–2028 Rule', prompt:'In the 2025–2028 FIG Acrobatic Gymnastics Code of Points, what penalty applies if a group holds a declared 3-second static balance for only 1 second?', options:['Time-fault deduction (−0.3/s = −0.6)', 'Bonus +1.0 for finishing ahead of time', 'No penalty at all if the shape looked tidy', 'Instant disqualification from the venue'], answer:0, tip:'Cutting a 3-second hold short costs −0.3 per missing second in FIG scoring—so count a steady "1-Mississippi, 2-Mississippi, 3-Mississippi"!', takeaway:'in the 2025–2028 FIG Code of Points, cutting a 3-second hold short incurs a −0.3 per second time-fault penalty', svg:null },
+      { id:'bp10', topic:'balances_pyramids', difficulty:'hard', type:'mcq', badge:'Visual Impact', prompt:'How can a 6-person group make a SAFE, low-height pyramid look impressive and Gala-worthy to the audience?', options:['Tight body tension, head up, lifted outside arms & quiet stillness', 'Stacking all 6 people vertically on one base\'s shoulders and back', 'Facing the back wall while chatting loudly during the 3-second hold', 'Keeping knees bent loosely and dropping out after half a second'], answer:0, tip:'Even a low, safe pyramid looks Gala-worthy when everyone shows strong body tension, heads up (with clean arched backs where appropriate), lifted outside arms, and quiet, rock-solid 3-second stillness!', takeaway:'tight body tension, heads up, lifted outside arms, and quiet 3-second stillness make safe pyramids look impressive', svg:null },
       { id:'bp11', topic:'balances_pyramids', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Counter-Tension vs. Counter-Balance is FALSE?', options:['Counter-Tension means pushing inward palm-to-palm', 'Counter-Tension uses pulling force while leaning away', 'Counter-Balance uses pushing force while leaning inward', 'Both require equal, steady force from both partners'], answer:0, tip:'Pushing inward palm-to-palm is COUNTER-BALANCE (compression)—Counter-Tension is pulling away!', takeaway:'pushing inward is Counter-Balance, whereas pulling away with gripped wrists is Counter-Tension', svg:{ type:'force_types' } },
-      { id:'bp12', topic:'balances_pyramids', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about pyramid dismounting is FALSE?', options:['Bases should stand up and walk away before the flyer steps off', 'Flyers dismount first while bases stay locked', 'Everyone communicates before breaking the balance', 'Spotters remain alert until all feet are on the mat'], answer:0, tip:'Bases must NEVER move away while a flyer is still on top—stay locked until the flyer is safely back on the mat!', takeaway:'bases must stay completely locked until the flyer has safely stepped back onto the mat', svg:null },
+      { id:'bp12', topic:'balances_pyramids', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about pyramid dismounting is FALSE?', options:['Bases walk away before the flyer steps off', 'Flyers dismount first while bases stay locked', 'Everyone communicates before breaking the balance', 'Spotters remain alert until all feet are on the mat'], answer:0, tip:'Bases must NEVER move away while a flyer is still on top—stay locked until the flyer is safely back on the mat!', takeaway:'bases must stay completely locked until the flyer has safely stepped back onto the mat', svg:null },
       // ===================== 3. ROUTINE DESIGN, MUSIC & ARTISTRY (4E, 4M, 4H) =====================
       { id:'ra01', topic:'routines_artistry', difficulty:'easy', type:'mcq', badge:'G8 CDL Brief', prompt:'According to the Grade 8 Acrosport brief, how many people can be in a group, and how long must your song/routine be?', options:['2 to 10 people; 3 to 5 minute song', 'Only 2 people; 30 seconds', 'Exactly 15 people; 10 minutes', 'Solo only; no music allowed'], answer:0, tip:'Groups can be 2–10 students, performing to a 3–5 minute song (non-explicit) of your choice!', takeaway:'G8 Acrosport groups have 2 to 10 students and perform to a 3 to 5 minute non-explicit song', svg:{ type:'focus_card', label:'Routine Design & Artistry' } },
-      { id:'ra02', topic:'routines_artistry', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'According to the Grade 8 Acrosport brief, tap TWO mandatory things your routine MUST include.', options:['Individual & group balances (everyone in a group balance)', 'Linked movement to a non-explicit song', 'An explicit heavy-metal track', 'At least 5 solo backflips each'], answer:[0, 1], tip:'Your routine must include individual and group balances (with EVERY person in a group balance), movement to a non-explicit song, plus an optional trampoline skill!', takeaway:'every G8 Acrosport routine must include individual and group balances (involving everyone) plus movement to non-explicit music', svg:null },
-      { id:'ra03', topic:'routines_artistry', difficulty:'easy', type:'mcq', badge:'Grading Pillars', prompt:'In Grade 8 Acrosport, what THREE main pillars determine your final grade?', options:['Performance, Participation & Collaboration', 'Running speed, Height & Shoe brand', 'Only who does the highest flip', 'Written spelling test only'], answer:0, tip:'Your grade reflects your Performance, Participation, and Collaboration throughout the unit and final routine!', takeaway:'G8 Acrosport grades are based on Performance, Participation, and Collaboration', svg:null },
-      { id:'ra04', topic:'routines_artistry', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In the Grade 8 Acrosport routine, is including a skill on the TRAMPOLINE mandatory or OPTIONAL?', options:['Optional — great creative bonus', 'Mandatory for every single student'], answer:0, tip:'The trampoline skill is OPTIONAL—use it if it fits your choreography and you can execute it cleanly and safely!', takeaway:'including a trampoline skill in the G8 Acrosport routine is optional', svg:null },
-      { id:'ra05', topic:'routines_artistry', difficulty:'medium', type:'mcq', badge:'Choreography Flow', prompt:'How do great Acrosport groups connect one pyramid to the next instead of awkwardly walking across the mat?', options:['Creative transitions: rolls, cartwheels, canon waves & dance steps', 'Stopping completely to chat for 10 seconds', 'Running randomly in circles', 'Turning off the music between every move'], answer:0, tip:'Smooth transitions—like synchronized rolls, cartwheels, canon waves, or rhythmic dance steps—keep the routine flowing like a real show!', takeaway:'creative transitions like rolls, cartwheels, canon waves, and rhythmic steps keep a routine flowing smoothly', svg:null },
-      { id:'ra06', topic:'routines_artistry', difficulty:'medium', type:'mcq', badge:'Musicality', prompt:'How can your group use the MUSIC (3–5 minute song) to make your Acrosport routine stand out to the Gala judges?', options:['Hit big pyramid peaks on the chorus/beat drops & match tempo', 'Ignore the music completely as background noise', 'Choose a song with explicit lyrics', 'Play two different songs at once'], answer:0, tip:'Timing your biggest pyramid peak or synchronized jump to the musical chorus or beat drop creates an unforgettable Gala moment!', takeaway:'timing pyramid peaks and synchronized movements to musical phrases and beat drops elevates artistry', svg:null },
-      { id:'ra07', topic:'routines_artistry', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'According to the 2025–2028 FIG Artistry guidelines, tap TWO performance qualities that impress judges.', options:['Unity & synchronized group movements', 'Natural walk-on & consistent emotion/expression', 'Stiff robotic marching & extreme lip-syncing', 'Leaving one teammate standing idle on the side'], answer:[0, 1], tip:'The 2025–2028 FIG Code emphasizes natural walk-on, authentic expression (avoiding extreme faces/lip-syncing), unity, and active involvement of every partner!', takeaway:'the 2025–2028 FIG Artistry criteria reward synchronized unity, natural presentation, and consistent expression', svg:null },
-      { id:'ra08', topic:'routines_artistry', difficulty:'medium', type:'mcq', badge:'Choreography Tools', prompt:'In choreography, what is a "CANON" (or domino wave) effect across a group of 6 students?', options:['Performing the same move one after another in a timed wave', 'Everyone doing completely unrelated random moves', 'Standing in a straight line without moving', 'All 6 people leaving the mat'], answer:0, tip:'A canon—like a Mexican wave of cartwheels, jumps, or poses spaced 1 beat apart—looks super slick and uses musical timing!', takeaway:'a canon performs the same movement one after another in a timed wave for strong visual impact', svg:null },
-      { id:'ra09', topic:'routines_artistry', difficulty:'hard', type:'mcq', badge:'2025–2028 FIG Update', prompt:'Which major participation rule in the 2025–2028 FIG Code of Points matches our CDL rule that "every person must be part of a group balance"?', options:['All partners must be actively involved in group elements (even assisting landings)', 'One partner can sit out the whole routine', 'Only the tallest partner needs to perform', 'Spotters are banned from music routines'], answer:0, tip:'Both CDL and the 2025–2028 FIG Code require ALL group members to be actively involved—including assisting landings and supporting balances!', takeaway:'both CDL and the 2025–2028 FIG Code require every group member to be actively involved in group elements', svg:null },
-      { id:'ra10', topic:'routines_artistry', difficulty:'hard', type:'mcq', badge:'Space & Formations', prompt:'Why do strong Acrosport routines change FORMATIONS (e.g., V-shape → diagonal line → circle → final pyramid) across a 3–5 minute song?', options:['Uses the whole floor space & keeps the audience visually engaged', 'Confuses your own teammates', 'Makes the song shorter', 'Avoids having to hold balances'], answer:0, tip:'Varying formations, directions, and levels (low, medium, high) turns a 3–5 minute routine into a captivating performance!', takeaway:'changing formations, directions, and levels uses the full floor space and keeps the audience engaged', svg:null },
-      { id:'ra11', topic:'routines_artistry', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which song or routine choice VIOLATES the Grade 8 Acrosport brief?', options:['Performing a 45-second song with explicit lyrics', 'A 4-minute clean pop/soundtrack song', 'A group of 7 students with everyone in a pyramid', 'Adding a clean optional trampoline jump'], answer:0, tip:'Songs MUST be 3–5 minutes long and strictly non-explicit (clean lyrics)!', takeaway:'G8 Acrosport music must be 3–5 minutes long and strictly non-explicit', svg:null },
-      { id:'ra12', topic:'routines_artistry', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which artistic habit is DISCOURAGED in the 2025–2028 FIG Artistry guidelines?', options:['Exaggerated lip-syncing & aggressive/impolite faces', 'Synchronized movements across the group', 'Natural, confident walk-on and finish', 'Matching choreography to the mood of the music'], answer:0, tip:'FIG 2025–2028 guidelines specifically advise avoiding extreme faces, lip-syncing, and aggressive gestures—focus on authentic expression and unity!', takeaway:'the 2025–2028 FIG Code discourages lip-syncing and extreme faces in favour of authentic expression and unity', svg:null },
+      { id:'ra02', topic:'routines_artistry', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'According to the Grade 8 Acrosport brief, tap TWO mandatory things your routine MUST include.', options:['Individual & group balances (everyone in a group balance)', 'Linked movement to a non-explicit song', 'An explicit heavy-metal track', 'At least 5 solo backflips each'], answer:[0, 1], tip:'Your routine must include individual and group balances (with EVERY person in a group balance), movement to a non-explicit song, plus an optional mini-tramp skill!', takeaway:'every G8 Acrosport routine must include individual and group balances (involving everyone) plus movement to non-explicit music', svg:null },
+      { id:'ra03', topic:'routines_artistry', difficulty:'easy', type:'mcq', badge:'Grading Pillars', prompt:'In Grade 8 Acrosport, what THREE main pillars determine your final grade?', options:['Performance, Participation & Collaboration', 'Running speed, Jump height & Matching shoes', 'Only whoever attempts the highest somersault', 'A solo written spelling test at the very end'], answer:0, tip:'Your grade reflects your Performance, Participation, and Collaboration throughout the unit and final routine!', takeaway:'G8 Acrosport grades are based on Performance, Participation, and Collaboration', svg:null },
+      { id:'ra04', topic:'routines_artistry', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In the Grade 8 Acrosport routine, is including a skill on the MINI-TRAMP mandatory or OPTIONAL?', options:['Optional — great creative bonus', 'Mandatory for every single student'], answer:0, tip:'The mini-tramp skill is OPTIONAL—use it if it fits your choreography and you can execute it cleanly and safely!', takeaway:'including a mini-tramp skill in the G8 Acrosport routine is optional', svg:null },
+      { id:'ra05', topic:'routines_artistry', difficulty:'medium', type:'mcq', badge:'Choreography Flow', prompt:'How do great Acrosport groups connect one pyramid to the next instead of awkwardly walking across the mat?', options:['Rolls, cartwheels, canon waves & dance steps', 'Stopping completely to chat for ten seconds', 'Jogging randomly in circles around the mat', 'Turning off the music between every single move'], answer:0, tip:'Smooth transitions—like synchronised rolls, cartwheels, canon waves, or rhythmic dance steps—keep the routine flowing like a real show!', takeaway:'creative transitions like rolls, cartwheels, canon waves, and rhythmic steps keep a routine flowing smoothly', svg:null },
+      { id:'ra06', topic:'routines_artistry', difficulty:'medium', type:'mcq', badge:'Musicality', prompt:'How can your group use the MUSIC (3–5 minute song) to make your Acrosport routine stand out to the Gala judges?', options:['Hit pyramid peaks on chorus beats & tempo', 'Ignore the music completely as background noise', 'Choose a loud song with explicit lyrics', 'Play two completely different songs at once'], answer:0, tip:'Timing your biggest pyramid peak or synchronised jump to the musical chorus or beat drop creates an unforgettable Gala moment!', takeaway:'timing pyramid peaks and synchronised movements to musical phrases and beat drops elevates artistry', svg:null },
+      { id:'ra07', topic:'routines_artistry', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'According to the 2025–2028 FIG Artistry guidelines, tap TWO performance qualities that impress judges.', options:['Unity & synchronised group movements', 'Natural walk-on & consistent emotion/expression', 'Stiff robotic marching & extreme lip-syncing', 'Leaving one teammate standing idle on the side'], answer:[0, 1], tip:'The 2025–2028 FIG Code emphasises natural walk-on, authentic expression (avoiding extreme faces/lip-syncing), unity, and active involvement of every partner!', takeaway:'the 2025–2028 FIG Artistry criteria reward synchronised unity, natural presentation, and consistent expression', svg:null },
+      { id:'ra08', topic:'routines_artistry', difficulty:'medium', type:'mcq', badge:'Choreography Tools', prompt:'In choreography, what is a "CANON" (or domino wave) effect across a group of 6 students?', options:['Same move performed one after another in a wave', 'Everyone doing completely unrelated random moves', 'Standing frozen in a straight line without moving', 'All six performers stepping off the floor at once'], answer:0, tip:'A canon—like a Mexican wave of cartwheels, jumps, or poses spaced 1 beat apart—looks super slick and uses musical timing!', takeaway:'a canon performs the same movement one after another in a timed wave for strong visual impact', svg:null },
+      { id:'ra09', topic:'routines_artistry', difficulty:'hard', type:'mcq', badge:'2025–2028 FIG Update', prompt:'Which major participation rule in the 2025–2028 FIG Code of Points matches our CDL rule that "every person must be part of a group balance"?', options:['All partners actively involved in group elements', 'One partner may sit out the entire performance', 'Only the tallest base needs to stay on the mat', 'Spotters are banned from all musical routines'], answer:0, tip:'Both CDL and the 2025–2028 FIG Code require ALL group members to be actively involved—including assisting landings and supporting balances!', takeaway:'both CDL and the 2025–2028 FIG Code require every group member to be actively involved in group elements', svg:null },
+      { id:'ra10', topic:'routines_artistry', difficulty:'hard', type:'mcq', badge:'Space & Formations', prompt:'Why do strong Acrosport routines change FORMATIONS (e.g., V-shape → diagonal line → circle → final pyramid) across a 3–5 minute song?', options:['Uses the whole floor & engages the audience', 'Confuses your own teammates mid-performance', 'Makes the chosen music track finish sooner', 'Avoids having to hold any 3-second balances'], answer:0, tip:'Varying formations, directions, and levels (low, medium, high) turns a 3–5 minute routine into a captivating performance!', takeaway:'changing formations, directions, and levels uses the full floor space and keeps the audience engaged', svg:null },
+      { id:'ra11', topic:'routines_artistry', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which song or routine choice VIOLATES the Grade 8 Acrosport brief?', options:['Performing a 45-second song with explicit lyrics', 'A 4-minute clean pop/soundtrack song', 'A group of 6 students with everyone in a pyramid', 'Adding a clean optional mini-tramp jump'], answer:0, tip:'Songs MUST be 3–5 minutes long and strictly non-explicit (clean lyrics)!', takeaway:'G8 Acrosport music must be 3–5 minutes long and strictly non-explicit', svg:null },
+      { id:'ra12', topic:'routines_artistry', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which artistic habit is DISCOURAGED in the 2025–2028 FIG Artistry guidelines?', options:['Exaggerated lip-syncing & impolite faces', 'Synchronised movements across the whole group', 'Natural, confident walk-on and clean finish', 'Matching choreography to the mood of the music'], answer:0, tip:'FIG 2025–2028 guidelines specifically advise avoiding extreme faces, lip-syncing, and aggressive gestures—focus on authentic expression and unity!', takeaway:'the 2025–2028 FIG Code discourages lip-syncing and extreme faces in favour of authentic expression and unity', svg:null },
       // ===================== 4. COMMUNICATION, TRUST & COLLABORATION (4E, 4M, 4H) =====================
-      { id:'ct01', topic:'trust_teamwork', difficulty:'easy', type:'mcq', badge:'Verbal Signals', prompt:'Before a Flyer climbs onto a Base or pops into a lift, what should the group ALWAYS do?', options:['Check readiness & count clearly ("Ready? 1, 2, 3, Up!")', 'Climb up suddenly as a surprise', 'Stay completely silent the entire time', 'Let everyone guess when to lift'], answer:0, tip:'Clear verbal signals ("Ready? 1, 2, 3, Up!" and "Down!") ensure bases are braced and spotters are locked in!', takeaway:'clear verbal cues and countdowns keep mounts, holds, and dismounts synchronized and safe', svg:{ type:'focus_card', label:'Communication & Teamwork' } },
+      { id:'ct01', topic:'trust_teamwork', difficulty:'easy', type:'mcq', badge:'Verbal Signals', prompt:'Before a Flyer climbs onto a Base or pops into a lift, what should the group ALWAYS do?', options:['Check readiness & count ("1, 2, 3, Up!")', 'Climb up suddenly as a fun surprise', 'Stay completely silent the entire time', 'Let everyone guess when to start lifting'], answer:0, tip:'Clear verbal signals ("Ready? 1, 2, 3, Up!" and "Down!") ensure bases are braced and spotters are locked in!', takeaway:'clear verbal cues and countdowns keep mounts, holds, and dismounts synchronised and safe', svg:{ type:'focus_card', label:'Communication & Teamwork' } },
       { id:'ct02', topic:'trust_teamwork', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'If a Base says "Stop — my wrist/back hurts, coming down!", must the Flyer and Spotter immediately help dismount safely?', options:['Yes — stop & dismount immediately', 'No — force them to hold 10 more seconds'], answer:0, tip:'Trust only works when every "Stop!" or "Down!" call is respected immediately without hesitation!', takeaway:'every "Stop" or "Down" safety call from a base or flyer must be respected immediately', svg:null },
-      { id:'ct03', topic:'trust_teamwork', difficulty:'easy', type:'mcq', badge:'Team Collaboration', prompt:'In a 3–5 minute Acrosport project with up to 10 students, how does a collaborative group handle differing skill levels?', options:['Design roles around everyone\'s strengths so all shine', 'Make only the 2 best gymnasts do everything', 'Leave less confident teammates off the mat', 'Argue until rehearsal time runs out'], answer:0, tip:'Great Acrosport teams match roles (bases, flyers, spotters, dancers, choreographers) to each person\'s strengths so everyone shines!', takeaway:'strong collaboration designs roles around every teammate\'s strengths so everyone contributes and shines', svg:null },
-      { id:'ct04', topic:'trust_teamwork', difficulty:'easy', type:'mcq', badge:'Trust Building', prompt:'Why do coaches ask Acrosport groups to master LOW, grounded balances first before attempting elevated pyramids?', options:['Builds grip trust, communication & timing safely', 'High pyramids are boring', 'Mats only work for low moves', 'Low balances don\'t need teamwork'], answer:0, tip:'Mastering low balances and counter-tensions first builds the trust, body tension, and timing needed for higher skills!', takeaway:'progressing from low grounded balances builds the trust, tension, and timing needed for elevated pyramids', svg:null },
+      { id:'ct03', topic:'trust_teamwork', difficulty:'easy', type:'mcq', badge:'Team Collaboration', prompt:'In a 3–5 minute Acrosport project with up to 10 students, how does a collaborative group handle differing skill levels?', options:['Match roles to everyone\'s strengths', 'Make only the 2 best gymnasts do everything', 'Leave less confident teammates off the mat', 'Argue loudly until rehearsal time runs out'], answer:0, tip:'Great Acrosport teams match roles (bases, flyers, spotters, dancers, choreographers) to each person\'s strengths so everyone shines!', takeaway:'strong collaboration designs roles around every teammate\'s strengths so everyone contributes and shines', svg:null },
+      { id:'ct04', topic:'trust_teamwork', difficulty:'easy', type:'mcq', badge:'Trust Building', prompt:'Why do coaches ask Acrosport groups to master LOW, grounded balances first before attempting elevated pyramids?', options:['Builds grip trust & timing safely', 'High pyramids look too simple on stage', 'Gym mats only work safely for low moves', 'Low balances require almost zero teamwork'], answer:0, tip:'Mastering low balances and counter-tensions first builds the trust, body tension, and timing needed for higher skills!', takeaway:'progressing from low grounded balances builds the trust, tension, and timing needed for elevated pyramids', svg:null },
       { id:'ct05', topic:'trust_teamwork', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to rehearse a 3–5 minute Acrosport routine efficiently during PE lessons.', options:['Plan your sequence on paper/iPad & practise section by section', 'Film a practice run on iPad to check spacing & alignment', 'Wait until the final 5 minutes before the Gala to pick a song', 'Never practise the transitions between pyramids'], answer:[0, 1], tip:'Mapping out sections to musical timestamps and filming quick iPad run-throughs lets your group spot crooked lines and messy transitions fast!', takeaway:'planning sections to the music and reviewing iPad practice clips sharpen spacing, timing, and transitions', svg:null },
-      { id:'ct06', topic:'trust_teamwork', difficulty:'medium', type:'mcq', badge:'Problem Solving', prompt:'Two teammates disagree about which song or finale pyramid to use. What is the most collaborative way to resolve it?', options:['Test both ideas briefly, check safety, and vote/blend the best parts', 'Walk off the mat and refuse to participate', 'Let the loudest person shout everyone down', 'Split into 1-person groups'], answer:0, tip:'Testing ideas safely and blending or voting keeps everyone invested—directly boosting your Collaboration grade!', takeaway:'testing ideas safely, listening to all voices, and compromising strengthens group collaboration', svg:null },
-      { id:'ct07', topic:'trust_teamwork', difficulty:'medium', type:'mcq', badge:'Gala Recovery', prompt:'During your live performance in front of the Gala judges, a partner balance wobbles and comes down 1 second early. What is the most professional response?', options:['Stay calm, smile, and transition smoothly into the next move', 'Freeze in panic and argue on the mat', 'Walk off the floor mid-song', 'Stop the music and blame the flyer'], answer:0, tip:'Even Olympic acrobats wobble sometimes! Staying composed, smiling, and flowing smoothly into the next beat saves your artistry score.', takeaway:'if a balance wobbles during a performance, stay composed and transition smoothly into the next movement', svg:null },
-      { id:'ct08', topic:'trust_teamwork', difficulty:'medium', type:'mcq', badge:'Silent Sync', prompt:'How do synchronized groups stay perfectly in time during a 3–5 minute routine without shouting counts loud enough for the audience to hear?', options:['Use musical lyrics/beats as cues & quiet whispered counts', 'Check their smartwatches mid-pyramid', 'Shout "ONE! TWO! THREE!" at top volume', 'Watch a different group across the gym'], answer:0, tip:'Anchoring mounts and dismounts to specific lyrics or musical beats—backed by quiet team cues—keeps everything seamless!', takeaway:'using musical beats and quiet team cues keeps group timing tight without disrupting the performance', svg:null },
+      { id:'ct06', topic:'trust_teamwork', difficulty:'medium', type:'mcq', badge:'Problem Solving', prompt:'Two teammates disagree about which song or finale pyramid to use. What is the most collaborative way to resolve it?', options:['Test both safely, then vote or blend ideas', 'Walk off the mat and refuse to participate', 'Let the loudest person shout everyone down', 'Split the whole group into solo routines'], answer:0, tip:'Testing ideas safely and blending or voting keeps everyone invested—directly boosting your Collaboration grade!', takeaway:'testing ideas safely, listening to all voices, and compromising strengthens group collaboration', svg:null },
+      { id:'ct07', topic:'trust_teamwork', difficulty:'medium', type:'mcq', badge:'Gala Recovery', prompt:'During your live performance in front of the Gala judges, a partner balance wobbles and comes down 1 second early. What is the most professional response?', options:['Stay calm & transition smoothly onwards', 'Freeze in panic and argue on the mat', 'Walk straight off the floor mid-song', 'Stop the music and blame the flyer loudly'], answer:0, tip:'Even Olympic acrobats wobble sometimes! Staying composed, smiling, and flowing smoothly into the next beat saves your artistry score.', takeaway:'if a balance wobbles during a performance, stay composed and transition smoothly into the next movement', svg:null },
+      { id:'ct08', topic:'trust_teamwork', difficulty:'medium', type:'mcq', badge:'Silent Sync', prompt:'How do synchronised groups stay perfectly in time during a 3–5 minute routine without shouting counts loud enough for the audience to hear?', options:['Use music beats & quiet whispered counts', 'Check their smartwatches mid-pyramid', 'Shout "ONE! TWO! THREE!" at top volume', 'Watch a different group across the gym'], answer:0, tip:'Anchoring mounts and dismounts to specific lyrics or musical beats—backed by quiet team cues—keeps everything seamless!', takeaway:'using musical beats and quiet team cues keeps group timing tight without disrupting the performance', svg:null },
       { id:'ct09', topic:'trust_teamwork', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO responsibilities that make a Base-Flyer partnership feel rock-solid and trustworthy.', options:['Base braces core & communicates grip lock', 'Flyer stays tight/engaged & steps smoothly without bouncing', 'Flyer wiggles limbs to test the base\'s reflexes', 'Base closes their eyes during the mount'], answer:[0, 1], tip:'A braced base + a tight, smooth-stepping flyer create immediate stability and trust!', takeaway:'a braced base and a tight, controlled flyer working together create rock-solid stability and trust', svg:null },
-      { id:'ct10', topic:'trust_teamwork', difficulty:'hard', type:'mcq', badge:'Contingency Plan', prompt:'A teammate is absent on performance day for your 6-person routine. What is the smartest collaborative solution?', options:['Adapt formations & simplify affected pyramids safely in warm-up', 'Attempt the exact same pyramid with a missing base', 'Refuse to perform at all', 'Ask an untrained spectator to jump in cold'], answer:0, tip:'Never attempt a pyramid with a missing base or spotter! Adapting to a clean, safe 5-person formation shows maturity and teamwork.', takeaway:'if a teammate is absent, adapt formations safely rather than attempting a pyramid with a missing base or spotter', svg:null },
+      { id:'ct10', topic:'trust_teamwork', difficulty:'hard', type:'mcq', badge:'Contingency Plan', prompt:'A teammate is absent on performance day for your 6-person routine. What is the smartest collaborative solution?', options:['Adapt formations & simplify safely in warm-up', 'Attempt the exact same pyramid with a missing base', 'Refuse to perform the routine on Gala day', 'Ask an untrained spectator to jump in cold'], answer:0, tip:'Never attempt a pyramid with a missing base or spotter! Adapting to a clean, safe 5-person formation shows maturity and teamwork.', takeaway:'if a teammate is absent, adapt formations safely rather than attempting a pyramid with a missing base or spotter', svg:null },
       { id:'ct11', topic:'trust_teamwork', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which teamwork habit HURTS your Participation & Collaboration grade?', options:['Sitting on the bench while teammates plan & rehearse', 'Offering constructive ideas during choreography', 'Spotting teammates attentively during every practice', 'Helping carry and line up mats before & after class'], answer:0, tip:'Sitting back while teammates do all the work directly lowers Participation & Collaboration—every member should engage from warm-up to pack-up!', takeaway:'active engagement in planning, spotting, rehearsing, and mat setup all build your Participation and Collaboration grade', svg:null },
       { id:'ct12', topic:'trust_teamwork', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Acrosport roles is FALSE?', options:['Spotting is an unimportant role for people who do nothing', 'Every role—Base, Flyer & Spotter—is vital to safety', 'Students can swap roles across different balances in one routine', 'Clear eye contact & cues improve group timing'], answer:0, tip:'Spotting is one of the most important roles in Acrosport—it protects teammates and even counts as active participation in modern FIG rules!', takeaway:'every Acrosport role—Base, Flyer, and Spotter—is vital to both safety and routine success', svg:null },
       // ===================== 5. SCIENCE LINKS & WORLD OF ACRO (4E, 4M, 4H) =====================
-      { id:'sw01', topic:'science_world', difficulty:'easy', type:'mcq', badge:'Pyramid Physics', prompt:'Why is a pyramid with MORE bases at the bottom and FEWER flyers at the top much more stable (Physics)?', options:['Creates a wider base of support & lower centre of mass', 'Reduces gravity inside the gym', 'Makes the music sound louder', 'Eliminates air resistance'], answer:0, tip:'A wide base of support at the bottom keeps the group\'s combined centre of mass low and stable—just like real architecture!', takeaway:'placing more bases at the bottom creates a wider base of support and lower centre of mass for pyramid stability', svg:{ type:'focus_card', label:'Science & World of Acro' } },
+      { id:'sw01', topic:'science_world', difficulty:'easy', type:'mcq', badge:'Pyramid Physics', prompt:'Why is a pyramid with MORE bases at the bottom and FEWER flyers at the top much more stable (Physics)?', options:['Wider base of support & lower centre of mass', 'Reduces the pull of gravity inside the gym', 'Makes the background music sound much louder', 'Eliminates air resistance around the mats'], answer:0, tip:'A wide base of support at the bottom keeps the group\'s combined centre of mass low and stable—just like real architecture!', takeaway:'placing more bases at the bottom creates a wider base of support and lower centre of mass for pyramid stability', svg:{ type:'focus_card', label:'Science & World of Acro' } },
       { id:'sw02', topic:'science_world', difficulty:'easy', type:'mcq', badge:'Fitness Transfer', prompt:'Which Panthers Fitness Challenge event trains the exact ISOMETRIC core endurance needed to stay rigid as a Base or Flyer?', options:['Plank', '1500m Run', '60m Sprint', 'Criss Cross'], answer:0, tip:'Holding a Plank trains isometric muscular endurance—keeping your spine rigid and flat without sagging during a pyramid!', takeaway:'the Plank (isometric muscular endurance) directly builds the rigid core control needed by bases and flyers', svg:null },
       { id:'sw03', topic:'science_world', difficulty:'easy', type:'mcq', badge:'World of Acro', prompt:'Which famous Canadian circus company is world-renowned for blending Acrobatic Gymnastics, music, storytelling, and group pyramids?', options:['Cirque du Soleil', 'FIFA', 'FIBA', 'Tour de France'], answer:0, tip:'Cirque du Soleil recruits many former Olympic and World Acrobatic Gymnastics champions to perform jaw-dropping musical group routines!', takeaway:'Cirque du Soleil blends Acrobatic Gymnastics, music, and storytelling using many former elite acrobats', svg:null },
       { id:'sw04', topic:'science_world', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In a tabletop Base, do stacked straight arms and thighs act like vertical architectural COLUMNS that carry weight safely into the floor (Science)?', options:['Yes — vertical support columns', 'No — flexible rubber bands'], answer:0, tip:'Stacking bones vertically directly under shoulders and hips transmits compressive force straight into the mat without stressing joints!', takeaway:'stacking straight arms and thighs vertically acts like architectural columns transferring load safely to the floor', svg:{ type:'weight_zones' } },
-      { id:'sw05', topic:'science_world', difficulty:'medium', type:'mcq', badge:'Biomechanics', prompt:'In a Counter-Tension balance (Panel 1) where two partners grip wrists and lean away, why must BOTH partners lean back with equal force (Physics)?', options:['Balanced opposite pulling forces keep the combined centre of mass steady', 'Only one person needs to pull while the other stands straight', 'Gravity stops acting on both partners', 'Unequal forces always make balances easier'], answer:0, tip:'Newton\'s Third Law in action! Equal and opposite pulling forces cancel out horizontally so neither partner tips over.', takeaway:'equal and opposite pulling forces in Counter-Tension keep both partners balanced (Newton\'s Third Law)', svg:{ type:'force_types' } },
-      { id:'sw06', topic:'science_world', difficulty:'medium', type:'mcq', badge:'International Sport', prompt:'Which FIVE official competition categories exist in international FIG Acrobatic Gymnastics?', options:['Women\'s Pair, Men\'s Pair, Mixed Pair, Women\'s Group (3), Men\'s Group (4)', 'Solo Men & Solo Women only', 'Teams of 11 vs. 11 with a ball', 'Only Mixed Pairs'], answer:0, tip:'FIG Acrobatic Gymnastics features 5 categories: Women\'s Pair, Men\'s Pair, Mixed Pair, Women\'s Group (3), and Men\'s Group (4)!', takeaway:'FIG Acrobatic Gymnastics competes in 5 categories: Women\'s, Men\'s, and Mixed Pairs, Women\'s Groups (3), and Men\'s Groups (4)', svg:null },
+      { id:'sw05', topic:'science_world', difficulty:'medium', type:'mcq', badge:'Biomechanics', prompt:'In a Counter-Tension balance (Panel 1) where two partners grip wrists and lean away, why must BOTH partners lean back with equal force (Physics)?', options:['Equal opposite pulls keep centre of mass steady', 'Only one person needs to pull while the other stands straight', 'Gravity stops acting evenly on both partners', 'Unequal pulling forces always make holds easier'], answer:0, tip:'Newton\'s Third Law in action! Equal and opposite pulling forces cancel out horizontally so neither partner tips over.', takeaway:'equal and opposite pulling forces in Counter-Tension keep both partners balanced (Newton\'s Third Law)', svg:{ type:'force_types' } },
+      { id:'sw06', topic:'science_world', difficulty:'medium', type:'mcq', badge:'International Sport', prompt:'Which official competition categories exist in international FIG Acrobatic Gymnastics?', options:['Women\'s Pair, Men\'s Pair, Mixed Pair, Women\'s Group, Men\'s Group', 'Solo Women\'s Floor, Solo Men\'s Floor & Mixed Solo balances only', 'Large teams of 11 vs. 11 competing with balls across a full court', 'Only Mixed Pairs and Synchronised 10-person Mixed Floor Squads'], answer:0, tip:'FIG Acrobatic Gymnastics features 5 categories: Women\'s Pair, Men\'s Pair, Mixed Pair, Women\'s Group (3), and Men\'s Group (4)!', takeaway:'FIG Acrobatic Gymnastics competes in 5 categories: Women\'s, Men\'s, and Mixed Pairs, Women\'s Groups (3), and Men\'s Groups (4)', svg:null },
       { id:'sw07', topic:'science_world', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO additional Panthers Fitness Challenge components (besides Plank) that help you excel in Sports Acro.', options:['Grip Strength (wrist/hand hold)', 'Flexibility (Sit & Reach) & Balance (Slackline)', 'Beep Test VO₂ Max pacing only', '60m straight-line sprint only'], answer:[0, 1], tip:'Strong forearm Grip Strength secures partner lifts, Flexibility opens balances/splits, and Balance keeps flyers steady!', takeaway:'Grip Strength, Flexibility, and Balance from the Panthers Challenge directly support Sports Acro', svg:null },
-      { id:'sw08', topic:'science_world', difficulty:'medium', type:'mcq', badge:'Recent World Champs', prompt:'In September 2026, which Italian coastal city hosted the 30th FIG Acrobatic Gymnastics World Championships?', options:['Pesaro, Italy', 'Zurich, Switzerland', 'Sydney, Australia', 'Toronto, Canada'], answer:0, tip:'Pesaro, Italy hosted the 30th FIG Acrobatic Gymnastics World Championships in September 2026 (and hosts the European Championships in 2027)!', takeaway:'Pesaro, Italy hosted the 30th FIG Acrobatic Gymnastics World Championships in September 2026', svg:null },
-      { id:'sw09', topic:'science_world', difficulty:'hard', type:'mcq', badge:'Maths & Music', prompt:'Your song is 4 minutes long (240 seconds) at 120 beats per minute. If your group plans 4 major pyramids spaced evenly, roughly how often does a major pyramid appear (Maths)?', options:['Every 60 seconds (1 per minute)', 'Every 10 seconds', 'Every 4 minutes', 'Every 15 seconds'], answer:0, tip:'240 seconds ÷ 4 major pyramids = 60 seconds (1 minute) per section—easy to pace with transitions and individual skills in between!', takeaway:'pacing a 4-minute routine with 4 major pyramids spaces them roughly 1 minute apart with transitions in between', svg:null },
+      { id:'sw08', topic:'science_world', difficulty:'medium', type:'mcq', badge:'Recent World Champs', prompt:'In September 2026, which Italian coastal city hosted the 30th FIG Acrobatic Gymnastics World Championships?', options:['Pesaro', 'Zurich', 'Sydney', 'Toronto'], answer:0, tip:'Pesaro, Italy hosted the 30th FIG Acrobatic Gymnastics World Championships in September 2026 (and hosts the European Championships in 2027)!', takeaway:'Pesaro, Italy hosted the 30th FIG Acrobatic Gymnastics World Championships in September 2026', svg:null },
+      { id:'sw09', topic:'science_world', difficulty:'hard', type:'mcq', badge:'Maths & Music', prompt:'Your song is 4 minutes long (240 seconds) at 120 beats per minute. If your group plans 4 major pyramids spaced evenly, roughly how often does a major pyramid appear (Maths)?', options:['Every 60 seconds', 'Every 10 seconds', 'Every 4 minutes', 'Every 15 seconds'], answer:0, tip:'240 seconds ÷ 4 major pyramids = 60 seconds (1 minute) per section—easy to pace with transitions and individual skills in between!', takeaway:'pacing a 4-minute routine with 4 major pyramids spaces them roughly 1 minute apart with transitions in between', svg:null },
       { id:'sw10', topic:'science_world', difficulty:'hard', type:'mcq', badge:'FIG Scoring Formula', prompt:'In FIG Acrobatic Gymnastics, what THREE judging scores combine (minus penalties) to create a pair or group\'s final score?', options:['Difficulty + Execution + Artistry', 'Speed + Height + Weight', 'Goals + Assists + Saves', 'Age + Music length + Costume colour'], answer:0, tip:'FIG Acrobatic Gymnastics combines Difficulty (what you do), Execution (how cleanly you do it), and Artistry (how well you perform to music)!', takeaway:'FIG Acrobatic Gymnastics scores combine Difficulty, Execution, and Artistry minus any penalties', svg:null },
       { id:'sw11', topic:'science_world', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Physics statement about Acrosport is FALSE?', options:['Placing weight in the middle of a base\'s spine is strongest', 'Wider base of support increases pyramid stability', 'Keeping combined centre of mass over the base prevents tipping', 'Vertical stacked bones carry compressive loads safely'], answer:0, tip:'The middle of the spine is an unsupported span—placing weight there bends the spine and causes injury. Always load over shoulders or hips!', takeaway:'the middle of the spine is an unsupported weak point—loads must be carried over vertical stacked shoulders or hips', svg:{ type:'weight_zones' } },
-      { id:'sw12', topic:'science_world', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Acrobatic Gymnastics around the world is FALSE?', options:['Acrobatic Gymnastics is already a Summer Olympic medal event', 'It is a flagship sport at The World Games & FIG Worlds', 'Pesaro, Italy hosted the 2026 World Championships', 'It features 5 official pair and group categories'], answer:0, tip:'Acrobatic Gymnastics is a flagship sport at The World Games and FIG World Championships (and Youth Olympics), though it is not yet a Summer Olympic event!', takeaway:'Acrobatic Gymnastics is a flagship sport at The World Games and FIG World Championships rather than the Summer Olympics', svg:null }
+      { id:'sw12', topic:'science_world', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Acrobatic Gymnastics around the world is FALSE?', options:['It is already a Summer Olympic medal event', 'It is a flagship sport at The World Games & FIG Worlds', 'Pesaro, Italy hosted the 2026 World Championships', 'It features 5 official pair and group categories'], answer:0, tip:'Acrobatic Gymnastics is a flagship sport at The World Games and FIG World Championships (and Youth Olympics), though it is not yet a Summer Olympic event!', takeaway:'Acrobatic Gymnastics is a flagship sport at The World Games and FIG World Championships rather than the Summer Olympics', svg:null }
     ];
 
     // =========================================================================
@@ -869,7 +869,7 @@
     const SIDELINE_SCOUTS = [
       { emoji:'🛡️', title:'Safe-Zone Spotter', prompt:'Watch the Acrosport mats for 20 seconds: check whether every flyer is placing weight strictly over a base\'s shoulders or hips—never the middle of the spine!' },
       { emoji:'⏱️', title:'3-Second Hold Judge', prompt:'Watch a group build a balance: silently count "1... 2... 3!" to see if they hold completely still before dismounting top-down.' },
-      { emoji:'🎵', title:'Transition & Sync Scout', prompt:'Watch a group rehearse: notice ONE creative transition (roll, canon wave, or synchronized step) that connects two balances smoothly.' },
+      { emoji:'🎵', title:'Transition & Sync Scout', prompt:'Watch a group rehearse: notice ONE creative transition (roll, canon wave, or synchronised step) that connects two balances smoothly.' },
       { emoji:'🧘', title:'Core & Grip Reset', prompt:'Sit tall on the bench, brace your core lightly like a tabletop Base, and practise a firm wrist-to-wrist grip check with your own forearms.' }
     ];
 
@@ -1181,7 +1181,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1243,7 +1243,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1346,7 +1346,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🤸‍♂️ Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = fr ? 'Acrosport (Niveau 8)' : 'Sports Acro / Acrosport (G8)';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1367,11 +1367,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1407,6 +1404,13 @@
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1477,9 +1481,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1599,7 +1603,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1706,54 +1710,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2131,6 +2148,53 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      const fr = isFR();
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2162,12 +2226,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2175,25 +2234,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour ton journal itslearning.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (itslearning)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2206,19 +2248,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
