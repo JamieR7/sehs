@@ -16,7 +16,7 @@ window.FR_DATA = {
     soundOn: 'Son Activé',
     soundOff: 'Muet',
     heroBadge: "🤸‍♂️ Coach's Corner • Session Adaptative en 2 Manches",
-    heroDesc: "60 questions d'EPS réparties sur 5 axes. Termine les DEUX manches (Manche 1 et Manche 2) pour valider la tâche et débloquer ta Fiche Capture d'Écran pour ton journal itslearning !",
+    heroDesc: "60 questions d'EPS réparties sur 5 axes (10 questions par manche — 2 par axe). Termine les DEUX manches (Manche 1 et Manche 2) pour valider la tâche et débloquer ta Fiche Capture d'Écran pour ton journal itslearning !",
     yourRank: 'Ton Rang',
     highScore: 'Meilleur Score',
     bestStreak: 'Meilleure Série',
@@ -27,7 +27,7 @@ window.FR_DATA = {
     refCalloutSub: "L'essentiel des 5 axes (sécurité, pyramides, musique, collaboration et sciences) avant de commencer.",
     clickToOpen: 'OUVRIR',
     startRunPrefix: 'DÉMARRER LA MANCHE',
-    questionsLabel: '12 QUESTIONS',
+    questionsLabel: '10 QUESTIONS',
     timerOpts: {
       20: { label: '20s', sub: 'Très confiant' },
       40: { label: '40s', sub: 'Assez confiant' },
@@ -46,6 +46,7 @@ window.FR_DATA = {
     readyRun2Title: 'Manche 1 terminée — Fais la Manche 2 pour finir !',
     readyRun2Text: "Tu dois terminer 2 manches pour compléter l'activité et débloquer ta Fiche Capture d'Écran pour ton journal itslearning.",
     startRun2Btn: 'Démarrer la Manche 2 →',
+    lockedDiaryBtn: "🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d'Écran (itslearning)",
     openDiaryBtn: "📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d'Écran (itslearning)",
     playAgainBtn: '🔄 Jouer une autre manche',
     sidelineScoutBtn: '👀 Observation 20s',
@@ -117,7 +118,7 @@ window.FR_DATA = {
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
         <li>• <strong>Maintien de 3 secondes :</strong> Tenir chaque figure collective immobile <strong>3 secondes</strong> (la FIG retire −0,3 par seconde manquante !).</li>
         <li>• <strong>Contre-Tension vs Contre-Équilibre :</strong> <strong>Contre-Tension</strong> = tirer vers l'extérieur par les poignets ; <strong>Contre-Équilibre</strong> = pousser l'un contre l'autre vers l'intérieur.</li>
-        <li>• <strong>Montage &amp; Démontage :</strong> Toujours monter <strong>de bas en haut</strong> et démonter <strong>de haut en bas</strong>. Symétrie, lignes propres et contrastes de niveaux valent mieux qu'une tour instable !</li>
+        <li>• <strong>Montage &amp; Démontage :</strong> Toujours monter <strong>de bas en haut</strong> et démonter <strong>de haut en bas</strong>. Bon gainage, tête haute, bras extérieurs levés et maintien calme de 3 secondes valent mieux qu'une tour instable !</li>
       </ul>
     </div>
 
@@ -131,7 +132,7 @@ window.FR_DATA = {
         </div>
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-        <li>• <strong>Exigences 8e :</strong> <strong>2 à 10 élèves</strong> par groupe, chanson non explicite de <strong>3 à 5 minutes</strong>, équilibres individuels et de groupe (<strong>chacun dans un équilibre de groupe</strong>), liaisons fluides et <strong>figure optionnelle au trampoline</strong>.</li>
+        <li>• <strong>Exigences 8e :</strong> <strong>2 à 10 élèves</strong> par groupe, chanson non explicite de <strong>3 à 5 minutes</strong>, équilibres individuels et de groupe (<strong>chacun dans un équilibre de groupe</strong>), liaisons fluides et <strong>figure optionnelle au mini-tramp</strong>.</li>
         <li>• <strong>Note &amp; Artistique (FIG 2025–2028) :</strong> Évalué sur <strong>Performance, Participation &amp; Collaboration</strong>. Entrée naturelle, expression authentique, synchro, effets en canon et changements de formations sur la musique !</li>
       </ul>
     </div>
@@ -199,7 +200,7 @@ window.FR_DATA = {
     rs05: {
       badge: 'Prises Sûres',
       prompt: 'Pour saisir un partenaire lors d\'un porté ou d\'une contre-tension, quelle prise est BEAUCOUP plus sûre que d\'accrocher seulement les doigts ?',
-      options: ['Prise poignet-poignet (« prise en bracelet »)', 'Accrocher uniquement deux doigts', 'Attraper le tissu du T-shirt', 'Croiser seulement les pouces'],
+      options: ['Prise poignet-poignet (en bracelet)', 'Accrocher uniquement deux doigts', 'Attraper le tissu lâche du T-shirt', 'Croiser seulement les deux pouces'],
       tip: 'La prise poignet-poignet verrouille solidement les avant-bras ensemble et empêche les mains de glisser !',
       takeaway: 'la prise poignet-poignet est beaucoup plus sûre et solide que d\'accrocher les doigts ou les vêtements'
     },
@@ -213,7 +214,7 @@ window.FR_DATA = {
     rs07: {
       badge: 'Alignement du Porteur',
       prompt: 'Pour former une table solide à quatre pattes, comment doivent être alignés tes bras, tes cuisses et ton dos ?',
-      options: ['Bras tendus sous les épaules, genoux sous les hanches, dos plat gainé', 'Coudes pliés et ventre relâché', 'Mains très loin devant', 'Dos creusé et tête rentrée'],
+      options: ['Bras tendus sous les épaules, dos plat gainé', 'Coudes pliés, genoux écartés et ventre creusé', 'Mains tendues très loin devant comme un toboggan', 'Tête rentrée vers le sol avec le dos tout rond'],
       tip: 'Empile les articulations comme des pieds de table : poignets sous les épaules, genoux sous les hanches et dos plat gainé !',
       takeaway: 'un porteur en table empile poignets sous les épaules et genoux sous les hanches avec un dos plat gainé'
     },
@@ -227,14 +228,14 @@ window.FR_DATA = {
     rs09: {
       badge: 'Descentes Sûres',
       prompt: 'Comment un voltigeur doit-il descendre en sécurité des cuisses ou des épaules d\'un porteur à la fin d\'une figure ?',
-      options: ['Descendre avec contrôle, aidé du porteur/pareur, en fléchissant les genoux', 'Sauter en arrière sans prévenir', 'Atterrir jambes tendues verrouillées', 'Pousser sur la tête du porteur'],
+      options: ['Descendre contrôlé avec aide, genoux fléchis', 'Sauter en arrière sans prévenir le porteur', 'Tomber sec sur les jambes tendues et bloquées', 'Pousser sur la tête du porteur pour sauter haut'],
       tip: 'Ne jamais sauter sans prévenir ! Communique, garde le contact avec le porteur ou le pareur et amortis genoux fléchis.',
       takeaway: 'une descente sûre est annoncée, contrôlée avec l\'aide du porteur ou pareur, et amortie genoux fléchis'
     },
     rs10: {
       badge: 'Technique Voltigeur',
       prompt: 'Pourquoi est-ce un mythe de croire qu\'un bon VOLTIGEUR doit simplement être la personne la plus légère du groupe ?',
-      options: ['Le voltigeur a besoin d\'un fort gainage, d\'équilibre et de contrôle', 'Le voltigeur ne fait aucun effort musculaire', 'Le voltigeur doit rester tout mou', 'Seuls les porteurs ont besoin de gainage'],
+      options: ['Un voltigeur doit avoir gainage et équilibre', 'Un voltigeur ne fait presque aucun effort musculaire', 'Un voltigeur doit rester mou comme une poupée de chiffon', 'Seuls les porteurs au sol ont besoin de gainage'],
       tip: 'Un voltigeur relâché paraît deux fois plus lourd ! Un gainage solide et un corps tendu rendent le porté stable et facile.',
       takeaway: 'un bon voltigeur s\'appuie sur le gainage, l\'équilibre et la maîtrise corporelle, pas seulement sur un poids léger'
     },
@@ -283,14 +284,14 @@ window.FR_DATA = {
     bp05: {
       badge: 'Figures à Deux',
       prompt: 'Dans une PYRAMIDE EN PLANCHE (Plank Pyramid), le porteur est allongé sur le dos, genoux pliés et pieds à plat au sol. Où le voltigeur pose-t-il les mains ?',
-      options: ['Sur les genoux (ou chevilles) du porteur en planche gainée', 'Sur le ventre du porteur', 'Sur le visage du porteur', 'Derrière son propre dos'],
+      options: ['Sur les genoux ou tibias du porteur en planche', 'À plat directement sur le ventre du porteur', 'En équilibre sur le visage ou la tête du porteur', 'Croisées dans le bas de son propre dos'],
       tip: 'Dans la Plank Pyramid, les jambes pliées du porteur forment des piliers solides pour la planche tendue du voltigeur !',
       takeaway: 'dans une pyramide en planche, les genoux pliés du porteur forment des piliers stables pour la planche du voltigeur'
     },
     bp06: {
       badge: 'Hauteur Sûre',
       prompt: 'L\'illustration du cours montre une pyramide à 4 étages, mais en vrai cours d\'EPS, pourquoi limite-t-on la hauteur (généralement 2 niveaux) avec des pareurs ?',
-      options: ['Pour éviter les chutes de haut et ne pas surcharger les porteurs', 'Parce que les pyramides hautes sont invisibles', 'Parce que la musique s\'arrête', 'Parce que les pareurs ne comptent que jusqu\'à 2'],
+      options: ['Limite les chutes & protège les porteurs', 'Les grandes pyramides sont invisibles en salle', 'La musique s\'arrête si on monte trop haut', 'Les pareurs ne peuvent compter au-delà de deux'],
       tip: 'Les dessins donnent des idées créatives, mais en EPS on reste sur des hauteurs sûres et parées pour protéger les dos et éviter les chutes !',
       takeaway: 'en EPS, on limite la hauteur des pyramides avec des pareurs pour éviter les chutes graves et la surcharge'
     },
@@ -304,23 +305,23 @@ window.FR_DATA = {
     bp08: {
       badge: 'Statique vs Dynamique',
       prompt: 'En gymnastique acrobatique (FIG), quelle est la différence entre un élément d\'ÉQUILIBRE (statique) et un élément DYNAMIQUE ?',
-      options: ['Équilibre = maintien statique 3 s ; Dynamique = envol/réception', 'Équilibre = courir vite ; Dynamique = dormir', 'Équilibre = solo ; Dynamique = 10 personnes', 'Aucune différence'],
-      tip: 'Les éléments statiques montrent force, souplesse et maintien de 3 secondes ; les dynamiques incluent envols, impulsions ou trampoline !',
+      options: ['Équilibre = maintien 3 s ; Dynamique = envol/catch', 'Équilibre = courir vite ; Dynamique = dormir au tapis', 'Équilibre = solo uniquement ; Dynamique = 10 élèves', 'Il n\'y a absolument aucune différence entre les deux'],
+      tip: 'Les éléments statiques mettent en valeur la force, la souplesse et les maintiens de 3 secondes ; les éléments dynamiques incluent envols, rattrapages ou figures optionnelles au mini-tramp !',
       takeaway: 'les éléments statiques valorisent le maintien de 3 secondes tandis que les dynamiques impliquent un envol ou une impulsion'
     },
     bp09: {
       badge: 'Règle FIG 2025–2028',
       prompt: 'Dans le Code de Pointage FIG 2025–2028, quelle pénalité s\'applique si un groupe ne tient un équilibre de 3 secondes que 1 seconde ?',
-      options: ['Pénalité de temps (−0,3 par seconde manquante = −0,6)', 'Bonus de +1,0 pour la vitesse', 'Aucune pénalité', 'Disqualification immédiate'],
+      options: ['Pénalité de temps (−0,3/s = −0,6 pt)', 'Bonus de +1,0 point pour la rapidité', 'Aucune pénalité si la forme est propre', 'Disqualification immédiate de la compétition'],
       tip: 'Raccourcir un maintien de 3 secondes coûte −0,3 par seconde manquante en FIG — prends le temps de compter 3 secondes pleines !',
       takeaway: 'dans le Code FIG 2025–2028, chaque seconde manquante sur un maintien de 3 s entraîne une pénalité de −0,3'
     },
     bp10: {
       badge: 'Impact Visuel',
-      prompt: 'Comment un groupe de 6 élèves peut-il rendre une pyramide SÛRE et peu haute spectaculaire pour le Gala ?',
-      options: ['Symétrie, niveaux variés, bras/jambes tendus et maintien net', 'Empiler les 6 personnes sur un seul porteur', 'Tourner la pyramide face au mur du fond', 'S\'effondrer après 0,5 seconde'],
-      tip: 'La symétrie, les contrastes de niveaux (bas/moyen/haut), les lignes tendues et un maintien net de 3 s impressionnent bien plus qu\'une tour instable !',
-      takeaway: 'symétrie, contraste des niveaux, lignes tendues et maintien de 3 s rendent une pyramide sûre très spectaculaire'
+      prompt: 'Comment un groupe de 6 élèves peut-il rendre une pyramide basse et SÛRE vraiment impressionnante devant le jury du Gala ?',
+      options: ['Gainage solide, tête haute, bras extérieurs levés & calme', 'Empiler les 6 élèves verticalement sur un seul porteur', 'Tourner le dos au public en bavardant pendant le maintien', 'Garder les genoux fléchis et descendre après une demi-seconde'],
+      tip: 'Même une pyramide basse et sûre impressionne le Gala quand tout le monde montre un bon gainage, la tête haute (dos proprement cambré si adapté), les bras extérieurs levés et 3 secondes de calme immobile !',
+      takeaway: 'un bon gainage, la tête haute, les bras extérieurs levés et un maintien calme de 3 secondes rendent une pyramide sûre impressionnante'
     },
     bp11: {
       badge: 'Piège !',
@@ -332,7 +333,7 @@ window.FR_DATA = {
     bp12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle affirmation sur le démontage d\'une pyramide est FAUSSE ?',
-      options: ['Les porteurs se relèvent et partent avant que le voltigeur descende', 'Les voltigeurs descendent en premier pendant que les porteurs restent fixes', 'Chacun communique avant de casser la figure', 'Les pareurs restent vigilants jusqu\'au retour au sol'],
+      options: ['Les porteurs partent avant le voltigeur', 'Les voltigeurs descendent d\'abord, porteurs fixes', 'Chacun communique avant de casser l\'équilibre', 'Les pareurs restent vigilants jusqu\'au sol'],
       tip: 'Les porteurs ne doivent JAMAIS bouger tant que le voltigeur est encore en haut — rester solide jusqu\'au retour au sol !',
       takeaway: 'les porteurs doivent rester parfaitement fixes jusqu\'à ce que le voltigeur soit redescendu au sol'
     },
@@ -347,34 +348,34 @@ window.FR_DATA = {
       badge: 'Choisis Deux',
       prompt: 'Selon les consignes d\'Acrosport 8e, sélectionne DEUX éléments obligatoires dans votre routine.',
       options: ['Équilibres individuels et de groupe (chacun dans un équilibre de groupe)', 'Mouvements reliés sur une chanson non explicite', 'Une chanson à paroles explicites', 'Au moins 5 saltos arrière chacun'],
-      tip: 'Votre routine inclut équilibres individuels et de groupe (avec CHAQUE membre impliqué), déplacements en musique non explicite et une figure optionnelle au trampoline !',
+      tip: 'L\'enchaînement doit inclure des équilibres individuels et de groupe (CHACUN dans une pyramide), des liaisons sur une chanson non explicite, plus une figure optionnelle au mini-tramp !',
       takeaway: 'la routine de 8e inclut obligatoirement équilibres individuels et de groupe (chacun impliqué) et mouvements sur musique appropriée'
     },
     ra03: {
       badge: 'Critères de Note',
       prompt: 'En Acrosport Niveau 8, quels TROIS piliers déterminent votre note finale ?',
-      options: ['Performance, Participation & Collaboration', 'Vitesse de course, taille et marque de chaussures', 'Uniquement la hauteur du saut', 'Une dictée écrite seulement'],
+      options: ['Performance, Participation & Collaboration', 'Vitesse de course, Taille & Marque de baskets', 'Uniquement celui qui fait le plus haut salto', 'Un contrôle écrit d\'orthographe en fin de cycle'],
       tip: 'Votre note reflète votre Performance, votre Participation et votre Collaboration tout au long du projet !',
       takeaway: 'la note d\'Acrosport de 8e repose sur la Performance, la Participation et la Collaboration'
     },
     ra04: {
       badge: 'Réflexe Rapide',
-      prompt: 'Dans la routine d\'Acrosport Niveau 8, inclure une figure au TRAMPOLINE est-il obligatoire ou OPTIONNEL ?',
+      prompt: 'Dans l\'enchaînement d\'Acrosport de 8e, inclure une figure au MINI-TRAMP est-il obligatoire ou OPTIONNEL ?',
       options: ['Optionnel — super bonus créatif', 'Obligatoire pour chaque élève'],
-      tip: 'La figure au trampoline est OPTIONNELLE — intégrez-la si elle s\'accorde bien à votre chorégraphie en toute sécurité !',
-      takeaway: 'la figure sur le trampoline est optionnelle dans la routine d\'Acrosport de 8e'
+      tip: 'La figure au mini-tramp est OPTIONNELLE — ajoute-la seulement si elle enrichit ta chorégraphie en toute sécurité !',
+      takeaway: 'inclure une figure au mini-tramp dans l\'enchaînement d\'Acrosport de 8e est optionnel'
     },
     ra05: {
       badge: 'Fluidité Chorégraphique',
       prompt: 'Comment un bon groupe relie-t-il une pyramide à la suivante au lieu de marcher maladroitement sur le tapis ?',
-      options: ['Transitions créatives : roulades, roues, vagues en canon & pas rythmés', 'S\'arrêter pour discuter 10 secondes', 'Courir au hasard en rond', 'Couper la musique entre chaque figure'],
+      options: ['Roulades, roues, effets en canon & pas dansés', 'S\'arrêter complètement pour discuter dix secondes', 'Courir au hasard en rond autour du tapis', 'Couper la musique entre chaque nouvelle figure'],
       tip: 'Des liaisons fluides — roulades synchronisées, roues, effets en canon ou pas dansés — transforment les figures en vrai spectacle !',
       takeaway: 'les transitions créatives (roulades, roues, effets en canon, pas rythmés) donnent de la fluidité à la routine'
     },
     ra06: {
       badge: 'Musicalité',
       prompt: 'Comment votre groupe peut-il utiliser la MUSIQUE (3 à 5 min) pour marquer les juges du Gala ?',
-      options: ['Placer les grandes pyramides sur les refrains/temps forts et suivre le tempo', 'Ignorer totalement la musique', 'Choisir une chanson à paroles explicites', 'Lancer deux chansons en même temps'],
+      options: ['Caler les pyramides sur le refrain & le tempo', 'Ignorer la musique comme un simple bruit de fond', 'Choisir un morceau avec des paroles explicites', 'Lancer deux musiques différentes en même temps'],
       tip: 'Synchroniser l\'apogée d\'une pyramide ou un saut collectif avec le refrain ou un temps fort musical crée un vrai effet « waouh » !',
       takeaway: 'caler les pyramides et mouvements synchronisés sur les temps forts et le rythme de la musique valorise l\'artistique'
     },
@@ -388,42 +389,42 @@ window.FR_DATA = {
     ra08: {
       badge: 'Outils Chorégraphiques',
       prompt: 'En chorégraphie, qu\'est-ce qu\'un effet en « CANON » (ou effet domino) dans un groupe de 6 élèves ?',
-      options: ['Réaliser le même mouvement l\'un après l\'autre en vague rythmée', 'Faire chacun un mouvement au hasard', 'Rester immobile en ligne droite', 'Quitter tous le tapis'],
+      options: ['Même mouvement enchaîné en vague décalée', 'Chacun fait un geste totalement différent au hasard', 'Rester figé en ligne droite sans bouger', 'Les six élèves quittent le tapis en même temps'],
       tip: 'Un canon — comme une vague de roues, de sauts ou de poses décalées d\'un temps — est très fluide et visuel !',
       takeaway: 'un canon enchaîne le même mouvement l\'un après l\'autre en vague rythmée pour un fort impact visuel'
     },
     ra09: {
       badge: 'Nouveauté FIG 2025–2028',
       prompt: 'Quelle règle du Code FIG 2025–2028 rejoint exactement notre règle CDL selon laquelle « chaque membre doit participer à un équilibre de groupe » ?',
-      options: ['Tous les partenaires doivent être activement impliqués (y compris en aide à la réception)', 'Un membre peut rester assis toute la routine', 'Seul le plus grand doit passer', 'Les pareurs sont interdits en musique'],
+      options: ['Tous les partenaires actifs dans les figures', 'Un partenaire peut rester assis tout le passage', 'Seul le plus grand porteur doit rester sur le tapis', 'Les pareurs sont interdits dans les routines en musique'],
       tip: 'Le CDL comme le Code FIG 2025–2028 exigent que TOUS les membres participent activement aux figures collectives !',
       takeaway: 'le CDL et le Code FIG 2025–2028 exigent l\'implication active de tous les membres dans les éléments de groupe'
     },
     ra10: {
       badge: 'Espace & Formations',
       prompt: 'Pourquoi les meilleures routines changent-elles de FORMATIONS (en V → diagonale → cercle → pyramide finale) sur une chanson de 3 à 5 min ?',
-      options: ['Pour occuper tout l\'espace et captiver visuellement le public', 'Pour perdre ses propres coéquipiers', 'Pour raccourcir la chanson', 'Pour éviter de tenir les équilibres'],
+      options: ['Utilise tout l\'espace & captive le public', 'Embrouille ses propres coéquipiers en plein passage', 'Permet de raccourcir la durée de la musique', 'Évite d\'avoir à tenir les équilibres trois secondes'],
       tip: 'Varier les formations, les directions et les niveaux (bas, moyen, haut) rend une routine de 3–5 minutes dynamique et captivante !',
       takeaway: 'varier les formations, directions et niveaux exploite tout l\'espace et captive le public'
     },
     ra11: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quel choix de chanson ou de routine NE RESPECTE PAS les consignes de 8e ?',
-      options: ['Une chanson de 45 secondes à paroles explicites', 'Une musique appropriée de 4 minutes', 'Un groupe de 7 où chacun participe à une pyramide', 'Ajouter un saut optionnel propre au trampoline'],
+      options: ['Une chanson de 45 secondes avec paroles explicites', 'Une chanson pop ou bande-son propre de 4 minutes', 'Un groupe de 6 élèves tous dans une pyramide', 'Ajouter un saut propre et optionnel au mini-tramp'],
       tip: 'La chanson doit durer entre 3 et 5 minutes et avoir des paroles strictement non explicites !',
       takeaway: 'la musique en Acrosport 8e doit durer 3 à 5 minutes et être strictement non explicite'
     },
     ra12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle habitude artistique est DÉCONSEILLÉE par le Code FIG 2025–2028 ?',
-      options: ['Le play-back exagéré et les grimaces agressives', 'Les mouvements synchronisés du groupe', 'Une entrée et une fin naturelles et assurées', 'Adapter la chorégraphie à l\'ambiance musicale'],
+      options: ['Play-back exagéré & grimaces agressives', 'Mouvements synchronisés à travers tout le groupe', 'Entrée naturelle, confiante et final bien tenu', 'Chorégraphie accordée à l\'ambiance de la musique'],
       tip: 'Le Code FIG 2025–2028 déconseille les grimaces exagérées et le play-back — privilégiez une expression naturelle et l\'unité !',
       takeaway: 'le Code FIG 2025–2028 déconseille le play-back et les grimaces excessives au profit d\'une expression authentique'
     },
     ct01: {
       badge: 'Signaux Verbaux',
       prompt: 'Avant qu\'un voltigeur monte sur un porteur ou déclenche un porté, que doit TOUJOURS faire le groupe ?',
-      options: ['Vérifier que tout le monde est prêt et compter (« Prêts ? 1, 2, 3 ! »)', 'Monter par surprise sans prévenir', 'Rester totalement silencieux', 'Laisser chacun deviner le moment'],
+      options: ['Vérifier & compter (« Prêts ? 1, 2, 3 ! »)', 'Grimper soudainement pour faire une surprise', 'Rester totalement silencieux du début à la fin', 'Laisser chacun deviner quand il faut porter'],
       tip: 'Des signaux verbaux clairs (« Prêts ? 1, 2, 3, monte ! » et « On descend ! ») garantissent que porteurs et pareurs sont prêts !',
       takeaway: 'des signaux verbaux clairs et un décompte synchronisent les montages, maintiens et descentes en sécurité'
     },
@@ -437,14 +438,14 @@ window.FR_DATA = {
     ct03: {
       badge: 'Collaboration',
       prompt: 'Dans un projet d\'Acrosport de 3 à 5 min jusqu\'à 10 élèves, comment un groupe collaboratif gère-t-il des niveaux variés ?',
-      options: ['Répartir les rôles selon les forces de chacun pour que tous brillent', 'Laisser seulement les 2 meilleurs tout faire', 'Écarter les élèves moins à l\'aise', 'Se disputer pendant toute la répétition'],
+      options: ['Adapter les rôles aux forces de chacun', 'Faire tout réaliser par les deux meilleurs gymnastes', 'Laisser les élèves moins à l\'aise hors du tapis', 'Se disputer jusqu\'à la fin du temps de répétition'],
       tip: 'Un bon groupe combine les talents (porteurs, voltigeurs, pareurs, danseurs, chorégraphes) pour que chacun ait un vrai rôle !',
       takeaway: 'une bonne collaboration adapte les rôles aux forces de chacun pour valoriser tout le groupe'
     },
     ct04: {
       badge: 'Confiance Progressive',
       prompt: 'Pourquoi les professeurs demandent-ils de maîtriser d\'abord des figures BASSES au sol avant de tenter des pyramides en hauteur ?',
-      options: ['Pour bâtir la confiance, les prises et le timing en sécurité', 'Parce que les pyramides hautes sont ennuyeuses', 'Les tapis ne servent qu\'au sol', 'Les figures basses ne demandent pas d\'équipe'],
+      options: ['Construit confiance, prises & timing', 'Les pyramides hautes sont trop simples sur scène', 'Les tapis ne protègent que les figures très basses', 'Les figures au sol ne demandent aucun travail d\'équipe'],
       tip: 'Maîtriser d\'abord les figures basses et contre-tensions construit la confiance, le gainage et la synchronisation nécessaires !',
       takeaway: 'commencer par des figures basses développe la confiance, le gainage et le timing avant de monter plus haut'
     },
@@ -458,21 +459,21 @@ window.FR_DATA = {
     ct06: {
       badge: 'Résolution de Conflit',
       prompt: 'Deux coéquipiers ne sont pas d\'accord sur la chanson ou la pyramide finale. Quelle est la démarche la plus collaborative ?',
-      options: ['Tester brièvement les deux idées en sécurité, combiner ou voter', 'Quitter le tapis et refuser de participer', 'Laisser celui qui crie le plus fort décider', 'Se séparer en groupes d\'une seule personne'],
+      options: ['Tester en sécurité, puis voter ou combiner', 'Quitter le tapis et refuser de participer au groupe', 'Laisser celui qui crie le plus fort tout décider', 'Séparer toute l\'équipe en passages individuels'],
       tip: 'Tester les propositions en sécurité puis combiner ou voter maintient tout le monde impliqué et améliore la note de Collaboration !',
       takeaway: 'tester les idées en sécurité, écouter chacun et trouver un compromis renforce la collaboration'
     },
     ct07: {
       badge: 'Gestion d\'Erreur au Gala',
       prompt: 'Pendant votre passage devant les juges du Gala, un équilibre vacille et redescend 1 seconde trop tôt. Quelle est la meilleure réaction ?',
-      options: ['Rester calme, sourire et enchaîner avec fluidité sur la suite', 'Se figer et se disputer sur le tapis', 'Quitter la salle en pleine musique', 'Couper la musique et accuser le voltigeur'],
+      options: ['Rester calme & enchaîner avec fluidité', 'Paniquer sur place et se disputer sur le tapis', 'Quitter le praticable en plein milieu du morceau', 'Couper la musique et accuser le voltigeur devant tous'],
       tip: 'Même les champions du monde ont parfois un déséquilibre ! Garder son calme, sourire et reprendre le rythme préserve la note artistique.',
       takeaway: 'si une figure vacille en représentation, garder son calme et enchaîner proprement protège la prestation'
     },
     ct08: {
       badge: 'Synchro Discrète',
       prompt: 'Comment un groupe reste-t-il parfaitement synchronisé sur 3 à 5 minutes sans crier les décomptes devant le public ?',
-      options: ['Utiliser les repères musicaux (paroles/temps forts) et des signaux discrets', 'Regarder sa montre connectée', 'Hurler « UN ! DEUX ! TROIS ! » très fort', 'Regarder un autre groupe'],
+      options: ['Repères musicaux & comptes chuchotés', 'Regarder sa montre connectée en pleine pyramide', 'Crier « UN ! DEUX ! TROIS ! » à plein volume', 'Observer un autre groupe à l\'autre bout du gymnase'],
       tip: 'Caler les montages et descentes sur des repères précis de la musique avec des signaux discrets rend la prestation très pro !',
       takeaway: 's\'appuyer sur des repères musicaux et des signaux discrets assure une synchronisation fluide'
     },
@@ -486,7 +487,7 @@ window.FR_DATA = {
     ct10: {
       badge: 'Plan B Sécurisé',
       prompt: 'Un coéquipier est absent le jour de l\'évaluation pour votre routine à 6. Quelle est la solution la plus intelligente et sûre ?',
-      options: ['Adapter les formations et simplifier en sécurité à l\'échauffement', 'Tenter la même pyramide avec un porteur manquant', 'Refuser de passer', 'Faire entrer un spectateur non préparé'],
+      options: ['Adapter et simplifier en sécurité à l\'échauffement', 'Tenter exactement la même pyramide sans un porteur', 'Refuser complètement de passer le jour du Gala', 'Demander à un spectateur non formé de monter à froid'],
       tip: 'Ne jamais tenter une pyramide s\'il manque un porteur ou un pareur ! Adapter proprement à 5 montre maturité et esprit d\'équipe.',
       takeaway: 'en cas d\'absence d\'un coéquipier, il faut adapter les figures en sécurité plutôt que de manquer d\'un porteur ou pareur'
     },
@@ -507,7 +508,7 @@ window.FR_DATA = {
     sw01: {
       badge: 'Physique des Pyramides',
       prompt: 'Pourquoi une pyramide avec PLUS de porteurs en bas et MOINS de voltigeurs en haut est-elle beaucoup plus stable (Physique) ?',
-      options: ['Elle offre une base d\'appui plus large et un centre de gravité plus bas', 'Elle réduit la gravité dans le gymnase', 'Elle rend la musique plus forte', 'Elle supprime la résistance de l\'air'],
+      options: ['Base d\'appui large & centre de gravité bas', 'Diminue l\'attraction de la gravité dans la salle', 'Rend le volume de la musique beaucoup plus fort', 'Supprime la résistance de l\'air autour des tapis'],
       tip: 'Une base d\'appui large au sol garde le centre de gravité du groupe bas et stable — comme en architecture !',
       takeaway: 'plus de porteurs en bas élargit la base d\'appui et abaisse le centre de gravité, rendant la pyramide stable'
     },
@@ -535,14 +536,14 @@ window.FR_DATA = {
     sw05: {
       badge: 'Biomécanique',
       prompt: 'Dans une contre-tension (Panneau 1) où deux partenaires se penchent en arrière, pourquoi doivent-ils tirer avec une force ÉGALE (Physique) ?',
-      options: ['Des forces opposées égales maintiennent le centre de gravité stable', 'Un seul partenaire a besoin de tirer', 'La gravité disparaît', 'Des forces inégales stabilisent la figure'],
+      options: ['Tractions égales & centre de gravité stable', 'Une seule personne tire pendant que l\'autre reste droite', 'La gravité cesse d\'agir également sur les partenaires', 'Des forces inégales rendent toujours l\'équilibre facile'],
       tip: 'Troisième loi de Newton en action ! Des forces de traction égales et opposées s\'équilibrent pour empêcher la chute.',
       takeaway: 'des forces de traction égales et opposées en contre-tension stabilisent les deux partenaires (3e loi de Newton)'
     },
     sw06: {
       badge: 'Sport International',
-      prompt: 'Quelles CINQ catégories officielles existent en gymnastique acrobatique internationale (FIG) ?',
-      options: ['Duo F, Duo H, Duo Mixte, Trio F (3), Quatuor H (4)', 'Solo Femme et Solo Homme uniquement', 'Équipes de 11 contre 11 avec ballon', 'Uniquement des Duos Mixtes'],
+      prompt: 'Quelles catégories officielles existent en gymnastique acrobatique internationale (FIG) ?',
+      options: ['Duo Femmes, Duo Hommes, Duo Mixte, Groupe Femmes, Groupe Hommes', 'Solo Femmes au sol, Solo Hommes au sol et Solo Mixte uniquement', 'Grandes équipes de 11 contre 11 avec un ballon sur grand terrain', 'Uniquement des Duos Mixtes et des équipes synchronisées de 10'],
       tip: 'La FIG organise 5 catégories officielles : Duo féminin, Duo masculin, Duo mixte, Trio féminin (3) et Quatuor masculin (4) !',
       takeaway: 'la gymnastique acrobatique FIG compte 5 catégories : Duos F/H/Mixte, Trio féminin (3) et Quatuor masculin (4)'
     },
@@ -556,14 +557,14 @@ window.FR_DATA = {
     sw08: {
       badge: 'Mondiaux 2026',
       prompt: 'En septembre 2026, quelle ville côtière italienne a accueilli les 30e Championnats du Monde FIG de gymnastique acrobatique ?',
-      options: ['Pesaro, Italie', 'Zurich, Suisse', 'Sydney, Australie', 'Toronto, Canada'],
+      options: ['Pesaro', 'Zurich', 'Sydney', 'Toronto'],
       tip: 'Pesaro (Italie) a accueilli les 30e Mondiaux de gymnastique acrobatique en septembre 2026 (et les Championnats d\'Europe en 2027) !',
       takeaway: 'Pesaro en Italie a accueilli les 30e Championnats du Monde FIG de gymnastique acrobatique en septembre 2026'
     },
     sw09: {
       badge: 'Maths & Musique',
       prompt: 'Votre chanson dure 4 minutes (240 secondes). Si vous placez 4 grandes pyramides régulièrement espacées, tous les combien de temps apparaît une pyramide (Maths) ?',
-      options: ['Toutes les 60 secondes (1 par minute)', 'Toutes les 10 secondes', 'Toutes les 4 minutes', 'Toutes les 15 secondes'],
+      options: ['Toutes les 60 secondes', 'Toutes les 10 secondes', 'Toutes les 4 minutes', 'Toutes les 15 secondes'],
       tip: '240 secondes ÷ 4 pyramides = 60 secondes par séquence — idéal pour alterner transitions et figures individuelles !',
       takeaway: 'répartir 4 grandes pyramides sur 4 minutes donne environ une pyramide par minute avec des transitions entre elles'
     },
@@ -584,7 +585,7 @@ window.FR_DATA = {
     sw12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle affirmation sur la gymnastique acrobatique dans le monde est FAUSSE ?',
-      options: ['C\'est déjà une épreuve officielle des Jeux Olympiques d\'été', 'C\'est un sport phare des Jeux Mondiaux (World Games) et Mondiaux FIG', 'Pesaro (Italie) a accueilli les Mondiaux 2026', 'Elle compte 5 catégories officielles en duo et groupe'],
+      options: ['C\'est déjà une discipline des JO d\'été', 'C\'est un sport phare des Jeux Mondiaux et Mondiaux FIG', 'Pesaro, en Italie, a accueilli les Mondiaux 2026', 'Elle compte 5 catégories officielles en duo et groupe'],
       tip: 'La gymnastique acrobatique brille aux Jeux Mondiaux (World Games), aux Mondiaux FIG et aux JO de la Jeunesse, mais n\'est pas encore aux JO d\'été !',
       takeaway: 'la gymnastique acrobatique est un sport phare des Jeux Mondiaux et des Mondiaux FIG, mais pas encore des JO d\'été'
     }
