@@ -209,7 +209,7 @@
               Floor Hockey (Unihockey)
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,13 +426,13 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -484,7 +484,7 @@
         <!-- Clear Instruction Banner -->
         <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
           <span class="text-xl shrink-0">🎯</span>
-          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
         </div>
 
         <!-- 1. Gated Student Name Box (Starts EMPTY) -->
@@ -574,14 +574,14 @@
           ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
           <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
   <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
       <!-- Compact CDL Header Bar -->
@@ -728,7 +728,7 @@
             <span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#004587] border border-sky-200 font-bold text-xs">🔬 Low Friction &amp; 26 Holes</span>
           </div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-            <li>• <strong>Hockey Cousins:</strong> <strong>Shinty</strong> (Scotland, curved wooden <em>caman</em>), <strong>Hurling</strong> (Ireland, <em>hurley</em> &amp; <em>sliotar</em>), and <strong>Underwater Hockey / Octopush</strong> (pool bottom with short pushers).</li>
+            <li>• <strong>Hockey Cousins:</strong> <strong>Shinty</strong> (Scotland, curved wooden <em>caman</em>), <strong>Hurling</strong> (Ireland, <em>hurley</em> &amp; <em>sliotar</em>), <strong>Underwater Hockey / Octopush</strong> (pool bottom), and <strong>Unicycle Hockey</strong> (tiny base of support on one wheel!).</li>
             <li>• <strong>Science &amp; Maths:</strong> Smooth gym floors = <strong>low friction</strong>; <strong>26 holes</strong> cut air drag; board passes use <strong>angle of incidence = angle of reflection</strong>.</li>
             <li>• <strong>PE Transfer:</strong> Triangles, open space, and goal-side defending transfer straight to <strong>Football, Basketball &amp; Benchball</strong>.</li>
           </ul>
@@ -750,7 +750,7 @@
           </div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
             <li>• <strong>1960s–70s Roots:</strong> Unihockey/Floorball developed in <strong>Sweden &amp; Switzerland</strong> as a fast indoor alternative to ice hockey; the "Big Four" are Sweden, Finland, Czechia &amp; Switzerland.</li>
-            <li>• <strong>Swiss Ice Hockey:</strong> Packed Swiss National League arenas, IIHF World Championship silver medals, and Swiss NHL stars (Josi, Hischier, Fiala).</li>
+            <li>• <strong>Swiss Ice Hockey:</strong> Packed Swiss National League arenas, IIHF World Championship medals, and Swiss NHL stars (Josi, Hischier, Fiala).</li>
             <li>• <strong>For Everyone:</strong> Low-cost indoor gear supports mixed-gender play and <strong>Wheelchair Floorball</strong>.</li>
           </ul>
         </div>
@@ -828,84 +828,70 @@
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. SKILLS & TECHNIQUE (4E, 4M, 4H) =====================
-      { id:'sk01', topic:'skills', difficulty:'easy', type:'mcq', badge:'Stick Grip', prompt:'Look at the Floor Hockey stick diagram. Where should your TOP hand be placed to steer the stick?', options:['Zone 1 — at the very top (butt end)','Zone 2 — halfway down the shaft','Zone 3 — right on the curved blade','Directly next to your bottom hand'], answer:0, tip:'Your top hand sits at the butt end (Zone 1) to control and steer the blade, while your bottom hand sits halfway down (Zone 2).', takeaway:'placing your top hand at the butt end of the stick gives you steering control', svg:{ type:'stick_zones' } },
-      { id:'sk02', topic:'skills', difficulty:'easy', type:'mcq', badge:'Stick Grip', prompt:'Look at the Floor Hockey stick diagram. Where should your BOTTOM hand sit for power and balance?', options:['Zone 2 — halfway down the shaft','Zone 1 — touching the top hand','Zone 3 — gripping the plastic blade','Behind your back while dribbling'], answer:0, tip:'Spacing your hands apart (top at Zone 1, bottom at Zone 2) gives you much better leverage for passing and shooting!', takeaway:'placing your bottom hand halfway down the shaft gives power and balance', svg:{ type:'stick_zones' } },
-      { id:'sk03', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In Swiss Floor Hockey (Unihockey), are you allowed to use BOTH sides of the blade (forehand and backhand)?', options:['Yes — both sides','No — flat side only'], answer:0, tip:'Unlike outdoor field hockey, Unihockey lets you use both the forehand and backhand sides of the blade!', takeaway:'in Floor Hockey you can use both the forehand and backhand sides of the blade', svg:null },
-      { id:'sk04', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When stickhandling down the gym, should you glance UP to scan the rink or stare straight down at the ball?', options:['Glance UP to scan','Stare straight down'], answer:0, tip:'Keeping your head up lets you spot open teammates, defenders, and the boards before you run into traffic.', takeaway:'glancing up while stickhandling lets you spot teammates and defenders', svg:null },
-
-      { id:'sk05', topic:'skills', difficulty:'medium', type:'mcq', badge:'Lefty vs Righty', prompt:'Unihockey blades are curved. If you hold a LEFTY stick with your LEFT hand lower on the shaft, which way does the blade curve?', options:['Curves to the right','Curves to the left','Completely straight & flat','Curves upwards like a spoon'], answer:0, tip:'A lefty stick has your left hand lower and the blade curves to the right—cupping the ball nicely on your left side!', takeaway:'a lefty Floor Hockey stick has the left hand lower and the blade curving to the right', svg:{ type:'stick_zones' } },
-      { id:'sk06', topic:'skills', difficulty:'medium', type:'mcq', badge:'Lefty vs Righty', prompt:'If you play with a RIGHTY stick (right hand lower on the shaft), which way should the blade curve?', options:['Curves to the left','Curves to the right','Curves straight backwards','No curve at all'], answer:0, tip:'A righty stick has your right hand lower and the blade curves to the left so you can cradle the ball on your right side.', takeaway:'a righty Floor Hockey stick has the right hand lower and the blade curving to the left', svg:{ type:'stick_zones' } },
-      { id:'sk07', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues for receiving (cushioning) a fast Unihockey pass.', options:['Soften your wrists & give back','Angle the blade slightly over ball','Slap back hard at the ball','Hold the stick with one hand'], answer:[0,1], tip:'Light plastic balls bounce easily! Softening your wrists and tilting the blade slightly over the ball traps it dead.', takeaway:'cushioning a Unihockey pass requires soft wrists and angling the blade slightly over the ball', svg:null },
-      { id:'sk08', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO good habits for accurate PUSH PASSING in Floor Hockey.', options:['Keep blade low on the floor','Follow through toward target','Swing stick above your head','Close your eyes on contact'], answer:[0,1], tip:'A smooth push pass keeps the blade on the floor and points straight at your teammate on the follow-through.', takeaway:'accurate push passing keeps the blade low and follows through toward the target', svg:null },
-
-      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Shooting Cue', prompt:'Why is a WRIST or SWEEP SHOT better than a big overhead slap shot in Middle School Floor Hockey?', options:['Safer, quicker & more accurate','Makes a much louder bang','Lets you lift stick above head','Requires only one hand on stick'], answer:0, tip:'Wrist and sweep shots keep the blade safely below waist height while releasing the ball fast and accurately!', takeaway:'wrist and sweep shots are safer, quicker, and more accurate than big slap shots', svg:null },
-      { id:'sk10', topic:'skills', difficulty:'hard', type:'mcq', badge:'Ball Control', prompt:'When dribbling quickly around a defender, why do players alternate gentle taps between forehand and backhand?', options:['Keeps ball close & protects it','Slows the player down to a walk','Prevents anyone from passing','Breaks the plastic ball faster'], answer:0, tip:'Quick forehand-backhand taps ("cupping" the ball) keep it glued to your blade so you can dodge left or right instantly.', takeaway:'alternating forehand and backhand taps keeps the ball close and protected while dribbling', svg:null },
-      { id:'sk11', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about holding a Floor Hockey stick is FALSE?', options:['Hold both hands together at the top','Top hand sits at the butt end','Bottom hand sits halfway down','Knees stay slightly bent & ready'], answer:0, tip:'Putting both hands together at the top destroys your control and power—always space your hands apart!', takeaway:'spacing your hands apart on the stick gives you control and power', svg:{ type:'stick_zones' } },
-      { id:'sk12', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about shooting in Swiss Floor Hockey is FALSE?', options:['Follow through high above shoulders','Keep your eyes on the target','Transfer weight onto front foot','Keep blade safely below waist'], answer:0, tip:'Following through above your shoulders is dangerous high-sticking—keep that blade low!', takeaway:'keeping your follow-through below waist height prevents dangerous high-sticking', svg:null },
-
+      { id:'sk01', topic:'skills', difficulty:'easy', type:'mcq', badge:'Stick Grip', prompt:'Look at the Floor Hockey stick diagram. Where should your TOP hand be placed to steer the stick?', options:['Zone 1 — at the very top (butt end)', 'Zone 2 — halfway down the shaft', 'Zone 3 — right on the curved blade', 'Directly next to your bottom hand'], answer:0, tip:'Your top hand sits at the butt end (Zone 1) to control and steer the blade, while your bottom hand sits halfway down (Zone 2).', takeaway:'placing your top hand at the butt end of the stick gives you steering control', svg:{ type:'stick_zones' } },
+      { id:'sk02', topic:'skills', difficulty:'easy', type:'mcq', badge:'Stick Grip', prompt:'Look at the Floor Hockey stick diagram. Where should your BOTTOM hand sit for power and balance?', options:['Zone 2 — halfway down the shaft', 'Zone 1 — touching the top hand', 'Zone 3 — gripping the plastic blade', 'Behind your back while dribbling'], answer:0, tip:'Spacing your hands apart (top at Zone 1, bottom at Zone 2) gives you much better leverage for passing and shooting!', takeaway:'placing your bottom hand halfway down the shaft gives power and balance', svg:{ type:'stick_zones' } },
+      { id:'sk03', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In Swiss Floor Hockey (Unihockey), are you allowed to use BOTH sides of the blade (forehand and backhand)?', options:['Yes — both sides', 'No — flat side only'], answer:0, tip:'Unlike outdoor field hockey, Unihockey lets you use both the forehand and backhand sides of the blade!', takeaway:'in Floor Hockey you can use both the forehand and backhand sides of the blade', svg:null },
+      { id:'sk04', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When stickhandling down the court, should you glance UP to scan the rink or stare straight down at the ball?', options:['Glance UP to scan', 'Stare straight down'], answer:0, tip:'Keeping your head up lets you spot open teammates, defenders, and the boards before you run into traffic.', takeaway:'glancing up while stickhandling lets you spot teammates and defenders', svg:null },
+      { id:'sk05', topic:'skills', difficulty:'medium', type:'mcq', badge:'Lefty vs Righty', prompt:'Unihockey blades are curved. When you hold a LEFTY stick with your LEFT hand lower on the shaft, which way does the blade curve?', options:['Curves to the right (same as your left hand)', 'Curves to the left (same as your right hand)', 'Completely straight & flat', 'Curves upwards like a spoon'], answer:0, tip:'A lefty stick has your left hand lower and the blade curves to the right (just like holding up your left hand!)—cupping the ball nicely on your left side!', takeaway:'a lefty Floor Hockey stick has the left hand lower and the blade curving to the right', svg:{ type:'stick_zones' } },
+      { id:'sk06', topic:'skills', difficulty:'medium', type:'mcq', badge:'Lefty vs Righty', prompt:'If you play with a RIGHTY stick (right hand lower on the shaft), which way should the blade curve?', options:['Curves to the left (same as your right hand)', 'Curves to the right (same as your left hand)', 'Curves straight backwards', 'No curve at all'], answer:0, tip:'A righty stick has your right hand lower and the blade curves to the left (just like holding up your right hand!) so you can cradle the ball on your right side.', takeaway:'a righty Floor Hockey stick has the right hand lower and the blade curving to the left', svg:{ type:'stick_zones' } },
+      { id:'sk07', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues for receiving (cushioning) a fast Unihockey pass.', options:['Soften your wrists & give back', 'Angle the blade slightly over ball', 'Slap back hard at the ball', 'Hold the stick with one hand'], answer:[0, 1], tip:'Light plastic balls bounce easily! Softening your wrists and tilting the blade slightly over the ball traps it dead.', takeaway:'cushioning a Unihockey pass requires soft wrists and angling the blade slightly over the ball', svg:null },
+      { id:'sk08', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO good habits for accurate PUSH PASSING in Floor Hockey.', options:['Keep blade low on the floor', 'Follow through toward target', 'Swing stick above your head', 'Close your eyes on contact'], answer:[0, 1], tip:'A smooth push pass keeps the blade on the floor and points straight at your teammate on the follow-through.', takeaway:'accurate push passing keeps the blade low and follows through toward the target', svg:null },
+      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Shooting Cue', prompt:'Why is a WRIST or SWEEP SHOT better than a big overhead slap shot in Middle School Floor Hockey?', options:['Safer, quicker & more accurate', 'Makes a much louder bang', 'Lets you lift stick above head', 'Requires only one hand on stick'], answer:0, tip:'Wrist and sweep shots keep the blade safely below waist height while releasing the ball fast and accurately!', takeaway:'wrist and sweep shots are safer, quicker, and more accurate than big slap shots', svg:null },
+      { id:'sk10', topic:'skills', difficulty:'hard', type:'mcq', badge:'Ball Control', prompt:'When dribbling quickly around a defender, why do players alternate gentle taps between forehand and backhand?', options:['Keeps ball close & protects it', 'Slows the player down to a walk', 'Prevents anyone from passing', 'Breaks the plastic ball faster'], answer:0, tip:'Quick forehand-backhand taps ("cupping" the ball) keep it glued to your blade so you can dodge left or right instantly.', takeaway:'alternating forehand and backhand taps keeps the ball close and protected while dribbling', svg:null },
+      { id:'sk11', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about holding a Floor Hockey stick is FALSE?', options:['Hold both hands together at the top', 'Top hand sits at the butt end', 'Bottom hand sits halfway down', 'Knees stay slightly bent & ready'], answer:0, tip:'Putting both hands together at the top destroys your control and power—always space your hands apart!', takeaway:'spacing your hands apart on the stick gives you control and power', svg:{ type:'stick_zones' } },
+      { id:'sk12', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about shooting in Swiss Floor Hockey is FALSE?', options:['Follow through high above shoulders', 'Keep your eyes on the target', 'Transfer weight onto front foot', 'Keep blade safely below waist'], answer:0, tip:'Following through above your shoulders is dangerous high-sticking—keep that blade low!', takeaway:'keeping your follow-through below waist height prevents dangerous high-sticking', svg:null },
       // ===================== 2. TACTICS & DECISION-MAKING (4E, 4M, 4H) =====================
-      { id:'ta01', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Moving Into Space', prompt:'Your teammate (BALL) is attacking to the right, and two red defenders (X) are blocking the middle. Which numbered spot is the best OPEN SPACE to move into for a pass?', options:['Spot 3','Spot 1','Spot 2','Behind both red defenders'], answer:0, tip:'Spot 3 opens up a clean passing lane away from both red defenders so your teammate can hit you easily!', takeaway:'moving into an open passing lane away from defenders creates an easy pass', svg:{ type:'rink_space' } },
-      { id:'ta02', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after you pass the ball to a teammate in Floor Hockey, should you MOVE into open space or STAND STILL?', options:['Move into open space','Stand still and watch'], answer:0, tip:'"Pass and move" keeps defenders guessing and gives your teammate an instant return option.', takeaway:'passing and moving into open space keeps the attack flowing', svg:null },
-      { id:'ta03', topic:'tactics', difficulty:'easy', type:'mcq', badge:'PE Sweeper Role', prompt:'Since we play Floor Hockey without goalies in PE class, what is the main job of your team\'s SWEEPER?', options:['Stay deep to protect the goal','Chase the ball into the far corner','Stand next to the opponent\'s goal','Never touch the ball at all'], answer:0, tip:'The Sweeper acts as the last line of defence near Zone 2, protecting the goal and clearing danger!', takeaway:'the PE Sweeper stays deep as the last line of defence to protect the goal', svg:{ type:'rink_zones' } },
-      { id:'ta04', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In Swiss Unihockey, can you bounce a pass off the side boards (Zone 1) to get around a defender?', options:['Yes — use the boards!','No — boards are out'], answer:0, tip:'The rink boards are like an extra teammate—banking a pass off the wall is a classic Unihockey move!', takeaway:'bouncing passes off the side boards is a smart way to beat a defender in Unihockey', svg:{ type:'rink_zones' } },
-
-      { id:'ta05', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Passing Triangles', prompt:'Why do coaches encourage Floor Hockey teams to form PASSING TRIANGLES around the ball carrier?', options:['Gives the ball carrier 2 options','Forces everyone into one corner','Stops the sweeper from moving','Makes the rink much smaller'], answer:0, tip:'Triangles always give the player with the ball two angled passing lanes, making it super hard to intercept.', takeaway:'forming passing triangles gives the ball carrier two angled passing options', svg:null },
-      { id:'ta06', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Defending', prompt:'What does defending "GOAL-SIDE" mean when the other team has the ball?', options:['Stay between attacker and your goal','Stand behind the attacker\'s back','Run to the centre dot (Zone 3)','Let the attacker shoot freely'], answer:0, tip:'Staying goal-side blocks the direct path to your goal and forces the attacker toward the outside boards.', takeaway:'defending goal-side means staying between the attacker and your own goal', svg:null },
-      { id:'ta07', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to help a teammate who is carrying the ball.', options:['Move into an open passing lane','Keep your blade on the floor ready','Crowd 1 metre away from them','Hide behind a red defender'], answer:[0,1], tip:'Moving into space with your blade flat on the floor gives your teammate a clear, ready target!', takeaway:'moving into space with your blade on the floor gives your teammate a ready target', svg:{ type:'rink_space' } },
-      { id:'ta08', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO good habits when your team is DEFENDING in Floor Hockey.', options:['Stay goal-side of your opponent','Keep your stick low to block lanes','All 5 players swarm the ball','Turn your back on the play'], answer:[0,1], tip:'Goal-side positioning and a low stick cut off passing lanes without fouling!', takeaway:'staying goal-side and keeping your stick low block passing lanes cleanly', svg:null },
-
-      { id:'ta09', topic:'tactics', difficulty:'hard', type:'mcq', badge:'2v1 Attack', prompt:'You and a teammate have a 2v1 breakaway against the opponent\'s Sweeper. The Sweeper steps toward YOU. What is the smartest play?', options:['Pass across to your open teammate','Dribble straight into their stick','Shoot from the halfway line','Stop and wait for defenders'], answer:0, tip:'Once the Sweeper commits to you, a quick crisp pass leaves your teammate with an open goal!', takeaway:'in a 2v1, passing once the Sweeper commits leaves your teammate with an open shot', svg:null },
-      { id:'ta10', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Using the Boards', prompt:'A defender is blocking your straight pass down the sideline. How can you use Zone 1 (the boards) to beat them?', options:['Bank a diagonal pass off the wall','Lift the ball over the boards','Kick the ball hard into the wall','Stop playing until they move'], answer:0, tip:'A crisp diagonal bank pass off the boards goes right around the defender to your running teammate!', takeaway:'banking a diagonal pass off the boards gets the ball past a blocking defender', svg:{ type:'rink_zones' } },
-      { id:'ta11', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Floor Hockey team spacing is FALSE?', options:['Everyone should bunch near the ball','Spread out wide to stretch defence','Form neat passing triangles','Use the boards to switch play'], answer:0, tip:'"Bee-hive" bunching around the ball clogs the rink and leaves zero passing options!', takeaway:'avoiding "bee-hive" bunching opens up passing lanes across the rink', svg:null },
-      { id:'ta12', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical move is INCORRECT for your team\'s Sweeper?', options:['Sprint up to the opponent\'s goal','Stay deep to protect your own goal','Communicate with teammates ahead','Clear loose balls away from danger'], answer:0, tip:'If the Sweeper abandons the goal to play striker, the net is left wide open for a counter-attack!', takeaway:'the Sweeper should stay deep to protect the goal and organise teammates ahead', svg:{ type:'rink_zones' } },
-
+      { id:'ta01', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Moving Into Space', prompt:'Your teammate (BALL) is attacking to the right, and two red defenders (X) are blocking the middle. Which numbered spot is the best OPEN SPACE to move into for a pass?', options:['Spot 3', 'Spot 1', 'Spot 2', 'Behind both red defenders'], answer:0, tip:'Spot 3 opens up a clean passing lane away from both red defenders so your teammate can hit you easily!', takeaway:'moving into an open passing lane away from defenders creates an easy pass', svg:{ type:'rink_space' } },
+      { id:'ta02', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after you pass the ball to a teammate in Floor Hockey, should you MOVE into open space or STAND STILL?', options:['Move into open space', 'Stand still and watch'], answer:0, tip:'"Pass and move" keeps defenders guessing and gives your teammate an instant return option.', takeaway:'passing and moving into open space keeps the attack flowing', svg:null },
+      { id:'ta03', topic:'tactics', difficulty:'easy', type:'mcq', badge:'PE Sweeper Role', prompt:'Since we play Floor Hockey without goalies in PE class, what is the main job of your team\'s SWEEPER?', options:['Stay deep to protect the goal', 'Chase the ball into the far corner', 'Stand next to the opponent\'s goal', 'Never touch the ball at all'], answer:0, tip:'The Sweeper acts as the last line of defence near Zone 2, protecting the goal and clearing danger!', takeaway:'the PE Sweeper stays deep as the last line of defence to protect the goal', svg:{ type:'rink_zones' } },
+      { id:'ta04', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In Swiss Unihockey, can you bounce a pass off the side boards (Zone 1) to get around a defender?', options:['Yes — use the boards!', 'No — boards are out'], answer:0, tip:'The rink boards are like an extra teammate—banking a pass off the wall is a classic Unihockey move!', takeaway:'bouncing passes off the side boards is a smart way to beat a defender in Unihockey', svg:{ type:'rink_zones' } },
+      { id:'ta05', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Passing Triangles', prompt:'Why do coaches encourage Floor Hockey teams to form PASSING TRIANGLES around the ball carrier?', options:['Gives the ball carrier 2 options', 'Forces everyone into one corner', 'Stops the sweeper from moving', 'Makes the rink much smaller'], answer:0, tip:'Triangles always give the player with the ball two angled passing lanes, making it super hard to intercept.', takeaway:'forming passing triangles gives the ball carrier two angled passing options', svg:null },
+      { id:'ta06', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Defending', prompt:'What does defending "GOAL-SIDE" mean when the other team has the ball?', options:['Stay between attacker and your goal', 'Stand behind the attacker\'s back', 'Run to the centre dot', 'Let the attacker shoot freely'], answer:0, tip:'Staying goal-side blocks the direct path to your goal and forces the attacker toward the outside boards.', takeaway:'defending goal-side means staying between the attacker and your own goal', svg:null },
+      { id:'ta07', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to help a teammate who is carrying the ball.', options:['Move into an open passing lane', 'Keep your blade on the floor ready', 'Crowd 1 metre away from them', 'Hide behind a red defender'], answer:[0, 1], tip:'Moving into space with your blade flat on the floor gives your teammate a clear, ready target!', takeaway:'moving into space with your blade on the floor gives your teammate a ready target', svg:{ type:'rink_space' } },
+      { id:'ta08', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO good habits when your team is DEFENDING in Floor Hockey.', options:['Stay goal-side of your opponent', 'Keep your stick low to block lanes', 'All 5 players swarm the ball', 'Turn your back on the play'], answer:[0, 1], tip:'Goal-side positioning and a low stick cut off passing lanes without fouling!', takeaway:'staying goal-side and keeping your stick low block passing lanes cleanly', svg:null },
+      { id:'ta09', topic:'tactics', difficulty:'hard', type:'mcq', badge:'2v1 Attack', prompt:'You and a teammate have a 2v1 breakaway against the opponent\'s Sweeper. The Sweeper steps toward YOU. What is the smartest play?', options:['Pass across to your open teammate', 'Dribble straight into their stick', 'Shoot from the halfway line', 'Stop and wait for defenders'], answer:0, tip:'Once the Sweeper commits to you, a quick crisp pass leaves your teammate with an open goal!', takeaway:'in a 2v1, passing once the Sweeper commits leaves your teammate with an open shot', svg:null },
+      { id:'ta10', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Using the Boards', prompt:'A defender is blocking your straight pass down the sideline. How can you use Zone 1 (the boards) to beat them?', options:['Bank a diagonal pass off the wall', 'Lift the ball over the boards', 'Kick the ball hard into the wall', 'Stop playing until they move'], answer:0, tip:'A crisp diagonal bank pass off the boards goes right around the defender to your running teammate!', takeaway:'banking a diagonal pass off the boards gets the ball past a blocking defender', svg:{ type:'rink_zones' } },
+      { id:'ta11', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Floor Hockey team spacing is FALSE?', options:['Everyone should bunch near the ball', 'Spread out wide to stretch defence', 'Form neat passing triangles', 'Use the boards to switch play'], answer:0, tip:'"Bee-hive" bunching around the ball clogs the rink and leaves zero passing options!', takeaway:'avoiding "bee-hive" bunching opens up passing lanes across the rink', svg:null },
+      { id:'ta12', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical move is INCORRECT for your team\'s Sweeper?', options:['Sprint up to the opponent\'s goal', 'Stay deep to protect your own goal', 'Communicate with teammates ahead', 'Clear loose balls away from danger'], answer:0, tip:'If the Sweeper abandons the goal to play striker, the net is left wide open for a counter-attack!', takeaway:'the Sweeper should stay deep to protect the goal and organise teammates ahead', svg:{ type:'rink_zones' } },
       // ===================== 3. RULES, SAFETY & FAIR PLAY (4E, 4M, 4H) =====================
-      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'binary', badge:'Feet Rule', prompt:'In Swiss Floor Hockey, are outfield players allowed to STOP or TRAP the ball with their foot?', options:['Yes — stopping is legal','No — instant foot foul'], answer:0, tip:'No field-hockey foot fouls here! Stopping or trapping the ball with your foot is completely legal in Floor Hockey.', takeaway:'stopping or trapping the ball with your foot is legal in Floor Hockey', svg:null },
-      { id:'ru02', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Feet Rule', prompt:'Outfield players can stop the ball with their foot, but what are they NOT allowed to do with their feet?', options:['Pass, shoot, or dribble the ball','Stand on the gym floor','Run into open space','Pivot to face a teammate'], answer:0, tip:'You can trap the ball with your foot, then play it with your stick—no passing, shooting, or dribbling with feet!', takeaway:'outfield players cannot pass, shoot, or dribble the ball with their feet', svg:null },
-      { id:'ru03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Stick Safety', prompt:'What is the golden height limit for your Floor Hockey stick blade during play?', options:['Keep it below waist height','Keep it above shoulder height','Wave it high to block shots','Hold it straight up in the air'], answer:0, tip:'Keeping your blade below waist height prevents dangerous high-sticking injuries to faces and hands.', takeaway:'keeping your stick blade below waist height prevents high-sticking injuries', svg:null },
-      { id:'ru04', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'PE Sweeper Rule', prompt:'In our PE Floor Hockey games, who is the ONLY player allowed to kick the ball away to clear danger?', options:['The Sweeper','The team captain','Any striker near goal','The player taking the face-off'], answer:0, tip:'Because we play without goalies, our Sweeper is the only player allowed to kick the ball away from the goal!', takeaway:'the Sweeper is the only player in PE Floor Hockey allowed to kick the ball away', svg:{ type:'rink_zones' } },
-
-      { id:'ru05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'No Goalies in PE', prompt:'Why do we play with a Sweeper instead of a traditional padded goalkeeper in Middle School PE lessons?', options:['Saves sharing helmets & gear','Unihockey never uses goalies','Goalies are banned in Switzerland','The ball is too heavy to catch'], answer:0, tip:'Playing with a Sweeper avoids sharing sweaty goalie helmets and keeps everyone moving and involved!', takeaway:'we use a Sweeper in PE instead of a goalie to avoid sharing helmets and gear', svg:null },
-      { id:'ru06', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Official Rules', prompt:'In official Swiss Unihockey matches (outside PE), what is unique about how a real GOALKEEPER plays?', options:['Wears a helmet & uses NO stick','Uses two sticks at the same time','Plays barefoot on the floor','Must stay outside the crease'], answer:0, tip:'Real Unihockey goalies wear a full mask/helmet, kneel to block shots, and use their hands—with NO stick!', takeaway:'official Unihockey goalies wear a helmet and play with their hands and no stick', svg:null },
-      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO dangerous stick fouls that are strictly ILLEGAL in Floor Hockey.', options:['Slashing an opponent\'s stick','Hooking or tripping with blade','Using the backhand to pass','Stopping the ball with a foot'], answer:[0,1], tip:'Never slash, hook, or lift an opponent\'s stick—always play the ball cleanly!', takeaway:'slashing and hooking with the stick are strictly illegal in Floor Hockey', svg:null },
-      { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways to show great FAIR PLAY during a Floor Hockey game.', options:['Call your own accidental fouls','Tap sticks & say "good game"','Body-check rivals into boards','Argue with the referee'], answer:[0,1], tip:'Honesty, respect for officials, and tapping sticks after a match are classic hockey sportsmanship!', takeaway:'calling your own fouls and tapping sticks after the game show great hockey sportsmanship', svg:null },
-
-      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Contact Rules', prompt:'How does body contact in Swiss Floor Hockey compare to professional Ice Hockey?', options:['No body-checking allowed','Full body-checking into boards','Tackling from behind is legal','Pushing with both hands is fine'], answer:0, tip:'Floor Hockey is a non-checking speed and skill game—no body-checking or pushing opponents into the boards!', takeaway:'Floor Hockey is a non-checking skill game with no body-checking allowed', svg:null },
-      { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Restarting Play', prompt:'Look at the rink diagram. Where does the game start (and restart after a goal) with a face-off?', options:['Zone 3 — the centre dot','Zone 1 — against the boards','Zone 2 — inside the goal crease','Outside the gymnasium'], answer:0, tip:'Play starts and restarts after every goal with a face-off at the centre dot (Zone 3)!', takeaway:'Floor Hockey starts and restarts after goals with a face-off at the centre dot', svg:{ type:'rink_zones' } },
-      { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the FEET RULE in PE Floor Hockey is FALSE?', options:['Outfielders may kick shots at goal','Outfielders may stop ball with foot','Sweepers may kick the ball away','Outfielders cannot dribble by foot'], answer:0, tip:'Outfielders can trap the ball with a foot, but they can NEVER kick passes or shots—only the Sweeper can kick to clear!', takeaway:'outfield players cannot kick shots or passes, though the Sweeper may kick to clear', svg:null },
-      { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which action is ILLEGAL in Floor Hockey?', options:['Jumping to bat a head-high ball','Bouncing a pass off the boards','Using the backhand side of blade','Trapping a pass with your foot'], answer:0, tip:'Swinging your stick at a head-high ball is dangerous high-sticking—wait for it to drop below waist height!', takeaway:'playing a ball above waist height with your stick is illegal high-sticking', svg:null },
-
+      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'binary', badge:'Feet Rule', prompt:'In Swiss Floor Hockey, are outfield players allowed to STOP or TRAP the ball with their foot?', options:['Yes — stopping is legal', 'No — instant foot foul'], answer:0, tip:'No field-hockey foot fouls here! Stopping or trapping the ball with your foot is completely legal in Floor Hockey.', takeaway:'stopping or trapping the ball with your foot is legal in Floor Hockey', svg:null },
+      { id:'ru02', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Feet Rule', prompt:'Outfield players can stop the ball with their foot, but what are they NOT allowed to do with their feet?', options:['Pass, shoot, or dribble the ball', 'Stand on the gym floor', 'Run into open space', 'Pivot to face a teammate'], answer:0, tip:'You can trap the ball with your foot, then play it with your stick—no passing, shooting, or dribbling with feet!', takeaway:'outfield players cannot pass, shoot, or dribble the ball with their feet', svg:null },
+      { id:'ru03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Stick Safety', prompt:'What is the golden height limit for your Floor Hockey stick blade during play?', options:['Keep it below waist height', 'Keep it above shoulder height', 'Wave it high to block shots', 'Hold it straight up in the air'], answer:0, tip:'Keeping your blade below waist height prevents dangerous high-sticking injuries to faces and hands.', takeaway:'keeping your stick blade below waist height prevents high-sticking injuries', svg:null },
+      { id:'ru04', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'PE Sweeper Rule', prompt:'In our PE Floor Hockey games, who is the ONLY player allowed to kick the ball away to clear danger?', options:['The Sweeper', 'The team captain', 'Any striker near goal', 'The player taking the face-off'], answer:0, tip:'Because we play without goalies, our Sweeper is the only player allowed to kick the ball away from the goal!', takeaway:'the Sweeper is the only player in PE Floor Hockey allowed to kick the ball away', svg:{ type:'rink_zones' } },
+      { id:'ru05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'No Goalies in PE', prompt:'Why do we play with a Sweeper instead of a traditional padded goalkeeper in Middle School PE lessons?', options:['Saves sharing helmets & gear', 'Unihockey never uses goalies', 'Goalies are banned in Switzerland', 'The ball is too heavy to catch'], answer:0, tip:'Playing with a Sweeper avoids sharing sweaty goalie helmets and keeps everyone moving and involved!', takeaway:'we use a Sweeper in PE instead of a goalie to avoid sharing helmets and gear', svg:null },
+      { id:'ru06', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Official Rules', prompt:'In official Swiss Unihockey matches (outside PE), what is unique about how a real GOALKEEPER plays?', options:['Wears a helmet & uses NO stick', 'Uses two sticks at the same time', 'Plays barefoot on the floor', 'Must stay outside the crease'], answer:0, tip:'Real Unihockey goalies wear a full mask/helmet, kneel to block shots, and use their hands—with NO stick!', takeaway:'official Unihockey goalies wear a helmet and play with their hands and no stick', svg:null },
+      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO dangerous stick fouls that are strictly ILLEGAL in Floor Hockey.', options:['Slashing an opponent\'s stick', 'Hooking or tripping with blade', 'Using the backhand to pass', 'Stopping the ball with a foot'], answer:[0, 1], tip:'Never slash, hook, or lift an opponent\'s stick—always play the ball cleanly!', takeaway:'slashing and hooking with the stick are strictly illegal in Floor Hockey', svg:null },
+      { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways to show great FAIR PLAY during a Floor Hockey game.', options:['Call your own accidental fouls', 'Tap sticks & say "good game"', 'Body-check rivals into boards', 'Argue with the referee'], answer:[0, 1], tip:'Honesty, respect for officials, and tapping sticks after a match are classic hockey sportsmanship!', takeaway:'calling your own fouls and tapping sticks after the game show great hockey sportsmanship', svg:null },
+      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Contact Rules', prompt:'How does body contact in Swiss Floor Hockey compare to professional Ice Hockey?', options:['No body-checking allowed', 'Full body-checking into boards', 'Tackling from behind is legal', 'Pushing with both hands is fine'], answer:0, tip:'Floor Hockey is a non-checking speed and skill game—no body-checking or pushing opponents into the boards!', takeaway:'Floor Hockey is a non-checking skill game with no body-checking allowed', svg:null },
+      { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Restarting Play', prompt:'Look at the rink diagram. Where does the game start (and restart after a goal) with a face-off?', options:['Zone 3 — the centre dot', 'Zone 1 — against the boards', 'Zone 2 — inside the goal crease', 'Outside the gymnasium'], answer:0, tip:'Play starts and restarts after every goal with a face-off at the centre dot (Zone 3)!', takeaway:'Floor Hockey starts and restarts after goals with a face-off at the centre dot', svg:{ type:'rink_zones' } },
+      { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the FEET RULE in PE Floor Hockey is FALSE?', options:['Outfielders may kick shots at goal', 'Outfielders may stop ball with foot', 'Sweepers may kick the ball away', 'Outfielders cannot dribble by foot'], answer:0, tip:'Outfielders can trap the ball with a foot, but they can NEVER kick passes or shots—only the Sweeper can kick to clear!', takeaway:'outfield players cannot kick shots or passes, though the Sweeper may kick to clear', svg:null },
+      { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which action is ILLEGAL in Floor Hockey?', options:['Jumping to bat a head-high ball', 'Bouncing a pass off the boards', 'Using the backhand side of blade', 'Trapping a pass with your foot'], answer:0, tip:'Swinging your stick at a head-high ball is dangerous high-sticking—wait for it to drop below waist height!', takeaway:'playing a ball above waist height with your stick is illegal high-sticking', svg:null },
       // ===================== 4. LINKS & TRANSFER (4E, 4M, 4H) =====================
-      { id:'li01', topic:'links', difficulty:'easy', type:'mcq', badge:'Hockey Family', prompt:'Which traditional Scottish stick-and-ball game is played on grass with a curved wooden stick called a CAMAN?', options:['Shinty','Underwater Hockey','Ice Hockey','Benchball'], answer:0, tip:'Shinty is an ancient Scottish highland game played on grass with a curved wooden caman!', takeaway:'Shinty is a traditional Scottish grass game played with a curved wooden caman', svg:{ type:'focus_card', label:'Links & Transfer' } },
-      { id:'li02', topic:'links', difficulty:'easy', type:'mcq', badge:'Hockey Family', prompt:'Which fast Irish stick-and-ball sport uses a flat wooden stick called a HURLEY and a leather ball called a SLIOTAR?', options:['Hurling','Shinty','Floorball','Octopush'], answer:0, tip:'Hurling is one of the world\'s fastest field sports, played in Ireland with a hurley and sliotar!', takeaway:'Hurling is a fast Irish sport played with a hurley and a sliotar', svg:null },
-      { id:'li03', topic:'links', difficulty:'easy', type:'mcq', badge:'Hockey Family', prompt:'Where is UNDERWATER HOCKEY (also called Octopush) played?', options:['Bottom of a swimming pool','On a frozen outdoor lake','Inside a wooden gym rink','On a sandy beach court'], answer:0, tip:'Players wear masks, snorkels, and fins and glide along the bottom of a swimming pool pushing a weighted puck!', takeaway:'Underwater Hockey (Octopush) is played on the bottom of a swimming pool', svg:null },
-      { id:'li04', topic:'links', difficulty:'easy', type:'mcq', badge:'Cross-Sport Link', prompt:'Creating passing triangles and defending goal-side in Floor Hockey transfer directly to which other PE units?', options:['Football, Basketball & Benchball','Solo 1500m & High Jump','Gymnastics beam & Vault','Shot Put & Long Jump'], answer:0, tip:'All invasion games share the exact same core tactics: open space, passing triangles, and goal-side defence!', takeaway:'passing triangles and goal-side defending transfer to Football, Basketball, and Benchball', svg:null },
-
-      { id:'li05', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'Why does a Unihockey ball glide so much faster across a smooth gym floor than across thick grass (Science)?', options:['Smooth floor has much lower friction','Gravity disappears indoors','The gym floor is magnetic','Grass makes the ball heavier'], answer:0, tip:'A smooth wooden or synthetic gym floor creates very little surface friction, so passes zip quickly!', takeaway:'a smooth gym floor creates low surface friction so the Unihockey ball glides fast', svg:null },
-      { id:'li06', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'Why does a Swiss Unihockey ball have 26 round HOLES all over its hollow plastic shell (Science)?', options:['Reduces air drag & stabilizes flight','Makes it sink in a swimming pool','Lets players tie string through it','Makes it bounce 5 metres high'], answer:0, tip:'The holes let air flow cleanly through the light ball, reducing air resistance and keeping shots straight!', takeaway:'the holes in a Unihockey ball reduce air drag and keep its flight stable', svg:null },
-      { id:'li07', topic:'links', difficulty:'medium', type:'binary', badge:'Maths Link', prompt:'When you bank a pass off the rink boards, the angle it hits the wall equals the angle it bounces off (Geometry): TRUE or FALSE?', options:['True — equal angles','False — random bounce'], answer:0, tip:'In Maths and Physics, the angle of incidence equals the angle of reflection—pure geometry on the rink!', takeaway:'banking a pass off the boards uses Maths: the angle of incidence equals the angle of reflection', svg:{ type:'rink_zones' } },
-      { id:'li08', topic:'links', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components of fitness (from the Panthers Fitness Challenge) that are vital for dodging sticks and reacting to rebounds.', options:['Agility','Reaction time','Static handstand balance','Holding breath for 3 minutes'], answer:[0,1], tip:'Agility lets you change direction quickly on the gym floor, and reaction time helps you trap fast rebounds!', takeaway:'agility and reaction time are key Panthers Fitness components for Floor Hockey', svg:null },
-
-      { id:'li09', topic:'links', difficulty:'hard', type:'mcq', badge:'Hockey Family', prompt:'Why do Underwater Hockey players use very SHORT pushers (sticks) instead of long Floor Hockey sticks?', options:['Water resistance slows long sticks','Long sticks float to the ceiling','Pools are only 1 metre wide','Short sticks are made of ice'], answer:0, tip:'Water is much denser than air—dragging a long stick underwater creates huge drag, so short pushers work best!', takeaway:'Underwater Hockey uses short pushers because water resistance makes long sticks too slow', svg:null },
-      { id:'li10', topic:'links', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'In a class Unihockey tournament (Win = 3 pts, Draw = 1 pt, Loss = 0 pts), your team has 3 wins and 1 draw. Total points?', options:['10 points','9 points','7 points','12 points'], answer:0, tip:'(3 × 3) + (1 × 1) = 9 + 1 = 10 points!', takeaway:'tournament standings use Maths: 3 wins and 1 draw equal 10 points', svg:null },
-      { id:'li11', topic:'links', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that Shinty, Hurling, Ice Hockey, and Floor Hockey ALL have in common.', options:['Invasion games with a stick','Scoring by getting ball/puck in goal','Played underwater with snorkels','Played without any teammates'], answer:[0,1], tip:'Every member of the hockey family is an invasion team game using a stick to score in an opponent\'s goal!', takeaway:'Shinty, Hurling, Ice Hockey, and Floor Hockey are all stick-based invasion team games', svg:null },
-      { id:'li12', topic:'links', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement comparing hockey sports is FALSE?', options:['Field hockey allows both blade sides','Unihockey allows both blade sides','Hurling is played with a hurley','Shinty is a traditional Scottish game'], answer:0, tip:'In outdoor field hockey you can ONLY use the flat side of the stick—whereas Unihockey allows both sides!', takeaway:'unlike field hockey, Unihockey allows you to play with both sides of the blade', svg:null },
-
+      { id:'li01', topic:'links', difficulty:'easy', type:'mcq', badge:'Hockey Family', prompt:'Which traditional Scottish stick-and-ball game is played on grass with a curved wooden stick called a CAMAN?', options:['Shinty', 'Underwater Hockey', 'Ice Hockey', 'Benchball'], answer:0, tip:'Shinty is an ancient Scottish highland game played on grass with a curved wooden caman!', takeaway:'Shinty is a traditional Scottish grass game played with a curved wooden caman', svg:{ type:'focus_card', label:'Links & Transfer' } },
+      { id:'li02', topic:'links', difficulty:'easy', type:'mcq', badge:'Hockey Family', prompt:'Which fast Irish stick-and-ball sport uses a flat wooden stick called a HURLEY and a leather ball called a SLIOTAR?', options:['Hurling', 'Shinty', 'Floorball', 'Octopush'], answer:0, tip:'Hurling is one of the world\'s fastest field sports, played in Ireland with a hurley and sliotar!', takeaway:'Hurling is a fast Irish sport played with a hurley and a sliotar', svg:null },
+      { id:'li03', topic:'links', difficulty:'easy', type:'mcq', badge:'Hockey Family', prompt:'Where is UNDERWATER HOCKEY (also called Octopush) played?', options:['Bottom of a swimming pool', 'On a frozen outdoor lake', 'Inside a wooden gym rink', 'On a sandy beach court'], answer:0, tip:'Players wear masks, snorkels, and fins and glide along the bottom of a swimming pool pushing a weighted puck!', takeaway:'Underwater Hockey (Octopush) is played on the bottom of a swimming pool', svg:null },
+      { id:'li04', topic:'links', difficulty:'easy', type:'mcq', badge:'Cross-Sport Link', prompt:'Creating passing triangles and defending goal-side in Floor Hockey transfer directly to which other PE units?', options:['Football, Basketball & Benchball', 'Solo 1500m & High Jump', 'Gymnastics beam & Vault', 'Shot Put & Long Jump'], answer:0, tip:'All invasion games share the exact same core tactics: open space, passing triangles, and goal-side defence!', takeaway:'passing triangles and goal-side defending transfer to Football, Basketball, and Benchball', svg:null },
+      { id:'li05', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'Why does a Unihockey ball glide so much faster across a smooth gym floor than across thick grass (Science)?', options:['Smooth floor has much lower friction', 'Gravity disappears indoors', 'The gym floor is magnetic', 'Grass makes the ball heavier'], answer:0, tip:'A smooth wooden or synthetic gym floor creates very little surface friction, so passes zip quickly!', takeaway:'a smooth gym floor creates low surface friction so the Unihockey ball glides fast', svg:null },
+      { id:'li06', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'Why does a Swiss Unihockey ball have 26 round HOLES all over its hollow plastic shell (Science)?', options:['Reduces air drag & stabilises flight', 'Makes it sink in a swimming pool', 'Lets players tie string through it', 'Makes it bounce 5 metres high'], answer:0, tip:'The holes let air flow cleanly through the light ball, reducing air resistance and keeping shots straight!', takeaway:'the holes in a Unihockey ball reduce air drag and keep its flight stable', svg:null },
+      { id:'li07', topic:'links', difficulty:'medium', type:'binary', badge:'Maths Link', prompt:'When you bank a pass off the rink boards, the angle it hits the wall equals the angle it bounces off (Geometry): TRUE or FALSE?', options:['True — equal angles', 'False — random bounce'], answer:0, tip:'In Maths and Physics, the angle of incidence equals the angle of reflection—pure geometry on the rink!', takeaway:'banking a pass off the boards uses Maths: the angle of incidence equals the angle of reflection', svg:{ type:'rink_zones' } },
+      { id:'li08', topic:'links', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO components of fitness (from the Panthers Fitness Challenge) that are vital for dodging sticks and reacting to rebounds.', options:['Agility', 'Reaction time', 'Static handstand balance', 'Holding breath for 3 minutes'], answer:[0, 1], tip:'Agility lets you change direction quickly on the gym floor, and reaction time helps you trap fast rebounds!', takeaway:'agility and reaction time are key Panthers Fitness components for Floor Hockey', svg:null },
+      { id:'li09', topic:'links', difficulty:'hard', type:'mcq', badge:'Hockey Family & Science', prompt:'Unicycle Hockey is a real indoor sport played on one wheel with a hockey stick. Why is staying balanced while passing so difficult (Science)?', options:['A unicycle has a tiny base of support', 'Unicycle tyres have zero floor friction', 'The hockey stick weighs over 20 kilograms', 'Gravity pulls twice as hard on one wheel'], answer:0, tip:'With only one small wheel touching the floor, a unicycle has a tiny base of support—so your centre of mass must stay constantly centred over it while stickhandling!', takeaway:'Unicycle Hockey is difficult because a single wheel creates a very small base of support to balance over', svg:null },
+      { id:'li10', topic:'links', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'In a class Unihockey tournament (Win = 3 pts, Draw = 1 pt, Loss = 0 pts), your team has 3 wins and 1 draw. Total points?', options:['10 points', '9 points', '7 points', '12 points'], answer:0, tip:'(3 × 3) + (1 × 1) = 9 + 1 = 10 points!', takeaway:'tournament standings use Maths: 3 wins and 1 draw equal 10 points', svg:null },
+      { id:'li11', topic:'links', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that Shinty, Hurling, Ice Hockey, and Floor Hockey ALL have in common.', options:['Invasion games with a stick', 'Scoring by getting ball/puck in goal', 'Played underwater with snorkels', 'Played without any teammates'], answer:[0, 1], tip:'Every member of the hockey family is an invasion team game using a stick to score in an opponent\'s goal!', takeaway:'Shinty, Hurling, Ice Hockey, and Floor Hockey are all stick-based invasion team games', svg:null },
+      { id:'li12', topic:'links', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement comparing hockey sports is FALSE?', options:['Field hockey allows both blade sides', 'Unihockey allows both blade sides', 'Hurling is played with a hurley', 'Shinty is a traditional Scottish game'], answer:0, tip:'In outdoor field hockey you can ONLY use the flat side of the stick—whereas Unihockey allows both sides!', takeaway:'unlike field hockey, Unihockey allows you to play with both sides of the blade', svg:null },
       // ===================== 5. HISTORY & PLACE IN SOCIETY (4E, 4M, 4H) =====================
-      { id:'hi01', topic:'history', difficulty:'easy', type:'mcq', badge:'Swiss Sport', prompt:'What is Floor Hockey commonly called across Switzerland and German-speaking Europe?', options:['Unihockey','Camanball','Iceball','Grass Hockey'], answer:0, tip:'In Switzerland it\'s called Unihockey (and internationally Floorball)—one of the country\'s biggest sports!', takeaway:'Floor Hockey is widely known as Unihockey across Switzerland', svg:{ type:'focus_card', label:'History & Society' } },
-      { id:'hi02', topic:'history', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is Unihockey (Floorball) one of the most popular team sports played in Swiss schools and clubs?', options:['Yes — hugely popular','No — almost unknown'], answer:0, tip:'Switzerland has tens of thousands of registered Unihockey players and regularly competes for World Championship medals!', takeaway:'Unihockey is one of the most popular school and club sports in Switzerland', svg:null },
-      { id:'hi03', topic:'history', difficulty:'easy', type:'mcq', badge:'Accessibility', prompt:'Why did Floor Hockey become a favourite sport in schools around the world?', options:['Low-cost gear & plays in any gym','Requires an expensive ice rink','Needs 25 players per team','Only played outdoors in snow'], answer:0, tip:'Lightweight plastic sticks, a safe hollow ball, and any indoor gym floor make it super accessible for everyone.', takeaway:'low-cost indoor gear makes Floor Hockey accessible in almost any school gym', svg:null },
-      { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Swiss Ice Hockey is growing and inspiring young athletes today.', options:['Packed Swiss National League arenas','Swiss stars playing in the NHL','Ice rinks are being closed down','Teams stopped entering tournaments'], answer:[0,1], tip:'From packed Swiss arenas to Swiss NHL stars and World Championship medals, Swiss ice hockey is booming!', takeaway:'packed Swiss National League arenas and Swiss NHL stars are growing the sport', svg:null },
-
-      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Origins', prompt:'In which decade did modern European Unihockey / Floorball first develop in Sweden and Switzerland as an indoor alternative to ice hockey?', options:['1960s and 1970s','1810s and 1820s','2015 and 2020','1750s and 1760s'], answer:0, tip:'Players in Sweden and Switzerland started playing with plastic sticks in school gyms in the late 1960s and 1970s!', takeaway:'modern Unihockey developed in Sweden and Switzerland in the 1960s and 1970s', svg:null },
-      { id:'hi06', topic:'history', difficulty:'medium', type:'mcq', badge:'World Leaders', prompt:'Alongside Switzerland, which THREE European nations are traditional superpowers in international Floorball (Unihockey)?', options:['Sweden, Finland & Czechia','Spain, Portugal & Greece','Brazil, Peru & Chile','Japan, Korea & India'], answer:0, tip:'Sweden, Finland, Czechia, and Switzerland make up the "Big Four" of world Unihockey!', takeaway:'Switzerland, Sweden, Finland, and Czechia are the top nations in world Unihockey', svg:null },
-      { id:'hi07', topic:'history', difficulty:'medium', type:'mcq', badge:'Swiss Ice Hockey', prompt:'What major international achievement has the Swiss Men\'s Ice Hockey team earned multiple times in recent years?', options:['World Championship silver medals','Winning the FIFA World Cup','Hosting the Summer Olympics','Inventing Underwater Hockey'], answer:0, tip:'Switzerland has reached multiple IIHF World Championship finals, winning silver medals and proving they belong among the elite!', takeaway:'the Swiss Ice Hockey team has won multiple IIHF World Championship silver medals', svg:null },
-      { id:'hi08', topic:'history', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Floor Hockey promotes INCLUSION in society.', options:['Mixed-gender school & club play','Wheelchair Floorball formats','Banning beginners from playing','Requiring costly ice skates'], answer:[0,1], tip:'Because it\'s non-checking and played on flat gym floors, Unihockey welcomes mixed-gender teams and Wheelchair Floorball!', takeaway:'mixed-gender play and Wheelchair Floorball make Unihockey an inclusive sport', svg:null },
-
-      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Ancient Roots', prompt:'Long before modern hockey existed, ancient stick-and-ball games like HURLING and SHINTY were played for over 1,000 years in:', options:['Ireland and Scotland','Australia and New Zealand','Brazil and Argentina','Egypt and Kenya'], answer:0, tip:'Celtic games like Irish Hurling and Scottish Shinty are ancient ancestors of modern hockey sports!', takeaway:'Irish Hurling and Scottish Shinty are ancient ancestors of modern hockey games', svg:null },
-      { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'Underwater Origins', prompt:'Underwater Hockey (Octopush) was invented in England in 1954 to help which group stay fit during cold winters?', options:['Sub-aqua scuba divers','Alpine ski racers','Professional footballers','Marathon runners'], answer:0, tip:'Diving club members invented Octopush in a swimming pool to keep their underwater fitness sharp all winter!', takeaway:'Underwater Hockey was invented in 1954 to keep scuba divers fit during winter', svg:null },
-      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Floor Hockey in Switzerland is FALSE?', options:['Unihockey is only played on ice','It is widely called Unihockey','Switzerland is a top world nation','It grew in the 1960s and 1970s'], answer:0, tip:'Unihockey is played indoors on a gym floor—not on ice!', takeaway:'Swiss Unihockey is played indoors on a gym floor, not on ice', svg:null },
-      { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Swiss Ice Hockey is FALSE?', options:['No Swiss players play in the NHL','Swiss National League is popular','Switzerland won World silver medals','Ice hockey is growing in Switzerland'], answer:0, tip:'Several world-class Swiss stars play in the NHL (like Roman Josi, Nico Hischier, and Kevin Fiala) and inspire youth across Switzerland!', takeaway:'several Swiss stars play in the NHL and inspire young hockey players in Switzerland', svg:null }
+      { id:'hi01', topic:'history', difficulty:'easy', type:'mcq', badge:'Swiss Sport', prompt:'What is Floor Hockey commonly called across Switzerland and German-speaking Europe?', options:['Unihockey', 'Camanball', 'Iceball', 'Grass Hockey'], answer:0, tip:'In Switzerland it\'s called Unihockey (and internationally Floorball)—one of the country\'s biggest sports!', takeaway:'Floor Hockey is widely known as Unihockey across Switzerland', svg:{ type:'focus_card', label:'History & Society' } },
+      { id:'hi02', topic:'history', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is Unihockey (Floorball) one of the most popular team sports played in Swiss schools and clubs?', options:['Yes — hugely popular', 'No — almost unknown'], answer:0, tip:'Switzerland has tens of thousands of registered Unihockey players and regularly competes for World Championship medals!', takeaway:'Unihockey is one of the most popular school and club sports in Switzerland', svg:null },
+      { id:'hi03', topic:'history', difficulty:'easy', type:'mcq', badge:'Accessibility', prompt:'Why did Floor Hockey become a favourite sport in schools around the world?', options:['Low-cost gear & plays in any gym', 'Requires an expensive ice rink', 'Needs 25 players per team', 'Only played outdoors in snow'], answer:0, tip:'Lightweight plastic sticks, a safe hollow ball, and any indoor gym floor make it super accessible for everyone.', takeaway:'low-cost indoor gear makes Floor Hockey accessible in almost any school gym', svg:null },
+      { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Swiss Ice Hockey is growing and inspiring young athletes today.', options:['Packed Swiss National League arenas', 'Swiss stars playing in the NHL', 'Ice rinks are being closed down', 'Teams stopped entering tournaments'], answer:[0, 1], tip:'From packed Swiss arenas to Swiss NHL stars and World Championship medals, Swiss ice hockey is booming!', takeaway:'packed Swiss National League arenas and Swiss NHL stars are growing the sport', svg:null },
+      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Origins', prompt:'In which decade did modern European Unihockey / Floorball first develop in Sweden and Switzerland as an indoor alternative to ice hockey?', options:['1960s and 1970s', '1810s and 1820s', '2015 and 2020', '1750s and 1760s'], answer:0, tip:'Players in Sweden and Switzerland started playing with plastic sticks in school gyms in the late 1960s and 1970s!', takeaway:'modern Unihockey developed in Sweden and Switzerland in the 1960s and 1970s', svg:null },
+      { id:'hi06', topic:'history', difficulty:'medium', type:'mcq', badge:'World Leaders', prompt:'Alongside Switzerland, which THREE European nations are traditional superpowers in international Floorball (Unihockey)?', options:['Sweden, Finland & Czechia', 'Spain, Portugal & Greece', 'Brazil, Peru & Chile', 'Japan, Korea & India'], answer:0, tip:'Sweden, Finland, Czechia, and Switzerland make up the "Big Four" of world Unihockey!', takeaway:'Switzerland, Sweden, Finland, and Czechia are the top nations in world Unihockey', svg:null },
+      { id:'hi07', topic:'history', difficulty:'medium', type:'mcq', badge:'Swiss Ice Hockey', prompt:'What major international achievement has the Swiss Men\'s Ice Hockey team earned multiple times in recent years?', options:['World Championship medals', 'Winning the FIFA World Cup', 'Hosting the Summer Olympics', 'Inventing Underwater Hockey'], answer:0, tip:'Switzerland has reached multiple IIHF World Championship finals, winning World Championship medals and proving they belong among the elite!', takeaway:'the Swiss Ice Hockey team has won multiple IIHF World Championship medals', svg:null },
+      { id:'hi08', topic:'history', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Floor Hockey promotes INCLUSION in society.', options:['Mixed-gender school & club play', 'Wheelchair Floorball formats', 'Banning beginners from playing', 'Requiring costly ice skates'], answer:[0, 1], tip:'Because it\'s non-checking and played on flat gym floors, Unihockey welcomes mixed-gender teams and Wheelchair Floorball!', takeaway:'mixed-gender play and Wheelchair Floorball make Unihockey an inclusive sport', svg:null },
+      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Ancient Roots', prompt:'Long before modern hockey existed, ancient stick-and-ball games like HURLING and SHINTY were played for over 1,000 years in:', options:['Ireland and Scotland', 'Australia and New Zealand', 'Brazil and Argentina', 'Egypt and Kenya'], answer:0, tip:'Celtic games like Irish Hurling and Scottish Shinty are ancient ancestors of modern hockey sports!', takeaway:'Irish Hurling and Scottish Shinty are ancient ancestors of modern hockey games', svg:null },
+      { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'Underwater Origins', prompt:'Underwater Hockey (Octopush) was invented in England in 1954 to help which group stay fit during cold winters?', options:['Sub-aqua scuba divers', 'Alpine ski racers', 'Professional footballers', 'Marathon runners'], answer:0, tip:'Alan Blake and members of the Southsea Sub-Aqua Club invented Octopush in 1954 in Portsmouth, England to keep divers fit and engaged in a pool all winter!', takeaway:'Underwater Hockey was invented in 1954 to keep scuba divers fit during winter', svg:null },
+      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Floor Hockey in Switzerland is FALSE?', options:['Unihockey is only played on ice', 'It is widely called Unihockey', 'Switzerland is a top world nation', 'It grew in the 1960s and 1970s'], answer:0, tip:'Unihockey is played indoors on a gym floor—not on ice!', takeaway:'Swiss Unihockey is played indoors on a gym floor, not on ice', svg:null },
+      { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Swiss Ice Hockey is FALSE?', options:['No Swiss players play in the NHL', 'Swiss National League is popular', 'Switzerland won World silver medals', 'Ice hockey is growing in Switzerland'], answer:0, tip:'Several world-class Swiss stars play in the NHL (like Roman Josi, Nico Hischier, and Kevin Fiala) and inspire youth across Switzerland!', takeaway:'several Swiss stars play in the NHL and inspire young hockey players in Switzerland', svg:null }
     ];
 
     // =========================================================================
@@ -926,83 +912,173 @@
 
       if (spec.type === 'rink_space') {
         const bannerTxt = state.lang === 'fr' ? 'ATTAQUE VERS LA DROITE →' : 'ATTACKING THIS WAY →';
-        return `<svg viewBox="0 0 360 195" class="w-full max-w-[350px] h-auto" aria-label="Floor Hockey Moving Into Open Space Diagram">
-          <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
-          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">${bannerTxt}</text>
-          <!-- Rink Floor & Rounded Boards -->
-          <rect x="12" y="32" width="336" height="154" rx="22" fill="#E0F2FE" stroke="#004587" stroke-width="4"/>
-          <line x1="180" y1="32" x2="180" y2="186" stroke="#004587" stroke-width="2" stroke-dasharray="5 4" opacity="0.45"/>
-          <circle cx="180" cy="109" r="22" fill="none" stroke="#004587" stroke-width="2" opacity="0.45"/>
-          <!-- Goal Creases -->
-          <rect x="22" y="76" width="24" height="66" rx="4" fill="#FFFFFF" stroke="#E73037" stroke-width="2" opacity="0.85"/>
-          <rect x="314" y="76" width="24" height="66" rx="4" fill="#FFFFFF" stroke="#E73037" stroke-width="2" opacity="0.85"/>
-          <!-- Teammate with BALL -->
-          <circle cx="74" cy="112" r="18" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
-          <text x="74" y="116" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="9.5">BALL</text>
-          <circle cx="95" cy="118" r="5" fill="#FFFFFF" stroke="#004587" stroke-width="1.5"/>
+        return `<svg viewBox="0 0 360 202" class="w-full max-w-[360px] h-auto" aria-label="Floor Hockey Moving Into Open Space Diagram">
+          <!-- Direction Pill Banner -->
+          <rect x="65" y="4" width="230" height="23" rx="11.5" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
+          <text x="180" y="19.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="10.8" letter-spacing="0.9">${bannerTxt}</text>
+
+          <!-- Rink Floor & Rounded Unihockey Boards -->
+          <rect x="10" y="34" width="340" height="158" rx="26" fill="#EBF4FA" stroke="#004587" stroke-width="4.5"/>
+          <rect x="16" y="40" width="328" height="146" rx="21" fill="none" stroke="#FFFFFF" stroke-width="1.5" opacity="0.8"/>
+
+          <!-- Centre Line, Face-Off Circle & Corner Dots -->
+          <line x1="180" y1="36" x2="180" y2="190" stroke="#004587" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.35"/>
+          <circle cx="180" cy="113" r="23" fill="none" stroke="#004587" stroke-width="1.8" opacity="0.35"/>
+          <circle cx="180" cy="113" r="3" fill="#004587" opacity="0.45"/>
+          <circle cx="58" cy="60" r="2.6" fill="#004587" opacity="0.35"/>
+          <circle cx="58" cy="166" r="2.6" fill="#004587" opacity="0.35"/>
+          <circle cx="302" cy="60" r="2.6" fill="#004587" opacity="0.35"/>
+          <circle cx="302" cy="166" r="2.6" fill="#004587" opacity="0.35"/>
+
+          <!-- Left Goal Crease & Mini Goal Cage -->
+          <rect x="20" y="80" width="26" height="66" rx="6" fill="#FFFFFF" fill-opacity="0.85" stroke="#E73037" stroke-width="1.8"/>
+          <rect x="22" y="96" width="9" height="34" rx="2" fill="#FEE2E2" stroke="#E73037" stroke-width="1.8"/>
+          <line x1="22" y1="104" x2="31" y2="104" stroke="#E73037" stroke-width="0.9" opacity="0.5"/>
+          <line x1="22" y1="113" x2="31" y2="113" stroke="#E73037" stroke-width="0.9" opacity="0.5"/>
+          <line x1="22" y1="122" x2="31" y2="122" stroke="#E73037" stroke-width="0.9" opacity="0.5"/>
+
+          <!-- Right Goal Crease & Mini Goal Cage -->
+          <rect x="314" y="80" width="26" height="66" rx="6" fill="#FFFFFF" fill-opacity="0.85" stroke="#E73037" stroke-width="1.8"/>
+          <rect x="329" y="96" width="9" height="34" rx="2" fill="#FEE2E2" stroke="#E73037" stroke-width="1.8"/>
+          <line x1="329" y1="104" x2="338" y2="104" stroke="#E73037" stroke-width="0.9" opacity="0.5"/>
+          <line x1="329" y1="113" x2="338" y2="113" stroke="#E73037" stroke-width="0.9" opacity="0.5"/>
+          <line x1="329" y1="122" x2="338" y2="122" stroke="#E73037" stroke-width="0.9" opacity="0.5"/>
+
+          <!-- Teammate with BALL + Perforated Unihockey Ball -->
+          <circle cx="77" cy="117" r="17" fill="#004587" opacity="0.14"/>
+          <circle cx="76" cy="115" r="17" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="76" y="118.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="9.5" letter-spacing="0.4">BALL</text>
+          <circle cx="100" cy="122" r="6" fill="#FFFFFF" stroke="#004587" stroke-width="1.6"/>
+          <circle cx="98.2" cy="120.5" r="1.1" fill="#004587"/>
+          <circle cx="101.8" cy="120.5" r="1.1" fill="#004587"/>
+          <circle cx="100" cy="123.8" r="1.1" fill="#004587"/>
+
           <!-- Red Defenders (X) -->
-          <circle cx="152" cy="118" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="152" y="123" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <circle cx="188" cy="148" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="188" y="153" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <!-- Identically styled Spots 1, 2, 3 -->
-          <circle cx="204" cy="118" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="204" y="123" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
-          <circle cx="98" cy="146" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="98" y="151" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
-          <circle cx="268" cy="60" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="268" y="65" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="155" cy="121" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="154" cy="119" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="154" y="123.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+          <circle cx="191" cy="152" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="190" cy="150" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="190" y="154.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+
+          <!-- Identically Styled Spoiler-Free Spots 1, 2, 3 -->
+          <circle cx="207" cy="121" r="14" fill="#004587" opacity="0.12"/>
+          <circle cx="206" cy="119" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="206" y="124" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
+          <circle cx="103" cy="154" r="14" fill="#004587" opacity="0.12"/>
+          <circle cx="102" cy="152" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="102" y="157" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
+          <circle cx="269" cy="68" r="14" fill="#004587" opacity="0.12"/>
+          <circle cx="268" cy="66" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="268" y="71" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'stick_zones') {
-        return `<svg viewBox="0 0 320 156" class="w-full max-w-[300px] h-auto" aria-label="Floor Hockey Stick Zones">
-          <!-- Shaft -->
-          <line x1="78" y1="22" x2="188" y2="122" stroke="#004587" stroke-width="10" stroke-linecap="round"/>
-          <!-- Butt End Cap -->
-          <circle cx="78" cy="22" r="7" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
-          <!-- Curved Perforated Blade -->
-          <path d="M 184 118 L 254 118 C 266 118, 270 132, 254 134 L 182 134 C 176 134, 176 122, 184 118 Z" fill="#1EB9DC" stroke="#004587" stroke-width="2.5"/>
-          <line x1="202" y1="126" x2="246" y2="126" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="5 4"/>
-          <!-- Zone 1: Top Hand (Butt End) -->
-          <circle cx="52" cy="28" r="13" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
-          <text x="52" y="33" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <!-- Zone 2: Bottom Hand (Mid-Shaft) -->
-          <circle cx="158" cy="66" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="158" y="71" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
-          <!-- Zone 3: Curved Blade -->
-          <circle cx="276" cy="126" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="276" y="131" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">3</text>
+        return `<svg viewBox="0 0 340 164" class="w-full max-w-[330px] h-auto" aria-label="Floor Hockey Stick Zones">
+          <!-- Subtle Clean Frame -->
+          <rect x="6" y="6" width="328" height="152" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+          <!-- Soft Floor Shadow -->
+          <ellipse cx="222" cy="142" rx="56" ry="6" fill="#CBD5E1" opacity="0.55"/>
+
+          <!-- Sleek Unihockey Shaft -->
+          <line x1="72" y1="28" x2="188" y2="126" stroke="#004587" stroke-width="10.5" stroke-linecap="round"/>
+          <!-- Top Grip Tape Section (Zone 1) -->
+          <line x1="72" y1="28" x2="108" y2="58.4" stroke="#1E293B" stroke-width="11.5" stroke-linecap="round"/>
+          <line x1="80" y1="30" x2="76" y2="39" stroke="#FBBA07" stroke-width="1.8" opacity="0.9"/>
+          <line x1="91" y1="39" x2="87" y2="48" stroke="#FBBA07" stroke-width="1.8" opacity="0.9"/>
+          <line x1="102" y1="48" x2="98" y2="57" stroke="#FBBA07" stroke-width="1.8" opacity="0.9"/>
+          <!-- Butt-End Cap -->
+          <circle cx="71" cy="27" r="6.5" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+
+          <!-- Mid-Shaft Grip Highlight (Zone 2) -->
+          <line x1="126" y1="73.6" x2="148" y2="92.2" stroke="#1EB9DC" stroke-width="11.5" stroke-linecap="round"/>
+
+          <!-- Sculpted Curved Perforated Unihockey Blade (Zone 3) -->
+          <path d="M 183 121 C 189 126, 195 127, 206 126 L 258 119 C 270 117, 274 128, 267 135 C 261 140, 248 140, 232 140 L 194 139 C 184 138, 178 131, 183 121 Z" fill="#1EB9DC" stroke="#004587" stroke-width="2.5" stroke-linejoin="round"/>
+          <!-- Blade Rib Cutouts -->
+          <rect x="202" y="129" width="11" height="5.5" rx="2.5" transform="rotate(-7 207 132)" fill="#F8FAFC" stroke="#004587" stroke-width="1.2"/>
+          <rect x="218" y="127" width="12" height="5.5" rx="2.5" transform="rotate(-7 224 130)" fill="#F8FAFC" stroke="#004587" stroke-width="1.2"/>
+          <rect x="235" y="125" width="12" height="5.5" rx="2.5" transform="rotate(-7 241 128)" fill="#F8FAFC" stroke="#004587" stroke-width="1.2"/>
+          <rect x="252" y="123" width="9" height="5.5" rx="2.5" transform="rotate(-7 256 126)" fill="#F8FAFC" stroke="#004587" stroke-width="1.2"/>
+
+          <!-- 26-Hole Unihockey Ball -->
+          <circle cx="242" cy="98" r="10.5" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
+          <circle cx="238" cy="95" r="1.7" fill="#004587" opacity="0.75"/>
+          <circle cx="245.5" cy="95" r="1.7" fill="#004587" opacity="0.75"/>
+          <circle cx="242" cy="99.5" r="1.7" fill="#004587" opacity="0.75"/>
+          <circle cx="238.5" cy="103" r="1.5" fill="#004587" opacity="0.75"/>
+          <circle cx="245.5" cy="102.5" r="1.5" fill="#004587" opacity="0.75"/>
+
+          <!-- Clean Leader Lines + Callout Badges 1, 2, 3 -->
+          <line x1="49" y1="32" x2="64" y2="29" stroke="#64748B" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+          <circle cx="35" cy="34" r="13.5" fill="#FBBA07" stroke="#004587" stroke-width="2.2"/>
+          <text x="35" y="38.8" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">1</text>
+
+          <line x1="163" y1="60" x2="143" y2="77" stroke="#64748B" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+          <circle cx="173" cy="51" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="173" y="55.8" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">2</text>
+
+          <line x1="274" y1="127" x2="288" y2="127" stroke="#64748B" stroke-width="1.8" stroke-dasharray="3 2.5"/>
+          <circle cx="303" cy="127" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="303" y="131.8" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="12.5">3</text>
         </svg>`;
       }
 
       if (spec.type === 'rink_zones') {
-        return `<svg viewBox="0 0 340 170" class="w-full max-w-[330px] h-auto" aria-label="Floor Hockey Rink Zones">
-          <rect x="20" y="24" width="300" height="122" rx="20" fill="#E0F2FE" stroke="#004587" stroke-width="3.5"/>
-          <line x1="170" y1="24" x2="170" y2="146" stroke="#004587" stroke-width="2" stroke-dasharray="5 4" opacity="0.45"/>
-          <!-- Side Boards Highlight (Zone 1) -->
-          <line x1="44" y1="24" x2="296" y2="24" stroke="#FBBA07" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="170" cy="14" r="12" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
-          <text x="170" y="18" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <!-- Goal Creases / Sweeper Area (Zone 2) -->
-          <rect x="30" y="56" width="28" height="58" rx="4" fill="#FFFFFF" stroke="#E73037" stroke-width="2"/>
-          <rect x="282" y="56" width="28" height="58" rx="4" fill="#1EB9DC" fill-opacity="0.35" stroke="#004587" stroke-width="2"/>
-          <circle cx="296" cy="85" r="12" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
-          <text x="296" y="89" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">2</text>
-          <!-- Centre Face-Off Dot (Zone 3) -->
-          <circle cx="170" cy="85" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="89" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        return `<svg viewBox="0 0 360 182" class="w-full max-w-[350px] h-auto" aria-label="Floor Hockey Rink Zones">
+          <!-- Rounded Unihockey Rink -->
+          <rect x="18" y="36" width="324" height="132" rx="24" fill="#EBF4FA" stroke="#004587" stroke-width="4.2"/>
+          <rect x="24" y="42" width="312" height="120" rx="19" fill="none" stroke="#FFFFFF" stroke-width="1.4" opacity="0.8"/>
+
+          <!-- Centre Line, Face-Off Circle & Corner Dots -->
+          <line x1="180" y1="38" x2="180" y2="166" stroke="#004587" stroke-width="1.8" stroke-dasharray="6 5" opacity="0.35"/>
+          <circle cx="180" cy="102" r="22" fill="none" stroke="#004587" stroke-width="1.8" opacity="0.35"/>
+          <circle cx="64" cy="60" r="2.5" fill="#004587" opacity="0.35"/>
+          <circle cx="64" cy="144" r="2.5" fill="#004587" opacity="0.35"/>
+          <circle cx="296" cy="60" r="2.5" fill="#004587" opacity="0.35"/>
+          <circle cx="296" cy="144" r="2.5" fill="#004587" opacity="0.35"/>
+
+          <!-- Zone 1: Highlighted Side Boards Rail -->
+          <line x1="52" y1="36" x2="308" y2="36" stroke="#FBBA07" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="180" y1="28" x2="180" y2="33" stroke="#004587" stroke-width="2"/>
+          <circle cx="180" cy="16" r="13" fill="#FBBA07" stroke="#004587" stroke-width="2.2"/>
+          <text x="180" y="20.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">1</text>
+
+          <!-- Left Goal Crease & Cage -->
+          <rect x="28" y="72" width="28" height="60" rx="6" fill="#FFFFFF" fill-opacity="0.88" stroke="#E73037" stroke-width="1.8"/>
+          <rect x="30" y="86" width="9" height="32" rx="2" fill="#FEE2E2" stroke="#E73037" stroke-width="1.8"/>
+
+          <!-- Zone 2: Right Goal Crease / Sweeper Zone -->
+          <rect x="292" y="68" width="40" height="68" rx="8" fill="#1EB9DC" fill-opacity="0.28" stroke="#004587" stroke-width="2.2"/>
+          <rect x="321" y="86" width="9" height="32" rx="2" fill="#FFFFFF" stroke="#004587" stroke-width="1.8"/>
+          <circle cx="305" cy="102" r="13" fill="#1EB9DC" stroke="#004587" stroke-width="2.2"/>
+          <text x="305" y="106.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="12.5">2</text>
+
+          <!-- Zone 3: Centre Face-Off Dot -->
+          <circle cx="180" cy="102" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="180" y="106.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">3</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        const sub = state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE';
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Floor Hockey Focus'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏒</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${sub}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Floor Hockey (Unihockey)'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • UNIHOCKEY' : 'MIDDLE SCHOOL PE • UNIHOCKEY';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Floor Hockey Focus'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector Unihockey Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <line x1="38" y1="27" x2="51" y2="48" stroke="#FBBA07" stroke-width="3.2" stroke-linecap="round"/>
+          <path d="M 50 47 L 60 45 C 62 45, 62 50, 59 51 L 50 51 Z" fill="#1EB9DC"/>
+          <circle cx="57" cy="34" r="5" fill="#FFFFFF"/>
+          <circle cx="55.8" cy="33" r="0.9" fill="#004587"/>
+          <circle cx="58.4" cy="33" r="0.9" fill="#004587"/>
+          <circle cx="57.1" cy="35.6" r="0.9" fill="#004587"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="14">${spec.label || 'Floor Hockey (Unihockey)'}</text>
         </svg>`;
       }
 
@@ -1218,7 +1294,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1280,7 +1356,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1383,7 +1459,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🏒 Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = fr ? 'Unihockey' : 'Floor Hockey (Unihockey)';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1404,11 +1480,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1424,8 +1497,8 @@
       // Diary Sheet Modal static labels
       $('sh-diary-title').textContent = fr ? '🏒 Unihockey — Créer ta Fiche Capture d\'Écran' : '🏒 Floor Hockey (Unihockey) — Build Your Screenshot Card';
       $('sh-intro-text').innerHTML = fr
-        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
-        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
       $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
       $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
@@ -1437,13 +1510,20 @@
       $('sh-rating-prompt').textContent = fr
         ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
         : 'Tap the emoji that best matches how much this session helped you learn:';
-      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
       $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
 
       // Re-render whichever screen/modal is currently active
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1514,9 +1594,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1636,7 +1716,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1743,54 +1823,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2168,6 +2261,52 @@ if (!state.isRedemption) {
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2199,12 +2338,7 @@ if (!state.isRedemption) {
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2212,25 +2346,8 @@ if (!state.isRedemption) {
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2243,19 +2360,7 @@ if (!state.isRedemption) {
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
