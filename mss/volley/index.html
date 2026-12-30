@@ -209,7 +209,7 @@
               Volleyball
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,7 +426,7 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
@@ -795,70 +795,70 @@
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. CORE SKILLS & TECHNIQUE (4E, 4M, 4H) =====================
-      { id:'sk01', topic:'skills_technique', difficulty:'easy', type:'mcq', badge:'Forearm Dig', prompt:'When performing a FOREARM DIG (pass), where should the ball contact your arms?', options:['Flat platform on your lower forearms above the wrists', 'Clenched fists swinging wildly', 'Your elbows bent tightly to your chest', 'The back of your fingers'], answer:0, tip:'Lock your elbows straight and press your wrists together to create a flat, steady platform on your lower forearms!', takeaway:'a forearm dig contacts the ball on a flat, straight-arm platform just above the wrists', svg:{ type:'shot_arcs' } },
-      { id:'sk02', topic:'skills_technique', difficulty:'easy', type:'mcq', badge:'Overhead Set', prompt:'In an OVERHEAD SET (volley), what shape should your thumbs and index fingers make above your forehead?', options:['A soft triangle ("window") using finger pads', 'Two closed fists held at waist height', 'Flat palms slapping the ball downward', 'Fingers interlocked tightly together'], answer:0, tip:'Look through the "triangle window" above your forehead and push smoothly with your finger pads—never slap with your palms!', takeaway:'an overhead set uses a triangle window above the forehead and pushes cleanly with the finger pads', svg:null },
-      { id:'sk03', topic:'skills_technique', difficulty:'easy', type:'mcq', badge:'Ready Position', prompt:'What does an athletic READY POSITION look like when waiting to receive a serve or attack?', options:['Feet shoulder-width, knees bent, weight on balls of feet, hands ready', 'Standing straight up with legs locked and arms crossed', 'Sitting on your heels looking at the floor', 'Standing on one foot facing away from the net'], answer:0, tip:'Low, balanced, and on the balls of your feet lets you explode in any direction the instant the ball crosses the net!', takeaway:'the volleyball ready position keeps knees bent, weight on the balls of the feet, and hands ready in front', svg:{ type:'focus_card', label:'Core Skills & Technique' } },
+      { id:'sk01', topic:'skills_technique', difficulty:'easy', type:'mcq', badge:'Forearm Dig', prompt:'When performing a FOREARM DIG (pass), where should the ball contact your arms?', options:['Flat lower forearms above the wrists', 'Clenched fists swinging upward fast', 'Elbows bent tightly into your chest', 'Back of your fingers and knuckles'], answer:0, tip:'Lock your elbows straight and press your wrists together to create a flat, steady platform on your lower forearms!', takeaway:'a forearm dig contacts the ball on a flat, straight-arm platform just above the wrists', svg:{ type:'shot_arcs' } },
+      { id:'sk02', topic:'skills_technique', difficulty:'easy', type:'mcq', badge:'Overhead Set', prompt:'In an OVERHEAD SET (volley), what shape should your thumbs and index fingers make above your forehead?', options:['A soft triangle using finger pads', 'Two closed fists at waist height', 'Flat palms slapping down hard', 'Fingers interlocked tightly together'], answer:0, tip:'Look through the "triangle window" above your forehead and push smoothly with your finger pads—never slap with your palms!', takeaway:'an overhead set uses a triangle window above the forehead and pushes cleanly with the finger pads', svg:null },
+      { id:'sk03', topic:'skills_technique', difficulty:'easy', type:'mcq', badge:'Ready Position', prompt:'What does an athletic READY POSITION look like when waiting to receive a serve or attack?', options:['Knees bent, on balls of feet, hands up', 'Legs locked straight with arms crossed', 'Sitting back on heels staring at floor', 'Standing on one foot facing the back'], answer:0, tip:'Low, balanced, and on the balls of your feet lets you explode in any direction the instant the ball crosses the net!', takeaway:'the volleyball ready position keeps knees bent, weight on the balls of the feet, and hands ready in front', svg:{ type:'focus_card', label:'Core Skills & Technique' } },
       { id:'sk04', topic:'skills_technique', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'During a forearm DIG, should most of the upward lift come from extending your LEGS smoothly, or from swinging your arms above your shoulders?', options:['Extending legs smoothly (minimal arm swing)', 'Swinging arms high above your head'], answer:0, tip:'Swinging your arms high sends the ball straight back into the ceiling or out of bounds—keep your platform steady and push with your legs!', takeaway:'a controlled forearm dig generates power by extending the legs rather than swinging the arms high', svg:null },
-      { id:'sk05', topic:'skills_technique', difficulty:'medium', type:'mcq', badge:'Underarm Serve', prompt:'In a consistent UNDERARM SERVE, what is the biggest mistake that makes beginners miss the ball or shank it sideways?', options:['Tossing the ball high instead of holding it steady at hip height', 'Stepping forward with the opposite foot', 'Striking with the heel of the open palm/fist', 'Following through toward the target'], answer:0, tip:'Hold the ball steady in your non-hitting hand at hip height and hit it right off your hand—no big toss needed!', takeaway:'a reliable underarm serve holds the ball steady at hip height and follows through cleanly toward the target', svg:null },
-      { id:'sk06', topic:'skills_technique', difficulty:'medium', type:'mcq', badge:'Overarm Serve', prompt:'When performing an OVERARM SERVE, where should you toss the ball so you can contact it cleanly at full reach?', options:['In front of your hitting shoulder, just above full arm reach', 'Two metres behind your head', 'Out to your non-hitting side', 'Down near your knees'], answer:0, tip:'A controlled, low-spin toss slightly in front of your hitting shoulder lets you step in and strike with a firm open hand!', takeaway:'an overarm serve requires a consistent toss just in front of the hitting shoulder at full reach', svg:null },
+      { id:'sk05', topic:'skills_technique', difficulty:'medium', type:'mcq', badge:'Underarm Serve', prompt:'In a consistent UNDERARM SERVE, what is the biggest mistake that makes beginners miss the ball or shank it sideways?', options:['Tossing the ball high before hitting', 'Stepping forward with opposite foot', 'Striking with a firm heel of the hand', 'Following through straight at target'], answer:0, tip:'Hold the ball steady in your non-hitting hand at hip height and hit it right off your hand—no big toss needed!', takeaway:'a reliable underarm serve holds the ball steady at hip height and follows through cleanly toward the target', svg:null },
+      { id:'sk06', topic:'skills_technique', difficulty:'medium', type:'mcq', badge:'Overarm Serve', prompt:'When performing an OVERARM SERVE, where should you toss the ball so you can contact it cleanly at full reach?', options:['Just in front of your hitting shoulder', 'Two metres behind the back of your head', 'Far out to your non-hitting side', 'Low down right beside your knees'], answer:0, tip:'A controlled, low-spin toss slightly in front of your hitting shoulder lets you step in and strike with a firm open hand!', takeaway:'an overarm serve requires a consistent toss just in front of the hitting shoulder at full reach', svg:null },
       { id:'sk07', topic:'skills_technique', difficulty:'medium', type:'mcq', badge:'Shot Trajectories', prompt:'Look at the 3 trajectory panels. Which numbered panel shows a controlled OVERHEAD SET (high arc giving a teammate time to attack)?', options:['Panel 1', 'Panel 2', 'Panel 3', 'None of the panels'], answer:0, tip:'Panel 1 shows a high, looping set arc; Panel 2 shows a steady forearm dig platform; Panel 3 shows a sharp downward spike!', takeaway:'a good overhead set creates a high, controlled arc that gives a teammate time to line up their attack', svg:{ type:'shot_arcs' } },
       { id:'sk08', topic:'skills_technique', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key technique cues for a strong, safe BLOCK at the net.', options:['Jump straight up (not forward into the net)', 'Spread fingers wide & press hands slightly over the net', 'Swing both arms downward to slap the net', 'Jump forward so your feet land under the net'], answer:[0, 1], tip:'Jump straight up with wide, firm hands angled slightly downward—never jump forward into the net or onto an opponent\'s feet!', takeaway:'safe, effective blocking requires jumping straight up with wide, firm hands and staying clear of the net', svg:null },
-      { id:'sk09', topic:'skills_technique', difficulty:'hard', type:'mcq', badge:'Spiking Mechanics', prompt:'Look at Panel 3 (the downward SPIKE). What wrist action at the top of your jump makes the ball dip sharply into the opponent\'s court instead of flying out the back?', options:['Snapping your open hand over the top of the ball (topspin)', 'Pushing the ball upward with your fingertips', 'Hitting the bottom of the ball with a closed fist', 'Keeping your wrist completely bent backward'], answer:0, tip:'Contacting high with an open hand and snapping your wrist over the ball creates topspin that pulls the ball sharply down in bounds!', takeaway:'snapping an open wrist over the top of the ball during a spike creates topspin that drives it downward in bounds', svg:{ type:'shot_arcs' } },
-      { id:'sk10', topic:'skills_technique', difficulty:'hard', type:'mcq', badge:'Platform Angle', prompt:'A fast serve arrives to your right. How should you direct a forearm DIG cleanly toward your setter near the middle of the net?', options:['Move your feet early & angle your flat platform toward the setter', 'Reach out with one arm and flick your wrist', 'Turn your back to the net and hope for the best', 'Bend your elbows to absorb and catch the ball'], answer:0, tip:'Get your body behind the ball and angle your shoulders/platform toward your setter—the ball rebounds perpendicular to your platform!', takeaway:'angling your shoulders and flat forearm platform toward the setter directs a dig accurately', svg:null },
+      { id:'sk09', topic:'skills_technique', difficulty:'hard', type:'mcq', badge:'Spiking Mechanics', prompt:'Look at Panel 3 (the downward SPIKE). What wrist action at the top of your jump makes the ball dip sharply into the opponent\'s court instead of flying out the back?', options:['Snapping your open wrist for topspin', 'Pushing the ball up with fingertips', 'Hitting underneath with a closed fist', 'Locking your wrist stiffly backward'], answer:0, tip:'Contacting high with an open hand and snapping your wrist over the ball creates topspin that pulls the ball sharply down in bounds!', takeaway:'snapping an open wrist over the top of the ball during a spike creates topspin that drives it downward in bounds', svg:{ type:'shot_arcs' } },
+      { id:'sk10', topic:'skills_technique', difficulty:'hard', type:'mcq', badge:'Platform Angle', prompt:'A fast serve arrives to your right. How should you direct a forearm DIG cleanly toward your setter near the middle of the net?', options:['Move feet early & angle platform', 'Reach with one arm & flick wrist', 'Turn your back toward the net', 'Bend elbows to catch the serve'], answer:0, tip:'Get your body behind the ball and angle your shoulders/platform toward your setter—the ball rebounds perpendicular to your platform!', takeaway:'angling your shoulders and flat forearm platform toward the setter directs a dig accurately', svg:null },
       { id:'sk11', topic:'skills_technique', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the OVERHEAD SET is FALSE?', options:['Let the ball rest in your palms before throwing it up', 'Contact the ball cleanly above your forehead', 'Use legs and arms together to extend smoothly', 'Form a triangle window with thumbs and index fingers'], answer:0, tip:'Letting the ball rest in your palms is a "lift/carry" fault in full volleyball—keep contact crisp on your finger pads!', takeaway:'an overhead set uses crisp finger-pad contact above the forehead rather than resting the ball in the palms', svg:null },
       { id:'sk12', topic:'skills_technique', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about SERVING is FALSE?', options:['You may step onto the baseline before striking the ball', 'Both underarm and overarm serves are legal', 'A serve that clips the net and lands in bounds is legal', 'Keeping your eyes on the ball improves contact consistency'], answer:0, tip:'Stepping on or over the baseline before contacting the serve is a foot fault—stay behind the line until after contact!', takeaway:'servers must stay behind the baseline until after contacting the ball to avoid a foot fault', svg:null },
       // ===================== 2. 3-TOUCH PLAY, ROTATION & TACTICS (4E, 4M, 4H) =====================
-      { id:'tr01', topic:'tactics_rotation', difficulty:'easy', type:'mcq', badge:'3-Touch Rhythm', prompt:'What is the ideal 3-TOUCH attacking sequence in Volleyball when the ball comes over the net?', options:['1. Dig (pass) → 2. Set → 3. Spike / Send over', '1. Spike → 2. Spike → 3. Catch', '1. Block → 2. Kick → 3. Serve', 'Send it straight back on Touch 1 every time'], answer:0, tip:'Pass (Dig) to control the ball, Set high to your attacker, then Spike or place it into open space on Touch 3!', takeaway:'the classic 3-touch volleyball sequence is Dig (pass) → Set → Spike/attack', svg:{ type:'focus_card', label:'3-Touch Play & Tactics' } },
-      { id:'tr02', topic:'tactics_rotation', difficulty:'easy', type:'mcq', badge:'PE Conditioned Game', prompt:'In our Middle School PE conditioned game where CATCHING the first ball is allowed, what MUST you do next instead of throwing it straight over the net?', options:['Set (or pass) it to your OWN teammate next', 'Throw it straight over the net yourself', 'Run across the court holding the ball', 'Bounce it 5 times like basketball'], answer:0, tip:'Allowing a catch on ball 1 slows the game down—requiring a set to your own teammate next builds real 3-touch teamwork!', takeaway:'in our PE conditioned game, catching the first ball requires setting to your own teammate next to build 3-touch play', svg:null },
+      { id:'tr01', topic:'tactics_rotation', difficulty:'easy', type:'mcq', badge:'3-Touch Rhythm', prompt:'What is the ideal 3-TOUCH attacking sequence in Volleyball when the ball comes over the net?', options:['1. Dig (pass) → 2. Set → 3. Spike / Attack', '1. Spike → 2. Spike → 3. Catch the ball', '1. Block → 2. Kick → 3. Underarm serve', 'Hit it straight back on Touch 1 always'], answer:0, tip:'Pass (Dig) to control the ball, Set high to your attacker, then Spike or place it into open space on Touch 3!', takeaway:'the classic 3-touch volleyball sequence is Dig (pass) → Set → Spike/attack', svg:{ type:'focus_card', label:'3-Touch Play & Tactics' } },
+      { id:'tr02', topic:'tactics_rotation', difficulty:'easy', type:'mcq', badge:'PE Conditioned Game', prompt:'In our PE conditioned game where CATCHING the first ball is allowed, what MUST you do next instead of throwing it straight over the net?', options:['Set (or pass) it to your OWN teammate next', 'Throw it straight over the net yourself', 'Run across the court holding the ball', 'Bounce it 5 times like basketball'], answer:0, tip:'Allowing a catch on ball 1 slows the game down—requiring a set to your own teammate next builds real 3-touch teamwork!', takeaway:'in our PE conditioned game, catching the first ball requires setting to your own teammate next to build 3-touch play', svg:null },
       { id:'tr03', topic:'tactics_rotation', difficulty:'easy', type:'mcq', badge:'Court Rotation', prompt:'When your team wins back the right to serve ("side-out"), which direction does every player rotate on court?', options:['Clockwise (one spot)', 'Counter-clockwise', 'Only the tallest player moves', 'Nobody moves all set'], answer:0, tip:'Always rotate ONE spot CLOCKWISE whenever your team wins the serve back—so the new server steps into the back-right corner!', takeaway:'teams rotate one position clockwise each time they win back the serve', svg:{ type:'court_positions' } },
-      { id:'tr04', topic:'tactics_rotation', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When a ball drops between two teammates, should you call "MINE!" loudly and early so only ONE player goes for it?', options:['Yes — call "Mine!" early & loudly', 'No — stay silent and both dive in'], answer:0, tip:'Early, loud calling ("Mine!" / "J\'ai!") stops collisions and prevents both players from freezing and watching the ball drop!', takeaway:'calling "Mine!" early and loudly prevents collisions and stops balls dropping between teammates', svg:null },
+      { id:'tr04', topic:'tactics_rotation', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When a ball is arriving between two teammates, should you call "MINE!" loudly and early so only ONE player goes for it?', options:['Yes — call "Mine!" early & loudly', 'No — stay silent and both dive in'], answer:0, tip:'Early, loud calling ("Mine!" / "J\'ai!") stops collisions and prevents both players from freezing and watching the ball drop!', takeaway:'calling "Mine!" early and loudly prevents collisions and stops balls dropping between teammates', svg:null },
       { id:'tr05', topic:'tactics_rotation', difficulty:'medium', type:'mcq', badge:'Serving Position', prompt:'Look at the half-court positions diagram (net at the top). Which numbered spot is the BACK-RIGHT SERVING POSITION (Position 1)?', options:['Spot 1', 'Spot 2', 'Spot 3', 'Any spot on court'], answer:0, tip:'Spot 1 (back-right corner) is always the serving position—when your team rotates clockwise, the front-right player moves back into Spot 1 to serve!', takeaway:'the back-right corner (Spot 1) is the serving position in a standard 6-player rotation', svg:{ type:'court_positions' } },
-      { id:'tr06', topic:'tactics_rotation', difficulty:'medium', type:'mcq', badge:'Smart Placement', prompt:'Instead of hitting every third ball straight into the middle defender\'s hands, where should you aim your attack or tip?', options:['Deep corners, short behind the net, or seams between defenders', 'Directly at the opposing setter\'s chest', 'Straight into the bottom of the net', 'High into the basketball backboard'], answer:0, tip:'Aiming for open corners, short drops behind the front line, or seams between two defenders forces opponents to move and make errors!', takeaway:'targeting open corners, short space behind the net, or seams between defenders creates far more points', svg:null },
+      { id:'tr06', topic:'tactics_rotation', difficulty:'medium', type:'mcq', badge:'Smart Placement', prompt:'Instead of hitting every third ball straight into the middle defender\'s hands, where should you aim your attack or tip?', options:['Open corners, short space, or seams', 'Straight to the middle defender\'s chest', 'Low into the bottom tape of the net', 'High into the gym basketball backboard'], answer:0, tip:'Aiming for open corners, short drops behind the front line, or seams between two defenders forces opponents to move and make errors!', takeaway:'targeting open corners, short space behind the net, or seams between defenders creates far more points', svg:null },
       { id:'tr07', topic:'tactics_rotation', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Why does our PE condition (catch allowed on ball 1, MUST set to a teammate next) improve gameplay so much? Tap TWO reasons.', options:['Encourages 3-touch teamwork instead of 1-touch "hot potato"', 'Gives beginners time to aim a clean high set for an attacker', 'Bans all serving and rotating', 'Forces one player to play alone'], answer:[0, 1], tip:'Removing panic on Touch 1 lets everyone practise real volleyball structure: Control → Set to teammate → Attack!', takeaway:'the catch-then-set condition builds 3-touch teamwork and gives players time to deliver a clean high set', svg:null },
       { id:'tr08', topic:'tactics_rotation', difficulty:'medium', type:'mcq', badge:'Front vs Back Row', prompt:'Look at the half-court diagram. Which numbered zone is the FRONT-ROW ATTACK ZONE (inside the 3-metre line, closest to the net)?', options:['Spot 2', 'Spot 1', 'Spot 3', 'Behind the baseline'], answer:0, tip:'Spot 2 sits in the front row inside the 3-metre attack line—where front-row players can block and jump-spike at the net!', takeaway:'the front-row zone inside the 3-metre line is where front-row players block and attack near the net', svg:{ type:'court_positions' } },
-      { id:'tr09', topic:'tactics_rotation', difficulty:'hard', type:'mcq', badge:'Rotation Timing', prompt:'Your team WINS a rally on your OWN serve (going from 12–10 to 13–10). Should your team rotate before the next serve?', options:['No — the SAME server serves again until you lose a rally', 'Yes — rotate clockwise after every single point', 'Yes — rotate counter-clockwise', 'Swap sides of the court immediately'], answer:0, tip:'You ONLY rotate when you win back the serve from the opponent ("side-out")—when you score on your own serve, the same player keeps serving!', takeaway:'teams only rotate when winning back the serve; scoring on your own serve keeps the same server', svg:null },
-      { id:'tr10', topic:'tactics_rotation', difficulty:'hard', type:'mcq', badge:'Hitter Coverage', prompt:'While your front-row teammate jumps to SPIKE at the net, what should nearby teammates do?', options:['Step in low ("cover the hitter") in case the opponent blocks it back', 'Walk back to the baseline and relax', 'Jump up and block their own teammate', 'Turn around to check the scoreboard'], answer:0, tip:'Covering the hitter—getting low a couple of metres behind your spiker—saves blocked balls and keeps rallies alive!', takeaway:'teammates should get low to cover the hitter in case the opponent blocks the spike back', svg:null },
-      { id:'tr11', topic:'tactics_rotation', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical statement about Volleyball is FALSE?', options:['Sending the ball back on Touch 1 is always better than setting up a 3-touch attack', 'Calling "Mine!" early prevents teammate collisions', 'Rotating clockwise brings a new server to Position 1 on side-out', 'Aiming for open seams forces opponents to move'], answer:0, tip:'Sending the ball straight back on Touch 1 usually gives the opponent an easy "free ball"—building 3 touches creates a far stronger attack!', takeaway:'building a 3-touch attack is much more effective than sending an easy 1-touch "free ball" back', svg:null },
+      { id:'tr09', topic:'tactics_rotation', difficulty:'hard', type:'mcq', badge:'Rotation Timing', prompt:'Your team WINS a rally on your OWN serve (going from 12–10 to 13–10). Should your team rotate before the next serve?', options:['No — same server keeps serving', 'Yes — rotate clockwise each point', 'Yes — rotate counter-clockwise', 'Swap sides of the court at once'], answer:0, tip:'You ONLY rotate when you win back the serve from the opponent ("side-out")—when you score on your own serve, the same player keeps serving!', takeaway:'teams only rotate when winning back the serve; scoring on your own serve keeps the same server', svg:null },
+      { id:'tr10', topic:'tactics_rotation', difficulty:'hard', type:'mcq', badge:'Hitter Coverage', prompt:'While your front-row teammate jumps to SPIKE at the net, what should nearby teammates do?', options:['Step in low to cover the hitter', 'Walk back to the baseline calmly', 'Jump up to block your teammate', 'Turn to check the scoreboard'], answer:0, tip:'Covering the hitter—getting low a couple of metres behind your spiker—saves blocked balls and keeps rallies alive!', takeaway:'teammates should get low to cover the hitter in case the opponent blocks the spike back', svg:null },
+      { id:'tr11', topic:'tactics_rotation', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical statement about Volleyball is FALSE?', options:['Returning on Touch 1 beats a 3-touch attack', 'Calling "Mine!" early prevents collisions', 'Rotating clockwise brings a fresh server', 'Aiming for open seams stretches defenders'], answer:0, tip:'Sending the ball straight back on Touch 1 usually gives the opponent an easy "free ball"—building 3 touches creates a far stronger attack!', takeaway:'building a 3-touch attack is much more effective than sending an easy 1-touch "free ball" back', svg:null },
       { id:'tr12', topic:'tactics_rotation', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about back-row players in full 6v6 Volleyball is FALSE?', options:['Back-row players may jump at the net to block an opponent\'s spike', 'Back-row players may jump-attack if they take off behind the 3m line', 'Back-row players rotate into the front row as the set progresses', 'Back-row players play a huge role in serve-receive and defence'], answer:0, tip:'Back-row players are NOT allowed to block at the net—only the 3 front-row players may complete a block!', takeaway:'only front-row players may block at the net; back-row players must take off behind the 3m line to jump-attack', svg:{ type:'court_positions' } },
       // ===================== 3. RULES, SCORING & SAFETY (4E, 4M, 4H) =====================
-      { id:'rs01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Max Touches', prompt:'In standard Volleyball, what is the MAXIMUM number of touches a team is allowed to return the ball over the net?', options:['3 touches', '1 touch', '5 touches', 'Unlimited touches'], answer:0, tip:'A team has up to 3 touches to return the ball—and the same player cannot hit the ball twice in a row!', takeaway:'teams are allowed a maximum of 3 touches to return the ball, with no player hitting it twice in a row', svg:null },
+      { id:'rs01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Max Touches', prompt:'In standard Volleyball, what is the MAXIMUM number of touches a team is allowed to return the ball over the net?', options:['3 touches', '1 touch', '5 touches', 'Unlimited touches'], answer:0, tip:'A team has up to 3 touches to return the ball (and the same player cannot hit it twice in a row). Fun fact: a block at the net does NOT count as one of the 3, so up to 4 contacts can happen after a block!', takeaway:'teams are allowed a maximum of 3 touches to return the ball, with no player hitting it twice in a row', svg:null },
       { id:'rs02', topic:'rules_safety', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'If a volleyball lands directly ON TOP OF the white boundary line, is it IN or OUT?', options:['IN — the line is part of the court', 'OUT — must land completely inside'], answer:0, tip:'Just like tennis and badminton, the boundary line is IN—if any part of the ball touches the line, it counts as IN!', takeaway:'a ball that touches any part of the boundary line is IN', svg:null },
-      { id:'rs03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Rally Scoring', prompt:'In modern Volleyball RALLY SCORING, who wins a point at the end of every rally, and how many points win a normal set?', options:['Whoever wins the rally (sets to 25, win by 2)', 'Only the serving team can score (sets to 10)', 'Both teams get 1 point every rally', 'First to 50 points'], answer:0, tip:'Every rally awards a point! Standard sets are played to 25 (must win by at least 2 points), and a deciding 5th set goes to 15.', takeaway:'modern rally scoring awards a point on every rally, with standard sets played to 25 (win by 2)', svg:null },
-      { id:'rs04', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Court Safety', prompt:'A loose volleyball rolls onto your court from the next PE game while a rally is live. What should you do IMMEDIATELY?', options:['Shout "BALL!" / stop play so nobody lands on it & roll it safely back', 'Kick it hard back across the gym', 'Keep jumping to spike right next to it', 'Ignore it until the set ends'], answer:0, tip:'Landing on a stray ball causes nasty ankle sprains! Stop play immediately ("Ball!"), then gently roll it under the net back to the other court.', takeaway:'immediately stop play if a stray ball rolls onto your court and gently roll it back to prevent ankle injuries', svg:null },
-      { id:'rs05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Net & Centre Line', prompt:'While spiking or blocking at the net, what happens if you grab or touch the top band of the net, OR cross completely under the net into the opponent\'s landing space?', options:['Fault — point to the opponent (and big ankle-injury risk!)', 'Bonus point for bravery', 'Play continues normally', 'Replay the serve automatically'], answer:0, tip:'Touching the net during play is a fault—and stepping completely under the centre line risks landing on an opponent\'s foot!', takeaway:'touching the net during play or crossing under the centre line into an opponent\'s space is both a fault and an injury risk', svg:null },
+      { id:'rs03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Rally Scoring', prompt:'In modern Volleyball RALLY SCORING, who wins a point at the end of every rally?', options:['Whichever team wins the rally', 'Only the serving team can score', 'Both teams receive one point', 'Only the receiving team scores'], answer:0, tip:'Every rally awards a point to whichever team wins it! Standard indoor sets are played to 25 (win by 2), and a deciding 5th set goes to 15.', takeaway:'modern rally scoring awards a point to whichever team wins each rally', svg:null },
+      { id:'rs04', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Court Safety', prompt:'A loose volleyball rolls onto your court from the next PE game while a rally is live. What should you do IMMEDIATELY?', options:['Shout "BALL!", stop play & roll it back', 'Kick it hard back across the gym floor', 'Keep jumping to spike right beside it', 'Ignore the loose ball until set\'s end'], answer:0, tip:'Landing on a stray ball causes nasty ankle sprains! Stop play immediately ("Ball!"), then gently roll it under the net back to the other court.', takeaway:'immediately stop play if a stray ball rolls onto your court and gently roll it back to prevent ankle injuries', svg:null },
+      { id:'rs05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Net & Centre Line', prompt:'While spiking or blocking at the net, what happens if you grab or touch the top band of the net, OR cross completely under the net into the opponent\'s landing space?', options:['Fault — point to the opponent', 'Bonus point for net bravery', 'Play continues with no call', 'Automatic replay of the serve'], answer:0, tip:'Touching the net during play is a fault—and stepping completely under the centre line risks landing on an opponent\'s foot!', takeaway:'touching the net during play or crossing under the centre line into an opponent\'s space is both a fault and an injury risk', svg:null },
       { id:'rs06', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Passing Ball Back', prompt:'After a rally ends, what is the safest, most respectful way to return the ball to the opposing server?', options:['Roll it cleanly UNDER the net to them', 'Spike it over the net at their face', 'Kick it toward the ceiling', 'Drop it and walk away'], answer:0, tip:'Rolling the ball gently under the net keeps the gym safe and shows great sportsmanship!', takeaway:'rolling the ball gently under the net to the next server is standard volleyball etiquette and safety', svg:null },
       { id:'rs07', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO situations that are LEGAL in official Volleyball rules.', options:['A serve hits the top of the net and drops over in bounds', 'A player plays the ball cleanly with their foot/leg to save it', 'A player catches and throws the ball in an official FIVB match', 'A team uses 4 touches before sending it over'], answer:[0, 1], tip:'Net-cord serves are legal ("play on!"), and you CAN use any part of your body—including your foot—as a clean emergency save!', takeaway:'net-cord serves that land in bounds and clean single-contact saves with the foot are both legal in volleyball', svg:null },
-      { id:'rs08', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Double Hit & Carry', prompt:'In full (unconditioned) Volleyball, why is a "CARRY / LIFT" (holding the ball briefly) or a "DOUBLE HIT" (hitting twice yourself) called as a fault?', options:['Volleyball requires clean, crisp rebounding contacts rather than throwing', 'Players are not allowed to touch the ball with their hands', 'Only the referee is allowed to set', 'Because 1 touch is the maximum'], answer:0, tip:'Except in our beginner PE catch-and-set conditioned game, official volleyball requires crisp, single rebounding contacts!', takeaway:'official volleyball calls lifts and double hits as faults to keep contacts clean and rebounding', svg:null },
-      { id:'rs09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Block Touch Rule', prompt:'A front-row blocker jumps at the net, deflects an opponent\'s spike, and the ball pops up onto their OWN side. How many touches does their team STILL have left?', options:['All 3 touches — a block does NOT count as one of the 3 touches!', 'Only 2 touches left', 'Zero touches — they lose the point', 'Only 1 touch left'], answer:0, tip:'Classic volleyball rule: a block touch does NOT count as one of your team\'s 3 touches, AND the blocker may even take the very next touch!', takeaway:'a block contact does not count as one of the team\'s 3 touches, leaving all 3 touches available', svg:null },
-      { id:'rs10', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Antennae Rule', prompt:'What are the two red-and-white striped ANTENNAE attached to the left and right edges of a volleyball net used for?', options:['Mark the vertical sideline limits — the ball must cross BETWEEN them', 'Measure how tall the players are', 'Hold up the gym ceiling', 'Count the number of serves'], answer:0, tip:'If the ball hits an antenna or crosses outside them, it is immediately OUT—even if it lands inside the court!', takeaway:'the red-and-white net antennae mark the vertical crossing limits; hitting or passing outside them is OUT', svg:null },
-      { id:'rs11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which official Volleyball scoring rule is FALSE?', options:['At 24–24, the very next single point wins the set 25–24', 'You must win a standard set by at least 2 points (e.g., 26–24)', 'A deciding 5th set is played to 15 points (win by 2)', 'Every rally awards a point under rally scoring'], answer:0, tip:'You MUST win by 2 points! At 24–24 ("deuce"), play continues until one team opens a 2-point lead (26–24, 27–25, etc.).', takeaway:'volleyball sets require a 2-point margin, so at 24–24 play continues until one team leads by 2', svg:null },
+      { id:'rs08', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Double Hit & Carry', prompt:'In full (unconditioned) Volleyball, why is a "CARRY / LIFT" (holding the ball briefly) or a "DOUBLE HIT" (hitting twice yourself) called as a fault?', options:['Contacts must be clean, crisp rebounds', 'Players may never use open hands', 'Only the referee is allowed to set', 'Only one touch is allowed per side'], answer:0, tip:'Except in our beginner PE catch-and-set conditioned game, official volleyball requires crisp, single rebounding contacts!', takeaway:'official volleyball calls lifts and double hits as faults to keep contacts clean and rebounding', svg:null },
+      { id:'rs09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Block Touch Rule', prompt:'A front-row blocker jumps at the net, deflects an opponent\'s spike, and the ball pops up onto their OWN side. How many touches does their team STILL have left?', options:['All 3 touches', 'Only 2 touches', 'Zero touches', 'Only 1 touch'], answer:0, tip:'Classic volleyball rule: a block touch does NOT count as one of your team\'s 3 touches, AND the blocker may even take the very next touch!', takeaway:'a block contact does not count as one of the team\'s 3 touches, leaving all 3 touches available', svg:null },
+      { id:'rs10', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Antennae Rule', prompt:'What are the two red-and-white striped ANTENNAE attached to the left and right edges of a volleyball net used for?', options:['Mark the vertical sideline limits', 'Measure how tall the players are', 'Support the weight of the net', 'Track the number of legal serves'], answer:0, tip:'If the ball hits an antenna or crosses outside them, it is immediately OUT—even if it lands inside the court!', takeaway:'the red-and-white net antennae mark the vertical crossing limits; hitting or passing outside them is OUT', svg:null },
+      { id:'rs11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which official Volleyball scoring rule is FALSE?', options:['At 24–24, the very next single point wins the set 25–24', 'You must win a standard set by at least 2 points (e.g., 26–24)', 'A deciding 5th set is played to 15 points (win by 2)', 'Every rally awards a point under rally scoring'], answer:0, tip:'You MUST win by 2 points! At 24–24, play continues until one team leads by 2 (26–24, 27–25, etc.)—unlike Badminton, official FIVB indoor volleyball has no cap at 30, though some school tournaments cap sets at 30 to keep schedules moving.', takeaway:'volleyball sets require a 2-point margin, so at 24–24 play continues until one team leads by 2', svg:null },
       { id:'rs12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Volleyball contacts & blocks is FALSE?', options:['In standard indoor Volleyball, you are allowed to block an opponent\'s serve', 'A block touch does not count as one of the team\'s 3 touches', 'A ball hitting the boundary line is IN', 'A player cannot hit the ball twice in a row (except right after a block)'], answer:0, tip:'In standard indoor (and beach) volleyball, blocking or spiking an opponent\'s serve directly at the net is ILLEGAL!', takeaway:'blocking an opponent\'s serve is illegal in standard indoor volleyball', svg:null },
       // ===================== 4. CROSS-CURRICULAR LINKS & FITNESS (4E, 4M, 4H) =====================
       { id:'lf01', topic:'links_fitness', difficulty:'easy', type:'mcq', badge:'Fitness Transfer', prompt:'Which Panthers Fitness Challenge test measures the explosive leg POWER needed to jump high for a spike or block?', options:['Standing Long Jump', 'Sit & Reach', '1500m Run', 'Grip Strength'], answer:0, tip:'Power = Speed + Strength! Explosive lower-body power launches you high above the net to spike and block.', takeaway:'explosive leg power (like the Standing Long Jump) helps volleyball players jump higher to spike and block', svg:{ type:'focus_card', label:'Science, Maths & Fitness' } },
-      { id:'lf02', topic:'links_fitness', difficulty:'easy', type:'mcq', badge:'Physics of the Set', prompt:'Why does setting the ball in a HIGH ARC (Panel 1) help your teammate much more than a flat, low pass (Science)?', options:['Gravity gives your teammate extra hang-time to run underneath & time their jump', 'A high ball disappears from gravity', 'Low flat passes are illegal in volleyball', 'High balls travel faster horizontally'], answer:0, tip:'A high parabolic arc buys precious seconds for your attacker to read the trajectory, step in, and swing cleanly!', takeaway:'a high parabolic arc on a set gives teammates extra time to move underneath and time their attack', svg:{ type:'shot_arcs' } },
-      { id:'lf03', topic:'links_fitness', difficulty:'easy', type:'mcq', badge:'Maths Scoring', prompt:'In a PE set to 25 (win by 2), Team A leads 23–21. What is the MINIMUM number of additional rallies Team A must win to take the set (Maths)?', options:['2 rallies (25–21)', '1 rally (24–21)', '5 rallies', '10 rallies'], answer:0, tip:'23 + 2 = 25 points, and 25 − 21 = 4 (at least a 2-point lead), so winning 2 more rallies closes out the set!', takeaway:'leading 23–21, a team needs a minimum of 2 more points to reach 25 with at least a 2-point margin', svg:null },
+      { id:'lf02', topic:'links_fitness', difficulty:'easy', type:'mcq', badge:'Physics of the Set', prompt:'Why does setting the ball in a HIGH ARC (Panel 1) help your teammate much more than a flat, low pass?', options:['Gives extra time to get underneath it', 'Makes the ball float away from court', 'Low flat passes are illegal in play', 'High balls travel faster horizontally'], answer:0, tip:'A high parabolic arc buys precious seconds for your attacker to read the trajectory, step in, and swing cleanly!', takeaway:'a high parabolic arc on a set gives teammates extra time to move underneath and time their attack', svg:{ type:'shot_arcs' } },
+      { id:'lf03', topic:'links_fitness', difficulty:'easy', type:'mcq', badge:'Maths Scoring', prompt:'In a set to 25 (win by 2), Team A leads 23–21. What is the MINIMUM number of additional rallies Team A must win to take the set (Maths)?', options:['2 rallies (25–21)', '1 rally (24–21)', '5 rallies', '10 rallies'], answer:0, tip:'23 + 2 = 25 points, and 25 − 21 = 4 (at least a 2-point lead), so winning 2 more rallies closes out the set!', takeaway:'leading 23–21, a team needs a minimum of 2 more points to reach 25 with at least a 2-point margin', svg:null },
       { id:'lf04', topic:'links_fitness', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Does a fast, sharp reaction time (like our Panthers Hick\'s Law test) help a back-row defender dig a hard spike?', options:['Yes — vital for defending fast spikes', 'No — reaction time never matters in volleyball'], answer:0, tip:'A spiked ball crosses the court in a split second—sharp visual scanning and fast reaction time are crucial on defence!', takeaway:'fast reaction time is crucial for back-row defenders digging high-speed spikes', svg:null },
       { id:'lf05', topic:'links_fitness', difficulty:'medium', type:'mcq', badge:'Reflection Angle', prompt:'In Physics, a ball bouncing off your flat forearm dig platform obeys the same principle as light off a mirror. If your platform is tilted TOO FAR BACK toward your chest, where will the ball go?', options:['Straight back behind you out of bounds', 'Low and straight over the net', 'Directly downward into your shoes', 'Sideways to the left'], answer:0, tip:'Angle of incidence equals angle of reflection! Tilt your platform slightly forward toward the setter so the ball arcs cleanly to the middle.', takeaway:'tilting your forearm platform cleanly toward the target controls the rebound angle (Physics)', svg:{ type:'shot_arcs' } },
       { id:'lf06', topic:'links_fitness', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Panthers Fitness Challenge skill-related components (besides Power) that directly improve Volleyball court play.', options:['Agility (Criss Cross) for rapid court coverage', 'Coordination (hand-eye timing for sets & spikes)', '1500m steady-pace endurance only', 'Maximal isometric grip for 60s'], answer:[0, 1], tip:'Volleyball is packed with quick directional bursts (Agility) and split-second hand-eye timing (Coordination)!', takeaway:'agility for rapid court movement and hand-eye coordination for setting and spiking directly boost volleyball play', svg:null },
-      { id:'lf07', topic:'links_fitness', difficulty:'medium', type:'mcq', badge:'Energy Systems', prompt:'A typical volleyball rally lasts only 5–10 seconds of explosive jumps and sprints followed by a short break before the next serve. Which energy system powers those short explosive bursts?', options:['Anaerobic energy system (fast power without needing instant oxygen)', 'Only slow aerobic marathon energy', 'Digestive energy only', 'Solar energy'], answer:0, tip:'Volleyball relies on repeated short ANAEROBIC bursts for jumping and diving, while your aerobic fitness helps you recover between rallies!', takeaway:'short 5–10 second explosive volleyball rallies rely on the anaerobic system, with aerobic fitness aiding recovery', svg:null },
-      { id:'lf08', topic:'links_fitness', difficulty:'medium', type:'mcq', badge:'Hick\'s Law Link', prompt:'How does a clever SETTER use HICK\'S LAW to beat the opposing blocker?', options:['Hides their set until late so the blocker must guess among 2–3 hitters', 'Points loudly at the hitter 5 seconds early', 'Always sets the exact same hitter every rally', 'Closes their eyes before touching the ball'], answer:0, tip:'Giving the opposing blocker 2 or 3 possible attackers slows down their reaction time (Hick\'s Law), leaving your hitter with an open net!', takeaway:'a setter uses Hick\'s Law by offering multiple attacking options to slow down the opposing blocker\'s reaction', svg:null },
-      { id:'lf09', topic:'links_fitness', difficulty:'hard', type:'mcq', badge:'Magnus Effect', prompt:'Why does a top-spin jump serve or spike curve DOWNWARD faster than gravity alone (Physics)?', options:['The Magnus Effect — faster airflow under the spinning ball creates downward force', 'The ball gets heavier mid-flight', 'The net pulls the ball magnetically', 'Air pressure disappears above the net'], answer:0, tip:'Topspin creates higher air pressure above the ball and lower pressure below it—the Magnus Effect pushes the ball sharply down in bounds!', takeaway:'topspin on a spike or serve uses the Magnus Effect to curve the ball sharply downward in bounds', svg:null },
+      { id:'lf07', topic:'links_fitness', difficulty:'medium', type:'mcq', badge:'Energy Systems', prompt:'A typical volleyball rally lasts only 5–10 seconds of explosive jumps and sprints followed by a short break before the next serve. Which energy system powers those short explosive bursts?', options:['Anaerobic energy system', 'Slow aerobic energy only', 'Digestive energy system', 'Solar thermal energy'], answer:0, tip:'Volleyball relies on repeated short ANAEROBIC bursts for jumping and diving, while your aerobic fitness helps you recover between rallies!', takeaway:'short 5–10 second explosive volleyball rallies rely on the anaerobic system, with aerobic fitness aiding recovery', svg:null },
+      { id:'lf08', topic:'links_fitness', difficulty:'medium', type:'mcq', badge:'Hick\'s Law Link', prompt:'How does a clever SETTER use HICK\'S LAW to beat the opposing blocker?', options:['Hides the set among 2–3 hitters', 'Points at the hitter early on', 'Sets the exact same hitter always', 'Closes their eyes before setting'], answer:0, tip:'Giving the opposing blocker 2 or 3 possible attackers slows down their reaction time (Hick\'s Law), leaving your hitter with an open net!', takeaway:'a setter uses Hick\'s Law by offering multiple attacking options to slow down the opposing blocker\'s reaction', svg:null },
+      { id:'lf09', topic:'links_fitness', difficulty:'hard', type:'mcq', badge:'Magnus Effect', prompt:'Why does a top-spin jump serve or spike curve DOWNWARD faster than gravity alone (Physics)?', options:['The Magnus Effect', 'Added ball weight', 'Magnetic net pull', 'Zero air pressure'], answer:0, tip:'Topspin creates higher air pressure above the ball and lower pressure below it; the Magnus Effect pushes the ball down.', takeaway:'topspin on a spike or serve uses the Magnus Effect to curve the ball sharply downward in bounds', svg:null },
       { id:'lf10', topic:'links_fitness', difficulty:'hard', type:'mcq', badge:'Court Geometry (Maths)', prompt:'A standard indoor volleyball court is 18 m long by 9 m wide (each team\'s half is a 9 m × 9 m square). What is the area of ONE team\'s half-court (Maths)?', options:['81 m²', '18 m²', '36 m²', '162 m²'], answer:0, tip:'9 m × 9 m = 81 m² per side (162 m² total court)—which means each of 6 players covers roughly 13.5 m² on average!', takeaway:'each half of a standard 18 m × 9 m volleyball court is a 9 m × 9 m square with an area of 81 m²', svg:{ type:'court_positions' } },
       { id:'lf11', topic:'links_fitness', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Physics or Fitness link to Volleyball is FALSE?', options:['Stiff locked knees when landing from a spike absorb impact best', 'Bending knees on landing increases stopping time & cuts joint force', 'A high set arc buys extra time for an attacker to approach', 'Explosive leg power boosts vertical jump height for blocking'], answer:0, tip:'Landing with stiff locked knees sends huge shock straight into your knees and ankles—always land softly on two feet with bent knees!', takeaway:'bending the knees when landing from a spike or block increases stopping time and reduces joint impact force', svg:null },
       { id:'lf12', topic:'links_fitness', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about a "FLOAT SERVE" (a serve hit cleanly with zero spin) is FALSE?', options:['A float serve always curves smoothly in one predictable line', 'Unpredictable air turbulence makes a spinless float serve wobble in mid-air', 'Hit cleanly through the centre of the ball with a firm open hand', 'Makes serve-receive much harder for back-row defenders'], answer:0, tip:'Because a float serve has ZERO spin, air eddies make it wobble unpredictably left, right, or drop suddenly—just like a knuckleball!', takeaway:'a spinless float serve wobbles unpredictably due to air turbulence, making it tricky to pass', svg:null },
       // ===================== 5. WORLD OF VOLLEYBALL & SITTING VOLLEYBALL (4E, 4M, 4H) =====================
-      { id:'wv01', topic:'world_sitting', difficulty:'easy', type:'mcq', badge:'Origins (1895)', prompt:'Volleyball was invented in 1895 by YMCA director William G. Morgan in Holyoke, Massachusetts—just 4 years after Basketball nearby! What was Volleyball\'s original name?', options:['Mintonette', 'Handball', 'Net-Tennis', 'Skyball'], answer:0, tip:'Morgan originally called it "Mintonette" (inspired by badminton), before an observer noticed players "volleying" the ball back and forth!', takeaway:'William G. Morgan invented volleyball in 1895 in Massachusetts, originally naming it Mintonette', svg:{ type:'focus_card', label:'World & Sitting Volleyball' } },
-      { id:'wv02', topic:'world_sitting', difficulty:'easy', type:'mcq', badge:'Sitting Volleyball', prompt:'In Paralympic SITTING VOLLEYBALL, what body part MUST stay in contact with the floor whenever a player plays or attacks the ball?', options:['Pelvis / buttocks (or torso)', 'Both elbows only', 'One standing foot', 'Both knees only'], answer:0, tip:'In Sitting Volleyball, lifting your pelvis off the floor while playing the ball is a "lifting" fault—creating lightning-fast, athletic rallies!', takeaway:'in Paralympic Sitting Volleyball, players must keep their pelvis/buttocks in contact with the floor when playing the ball', svg:null },
-      { id:'wv03', topic:'world_sitting', difficulty:'easy', type:'mcq', badge:'Beach Volleyball', prompt:'How many players per team compete on the sand in Olympic BEACH VOLLEYBALL?', options:['2 players per team (2v2)', '6 players per team (6v6)', '11 players per team', '1 player per team'], answer:0, tip:'Beach Volleyball is 2v2 on sand with no substitutions—demanding huge stamina, all-round skills, and strong communication!', takeaway:'Olympic Beach Volleyball is played 2v2 on sand with no substitutions', svg:null },
-      { id:'wv04', topic:'world_sitting', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is the court SMALLER and the net LOWER in Sitting Volleyball (10 m × 6 m court) than in standing indoor Volleyball (18 m × 9 m)?', options:['Yes — smaller court & lower net', 'No — exact same net height'], answer:0, tip:'Sitting Volleyball uses a 10 m × 6 m court and a low net (1.15 m men / 1.05 m women), making rallies super fast and intense!', takeaway:'Sitting Volleyball uses a smaller 10 m × 6 m court and a lower net than standing indoor volleyball', svg:null },
+      { id:'wv01', topic:'world_sitting', difficulty:'easy', type:'mcq', badge:'Origins (1895)', prompt:'Volleyball was invented in 1895 by YMCA director William G. Morgan in Holyoke, Massachusetts, just 4 years after Basketball nearby! What was Volleyball\'s original name?', options:['Mintonette', 'Handball', 'Net-Tennis', 'Skyball'], answer:0, tip:'Morgan originally called it "Mintonette" (inspired by badminton), before an observer noticed players "volleying" the ball back and forth!', takeaway:'William G. Morgan invented volleyball in 1895 in Massachusetts, originally naming it Mintonette', svg:{ type:'focus_card', label:'World & Sitting Volleyball' } },
+      { id:'wv02', topic:'world_sitting', difficulty:'easy', type:'mcq', badge:'Sitting Volleyball', prompt:'In Paralympic SITTING VOLLEYBALL, what body part MUST stay in contact with the floor whenever a player plays or attacks the ball?', options:['Pelvis / buttocks', 'Both elbows only', 'One standing foot', 'Both knees only'], answer:0, tip:'In Sitting Volleyball, lifting your pelvis off the floor while playing the ball is a "lifting" fault—creating lightning-fast, athletic rallies!', takeaway:'in Paralympic Sitting Volleyball, players must keep their pelvis/buttocks in contact with the floor when playing the ball', svg:null },
+      { id:'wv03', topic:'world_sitting', difficulty:'easy', type:'mcq', badge:'Beach Volleyball', prompt:'How many players per team compete on the sand in Olympic BEACH VOLLEYBALL?', options:['2 players per team', '6 players per team', '11 players per team', '1 player per team'], answer:0, tip:'Beach Volleyball is 2v2 on sand with no substitutions—demanding huge stamina, all-round skills, and strong communication!', takeaway:'Olympic Beach Volleyball is played 2v2 on sand with no substitutions', svg:null },
+      { id:'wv04', topic:'world_sitting', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is the court SMALLER and the net LOWER in Sitting Volleyball than in standing indoor Volleyball?', options:['Yes — smaller court & lower net', 'No — exact same net height'], answer:0, tip:'Sitting Volleyball uses a 10 m × 6 m court and a low net (1.15 m men / 1.05 m women), making rallies super fast and intense!', takeaway:'Sitting Volleyball uses a smaller 10 m × 6 m court and a lower net than standing indoor volleyball', svg:null },
       { id:'wv05', topic:'world_sitting', difficulty:'medium', type:'mcq', badge:'Swiss Olympic Stars', prompt:'Switzerland has become a world powerhouse in Women\'s Beach Volleyball! Which Swiss pair won Olympic BRONZE in front of the Eiffel Tower at Paris 2024?', options:['Tanja Hüberli & Nina Brunner', 'Roger Federer & Stan Wawrinka', 'Giulia Steingruber & Lara Gut', 'Mujinga Kambundji & Ditaji Kambundji'], answer:0, tip:'Tanja Hüberli & Nina Brunner won Olympic bronze at Paris 2024—following Swiss bronze medallists Joana Heidrich & Anouk Vergé-Dépré at Tokyo 2020!', takeaway:'Swiss beach volleyball stars Tanja Hüberli and Nina Brunner won Olympic bronze at Paris 2024', svg:null },
-      { id:'wv06', topic:'world_sitting', difficulty:'medium', type:'mcq', badge:'Specialist Role', prompt:'In 6v6 Volleyball, why does one player—called the LIBERO—wear a completely DIFFERENT coloured jersey from their teammates?', options:['They are a back-row defensive specialist who subs in freely without counting toward sub limits', 'They are the only player allowed to serve', 'They forgot their team kit', 'They are the referee'], answer:0, tip:'The Libero wears a contrasting jersey as the team\'s back-row dig/serve-receive specialist—they never rotate to the front row or block!', takeaway:'the Libero wears a contrasting jersey as a back-row defensive and serve-receive specialist', svg:null },
+      { id:'wv06', topic:'world_sitting', difficulty:'medium', type:'mcq', badge:'Specialist Role', prompt:'In 6v6 Volleyball, why does one player (called the LIBERO) wear a completely DIFFERENT coloured jersey from their teammates?', options:['They are a back-row defensive specialist', 'They are the only player who can serve', 'They forgot to pack their team jersey', 'They act as the official line referee'], answer:0, tip:'The Libero wears a contrasting jersey as the team\'s back-row dig/serve-receive specialist—they never rotate to the front row or block!', takeaway:'the Libero wears a contrasting jersey as a back-row defensive and serve-receive specialist', svg:null },
       { id:'wv07', topic:'world_sitting', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO facts about how SITTING VOLLEYBALL is inclusive and exciting for PE classes.', options:['Players with and without physical disabilities can play together on equal terms', 'Players slide rapidly on the floor using arms & core to reach balls', 'You are only allowed 1 touch per side', 'There is no net in Sitting Volleyball'], answer:[0, 1], tip:'Sitting Volleyball is one of the most inclusive sports on earth—everyone sits on the floor, building huge core, arm, and reaction speed!', takeaway:'Sitting Volleyball allows players with and without disabilities to compete together on equal terms', svg:null },
-      { id:'wv08', topic:'world_sitting', difficulty:'medium', type:'mcq', badge:'World Governing Body', prompt:'Which international federation governs Volleyball and Beach Volleyball worldwide—and happens to have its headquarters right here in LAUSANNE, Switzerland?', options:['FIVB (Fédération Internationale de Volleyball)', 'FIFA', 'FIBA', 'UEFA'], answer:0, tip:'Just up the lake in Lausanne, Switzerland, the FIVB oversees both indoor and beach volleyball globally!', takeaway:'the FIVB governs volleyball worldwide and is headquartered in Lausanne, Switzerland', svg:null },
-      { id:'wv09', topic:'world_sitting', difficulty:'hard', type:'mcq', badge:'Sitting Volley Rule Twist', prompt:'What is one HUGE rule difference in Paralympic SITTING VOLLEYBALL that is ILLEGAL in standing indoor Volleyball?', options:['Blocking the opponent\'s serve directly at the net IS allowed!', 'Teams are allowed 6 touches per side', 'The ball may bounce twice before you hit it', 'There is no rotation at all'], answer:0, tip:'Because the net is low and players are seated, blocking (and attacking) the opponent\'s serve IS legal in Sitting Volleyball!', takeaway:'unlike standing indoor volleyball, blocking the opponent\'s serve IS legal in Sitting Volleyball', svg:null },
-      { id:'wv10', topic:'world_sitting', difficulty:'hard', type:'mcq', badge:'Beach vs Indoor Rule', prompt:'In Olympic BEACH VOLLEYBALL (2v2), how does the BLOCK TOUCH rule differ from 6v6 indoor Volleyball?', options:['In Beach Volleyball, a block DOES count as 1 of the team\'s 3 touches', 'Blocking is completely banned in Beach Volleyball', 'Beach Volleyball allows 5 touches after a block', 'Beach Volleyball sets go to 50 points'], answer:0, tip:'Tricky difference! Indoors a block does NOT count as a touch, whereas on the beach a block DOES count as Touch 1 (leaving 2 touches)!', takeaway:'in Beach Volleyball a block counts as one of the team\'s 3 touches, whereas indoors it does not', svg:null },
+      { id:'wv08', topic:'world_sitting', difficulty:'medium', type:'mcq', badge:'World Governing Body', prompt:'Which international federation governs Volleyball and Beach Volleyball worldwide, and happens to have its headquarters right here in LAUSANNE, Switzerland?', options:['FIVB', 'FIFA', 'FIBA', 'UEFA'], answer:0, tip:'Just up the lake in Lausanne, Switzerland, the FIVB (Fédération Internationale de Volleyball) oversees both indoor and beach volleyball globally!', takeaway:'the FIVB governs volleyball worldwide and is headquartered in Lausanne, Switzerland', svg:null },
+      { id:'wv09', topic:'world_sitting', difficulty:'hard', type:'mcq', badge:'Sitting Volley Rule Twist', prompt:'What is one HUGE rule difference in Paralympic SITTING VOLLEYBALL that is ILLEGAL in standing indoor Volleyball?', options:['Blocking the serve is allowed', 'Six touches are allowed per side', 'Ball may bounce twice on floor', 'Players never rotate positions'], answer:0, tip:'Because the net is low and players are seated, blocking (and attacking) the opponent\'s serve IS legal in Sitting Volleyball!', takeaway:'unlike standing indoor volleyball, blocking the opponent\'s serve IS legal in Sitting Volleyball', svg:null },
+      { id:'wv10', topic:'world_sitting', difficulty:'hard', type:'mcq', badge:'Beach vs Indoor Rule', prompt:'In Olympic BEACH VOLLEYBALL (2v2), how does the BLOCK TOUCH rule differ from 6v6 indoor Volleyball?', options:['A block counts as 1 of the 3 touches', 'Blocking is completely banned on sand', 'Teams get 5 touches after a block', 'Sets are played to 50 points total'], answer:0, tip:'Tricky difference! Indoors a block does NOT count as a touch, whereas on the beach a block DOES count as Touch 1 (leaving 2 touches)!', takeaway:'in Beach Volleyball a block counts as one of the team\'s 3 touches, whereas indoors it does not', svg:null },
       { id:'wv11', topic:'world_sitting', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Volleyball history & global events is FALSE?', options:['Indoor Volleyball first joined the Olympics in 2016', 'Indoor Volleyball debuted at the Tokyo 1964 Olympics', 'Sitting Volleyball joined the Paralympics in 1980 (Arnhem)', 'Beach Volleyball debuted at the Atlanta 1996 Olympics'], answer:0, tip:'Indoor Volleyball joined the Olympics at Tokyo 1964 (both men and women!), Sitting Volleyball in 1980, and Beach Volleyball in 1996!', takeaway:'indoor volleyball debuted at the 1964 Olympics, Sitting Volleyball at the 1980 Paralympics, and Beach Volleyball in 1996', svg:null },
-      { id:'wv12', topic:'world_sitting', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the LIBERO specialist role is FALSE?', options:['The Libero may jump at the net to block and spike over the top of the net', 'The Libero wears a contrasting jersey colour', 'The Libero specializes in back-row digs and serve-receive', 'The Libero can substitute freely for back-row players'], answer:0, tip:'The Libero is strictly a back-row specialist—they are NOT allowed to block or jump-attack above net height!', takeaway:'the Libero is strictly a back-row defensive specialist and may not block or attack above net height', svg:null }
+      { id:'wv12', topic:'world_sitting', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the LIBERO specialist role is FALSE?', options:['The Libero may jump at the net to block', 'The Libero wears a contrasting jersey', 'The Libero specialises in back-row digs', 'The Libero subs freely in the back row'], answer:0, tip:'The Libero is strictly a back-row specialist—they are NOT allowed to block or jump-attack above net height!', takeaway:'the Libero is strictly a back-row defensive specialist and may not block or attack above net height', svg:null }
     ];
 
     // =========================================================================
@@ -878,61 +878,122 @@
       if (!spec || !spec.type) return '';
 
       if (spec.type === 'shot_arcs') {
-        // 3 spoiler-free side-view panels: 1 = High looping Set arc, 2 = Steady Forearm Dig platform, 3 = Sharp downward Spike over net
-        return `<svg viewBox="0 0 340 132" class="w-full max-w-[330px] h-auto" aria-label="Three Volleyball Contact Trajectories">
-          <!-- Panel 1: High Arc Set -->
-          <rect x="14" y="12" width="96" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <circle cx="62" cy="29" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="62" y="33" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">1</text>
-          <path d="M 28 98 Q 62 34 96 86" fill="none" stroke="#1EB9DC" stroke-width="3.5" stroke-dasharray="5 3" stroke-linecap="round"/>
-          <circle cx="62" cy="56" r="7" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+        // 3 spoiler-free side-view tactical panels: 1 = High parabolic Set arc, 2 = Flat Forearm Dig reflection, 3 = Downward Spike over net
+        return `<svg viewBox="0 0 360 144" class="w-full max-w-[350px] h-auto" aria-label="Three Volleyball Contact Trajectories">
+          <!-- Panel 1: High Parabolic Set Arc -->
+          <rect x="11" y="12" width="104" height="120" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="10" y="10" width="104" height="120" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="18" y="48" width="88" height="72" rx="8" fill="#F0F9FF"/>
+          <line x1="18" y1="112" x2="106" y2="112" stroke="#CBD5E1" stroke-width="1.5"/>
+          <!-- High looping arc + arrowhead -->
+          <path d="M 27 106 Q 62 32 95 96" fill="none" stroke="#1EB9DC" stroke-width="3.2" stroke-dasharray="5 3" stroke-linecap="round"/>
+          <path d="M 88 94 L 95.5 97.5 L 97 89" fill="none" stroke="#1EB9DC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Vector Volleyball at apex -->
+          <circle cx="62" cy="60" r="8" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
+          <path d="M 55 57 Q 62 61 69 57" fill="none" stroke="#004587" stroke-width="1.1"/>
+          <path d="M 58 53 Q 63 60 58 67" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
+          <circle cx="62" cy="29" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="62" y="33.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">1</text>
 
-          <!-- Panel 2: Flat Forearm Dig Platform -->
-          <rect x="122" y="12" width="96" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <circle cx="170" cy="29" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="33" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">2</text>
-          <line x1="140" y1="86" x2="188" y2="104" stroke="#004587" stroke-width="6.5" stroke-linecap="round"/>
-          <path d="M 196 52 L 166 92 L 146 56" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="166" cy="84" r="7" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+          <!-- Panel 2: Flat Forearm Dig Platform & Clean Rebound -->
+          <rect x="129" y="12" width="104" height="120" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="128" y="10" width="104" height="120" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="136" y="48" width="88" height="72" rx="8" fill="#ECFDF5"/>
+          <line x1="136" y1="112" x2="224" y2="112" stroke="#CBD5E1" stroke-width="1.5"/>
+          <!-- Incoming & rebounding reflection path -->
+          <path d="M 212 56 L 178 96 L 152 60" fill="none" stroke="#10B981" stroke-width="3" stroke-dasharray="4 3" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 150 68 L 151.5 59 L 159.5 62" fill="none" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Straight-arm forearm platform silhouette -->
+          <line x1="150" y1="90" x2="198" y2="108" stroke="#004587" stroke-width="7.5" stroke-linecap="round"/>
+          <line x1="152" y1="90.5" x2="196" y2="107" stroke="#1EB9DC" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+          <!-- Vector Volleyball at contact -->
+          <circle cx="177" cy="88" r="8" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
+          <path d="M 170 85 Q 177 89 184 85" fill="none" stroke="#004587" stroke-width="1.1"/>
+          <path d="M 173 81 Q 178 88 173 95" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
+          <circle cx="180" cy="29" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="180" y="33.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">2</text>
 
           <!-- Panel 3: Downward Spike over Net -->
-          <rect x="230" y="12" width="96" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <circle cx="278" cy="29" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="278" y="33" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">3</text>
-          <line x1="276" y1="74" x2="276" y2="112" stroke="#004587" stroke-width="3.5"/>
-          <path d="M 248 54 L 310 104" fill="none" stroke="#E73037" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M 301 104 L 310 104 L 308 95" fill="none" stroke="#E73037" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="258" cy="62" r="7" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+          <rect x="247" y="12" width="104" height="120" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="246" y="10" width="104" height="120" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="254" y="48" width="88" height="72" rx="8" fill="#FEF2F2"/>
+          <line x1="254" y1="112" x2="342" y2="112" stroke="#CBD5E1" stroke-width="1.5"/>
+          <!-- Net Post + Mesh + Antenna -->
+          <line x1="294" y1="68" x2="294" y2="78" stroke="#E73037" stroke-width="2.2" stroke-dasharray="2.5 2"/>
+          <rect x="291.5" y="78" width="5" height="34" rx="1" fill="#004587"/>
+          <line x1="294" y1="80" x2="294" y2="110" stroke="#FFFFFF" stroke-width="1.4" stroke-dasharray="2.5 2"/>
+          <!-- Sharp downward spike trajectory -->
+          <path d="M 266 56 L 332 108" fill="none" stroke="#E73037" stroke-width="3.4" stroke-linecap="round"/>
+          <path d="M 323 108 L 332.5 108.5 L 330.5 99" fill="none" stroke="#E73037" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Vector Volleyball high above net -->
+          <circle cx="275" cy="63" r="8" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
+          <path d="M 268 60 Q 275 64 282 60" fill="none" stroke="#004587" stroke-width="1.1"/>
+          <path d="M 271 56 Q 276 63 271 70" fill="none" stroke="#FFFFFF" stroke-width="1.1"/>
+          <circle cx="298" cy="29" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="298" y="33.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">3</text>
         </svg>`;
       }
 
       if (spec.type === 'court_positions') {
-        // Top-down half-court (Net at top, 3m Attack line in upper third): 1 = Back-Right (Serve), 2 = Front-Row Attack Zone, 3 = Back-Left Defence
-        return `<svg viewBox="0 0 300 176" class="w-full max-w-[290px] h-auto" aria-label="Volleyball Half-Court Zones">
-          <rect x="40" y="18" width="220" height="144" rx="8" fill="#EFF6FF" stroke="#004587" stroke-width="3"/>
-          <!-- Net line along top -->
-          <line x1="32" y1="18" x2="268" y2="18" stroke="#E73037" stroke-width="5" stroke-dasharray="6 4"/>
-          <!-- 3m Attack line -->
-          <line x1="40" y1="68" x2="260" y2="68" stroke="#004587" stroke-width="2.5"/>
-          <!-- Spot 2: Front-row middle/right -->
-          <circle cx="150" cy="44" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="150" y="49" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
+        // Aesthetic FIVB-style indoor half-court (Net + antennae at top, 3m Attack line, 3 spoiler-free badges 1, 2, 3)
+        return `<svg viewBox="0 0 320 192" class="w-full max-w-[310px] h-auto" aria-label="Volleyball Half-Court Zones">
+          <!-- Outer Free Zone Surround -->
+          <rect x="12" y="10" width="296" height="172" rx="14" fill="#DBEAFE" stroke="#93C5FD" stroke-width="1.5"/>
+
+          <!-- Playing Court: Two-Tone Front Row (Attack Zone) & Back Court -->
+          <rect x="44" y="24" width="232" height="146" rx="4" fill="#FEF3C7" stroke="#004587" stroke-width="3"/>
+          <rect x="45.5" y="25.5" width="229" height="49" fill="#FDE68A"/>
+
+          <!-- 3-Metre Attack Line + Dashed Free-Zone Extensions -->
+          <line x1="44" y1="75" x2="276" y2="75" stroke="#004587" stroke-width="2.6"/>
+          <line x1="28" y1="75" x2="42" y2="75" stroke="#004587" stroke-width="2" stroke-dasharray="3.5 3"/>
+          <line x1="278" y1="75" x2="292" y2="75" stroke="#004587" stroke-width="2" stroke-dasharray="3.5 3"/>
+
+          <!-- Net Tape, Posts & Red-and-White Sideline Antennae along Top -->
+          <circle cx="30" cy="24" r="4.5" fill="#004587"/>
+          <circle cx="290" cy="24" r="4.5" fill="#004587"/>
+          <line x1="30" y1="24" x2="290" y2="24" stroke="#004587" stroke-width="6" stroke-linecap="round"/>
+          <line x1="34" y1="24" x2="286" y2="24" stroke="#FFFFFF" stroke-width="2.4" stroke-dasharray="7 5"/>
+          <!-- Left & Right Sideline Antennae Markers -->
+          <rect x="41.5" y="14" width="5" height="20" rx="2" fill="#E73037" stroke="#FFFFFF" stroke-width="1"/>
+          <rect x="273.5" y="14" width="5" height="20" rx="2" fill="#E73037" stroke="#FFFFFF" stroke-width="1"/>
+
+          <!-- Subtle Service Zone Hash Marks Behind Baseline -->
+          <line x1="44" y1="172" x2="44" y2="178" stroke="#004587" stroke-width="2"/>
+          <line x1="276" y1="172" x2="276" y2="178" stroke="#004587" stroke-width="2"/>
+
+          <!-- 3 Identically Styled Spoiler-Free Badges (1, 2, 3) -->
+          <!-- Spot 2: Front-row attack zone -->
+          <circle cx="161" cy="52" r="14.5" fill="#004587" opacity="0.14"/>
+          <circle cx="160" cy="50" r="14.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="160" y="55" text-anchor="middle" fill="#004587" font-weight="800" font-size="13.5">2</text>
+
           <!-- Spot 1: Back-right serving zone -->
-          <circle cx="222" cy="132" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="222" y="137" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
+          <circle cx="235" cy="139" r="14.5" fill="#004587" opacity="0.14"/>
+          <circle cx="234" cy="137" r="14.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="234" y="142" text-anchor="middle" fill="#004587" font-weight="800" font-size="13.5">1</text>
+
           <!-- Spot 3: Back-left defence zone -->
-          <circle cx="78" cy="132" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="78" y="137" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="87" cy="139" r="14.5" fill="#004587" opacity="0.14"/>
+          <circle cx="86" cy="137" r="14.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="86" y="142" text-anchor="middle" fill="#004587" font-weight="800" font-size="13.5">3</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Volleyball'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏐</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Volleyball'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • VOLLEYBALL' : 'MIDDLE SCHOOL PE • VOLLEYBALL';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Volleyball'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector FIVB-Style Volleyball Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <circle cx="48" cy="39" r="12.5" fill="#FBBA07" stroke="#FFFFFF" stroke-width="1.4"/>
+          <path d="M 37 34 Q 48 40 59 34" fill="none" stroke="#004587" stroke-width="1.6"/>
+          <path d="M 38 45 Q 48 41 58 45" fill="none" stroke="#FFFFFF" stroke-width="1.6"/>
+          <path d="M 48 26.5 Q 43 39 48 51.5" fill="none" stroke="#004587" stroke-width="1.5"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="13.5">${spec.label || 'Volleyball'}</text>
         </svg>`;
       }
 
@@ -1148,7 +1209,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1210,7 +1271,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1313,7 +1374,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🏐 Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = 'Volleyball';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1334,11 +1395,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1374,6 +1432,13 @@
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1444,9 +1509,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1566,7 +1631,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1673,54 +1738,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2098,6 +2176,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2129,12 +2253,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2142,25 +2261,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour ton journal itslearning.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (itslearning)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2173,19 +2275,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
