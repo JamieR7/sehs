@@ -209,7 +209,7 @@
               Basketball
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,13 +426,13 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -484,7 +484,7 @@
         <!-- Clear Instruction Banner -->
         <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
           <span class="text-xl shrink-0">🎯</span>
-          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
         </div>
 
         <!-- 1. Gated Student Name Box (Starts EMPTY) -->
@@ -574,14 +574,14 @@
           ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
           <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
   <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
       <!-- Compact CDL Header Bar -->
@@ -753,7 +753,7 @@
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
             <li>• <strong>1891 Origins:</strong> <strong>Dr. James Naismith</strong> invented basketball indoors in Springfield, Massachusetts using a football and two <strong>peach baskets</strong>.</li>
             <li>• <strong>Milestones:</strong> <strong>Senda Berenson</strong> adapted it for women in 1892; Olympic debuts: Men (<strong>1936</strong>), Wheelchair Paralympics (<strong>1960</strong>), Women (<strong>1976</strong>), <strong>3x3</strong> (Tokyo 2020).</li>
-            <li>• <strong>Swiss Link:</strong> <strong>FIBA</strong>'s global headquarters is right here in <strong>Mies, Switzerland</strong> (near Geneva).</li>
+            <li>• <strong>Swiss Link:</strong> <strong>FIBA</strong>'s global headquarters is right here in <strong>Mies, Switzerland</strong> (near Versoix).</li>
           </ul>
         </div>
       </div>
@@ -826,88 +826,74 @@
 
   <script>
     // =========================================================================
-    // 1. 60 MIDDLE SCHOOL PE FOOTBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
+    // 1. 60 MIDDLE SCHOOL PE BASKETBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. SKILLS & TECHNIQUE (4E, 4M, 4H) =====================
-      { id:'sk01', topic:'skills', difficulty:'easy', type:'mcq', badge:'Shooting Cues', prompt:'In the classic B.E.E.F. shooting checklist, what does the letter "F" stand for?', options:['Follow-through (hand in cookie jar)','Fast sprinting before shooting','Feet crossed tightly together','Flat palm slapping the ball'], answer:0, tip:'B = Balance, E = Eyes, E = Elbow under the ball, F = Follow-through with a relaxed wrist snap!', takeaway:'in B.E.E.F. shooting, F stands for Follow-through with a relaxed wrist snap', svg:{ type:'focus_card', label:'Skills & Technique' } },
-      { id:'sk02', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling a basketball, should you push the ball with your FINGERTIPS or slap it with your FLAT PALM?', options:['Push with fingertips','Slap with flat palm'], answer:0, tip:'Using your fingertips gives you soft, precise control—slapping with your palm makes the ball bounce away wildly!', takeaway:'dribbling with your fingertips gives you far better ball control than slapping with your palm', svg:null },
-      { id:'sk03', topic:'skills', difficulty:'easy', type:'mcq', badge:'Backboard Aim', prompt:'Look at the backboard diagram. When shooting a right-hand lay-up off the backboard, which numbered spot is the best aiming target?', options:['Spot 1','Spot 2','Spot 3','None of the spots'], answer:0, tip:'Aiming softly for Spot 1 (the top corner of the inner backboard square) drops the ball cleanly through the hoop!', takeaway:'aiming for the top corner of the inner backboard square helps angled lay-ups drop cleanly', svg:{ type:'backboard_aim' } },
-      { id:'sk04', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling down the court, should your eyes glance UP to scan teammates or stay glued to the ball?', options:['Glance UP to scan','Stay glued to ball'], answer:0, tip:'Keeping your eyes up lets you spot open cutters, defenders, and passing lanes before you get trapped!', takeaway:'keeping your eyes up while dribbling lets you spot open teammates and defenders', svg:null },
-
-      { id:'sk05', topic:'skills', difficulty:'medium', type:'mcq', badge:'Passing Choice', prompt:'A tall defender is standing right in front of you with their arms stretched high. Which pass is best to get the ball past them to a close teammate?', options:['A crisp bounce pass','A slow lob into their hands','A one-handed overhead throw','Rolling the ball with your foot'], answer:0, tip:'A bounce pass aimed about two-thirds of the way to your teammate slips neatly under a defender\'s high hands!', takeaway:'a crisp bounce pass gets the ball underneath a defender\'s outstretched arms', svg:null },
-      { id:'sk06', topic:'skills', difficulty:'medium', type:'mcq', badge:'Triple Threat', prompt:'What are the THREE attacking options available to you when you hold the ball in "TRIPLE-THREAT" position?', options:['Shoot, pass, or dribble','Jump, slide, or kick','Block, steal, or foul','Call timeout, sub, or sit'], answer:0, tip:'Triple-threat keeps your defender guessing because you are balanced and ready to shoot, pass, or drive immediately!', takeaway:'triple-threat position keeps you balanced and ready to shoot, pass, or dribble', svg:null },
-      { id:'sk07', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues from the B.E.E.F. shooting technique.', options:['Keep elbow tucked under ball','Lock eyes on the rim/target','Lean backwards off one foot','Push ball with both palms flat'], answer:[0,1], tip:'Keeping your shooting elbow tucked straight under the ball and your eyes locked on the target builds consistent accuracy!', takeaway:'keeping your elbow tucked under the ball and eyes locked on the rim are key B.E.E.F. cues', svg:null },
-      { id:'sk08', topic:'skills', difficulty:'medium', type:'mcq', badge:'Pivoting', prompt:'When you stop dribbling and want to turn away from a defender by PIVOTING, what must you do with your pivot foot?', options:['Keep it planted on the floor','Hop on both feet at once','Drag it two metres sideways','Lift it before passing'], answer:0, tip:'Your pivot foot acts like a nail in the floor—you can spin 360° on the ball of that foot without travelling!', takeaway:'pivoting requires keeping one pivot foot planted on the floor while stepping with the other', svg:null },
-
-      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Lay-Up Footwork', prompt:'When driving for a RIGHT-HANDED lay-up, which footwork sequence launches you cleanly toward Spot 1 on the backboard?', options:['Step Right, step Left, jump off Left','Step Left, step Right, jump off Right','Jump off both feet from half court','Take four quick steps then jump'], answer:0, tip:'Right-Left-Up! Jumping off your left foot lets you drive your right knee up toward the hoop for lift.', takeaway:'a right-handed lay-up uses Right-Left footwork and launches off the left foot', svg:{ type:'backboard_aim' } },
-      { id:'sk10', topic:'skills', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key cues for a strong, accurate CHEST PASS.', options:['Step forward into the pass','Thumbs point down on release','Keep elbows locked behind back','Throw high into the ceiling'], answer:[0,1], tip:'Stepping toward your target adds power, and snapping your thumbs down ("thumbs to the floor") puts crisp backspin on the ball!', takeaway:'a strong chest pass steps toward the target and finishes with thumbs pointing down', svg:null },
-      { id:'sk11', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about proper basketball DRIBBLING is FALSE?', options:['Bounce the ball above your head','Use your fingertips to push','Keep your eyes up to scan','Protect ball with your off-arm'], answer:0, tip:'Bouncing the ball above your head makes it super easy for defenders to steal—keep your dribble around waist height!', takeaway:'keeping your dribble around waist height protects the ball from steals', svg:null },
-      { id:'sk12', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about aiming a basketball lay-up is FALSE?', options:['Aim for Spot 2 on the top edge','Aim for Spot 1 on the inner square','Use a soft touch off the glass','Lift your shooting-side knee up'], answer:0, tip:'Hitting Spot 2 (the very top outer edge of the backboard) sends the ball flying off court—aim softly for Spot 1!', takeaway:'aiming softly for the inner backboard square—not the top edge—makes lay-ups consistent', svg:{ type:'backboard_aim' } },
-
+      { id:'sk01', topic:'skills', difficulty:'easy', type:'mcq', badge:'Shooting Cues', prompt:'In the classic B.E.E.F. shooting checklist, what does the letter "F" stand for?', options:['Follow-through (hand in cookie jar)', 'Fast sprinting before shooting', 'Feet crossed tightly together', 'Flat palm slapping the ball'], answer:0, tip:'B = Balance, E = Eyes, E = Elbow under the ball, F = Follow-through with a relaxed wrist snap!', takeaway:'in B.E.E.F. shooting, F stands for Follow-through with a relaxed wrist snap', svg:{ type:'focus_card', label:'Skills & Technique' } },
+      { id:'sk02', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling a basketball, should you push the ball with your FINGERTIPS or slap it with your FLAT PALM?', options:['Push with fingertips', 'Slap with flat palm'], answer:0, tip:'Using your fingertips gives you soft, precise control—slapping with your palm makes the ball bounce away wildly!', takeaway:'dribbling with your fingertips gives you far better ball control than slapping with your palm', svg:null },
+      { id:'sk03', topic:'skills', difficulty:'easy', type:'mcq', badge:'Backboard Aim', prompt:'Look at the backboard diagram. When shooting a right-hand lay-up off the backboard, which numbered spot is the best aiming target?', options:['Spot 1', 'Spot 2', 'Spot 3', 'None of the spots'], answer:0, tip:'Aiming softly for Spot 1 (the top corner of the inner backboard square) drops the ball cleanly through the hoop!', takeaway:'aiming for the top corner of the inner backboard square helps angled lay-ups drop cleanly', svg:{ type:'backboard_aim' } },
+      { id:'sk04', topic:'skills', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When dribbling down the court, should your eyes glance UP to scan teammates or stay glued to the ball?', options:['Glance UP to scan', 'Stay glued to ball'], answer:0, tip:'Keeping your eyes up lets you spot open cutters, defenders, and passing lanes before you get trapped!', takeaway:'keeping your eyes up while dribbling lets you spot open teammates and defenders', svg:null },
+      { id:'sk05', topic:'skills', difficulty:'medium', type:'mcq', badge:'Passing Choice', prompt:'A tall defender is standing right in front of you with their arms stretched high. Which pass is best to get the ball past them to a close teammate?', options:['A crisp bounce pass', 'A slow lob into their hands', 'A one-handed overhead throw', 'Rolling the ball with your foot'], answer:0, tip:'A bounce pass aimed about two-thirds of the way to your teammate slips neatly under a defender\'s high hands!', takeaway:'a crisp bounce pass gets the ball underneath a defender\'s outstretched arms', svg:null },
+      { id:'sk06', topic:'skills', difficulty:'medium', type:'mcq', badge:'Triple Threat', prompt:'What are the THREE attacking options available to you when you hold the ball in "TRIPLE-THREAT" position?', options:['Shoot, pass, or dribble', 'Jump, slide, or kick', 'Block, steal, or foul', 'Call timeout, sub, or sit'], answer:0, tip:'Triple-threat keeps your defender guessing because you are balanced and ready to shoot, pass, or drive immediately!', takeaway:'triple-threat position keeps you balanced and ready to shoot, pass, or dribble', svg:null },
+      { id:'sk07', topic:'skills', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues from the B.E.E.F. shooting technique.', options:['Keep elbow tucked under ball', 'Lock eyes on the rim/target', 'Lean backwards off one foot', 'Push ball with both palms flat'], answer:[0, 1], tip:'Keeping your shooting elbow tucked straight under the ball and your eyes locked on the target builds consistent accuracy!', takeaway:'keeping your elbow tucked under the ball and eyes locked on the rim are key B.E.E.F. cues', svg:null },
+      { id:'sk08', topic:'skills', difficulty:'medium', type:'mcq', badge:'Pivoting', prompt:'When you stop dribbling and want to turn away from a defender by PIVOTING, what must you do with your pivot foot?', options:['Keep it planted on the floor', 'Hop on both feet at once', 'Drag it two metres sideways', 'Lift it before passing'], answer:0, tip:'Your pivot foot acts like a nail in the floor—you can spin 360° on the ball of that foot without travelling!', takeaway:'pivoting requires keeping one pivot foot planted on the floor while stepping with the other', svg:null },
+      { id:'sk09', topic:'skills', difficulty:'hard', type:'mcq', badge:'Lay-Up Footwork', prompt:'When driving for a RIGHT-HANDED lay-up, which footwork sequence launches you cleanly toward Spot 1 on the backboard?', options:['Step Right, step Left, jump off Left', 'Step Left, step Right, jump off Right', 'Jump off both feet from half court', 'Take four quick steps then jump'], answer:0, tip:'Right-Left-Up! Jumping off your left foot lets you drive your right knee up toward the hoop for lift.', takeaway:'a right-handed lay-up uses Right-Left footwork and launches off the left foot', svg:{ type:'backboard_aim' } },
+      { id:'sk10', topic:'skills', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key cues for a strong, accurate CHEST PASS.', options:['Step forward into the pass', 'Thumbs point down on release', 'Keep elbows locked behind back', 'Throw high into the ceiling'], answer:[0, 1], tip:'Stepping toward your target adds power, and snapping your thumbs down ("thumbs to the floor") puts crisp backspin on the ball!', takeaway:'a strong chest pass steps toward the target and finishes with thumbs pointing down', svg:null },
+      { id:'sk11', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about proper basketball DRIBBLING is FALSE?', options:['Bounce the ball above your head', 'Use your fingertips to push', 'Keep your eyes up to scan', 'Protect ball with your off-arm'], answer:0, tip:'Bouncing the ball above your head makes it super easy for defenders to steal—keep your dribble around waist height!', takeaway:'keeping your dribble around waist height protects the ball from steals', svg:null },
+      { id:'sk12', topic:'skills', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about aiming a basketball lay-up is FALSE?', options:['Aim for Spot 2 on the top edge', 'Aim for Spot 1 on the inner square', 'Use a soft touch off the glass', 'Lift your shooting-side knee up'], answer:0, tip:'Hitting Spot 2 (the very top outer edge of the backboard) sends the ball flying off court—aim softly for Spot 1!', takeaway:'aiming softly for the inner backboard square—not the top edge—makes lay-ups consistent', svg:{ type:'backboard_aim' } },
       // ===================== 2. TACTICS & DECISION-MAKING (4E, 4M, 4H) =====================
-      { id:'ta01', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Court Spacing', prompt:'Look at the half-court diagram. Your teammate (BALL) is guarded by two red defenders (X). Which numbered spot is the best OPEN SPACE to move into for an easy pass?', options:['Spot 3','Spot 1','Spot 2','Stand behind both defenders'], answer:0, tip:'Spot 3 is wide open on the wing with a clean passing lane away from both red defenders!', takeaway:'moving into a wide-open wing passing lane gives your ball-handling teammate an easy option', svg:{ type:'court_space' } },
-      { id:'ta02', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Give-and-Go', prompt:'In a classic basketball "GIVE-AND-GO", what do you do immediately after passing the ball to a teammate?', options:['Cut quickly toward the basket','Stand still and watch them','Walk back to half court','Run straight into your teammate'], answer:0, tip:'Pass ("give") and sprint ("go") past your defender toward the hoop for a quick return pass and easy lay-up!', takeaway:'a Give-and-Go means passing to a teammate and immediately cutting toward the basket', svg:null },
-      { id:'ta03', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When defending an opponent with the ball, should you stay BETWEEN them and the basket?', options:['Yes — stay basket-side','No — stand behind them'], answer:0, tip:'Staying between your opponent and the basket (basket-side) blocks their direct drive to the hoop!', takeaway:'good basketball defence means staying between your opponent and the basket', svg:null },
-      { id:'ta04', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Rebounding', prompt:'When a shot misses and bounces off the rim, what is the smart defensive habit called "BOXING OUT"?', options:['Pivot back into rival to claim space','Jump wildly before the shot lands','Run to the other end immediately','Close your eyes and hope'], answer:0, tip:'Boxing out puts your body between your opponent and the hoop so you can grab the rebound cleanly!', takeaway:'boxing out uses your body to hold off an opponent and secure the rebound', svg:null },
-
-      { id:'ta05', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Defensive Systems', prompt:'What is the main difference between MAN-TO-MAN defence and ZONE defence?', options:['Man guards a player; Zone guards area','Man uses 10 players; Zone uses 2','Zone allows tackling; Man does not','Man is only for 3-point shots'], answer:0, tip:'In Man-to-Man you track one specific opponent; in a Zone you protect a designated space on the court!', takeaway:'Man-to-Man defence guards a specific player, whereas Zone defence guards an area of the court', svg:null },
-      { id:'ta06', topic:'tactics', difficulty:'medium', type:'mcq', badge:'2v1 Fast Break', prompt:'You and a teammate are sprinting down court on a 2v1 fast break. The lone defender steps out to stop YOU. What is the smartest play?', options:['Pass to your open teammate','Force a shot over the defender','Stop and dribble backwards','Kick the ball out of bounds'], answer:0, tip:'Commit the defender to you, then dish a crisp pass to your open teammate for an uncontested lay-up!', takeaway:'on a 2v1 fast break, passing once the defender commits leaves your teammate wide open', svg:null },
-      { id:'ta07', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to help a teammate who has picked up their dribble and is trapped.', options:['Move into a clear passing lane','Call out and show target hands','Stand right behind a defender','Crowd 1 metre away from them'], answer:[0,1], tip:'When a teammate is stuck without a dribble, sprint to an open lane and show clear target hands!', takeaway:'moving into a clear lane and showing target hands rescues a trapped teammate', svg:{ type:'court_space' } },
-      { id:'ta08', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strong habits when playing DEFENCE in basketball.', options:['Stay low in an athletic stance','Keep eyes on opponent\'s waist','Reach and slap at every dribble','Turn your back on the ball'], answer:[0,1], tip:'Staying low lets you slide quickly, and watching your opponent\'s waist stops you falling for head fakes!', takeaway:'staying low and watching the opponent\'s waist are key defensive habits', svg:null },
-
-      { id:'ta09', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Shot Selection', prompt:'Look at the half-court zones. If you are wide open right next to the basket on a fast break, which zone offers the highest-percentage (easiest) 2-point shot?', options:['Zone 1','Zone 2','Zone 3','Behind the baseline'], answer:0, tip:'Zone 1 (inside the paint right next to the hoop) gives you a high-percentage lay-up!', takeaway:'Zone 1 inside the paint offers the highest-percentage 2-point shots like lay-ups', svg:{ type:'court_zones' } },
-      { id:'ta10', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Beating a Zone', prompt:'The other team packs all 5 defenders inside the key in a tight ZONE defence. What is a smart attacking way to stretch them out?', options:['Move the ball fast & shoot outside','All 5 attackers crowd the paint','Never pass the ball at all','Stand still at half court'], answer:0, tip:'Quick perimeter passes and outside shooting force zone defenders to step out, opening gaps inside!', takeaway:'quick passing and outside shooting stretch out a packed zone defence', svg:null },
-      { id:'ta11', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about good attacking SPACING is FALSE?', options:['Everyone should bunch near the ball','Spread out across wings & corners','Cut into open gaps after passing','Keep defenders stretched apart'], answer:0, tip:'Bunching near the ball lets one defender guard two attackers at once—always spread the floor!', takeaway:'spreading out across the court prevents defenders from guarding two attackers at once', svg:null },
-      { id:'ta12', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which defensive habit is INCORRECT when guarding a fast dribbler?', options:['Cross your feet while shuffling','Slide sideways with a wide base','Stay between rival and the hoop','Keep one hand up to contest shots'], answer:0, tip:'Crossing your feet makes it easy to trip or get beaten—use quick defensive slides with a wide base!', takeaway:'sliding sideways with a wide base instead of crossing your feet keeps you balanced on defence', svg:null },
-
+      { id:'ta01', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Court Spacing', prompt:'Look at the half-court diagram. Your teammate (BALL) is guarded by two red defenders (X). Which numbered spot is the best OPEN SPACE to move into for an easy pass?', options:['Spot 3', 'Spot 1', 'Spot 2', 'Stand behind both defenders'], answer:0, tip:'Spot 3 is wide open on the wing with a clean passing lane away from both red defenders!', takeaway:'moving into a wide-open wing passing lane gives your ball-handling teammate an easy option', svg:{ type:'court_space' } },
+      { id:'ta02', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Give-and-Go', prompt:'In a classic basketball "GIVE-AND-GO", what do you do immediately after passing the ball to a teammate?', options:['Cut quickly toward the basket', 'Stand still and watch them', 'Walk back to half court', 'Run straight into your teammate'], answer:0, tip:'Pass ("give") and sprint ("go") past your defender toward the hoop for a quick return pass and easy lay-up!', takeaway:'a Give-and-Go means passing to a teammate and immediately cutting toward the basket', svg:null },
+      { id:'ta03', topic:'tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When defending an opponent with the ball, should you stay BETWEEN them and the basket?', options:['Yes — stay basket-side', 'No — stand behind them'], answer:0, tip:'Staying between your opponent and the basket (basket-side) blocks their direct drive to the hoop!', takeaway:'good basketball defence means staying between your opponent and the basket', svg:null },
+      { id:'ta04', topic:'tactics', difficulty:'easy', type:'mcq', badge:'Rebounding', prompt:'When a shot misses and bounces off the rim, what is the smart defensive habit called "BOXING OUT"?', options:['Pivot back into rival to claim space', 'Jump wildly before the shot lands', 'Run to the other end immediately', 'Close your eyes and hope'], answer:0, tip:'Boxing out puts your body between your opponent and the hoop so you can grab the rebound cleanly!', takeaway:'boxing out uses your body to hold off an opponent and secure the rebound', svg:null },
+      { id:'ta05', topic:'tactics', difficulty:'medium', type:'mcq', badge:'Defensive Systems', prompt:'What is the main difference between MAN-TO-MAN defence and ZONE defence?', options:['Man guards a player; Zone guards area', 'Man uses 10 players; Zone uses 2', 'Zone allows tackling; Man does not', 'Man is only for 3-point shots'], answer:0, tip:'In Man-to-Man you track one specific opponent; in a Zone you protect a designated space on the court!', takeaway:'Man-to-Man defence guards a specific player, whereas Zone defence guards an area of the court', svg:null },
+      { id:'ta06', topic:'tactics', difficulty:'medium', type:'mcq', badge:'2v1 Fast Break', prompt:'You and a teammate are sprinting down court on a 2v1 fast break. The lone defender steps out to stop YOU. What is the smartest play?', options:['Pass to your open teammate', 'Force a shot over the defender', 'Stop and dribble backwards', 'Kick the ball out of bounds'], answer:0, tip:'Commit the defender to you, then dish a crisp pass to your open teammate for an uncontested lay-up!', takeaway:'on a 2v1 fast break, passing once the defender commits leaves your teammate wide open', svg:null },
+      { id:'ta07', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to help a teammate who has picked up their dribble and is trapped.', options:['Move into a clear passing lane', 'Call out and show target hands', 'Stand right behind a defender', 'Crowd 1 metre away from them'], answer:[0, 1], tip:'When a teammate is stuck without a dribble, sprint to an open lane and show clear target hands!', takeaway:'moving into a clear lane and showing target hands rescues a trapped teammate', svg:{ type:'court_space' } },
+      { id:'ta08', topic:'tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO strong habits when playing DEFENCE in basketball.', options:['Stay low in an athletic stance', 'Keep eyes on opponent\'s waist', 'Reach and slap at every dribble', 'Turn your back on the ball'], answer:[0, 1], tip:'Staying low lets you slide quickly, and watching your opponent\'s waist stops you falling for head fakes!', takeaway:'staying low and watching the opponent\'s waist are key defensive habits', svg:null },
+      { id:'ta09', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Shot Selection', prompt:'Look at the half-court zones. If you are wide open right next to the basket on a fast break, which zone offers the highest-percentage (easiest) 2-point shot?', options:['Zone 1', 'Zone 2', 'Zone 3', 'Behind the baseline'], answer:0, tip:'Zone 1 (inside the paint right next to the hoop) gives you a high-percentage lay-up!', takeaway:'Zone 1 inside the paint offers the highest-percentage 2-point shots like lay-ups', svg:{ type:'court_zones' } },
+      { id:'ta10', topic:'tactics', difficulty:'hard', type:'mcq', badge:'Beating a Zone', prompt:'The other team packs all 5 defenders inside the key in a tight ZONE defence. What is a smart attacking way to stretch them out?', options:['Move the ball fast & shoot outside', 'All 5 attackers crowd the paint', 'Never pass the ball at all', 'Stand still at half court'], answer:0, tip:'Quick perimeter passes and outside shooting force zone defenders to step out, opening gaps inside!', takeaway:'quick passing and outside shooting stretch out a packed zone defence', svg:null },
+      { id:'ta11', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about good attacking SPACING is FALSE?', options:['Everyone should bunch near the ball', 'Spread out across wings & corners', 'Cut into open gaps after passing', 'Keep defenders stretched apart'], answer:0, tip:'Bunching near the ball lets one defender guard two attackers at once—always spread the floor!', takeaway:'spreading out across the court prevents defenders from guarding two attackers at once', svg:null },
+      { id:'ta12', topic:'tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which defensive habit is INCORRECT when guarding a fast dribbler?', options:['Cross your feet while shuffling', 'Slide sideways with a wide base', 'Stay between rival and the hoop', 'Keep one hand up to contest shots'], answer:0, tip:'Crossing your feet makes it easy to trip or get beaten—use quick defensive slides with a wide base!', takeaway:'sliding sideways with a wide base instead of crossing your feet keeps you balanced on defence', svg:null },
       // ===================== 3. RULES, SAFETY & FAIR PLAY (4E, 4M, 4H) =====================
-      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'What violation is called if a player walks or runs with the basketball WITHOUT dribbling it?', options:['Travelling','Double dribble','Three-second rule','Goaltending'], answer:0, tip:'Taking extra steps without dribbling is travelling—possession goes to the other team!', takeaway:'walking or running with the ball without dribbling is a travelling violation', svg:null },
-      { id:'ru02', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'If you dribble the ball, stop and hold it with both hands, and then start dribbling AGAIN, what violation have you committed?', options:['Double dribble','Travelling','Charging foul','Backcourt violation'], answer:0, tip:'Once you stop your dribble, you must pass or shoot—starting a second dribble is a double dribble!', takeaway:'dribbling again after picking up the ball—or dribbling with two hands—is a double dribble', svg:null },
-      { id:'ru03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. How many points is a made basket worth if the shooter\'s feet are completely behind the arc in Zone 3?', options:['3 points','2 points','1 point','4 points'], answer:0, tip:'Any shot taken from beyond the 3-point arc (Zone 3) scores 3 points!', takeaway:'a basket scored from beyond the 3-point arc is worth 3 points', svg:{ type:'court_zones' } },
-      { id:'ru04', topic:'rules_safety', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO essential PE gym safety checks before starting a basketball game.', options:['Tie shoelaces tightly','Remove loose jewellery & watches','Leave water bottles on the court','Wear loose untied hoodies'], answer:[0,1], tip:'Tied laces prevent ankle rolls, and removing jewellery protects fingers and faces during rebounds!', takeaway:'tying shoelaces tightly and removing jewellery are essential basketball safety checks', svg:null },
-
-      { id:'ru05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Values', prompt:'How many points is a single FREE THROW (awarded after a shooting foul) worth?', options:['1 point','2 points','3 points','0 points'], answer:0, tip:'Each made free throw from the foul line is worth 1 point!', takeaway:'each made free throw is worth 1 point', svg:null },
-      { id:'ru06', topic:'rules_safety', difficulty:'medium', type:'binary', badge:'Boundary Rule', prompt:'Unlike football, if a basketball player\'s foot even TOUCHES the sideline while holding the ball, are they OUT OF BOUNDS?', options:['Yes — touching line is OUT','No — whole ball must cross'], answer:0, tip:'Big difference from football! In basketball, the boundary lines themselves are OUT of bounds.', takeaway:'in basketball, touching the boundary line with the ball or your foot is immediately out of bounds', svg:null },
-      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. A player shoots a clean jump shot from Zone 2 (inside the 3-point arc). How many points is it worth?', options:['2 points','3 points','1 point','5 points'], answer:0, tip:'Any basket scored inside the 3-point arc (Zone 1 or Zone 2) is worth 2 points!', takeaway:'any basket scored inside the 3-point arc is worth 2 points', svg:{ type:'court_zones' } },
-      { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great ways to show FAIR PLAY during a Middle School PE basketball game.', options:['Call your own accidental fouls','Respect the referee\'s whistle','Slap opponents\' wrists on shots','Argue loudly after every call'], answer:[0,1], tip:'Honesty when you commit a foul and respecting officials keep PE games fun and competitive for everyone!', takeaway:'calling your own fouls and respecting the referee show great basketball fair play', svg:null },
-
-      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Personal Fouls', prompt:'A defender reaches out and slaps the shooter\'s arm instead of the ball during a lay-up. What is this called?', options:['A personal (shooting) foul','A clean steal','A travelling violation','A double dribble'], answer:0, tip:'Basketball is a limited-contact skill game—hitting an opponent\'s arm or wrist is a personal foul!', takeaway:'slapping or hacking an opponent\'s arm is a personal foul', svg:null },
-      { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'Is dribbling the basketball with BOTH hands hitting the ball at the exact same time a DOUBLE DRIBBLE violation?', options:['Yes — illegal double dribble','No — legal two-hand bounce'], answer:0, tip:'You must dribble with one hand at a time—bouncing with both hands together is a double dribble!', takeaway:'dribbling with both hands at the exact same time is a double dribble violation', svg:null },
-      { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball SCORING is FALSE?', options:['A free throw is worth 2 points','A free throw is worth 1 point','Inside the arc is worth 2 points','Beyond the arc is worth 3 points'], answer:0, tip:'Each free throw is worth 1 point (not 2)—though you often get 2 shots after a shooting foul!', takeaway:'a single free throw is worth 1 point, not 2 points', svg:{ type:'court_zones' } },
-      { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball RULES is FALSE?', options:['Stepping on the sideline is IN play','Stepping on the sideline is OUT','Walking with the ball is travelling','Pushing a shooter is a foul'], answer:0, tip:'In basketball, the boundary line is OUT of bounds—unlike football where the whole ball must cross!', takeaway:'in basketball, stepping on the sideline is out of bounds, unlike football', svg:null },
-
+      { id:'ru01', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'What violation is called if a player walks or runs with the basketball WITHOUT dribbling it?', options:['Travelling', 'Double dribble', 'Three-second rule', 'Goaltending'], answer:0, tip:'Taking extra steps without dribbling is travelling—possession goes to the other team!', takeaway:'walking or running with the ball without dribbling is a travelling violation', svg:null },
+      { id:'ru02', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Violations', prompt:'If you dribble the ball, stop and hold it with both hands, and then start dribbling AGAIN, what violation have you committed?', options:['Double dribble', 'Travelling', 'Charging foul', 'Backcourt violation'], answer:0, tip:'Once you stop your dribble, you must pass or shoot—starting a second dribble is a double dribble!', takeaway:'dribbling again after picking up the ball—or dribbling with two hands—is a double dribble', svg:null },
+      { id:'ru03', topic:'rules_safety', difficulty:'easy', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. How many points is a made basket worth if the shooter\'s feet are completely behind the arc in Zone 3?', options:['3 points', '2 points', '1 point', '4 points'], answer:0, tip:'Any shot taken from beyond the 3-point arc (Zone 3) scores 3 points!', takeaway:'a basket scored from beyond the 3-point arc is worth 3 points', svg:{ type:'court_zones' } },
+      { id:'ru04', topic:'rules_safety', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO essential PE gym safety checks before starting a basketball game.', options:['Tie shoelaces tightly', 'Remove loose jewellery & watches', 'Leave water bottles on the court', 'Wear loose untied hoodies'], answer:[0, 1], tip:'Tied laces prevent ankle rolls, and removing jewellery protects fingers and faces during rebounds!', takeaway:'tying shoelaces tightly and removing jewellery are essential basketball safety checks', svg:null },
+      { id:'ru05', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Values', prompt:'How many points is a single FREE THROW (awarded after a shooting foul) worth?', options:['1 point', '2 points', '3 points', '0 points'], answer:0, tip:'Each made free throw from the foul line is worth 1 point!', takeaway:'each made free throw is worth 1 point', svg:null },
+      { id:'ru06', topic:'rules_safety', difficulty:'medium', type:'binary', badge:'Boundary Rule', prompt:'Unlike football, if a basketball player\'s foot even TOUCHES the sideline while holding the ball, are they OUT OF BOUNDS?', options:['Yes — touching line is OUT', 'No — whole ball must cross'], answer:0, tip:'Big difference from football! In basketball, the boundary lines themselves are OUT of bounds.', takeaway:'in basketball, touching the boundary line with the ball or your foot is immediately out of bounds', svg:null },
+      { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Scoring Zones', prompt:'Look at the half-court diagram. A player shoots a clean jump shot from Zone 2 (inside the 3-point arc). How many points is it worth?', options:['2 points', '3 points', '1 point', '5 points'], answer:0, tip:'Any basket scored inside the 3-point arc (Zone 1 or Zone 2) is worth 2 points!', takeaway:'any basket scored inside the 3-point arc is worth 2 points', svg:{ type:'court_zones' } },
+      { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great ways to show FAIR PLAY during a Middle School PE basketball game.', options:['Call your own accidental fouls', 'Respect the referee\'s whistle', 'Slap opponents\' wrists on shots', 'Argue loudly after every call'], answer:[0, 1], tip:'Honesty when you commit a foul and respecting officials keep PE games fun and competitive for everyone!', takeaway:'calling your own fouls and respecting the referee show great basketball fair play', svg:null },
+      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Personal Fouls', prompt:'A defender reaches out and slaps the shooter\'s arm instead of the ball during a lay-up. What is this called?', options:['A personal (shooting) foul', 'A clean steal', 'A travelling violation', 'A double dribble'], answer:0, tip:'Basketball is a limited-contact skill game—hitting an opponent\'s arm or wrist is a personal foul!', takeaway:'slapping or hacking an opponent\'s arm is a personal foul', svg:null },
+      { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'Is dribbling the basketball with BOTH hands hitting the ball at the exact same time a DOUBLE DRIBBLE violation?', options:['Yes — illegal double dribble', 'No — legal two-hand bounce'], answer:0, tip:'You must dribble with one hand at a time—bouncing with both hands together is a double dribble!', takeaway:'dribbling with both hands at the exact same time is a double dribble violation', svg:null },
+      { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball SCORING is FALSE?', options:['A free throw is worth 2 points', 'A free throw is worth 1 point', 'Inside the arc is worth 2 points', 'Beyond the arc is worth 3 points'], answer:0, tip:'Each free throw is worth 1 point (not 2)—though you often get 2 shots after a shooting foul!', takeaway:'a single free throw is worth 1 point, not 2 points', svg:{ type:'court_zones' } },
+      { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball RULES is FALSE?', options:['Stepping on the sideline is IN play', 'Stepping on the sideline is OUT', 'Walking with the ball is travelling', 'Pushing a shooter is a foul'], answer:0, tip:'In basketball, the boundary line is OUT of bounds—unlike football where the whole ball must cross!', takeaway:'in basketball, stepping on the sideline is out of bounds, unlike football', svg:null },
       // ===================== 4. LINKS & TRANSFER (4E, 4M, 4H) =====================
-      { id:'li01', topic:'links', difficulty:'easy', type:'mcq', badge:'Maths Link', prompt:'Your team made 4 two-point baskets, 1 three-pointer, and 2 free throws. What is your total score (Maths)?', options:['13 points','7 points','11 points','15 points'], answer:0, tip:'(4 × 2) + (1 × 3) + (2 × 1) = 8 + 3 + 2 = 13 points!', takeaway:'basketball scoring uses Maths: (4×2) + (1×3) + (2×1) = 13 points', svg:{ type:'focus_card', label:'Links & Transfer' } },
-      { id:'li02', topic:'links', difficulty:'easy', type:'mcq', badge:'Cross-Sport PE', prompt:'Cutting into open space after you pass (Give-and-Go) transfers directly from Basketball to which other PE units?', options:['Football & Floor Hockey','Solo 1500m & Shot Put','Gymnastics beam & Vault','High Jump & Long Jump'], answer:0, tip:'Football, Floor Hockey, and Basketball are all invasion games—pass-and-move works in every single one!', takeaway:'the Give-and-Go tactic transfers directly from Basketball to Football and Floor Hockey', svg:null },
-      { id:'li03', topic:'links', difficulty:'easy', type:'mcq', badge:'Science Link', prompt:'Why do basketball shoes have grippy rubber soles on a smooth wooden gym floor (Science)?', options:['Increases friction for sharp stops','Removes gravity when jumping','Makes the ball bounce higher','Reduces air resistance'], answer:0, tip:'Rubber soles create high surface friction with the gym floor so you can plant, pivot, and stop without slipping!', takeaway:'grippy rubber soles increase friction on the gym floor for sharp stops and pivots', svg:null },
-      { id:'li04', topic:'links', difficulty:'easy', type:'binary', badge:'Cross-Sport PE', prompt:'Does explosive vertical jumping for rebounds in Basketball transfer directly to blocking and spiking in VOLLEYBALL?', options:['Yes — same jumping power','No — unrelated skills'], answer:0, tip:'Both basketball rebounding and volleyball spiking rely on explosive two-foot and one-foot vertical jumps!', takeaway:'explosive vertical jumping transfers directly between Basketball and Volleyball', svg:null },
-
-      { id:'li05', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'You take 10 free throws in practice and swish 6 of them. What is your shooting percentage (Maths)?', options:['60%','40%','16%','6%'], answer:0, tip:'6 divided by 10 = 0.6, which equals 60%!', takeaway:'making 6 out of 10 free throws equals a 60% shooting percentage', svg:null },
-      { id:'li06', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'When you launch a jump shot, GRAVITY pulls the ball down into a smooth curved path. What is this U-shaped curve called in Science & Maths?', options:['A parabolic arc (parabola)','A straight laser line','A zigzag bounce','A flat horizontal plane'], answer:0, tip:'A higher parabolic arc gives the ball a wider entry angle into the circular rim—making shots more forgiving!', takeaway:'gravity shapes a basketball jump shot into a curved parabolic arc', svg:null },
-      { id:'li07', topic:'links', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO lower-body muscle groups that power your vertical jump for a basketball rebound (Exercise Physiology).', options:['Quadriceps','Calves','Biceps','Triceps'], answer:[0,1], tip:'Your quadriceps straighten your knees while your calves push off your toes to launch you skyward!', takeaway:'the quadriceps and calves power vertical jumping for basketball rebounds', svg:null },
-      { id:'li08', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Aiming a lay-up off Spot 1 on the backboard uses which Geometry principle (Maths)?', options:['Angle of incidence = angle of reflection','Multiplying fractions by zero','Measuring perimeter of a triangle','Drawing parallel vertical lines'], answer:0, tip:'The angle the ball hits the glass equals the angle it bounces off—pure geometry dropping into the hoop!', takeaway:'lay-ups off the backboard use geometry: the angle of incidence equals the angle of reflection', svg:{ type:'backboard_aim' } },
-
-      { id:'li09', topic:'links', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'When you straighten your shooting elbow during a B.E.E.F. follow-through, which muscle on the BACK of your upper arm contracts?', options:['Triceps','Biceps','Hamstrings','Calves'], answer:0, tip:'Your triceps on the back of your upper arm extend (straighten) the elbow to power your shot and chest pass!', takeaway:'the triceps on the back of the upper arm contract to straighten the elbow on a shot', svg:null },
-      { id:'li10', topic:'links', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'Team A scored 22 points (all 2-pointers). Team B made 8 three-pointers. Who won, and by how many points (Maths)?', options:['Team B by 2 points','Team A by 2 points','It was a 22–22 tie','Team B by 6 points'], answer:0, tip:'Team B scored 8 × 3 = 24 points, beating Team A (22 points) by 2 points!', takeaway:'8 three-pointers equal 24 points, beating 22 points by 2', svg:null },
-      { id:'li11', topic:'links', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Panthers Fitness Challenge components that are crucial for a point guard dodging defenders all game.', options:['Agility','Cardiovascular endurance','Holding breath underwater','Static handstand balance'], answer:[0,1], tip:'Agility lets you change direction quickly on the dribble, and cardiovascular endurance keeps you sharp all four quarters!', takeaway:'agility and cardiovascular endurance are key fitness components for basketball', svg:null },
-      { id:'li12', topic:'links', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Science or Maths link to Basketball is FALSE?', options:['Rubber soles remove all friction','Gravity creates a parabolic arc','Quads & calves power vertical jumps','6 made out of 10 shots is 60%'], answer:0, tip:'Rubber soles INCREASE friction (not remove it!) so you can stop and pivot safely without sliding!', takeaway:'rubber soles increase friction on the gym floor rather than removing it', svg:null },
-
+      { id:'li01', topic:'links', difficulty:'easy', type:'mcq', badge:'Maths Link', prompt:'Your team made 4 two-point baskets, 1 three-pointer, and 2 free throws. What is your total score (Maths)?', options:['13 points', '7 points', '11 points', '15 points'], answer:0, tip:'(4 × 2) + (1 × 3) + (2 × 1) = 8 + 3 + 2 = 13 points!', takeaway:'basketball scoring uses Maths: (4×2) + (1×3) + (2×1) = 13 points', svg:{ type:'focus_card', label:'Links & Transfer' } },
+      { id:'li02', topic:'links', difficulty:'easy', type:'mcq', badge:'Cross-Sport PE', prompt:'Cutting into open space after you pass (Give-and-Go) transfers directly from Basketball to which other PE units?', options:['Football & Floor Hockey', 'Solo 1500m & Shot Put', 'Gymnastics beam & Vault', 'High Jump & Long Jump'], answer:0, tip:'Football, Floor Hockey, and Basketball are all invasion games—pass-and-move works in every single one!', takeaway:'the Give-and-Go tactic transfers directly from Basketball to Football and Floor Hockey', svg:null },
+      { id:'li03', topic:'links', difficulty:'easy', type:'mcq', badge:'Science Link', prompt:'Why do basketball shoes have grippy rubber soles on a smooth wooden gym floor (Science)?', options:['Increases friction for sharp stops', 'Removes gravity when jumping', 'Makes the ball bounce higher', 'Reduces air resistance'], answer:0, tip:'Rubber soles create high surface friction with the gym floor so you can plant, pivot, and stop without slipping!', takeaway:'grippy rubber soles increase friction on the gym floor for sharp stops and pivots', svg:null },
+      { id:'li04', topic:'links', difficulty:'easy', type:'binary', badge:'Cross-Sport PE', prompt:'Does explosive vertical jumping for rebounds in Basketball transfer directly to blocking and spiking in VOLLEYBALL?', options:['Yes — same jumping power', 'No — unrelated skills'], answer:0, tip:'Both basketball rebounding and volleyball spiking rely on explosive two-foot and one-foot vertical jumps!', takeaway:'explosive vertical jumping transfers directly between Basketball and Volleyball', svg:null },
+      { id:'li05', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'You take 10 free throws in practice and score 6 of them. What is your shooting percentage (Maths)?', options:['60%', '40%', '16%', '6%'], answer:0, tip:'6 divided by 10 = 0.6, which equals 60%!', takeaway:'making 6 out of 10 free throws equals a 60% shooting percentage', svg:null },
+      { id:'li06', topic:'links', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'When you launch a jump shot, GRAVITY pulls the ball down into a smooth curved path. What is this U-shaped curve called in Science & Maths?', options:['A parabolic arc', 'A straight laser line', 'A zigzag bounce', 'A flat horizontal plane'], answer:0, tip:'A higher parabolic arc gives the ball a wider entry angle into the circular rim—making shots more forgiving!', takeaway:'gravity shapes a basketball jump shot into a curved parabolic arc', svg:null },
+      { id:'li07', topic:'links', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO lower-body muscle groups that power your vertical jump for a basketball rebound (Exercise Physiology).', options:['Quadriceps', 'Calves', 'Biceps', 'Triceps'], answer:[0, 1], tip:'Your quadriceps straighten your knees while your calves push off your toes to launch you skyward!', takeaway:'the quadriceps and calves power vertical jumping for basketball rebounds', svg:null },
+      { id:'li08', topic:'links', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Aiming a lay-up off Spot 1 on the backboard uses which Geometry principle (Maths)?', options:['Angle of incidence = angle of reflection', 'Multiplying fractions by zero', 'Measuring perimeter of a triangle', 'Drawing parallel vertical lines'], answer:0, tip:'The angle the ball hits the glass equals the angle it bounces off—pure geometry dropping into the hoop!', takeaway:'lay-ups off the backboard use geometry: the angle of incidence equals the angle of reflection', svg:{ type:'backboard_aim' } },
+      { id:'li09', topic:'links', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'When you straighten your shooting elbow during a B.E.E.F. follow-through, which muscle on the BACK of your upper arm contracts?', options:['Triceps', 'Biceps', 'Hamstrings', 'Calves'], answer:0, tip:'Your triceps on the back of your upper arm extend (straighten) the elbow to power your shot and chest pass!', takeaway:'the triceps on the back of the upper arm contract to straighten the elbow on a shot', svg:null },
+      { id:'li10', topic:'links', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'Team A scored 22 points (all 2-pointers). Team B made 8 three-pointers. Who won, and by how many points (Maths)?', options:['Team B by 2 points', 'Team A by 2 points', 'It was a 22–22 tie', 'Team B by 6 points'], answer:0, tip:'Team B scored 8 × 3 = 24 points, beating Team A (22 points) by 2 points!', takeaway:'8 three-pointers equal 24 points, beating 22 points by 2', svg:null },
+      { id:'li11', topic:'links', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Panthers Fitness Challenge components that are crucial for a point guard dodging defenders all game.', options:['Agility', 'Cardiovascular endurance', 'Holding breath underwater', 'Static handstand balance'], answer:[0, 1], tip:'Agility lets you change direction quickly on the dribble, and cardiovascular endurance keeps you sharp all four quarters!', takeaway:'agility and cardiovascular endurance are key fitness components for basketball', svg:null },
+      { id:'li12', topic:'links', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Science or Maths link to Basketball is FALSE?', options:['Rubber soles remove all friction', 'Gravity creates a parabolic arc', 'Quads & calves power vertical jumps', '6 made out of 10 shots is 60%'], answer:0, tip:'Rubber soles INCREASE friction (not remove it!) so you can stop and pivot safely without sliding!', takeaway:'rubber soles increase friction on the gym floor rather than removing it', svg:null },
       // ===================== 5. HISTORY & PLACE IN SOCIETY (4E, 4M, 4H) =====================
-      { id:'hi01', topic:'history', difficulty:'easy', type:'mcq', badge:'Origins', prompt:'Who invented basketball in December 1891 in Springfield, Massachusetts to keep students active indoors during winter?', options:['Dr. James Naismith','Senda Berenson','Michael Jordan','Pierre de Coubertin'], answer:0, tip:'Canadian PE teacher Dr. James Naismith wrote 13 original rules and nailed two peach baskets to the gym balcony!', takeaway:'Dr. James Naismith invented basketball in December 1891 in Springfield, Massachusetts', svg:{ type:'focus_card', label:'History & Society' } },
-      { id:'hi02', topic:'history', difficulty:'easy', type:'mcq', badge:'Original Gear', prompt:'What did Dr. James Naismith nail up as the very first basketball hoops in 1891?', options:['Wooden peach baskets','Metal garbage cans','Football goal nets','Cardboard shoeboxes'], answer:0, tip:'They used wooden peach baskets and a football—and had to poke the ball out with a broomstick after every score!', takeaway:'the very first basketball hoops in 1891 were wooden peach baskets', svg:null },
-      { id:'hi03', topic:'history', difficulty:'easy', type:'binary', badge:'Swiss Connection', prompt:'Is the global headquarters of FIBA (the International Basketball Federation) located right here in SWITZERLAND (Mies, near Geneva)?', options:['Yes — right near Geneva!','No — in Antarctica'], answer:0, tip:'FIBA\'s "House of Basketball" is in Mies, Switzerland—just minutes away from Collège du Léman!', takeaway:'FIBA\'s global headquarters is located right here in Mies, Switzerland, near Geneva', svg:null },
-      { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why outdoor streetball makes basketball so accessible worldwide.', options:['Only needs a ball and a hoop','Free public courts in many cities','Requires expensive ice rinks','Needs 22 players to start'], answer:[0,1], tip:'You can play 1v1, 3x3, or 5v5 on free outdoor courts almost anywhere in the world with just a single ball!', takeaway:'free outdoor courts and minimal gear make basketball accessible worldwide', svg:null },
-
-      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Women\'s Pioneers', prompt:'Just months after Naismith invented basketball, who adapted the game for women at Smith College in 1892?', options:['Senda Berenson','Billie Jean King','Nadia Comăneci','Kathrine Switzer'], answer:0, tip:'Senda Berenson is celebrated as the "Mother of Women\'s Basketball" and was inducted into the Hall of Fame!', takeaway:'Senda Berenson adapted basketball for women in 1892 at Smith College', svg:null },
-      { id:'hi06', topic:'history', difficulty:'medium', type:'mcq', badge:'Olympic Format', prompt:'Which fast-paced, half-court version of basketball made its Olympic debut at the Tokyo 2020 Games?', options:['3x3 Basketball','10x10 Basketball','Underwater Basketball','Two-Ball Basketball'], answer:0, tip:'3x3 Basketball brings urban streetball energy to the Olympics with a 12-second shot clock and non-stop action!', takeaway:'3x3 Basketball made its Olympic debut at the Tokyo 2020 Games', svg:null },
-      { id:'hi07', topic:'history', difficulty:'medium', type:'mcq', badge:'Paralympic Roots', prompt:'Wheelchair Basketball is one of the original Paralympic sports. In which year did it debut at the very first Paralympic Games in Rome?', options:['1960','1996','2012','1924'], answer:0, tip:'Wheelchair Basketball has been a flagship Paralympic sport ever since the inaugural 1960 Rome Paralympics!', takeaway:'Wheelchair Basketball has been a Paralympic sport since the very first Games in 1960', svg:null },
-      { id:'hi08', topic:'history', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways basketball positively impacts local communities and youth.', options:['Builds teamwork & communication','Brings diverse neighbourhoods together','Prevents people from meeting','Requires luxury private clubs'], answer:[0,1], tip:'From school gyms to city parks, basketball unites diverse players through teamwork and shared love of the game!', takeaway:'basketball builds teamwork and brings diverse communities together', svg:null },
-
-      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Olympic Timeline', prompt:'Men\'s basketball debuted at the 1936 Berlin Olympics. In which year did WOMEN\'S basketball finally make its Olympic debut?', options:['1976 (Montreal)','1936 (Berlin)','1900 (Paris)','2008 (Beijing)'], answer:0, tip:'Women\'s basketball joined the Olympic programme 40 years after the men, debuting at Montreal 1976!', takeaway:'Men\'s basketball debuted at the 1936 Olympics and Women\'s basketball debuted in 1976', svg:null },
-      { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'Early Quirk', prompt:'In the very first 1891 basketball games, what annoying problem happened every single time a team scored?', options:['Someone poked ball out with a pole','The ball popped on the rim','The game ended after 1 basket','The backboard shattered'], answer:0, tip:'The peach baskets still had solid wooden bottoms! It took years before someone finally cut holes in the bottom.', takeaway:'early basketball players had to poke the ball out of closed peach baskets with a pole', svg:null },
-      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball HISTORY is FALSE?', options:['It was invented outdoors on grass','James Naismith invented it in 1891','Senda Berenson adapted it in 1892','Early games used a football'], answer:0, tip:'Basketball was specifically invented INDOORS in a gym so students could stay active during cold Massachusetts winters!', takeaway:'basketball was invented indoors for winter PE, not outdoors on grass', svg:null },
-      { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about global basketball is FALSE?', options:['Wheelchair Basketball began in 2020','FIBA\'s HQ is in Mies, Switzerland','3x3 debuted at Tokyo 2020 Olympics','Women\'s Olympic debut was in 1976'], answer:0, tip:'Wheelchair Basketball debuted way back at the very first Paralympics in 1960 (3x3 debuted in Tokyo 2020)!', takeaway:'Wheelchair Basketball debuted at the 1960 Paralympics, while 3x3 debuted at Tokyo 2020', svg:null }
+      { id:'hi01', topic:'history', difficulty:'easy', type:'mcq', badge:'Origins', prompt:'Who invented basketball in December 1891 in Springfield, Massachusetts to keep students active indoors during winter?', options:['Dr. James Naismith', 'Senda Berenson', 'Michael Jordan', 'Pierre de Coubertin'], answer:0, tip:'Canadian PE teacher Dr. James Naismith wrote 13 original rules and nailed two peach baskets to the gym balcony!', takeaway:'Dr. James Naismith invented basketball in December 1891 in Springfield, Massachusetts', svg:{ type:'focus_card', label:'History & Society' } },
+      { id:'hi02', topic:'history', difficulty:'easy', type:'mcq', badge:'Original Gear', prompt:'What did Dr. James Naismith nail up as the very first basketball hoops in 1891?', options:['Wooden peach baskets', 'Metal garbage cans', 'Football goal nets', 'Cardboard shoeboxes'], answer:0, tip:'They used wooden peach baskets and a football—and had to climb a ladder (or poke the ball out with a pole) after every score!', takeaway:'the very first basketball hoops in 1891 were wooden peach baskets', svg:null },
+      { id:'hi03', topic:'history', difficulty:'easy', type:'binary', badge:'Swiss Connection', prompt:'Is the global headquarters of FIBA (the International Basketball Federation) located right here in SWITZERLAND (Mies, near Versoix)?', options:['Yes — right near Versoix!', 'No — in Antarctica'], answer:0, tip:'FIBA\'s "House of Basketball" is in Mies, Switzerland—just minutes away from Collège du Léman!', takeaway:'FIBA\'s global headquarters is located right here in Mies, Switzerland, near Versoix', svg:null },
+      { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why outdoor streetball makes basketball so accessible worldwide.', options:['Only needs a ball and a hoop', 'Free public courts in many cities', 'Requires expensive ice rinks', 'Needs 22 players to start'], answer:[0, 1], tip:'You can play 1v1, 3x3, or 5v5 on free outdoor courts almost anywhere in the world with just a single ball!', takeaway:'free outdoor courts and minimal gear make basketball accessible worldwide', svg:null },
+      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Women\'s Pioneers', prompt:'Just months after Naismith invented basketball, who adapted the game for women at Smith College in 1892?', options:['Senda Berenson', 'Billie Jean King', 'Nadia Comăneci', 'Kathrine Switzer'], answer:0, tip:'Senda Berenson is celebrated as the "Mother of Women\'s Basketball" and was inducted into the Hall of Fame!', takeaway:'Senda Berenson adapted basketball for women in 1892 at Smith College', svg:null },
+      { id:'hi06', topic:'history', difficulty:'medium', type:'mcq', badge:'Olympic Format', prompt:'Which fast-paced, half-court version of basketball made its Olympic debut at the Tokyo 2020 Games?', options:['3x3 Basketball', '10x10 Basketball', 'Underwater Basketball', 'Two-Ball Basketball'], answer:0, tip:'3x3 Basketball brings urban streetball energy to the Olympics with a 12-second shot clock and non-stop action!', takeaway:'3x3 Basketball made its Olympic debut at the Tokyo 2020 Games', svg:null },
+      { id:'hi07', topic:'history', difficulty:'medium', type:'mcq', badge:'Paralympic Roots', prompt:'Wheelchair Basketball is one of the original Paralympic sports. In which year did it debut at the very first Paralympic Games in Rome?', options:['1960', '1996', '2012', '1924'], answer:0, tip:'Wheelchair Basketball has been a flagship Paralympic sport ever since the inaugural 1960 Rome Paralympics!', takeaway:'Wheelchair Basketball has been a Paralympic sport since the very first Games in 1960', svg:null },
+      { id:'hi08', topic:'history', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways basketball positively impacts local communities and youth.', options:['Builds teamwork & communication', 'Brings diverse neighbourhoods together', 'Prevents people from meeting', 'Requires luxury private clubs'], answer:[0, 1], tip:'From school gyms to city parks, basketball unites diverse players through teamwork and shared love of the game!', takeaway:'basketball builds teamwork and brings diverse communities together', svg:null },
+      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Olympic Timeline', prompt:'Men\'s basketball debuted at the 1936 Berlin Olympics. In which year did WOMEN\'S basketball finally make its Olympic debut?', options:['1976 (Montreal)', '1936 (Berlin)', '1900 (Paris)', '2008 (Beijing)'], answer:0, tip:'Women\'s basketball joined the Olympic programme 40 years after the men, debuting at Montreal 1976!', takeaway:'Men\'s basketball debuted at the 1936 Olympics and Women\'s basketball debuted in 1976', svg:null },
+      { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'Early Quirk', prompt:'In the very first 1891 basketball games, what annoying problem happened every single time a team scored?', options:['Climb a ladder or poke it out', 'The ball popped on the rim', 'The game ended after 1 basket', 'The backboard shattered'], answer:0, tip:'The peach baskets still had solid wooden bottoms! At first someone had to climb a ladder (and later poke it out with a pole) after every basket until they finally cut the bottoms out.', takeaway:'early basketball players had to climb a ladder or use a pole to get the ball out of closed peach baskets', svg:null },
+      { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about basketball HISTORY is FALSE?', options:['It was invented outdoors on grass', 'James Naismith invented it in 1891', 'Senda Berenson adapted it in 1892', 'Early games used a football'], answer:0, tip:'Basketball was specifically invented INDOORS in a gym so students could stay active during cold Massachusetts winters!', takeaway:'basketball was invented indoors for winter PE, not outdoors on grass', svg:null },
+      { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about global basketball is FALSE?', options:['Wheelchair Basketball began in 2020', 'FIBA\'s HQ is in Mies, Switzerland', '3x3 debuted at Tokyo 2020 Olympics', 'Women\'s Olympic debut was in 1976'], answer:0, tip:'Wheelchair Basketball debuted way back at the very first Paralympics in 1960 (3x3 debuted in Tokyo 2020)!', takeaway:'Wheelchair Basketball debuted at the 1960 Paralympics, while 3x3 debuted at Tokyo 2020', svg:null }
     ];
 
     // =========================================================================
@@ -927,94 +913,183 @@
       if (!spec || !spec.type) return '';
 
       if (spec.type === 'court_zones') {
-        // Clean half-court diagram with 3 IDENTICAL neutral white/navy circles (1, 2, 3), zero text labels or highlight colours
-        return `<svg viewBox="0 0 340 190" class="w-full max-w-[330px] h-auto" aria-label="Basketball Half-Court Zones">
-          <!-- Court Floor -->
-          <rect x="16" y="14" width="308" height="162" rx="8" fill="#FEF3C7" stroke="#004587" stroke-width="3"/>
+        // Aesthetic hardwood half-court diagram with 3 IDENTICAL spoiler-free badges (1, 2, 3)
+        return `<svg viewBox="0 0 360 200" class="w-full max-w-[350px] h-auto" aria-label="Basketball Half-Court Zones">
+          <!-- Outer Hardwood Court -->
+          <rect x="14" y="12" width="332" height="176" rx="10" fill="#FDF2D9" stroke="#004587" stroke-width="3.5"/>
+          <!-- Subtle Maple Wood Plank Lines -->
+          <line x1="14" y1="36" x2="346" y2="36" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="60" x2="346" y2="60" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="84" x2="346" y2="84" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="108" x2="346" y2="108" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="132" x2="346" y2="132" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="156" x2="346" y2="156" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+
           <!-- 3-Point Arc -->
-          <path d="M 46 14 L 46 60 A 124 112 0 0 0 294 60 L 294 14" fill="none" stroke="#004587" stroke-width="2.5"/>
-          <!-- Paint / Key -->
-          <rect x="122" y="14" width="96" height="84" fill="#FDE68A" stroke="#004587" stroke-width="2.5"/>
-          <!-- Free-Throw Circle -->
-          <circle cx="170" cy="98" r="26" fill="none" stroke="#004587" stroke-width="2" stroke-dasharray="4 3"/>
-          <!-- Backboard & Hoop -->
-          <line x1="148" y1="24" x2="192" y2="24" stroke="#004587" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="170" cy="34" r="8" fill="none" stroke="#E73037" stroke-width="2.5"/>
+          <path d="M 46 12 L 46 62 A 134 118 0 0 0 314 62 L 314 12" fill="none" stroke="#004587" stroke-width="2.5"/>
+
+          <!-- Painted Key / Lane -->
+          <rect x="130" y="12" width="100" height="90" fill="#F6D58E" fill-opacity="0.72" stroke="#004587" stroke-width="2.4"/>
+          <!-- Lane Rebound Hash Marks -->
+          <line x1="125" y1="44" x2="130" y2="44" stroke="#004587" stroke-width="2"/>
+          <line x1="125" y1="60" x2="130" y2="60" stroke="#004587" stroke-width="2"/>
+          <line x1="125" y1="76" x2="130" y2="76" stroke="#004587" stroke-width="2"/>
+          <line x1="230" y1="44" x2="235" y2="44" stroke="#004587" stroke-width="2"/>
+          <line x1="230" y1="60" x2="235" y2="60" stroke="#004587" stroke-width="2"/>
+          <line x1="230" y1="76" x2="235" y2="76" stroke="#004587" stroke-width="2"/>
+
+          <!-- Free-Throw Circle (Solid Bottom, Dashed Top Inside Key) -->
+          <path d="M 152 102 A 28 28 0 0 0 208 102" fill="none" stroke="#004587" stroke-width="2.2"/>
+          <path d="M 152 102 A 28 28 0 0 1 208 102" fill="none" stroke="#004587" stroke-width="2" stroke-dasharray="4 3.5" opacity="0.65"/>
+
+          <!-- Restricted Area Arc, Backboard & Orange Rim -->
+          <path d="M 162 32 A 18 18 0 0 0 198 32" fill="none" stroke="#004587" stroke-width="1.5" opacity="0.55"/>
+          <line x1="180" y1="12" x2="180" y2="23" stroke="#64748B" stroke-width="3"/>
+          <line x1="154" y1="23" x2="206" y2="23" stroke="#004587" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="180" cy="34" r="8.5" fill="none" stroke="#EA580C" stroke-width="2.8"/>
+
+          <!-- Half-Court Centre Circle Hint -->
+          <path d="M 152 188 A 28 28 0 0 1 208 188" fill="none" stroke="#004587" stroke-width="2" opacity="0.45"/>
+
           <!-- Zone 1: Inside the paint near hoop -->
-          <circle cx="170" cy="64" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="69" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
+          <circle cx="181" cy="69" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="180" cy="67" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="180" y="72" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
           <!-- Zone 2: Mid-range inside 3-point arc -->
-          <circle cx="96" cy="108" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="96" y="113" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
+          <circle cx="99" cy="114" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="98" cy="112" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="98" y="117" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
           <!-- Zone 3: Beyond 3-point arc -->
-          <circle cx="268" cy="148" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="268" y="153" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="295" cy="158" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="294" cy="156" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="294" y="161" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'court_space') {
-        // Spoiler-free half-court spacing diagram: BALL at top of key, two red X defenders, 3 IDENTICAL neutral white/navy circles (1, 2, 3), NO arrows or rings
-        return `<svg viewBox="0 0 340 190" class="w-full max-w-[330px] h-auto" aria-label="Basketball Court Spacing Diagram">
-          <rect x="16" y="14" width="308" height="162" rx="8" fill="#FEF3C7" stroke="#004587" stroke-width="3"/>
-          <path d="M 46 14 L 46 60 A 124 112 0 0 0 294 60 L 294 14" fill="none" stroke="#004587" stroke-width="2" opacity="0.6"/>
-          <rect x="122" y="14" width="96" height="84" fill="#FDE68A" stroke="#004587" stroke-width="2" opacity="0.7"/>
-          <line x1="148" y1="24" x2="192" y2="24" stroke="#004587" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="170" cy="34" r="8" fill="none" stroke="#E73037" stroke-width="2.5"/>
-          <!-- Teammate with BALL near top of key -->
-          <circle cx="170" cy="144" r="17" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
-          <text x="170" y="148" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="9">BALL</text>
-          <circle cx="190" cy="148" r="5" fill="#EF8162" stroke="#004587" stroke-width="1.5"/>
+        // Aesthetic spoiler-free half-court spacing diagram (BALL, two red X defenders, 3 identical spots 1, 2, 3)
+        return `<svg viewBox="0 0 360 200" class="w-full max-w-[350px] h-auto" aria-label="Basketball Court Spacing Diagram">
+          <!-- Outer Hardwood Court -->
+          <rect x="14" y="12" width="332" height="176" rx="10" fill="#FDF2D9" stroke="#004587" stroke-width="3.5"/>
+          <!-- Subtle Hardwood Planks -->
+          <line x1="14" y1="42" x2="346" y2="42" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="72" x2="346" y2="72" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="102" x2="346" y2="102" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="132" x2="346" y2="132" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+          <line x1="14" y1="162" x2="346" y2="162" stroke="#E7C888" stroke-width="0.9" opacity="0.5"/>
+
+          <!-- 3-Point Arc & Painted Key -->
+          <path d="M 46 12 L 46 62 A 134 118 0 0 0 314 62 L 314 12" fill="none" stroke="#004587" stroke-width="2" opacity="0.55"/>
+          <rect x="130" y="12" width="100" height="86" fill="#F6D58E" fill-opacity="0.65" stroke="#004587" stroke-width="2" opacity="0.75"/>
+          <path d="M 152 98 A 28 28 0 0 0 208 98" fill="none" stroke="#004587" stroke-width="1.8" opacity="0.5"/>
+
+          <!-- Backboard & Hoop -->
+          <line x1="180" y1="12" x2="180" y2="23" stroke="#64748B" stroke-width="3"/>
+          <line x1="154" y1="23" x2="206" y2="23" stroke="#004587" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="180" cy="34" r="8.5" fill="none" stroke="#EA580C" stroke-width="2.8"/>
+
+          <!-- Teammate with BALL + Mini Basketball -->
+          <circle cx="181" cy="154" r="17" fill="#004587" opacity="0.16"/>
+          <circle cx="180" cy="152" r="17" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="180" y="155.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="9.5" letter-spacing="0.4">BALL</text>
+          <circle cx="203" cy="156" r="6.5" fill="#F97316" stroke="#7C2D12" stroke-width="1.3"/>
+          <line x1="196.8" y1="156" x2="209.2" y2="156" stroke="#7C2D12" stroke-width="0.9"/>
+          <path d="M 203 149.8 Q 200 156 203 162.2" fill="none" stroke="#7C2D12" stroke-width="0.9"/>
+
           <!-- Two Red Defenders (X) blocking middle and right -->
-          <circle cx="176" cy="100" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="176" y="105" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <circle cx="222" cy="112" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="222" y="117" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
+          <circle cx="189" cy="106" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="188" cy="104" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="188" y="108.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+
+          <circle cx="239" cy="118" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="238" cy="116" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="238" y="120.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+
           <!-- Spot 1: Hidden behind red defender -->
-          <circle cx="238" cy="76" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="238" y="81" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
+          <circle cx="255" cy="79" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="254" cy="77" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="254" y="82" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
           <!-- Spot 2: Crowded right next to BALL teammate -->
-          <circle cx="134" cy="150" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="134" y="155" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
+          <circle cx="141" cy="159" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="140" cy="157" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="140" y="162" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
           <!-- Spot 3: Wide open on the left wing -->
-          <circle cx="62" cy="86" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="62" y="91" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="67" cy="91" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="66" cy="89" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="66" y="94" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'backboard_aim') {
-        // Front view of backboard, inner aiming rectangle, orange rim/net, and 3 IDENTICAL neutral white/navy circles (1, 2, 3)
-        return `<svg viewBox="0 0 320 185" class="w-full max-w-[300px] h-auto" aria-label="Basketball Backboard Aiming Spots">
-          <!-- Outer Backboard -->
-          <rect x="46" y="20" width="228" height="122" rx="6" fill="#FFFFFF" stroke="#004587" stroke-width="4"/>
-          <!-- Inner Aiming Rectangle -->
-          <rect x="120" y="76" width="80" height="54" fill="none" stroke="#E73037" stroke-width="3"/>
-          <!-- Orange Rim -->
-          <line x1="132" y1="126" x2="188" y2="126" stroke="#EF8162" stroke-width="6" stroke-linecap="round"/>
-          <!-- Net -->
-          <path d="M 136 129 L 146 170 L 174 170 L 184 129" fill="none" stroke="#94A3B8" stroke-width="2"/>
-          <line x1="142" y1="145" x2="178" y2="145" stroke="#94A3B8" stroke-width="1.5"/>
-          <line x1="145" y1="158" x2="175" y2="158" stroke="#94A3B8" stroke-width="1.5"/>
-          <line x1="152" y1="129" x2="156" y2="170" stroke="#94A3B8" stroke-width="1.5"/>
-          <line x1="168" y1="129" x2="164" y2="170" stroke="#94A3B8" stroke-width="1.5"/>
-          <!-- Spot 1: Top corner of inner aiming square -->
-          <circle cx="198" cy="78" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="198" y="83" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+        // Aesthetic tempered-glass backboard, red aiming square, orange rim, diamond net & 3 identical badges (1, 2, 3)
+        return `<svg viewBox="0 0 340 202" class="w-full max-w-[330px] h-auto" aria-label="Basketball Backboard Aiming Spots">
+          <!-- Subtle Clean Frame -->
+          <rect x="6" y="6" width="328" height="190" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.5"/>
+
+          <!-- Glass Backboard with Sheen -->
+          <rect x="52" y="22" width="236" height="122" rx="8" fill="#FFFFFF" stroke="#004587" stroke-width="4"/>
+          <path d="M 66 26 L 104 26 L 68 140 L 56 140 L 56 36 Z" fill="#E0F2FE" opacity="0.45"/>
+          <path d="M 116 26 L 130 26 L 94 140 L 80 140 Z" fill="#E0F2FE" opacity="0.35"/>
+          <!-- Bottom Safety Padding -->
+          <path d="M 52 136 L 52 140 C 52 143, 55 144, 58 144 L 282 144 C 285 144, 288 143, 288 140 L 288 136" fill="none" stroke="#1E293B" stroke-width="5.5" stroke-linecap="round"/>
+
+          <!-- Inner Red Aiming Rectangle -->
+          <rect x="128" y="76" width="84" height="54" rx="2" fill="none" stroke="#E73037" stroke-width="3.2"/>
+
+          <!-- Rim Bracket & Diamond-Mesh Net -->
+          <rect x="160" y="124" width="20" height="8" rx="2" fill="#9A3412"/>
+          <path d="M 142 131 L 152 178 L 188 178 L 198 131" fill="#FFFFFF" fill-opacity="0.55" stroke="#94A3B8" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Diamond Mesh Criss-Cross -->
+          <line x1="145" y1="131" x2="164" y2="178" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="158" y1="131" x2="176" y2="178" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="171" y1="131" x2="188" y2="174" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="195" y1="131" x2="176" y2="178" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="182" y1="131" x2="164" y2="178" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="169" y1="131" x2="152" y2="174" stroke="#94A3B8" stroke-width="1.4"/>
+          <line x1="146" y1="147" x2="194" y2="147" stroke="#CBD5E1" stroke-width="1.2"/>
+          <line x1="149" y1="163" x2="191" y2="163" stroke="#CBD5E1" stroke-width="1.2"/>
+
+          <!-- Heavy-Duty Orange Rim -->
+          <line x1="138" y1="129" x2="202" y2="129" stroke="#EA580C" stroke-width="6.5" stroke-linecap="round"/>
+          <line x1="141" y1="127.5" x2="199" y2="127.5" stroke="#FB923C" stroke-width="1.6" stroke-linecap="round"/>
+
+          <!-- 3 Identical Spoiler-Free White/Navy Badges (1, 2, 3) -->
+          <!-- Spot 1: Top right corner of inner aiming square -->
+          <circle cx="212" cy="79" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="211" cy="77" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="211" y="81.8" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">1</text>
+
           <!-- Spot 2: Very top outer edge of backboard -->
-          <circle cx="72" cy="22" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="72" y="27" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <circle cx="85" cy="25" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="84" cy="23" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="84" y="27.8" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">2</text>
+
           <!-- Spot 3: Bottom front tip of the net -->
-          <circle cx="160" cy="170" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="160" y="175" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+          <circle cx="171" cy="179" r="13.5" fill="#004587" opacity="0.14"/>
+          <circle cx="170" cy="177" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="170" y="181.8" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">3</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Basketball Focus'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏀</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Basketball'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • BASKETBALL' : 'MIDDLE SCHOOL PE • BASKETBALL';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Basketball Focus'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector Basketball Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <circle cx="48" cy="39" r="12.5" fill="#F97316" stroke="#FFFFFF" stroke-width="1.4"/>
+          <line x1="35.5" y1="39" x2="60.5" y2="39" stroke="#7C2D12" stroke-width="1.3"/>
+          <line x1="48" y1="26.5" x2="48" y2="51.5" stroke="#7C2D12" stroke-width="1.3"/>
+          <path d="M 39.5 30 Q 44.5 39 39.5 48" fill="none" stroke="#7C2D12" stroke-width="1.2"/>
+          <path d="M 56.5 30 Q 51.5 39 56.5 48" fill="none" stroke="#7C2D12" stroke-width="1.2"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="14">${spec.label || 'Basketball'}</text>
         </svg>`;
       }
 
@@ -1230,7 +1305,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1292,7 +1367,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1395,7 +1470,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🏀 Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = 'Basketball';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1416,11 +1491,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1436,8 +1508,8 @@
       // Diary Sheet Modal static labels
       $('sh-diary-title').textContent = fr ? '🏀 Basketball — Créer ta Fiche Capture d\'Écran' : '🏀 Basketball — Build Your Screenshot Card';
       $('sh-intro-text').innerHTML = fr
-        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
-        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
       $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
       $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
@@ -1449,13 +1521,20 @@
       $('sh-rating-prompt').textContent = fr
         ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
         : 'Tap the emoji that best matches how much this session helped you learn:';
-      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
       $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
 
       // Re-render whichever screen/modal is currently active
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1526,9 +1605,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1648,7 +1727,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1755,54 +1834,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2180,6 +2272,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2211,12 +2349,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2224,25 +2357,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2255,19 +2371,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
