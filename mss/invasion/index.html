@@ -209,7 +209,7 @@
               Invasion Games
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,13 +426,13 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -484,7 +484,7 @@
         <!-- Clear Instruction Banner -->
         <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
           <span class="text-xl shrink-0">🎯</span>
-          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
         </div>
 
         <!-- 1. Gated Student Name Box (Starts EMPTY) -->
@@ -574,14 +574,14 @@
           ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
           <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
   <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
       <!-- Compact CDL Header Bar -->
@@ -825,84 +825,70 @@
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. WHAT ARE INVASION GAMES? (4E, 4M, 4H) =====================
-      { id:'wa01', topic:'what_are', difficulty:'easy', type:'mcq', badge:'Core Definition', prompt:'What is the main goal of every INVASION GAME in PE?', options:['Invade rival territory to score & defend yours','Hit a ball over a high centre net','Run around four bases after batting','Shoot arrows at a stationary bullseye'], answer:0, tip:'Invasion games are territory battles: you move into the opponent\'s half to score while protecting your own goal or zone!', takeaway:'invasion games involve invading an opponent\'s territory to score while defending your own', svg:{ type:'focus_card', label:'What Are Invasion Games?' } },
-      { id:'wa02', topic:'what_are', difficulty:'easy', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents an INVASION GAME (shared space with a goal at each end)?', options:['Layout 1','Layout 2','Layout 3','None of the layouts'], answer:0, tip:'Layout 1 shows a shared playing area with a goal at each end—classic Invasion Game setup!', takeaway:'invasion games use a shared playing space with a scoring target at each end', svg:{ type:'game_categories' } },
-      { id:'wa03', topic:'what_are', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In an Invasion Game, do both teams SHARE the same playing space at the same time?', options:['Yes — shared space','No — separated by a net'], answer:0, tip:'Unlike Volleyball or Badminton, Invasion Games put attackers and defenders in the exact same space!', takeaway:'unlike net/wall games, both teams share the same playing space in invasion games', svg:null },
-      { id:'wa04', topic:'what_are', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sports that are classic INVASION GAMES.', options:['Football','Basketball','Badminton','Archery'], answer:[0,1], tip:'Football and Basketball are both invasion games; Badminton is Net/Wall and Archery is a Target game!', takeaway:'Football and Basketball are invasion games, whereas Badminton is Net/Wall and Archery is Target', svg:null },
-
-      { id:'wa05', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents a NET/WALL game (like Volleyball, Badminton, or Pickleball)?', options:['Layout 2','Layout 1','Layout 3','All three layouts'], answer:0, tip:'Layout 2 is divided down the middle by a net so teams stay on their own side—that\'s a Net/Wall game!', takeaway:'Net/Wall games like Volleyball and Badminton divide teams with a central net', svg:{ type:'game_categories' } },
-      { id:'wa06', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Three Phases', prompt:'Every Invasion Game flips non-stop between THREE main phases of play. What are they?', options:['Attack, Defence & Transition','Warm-up, Halftime & Shower','Batting, Bowling & Catching','Serving, Rallying & Sitting'], answer:0, tip:'You are either Attacking (with the ball), Defending (without it), or in Transition (the split-second it changes hands)!', takeaway:'the three phases of every invasion game are Attack, Defence, and Transition', svg:null },
-      { id:'wa07', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents a STRIKING & FIELDING game (like Softball or Cricket)?', options:['Layout 3','Layout 1','Layout 2','None of the layouts'], answer:0, tip:'Layout 3 shows a diamond with bases—classic Striking & Fielding layout!', takeaway:'Striking and Fielding games like Softball use bases rather than shared invasion goals', svg:{ type:'game_categories' } },
-      { id:'wa08', topic:'what_are', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO CDL Middle School PE games that belong to the INVASION GAMES family.', options:['Benchball & Flag Football','Swiss Floor Hockey & Basketball','Pickleball & Badminton','Golf & Archery'], answer:[0,1], tip:'Benchball, Flag Football, Floor Hockey, and Basketball are all territory-based invasion games!', takeaway:'Benchball, Flag Football, Floor Hockey, and Basketball are all invasion games', svg:null },
-
-      { id:'wa09', topic:'what_are', difficulty:'hard', type:'mcq', badge:'Target vs Invasion', prompt:'How is a TARGET GAME (like Golf or Archery) different from an INVASION GAME?', options:['Target games have no live defenders','Target games use 11 players per side','Invasion games have no scoring target','Target games always use a hockey stick'], answer:0, tip:'In Target games you focus on pure accuracy without defenders actively trying to steal or block you!', takeaway:'target games like Golf and Archery have no live defenders trying to steal possession', svg:null },
-      { id:'wa10', topic:'what_are', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'Can an Invasion Game be played WITHOUT any physical tackling or body contact?', options:['Yes — like Flag Football & Netball','No — tackling is required'], answer:0, tip:'Many invasion games—like Flag Football, Netball, Ultimate Frisbee, and Tchoukball—are strictly non-contact!', takeaway:'many invasion games like Flag Football, Netball, and Ultimate Frisbee are non-contact', svg:null },
-      { id:'wa11', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which sport is NOT an Invasion Game?', options:['Volleyball','Football','Swiss Floor Hockey','Flag Football'], answer:0, tip:'Volleyball separates teams with a net (Net/Wall game)—teams never invade the other side\'s court!', takeaway:'Volleyball is a Net/Wall game, not an invasion game', svg:null },
-      { id:'wa12', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about INVASION GAMES is FALSE?', options:['Teams stay separated by a high net','Both teams share the playing space','Play flips between attack & defence','Scoring targets sit in rival territory'], answer:0, tip:'A central dividing net belongs to Net/Wall games—Invasion Games share one open pitch or court!', takeaway:'invasion games share one playing space rather than separating teams with a net', svg:null },
-
+      { id:'wa01', topic:'what_are', difficulty:'easy', type:'mcq', badge:'Core Definition', prompt:'What is the main goal of every INVASION GAME in PE?', options:['Invade rival territory to score & defend yours', 'Hit a ball over a high centre net', 'Run around four bases after batting', 'Shoot arrows at a stationary bullseye'], answer:0, tip:'Invasion games are territory battles: you move into the opponent\'s half to score while protecting your own goal or zone!', takeaway:'invasion games involve invading an opponent\'s territory to score while defending your own', svg:{ type:'focus_card', label:'What Are Invasion Games?' } },
+      { id:'wa02', topic:'what_are', difficulty:'easy', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents an INVASION GAME (shared space with a goal at each end)?', options:['Layout 1', 'Layout 2', 'Layout 3', 'None of the layouts'], answer:0, tip:'Layout 1 shows a shared playing area with a goal at each end—classic Invasion Game setup!', takeaway:'invasion games use a shared playing space with a scoring target at each end', svg:{ type:'game_categories' } },
+      { id:'wa03', topic:'what_are', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In an Invasion Game, do both teams SHARE the same playing space at the same time?', options:['Yes — shared space', 'No — separated by a net'], answer:0, tip:'Unlike Volleyball or Badminton, Invasion Games put attackers and defenders in the exact same space!', takeaway:'unlike net/wall games, both teams share the same playing space in invasion games', svg:null },
+      { id:'wa04', topic:'what_are', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO sports that are classic INVASION GAMES.', options:['Football', 'Basketball', 'Badminton', 'Archery'], answer:[0, 1], tip:'Football and Basketball are both invasion games; Badminton is Net/Wall and Archery is a Target game!', takeaway:'Football and Basketball are invasion games, whereas Badminton is Net/Wall and Archery is Target', svg:null },
+      { id:'wa05', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents a NET/WALL game (like Volleyball, Badminton, or Pickleball)?', options:['Layout 2', 'Layout 1', 'Layout 3', 'All three layouts'], answer:0, tip:'Layout 2 is divided down the middle by a net so teams stay on their own side—that\'s a Net/Wall game!', takeaway:'Net/Wall games like Volleyball and Badminton divide teams with a central net', svg:{ type:'game_categories' } },
+      { id:'wa06', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Three Phases', prompt:'Every Invasion Game flips non-stop between THREE main phases of play. What are they?', options:['Attack, Defence & Transition', 'Warm-up, Halftime & Shower', 'Batting, Bowling & Catching', 'Serving, Rallying & Sitting'], answer:0, tip:'You are either Attacking (with the ball), Defending (without it), or in Transition (the split-second it changes hands)!', takeaway:'the three phases of every invasion game are Attack, Defence, and Transition', svg:null },
+      { id:'wa07', topic:'what_are', difficulty:'medium', type:'mcq', badge:'Game Categories', prompt:'Look at the 3 court/field layouts. Which numbered layout represents a STRIKING & FIELDING game (like Softball or Cricket)?', options:['Layout 3', 'Layout 1', 'Layout 2', 'None of the layouts'], answer:0, tip:'Layout 3 shows a diamond with bases—classic Striking & Fielding layout!', takeaway:'Striking and Fielding games like Softball use bases rather than shared invasion goals', svg:{ type:'game_categories' } },
+      { id:'wa08', topic:'what_are', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO CDL Middle School PE games that belong to the INVASION GAMES family.', options:['Benchball & Flag Football', 'Swiss Floor Hockey & Basketball', 'Pickleball & Badminton', 'Golf & Archery'], answer:[0, 1], tip:'Benchball, Flag Football, Floor Hockey, and Basketball are all territory-based invasion games!', takeaway:'Benchball, Flag Football, Floor Hockey, and Basketball are all invasion games', svg:null },
+      { id:'wa09', topic:'what_are', difficulty:'hard', type:'mcq', badge:'Target vs Invasion', prompt:'How is a TARGET GAME (like Golf or Archery) different from an INVASION GAME?', options:['Target games have no live defenders', 'Target games use 11 players per side', 'Invasion games have no scoring target', 'Target games always use a hockey stick'], answer:0, tip:'In Target games you focus on pure accuracy without defenders actively trying to steal or block you!', takeaway:'target games like Golf and Archery have no live defenders trying to steal possession', svg:null },
+      { id:'wa10', topic:'what_are', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'Can an Invasion Game be played WITHOUT any physical tackling or body contact?', options:['Yes — like Flag Football & Netball', 'No — tackling is required'], answer:0, tip:'Many invasion games—like Flag Football, Netball, Ultimate Frisbee, and Tchoukball—are strictly non-contact!', takeaway:'many invasion games like Flag Football, Netball, and Ultimate Frisbee are non-contact', svg:null },
+      { id:'wa11', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which sport is NOT an Invasion Game?', options:['Volleyball', 'Football', 'Swiss Floor Hockey', 'Flag Football'], answer:0, tip:'Volleyball separates teams with a net (Net/Wall game)—teams never invade the other side\'s court!', takeaway:'Volleyball is a Net/Wall game, not an invasion game', svg:null },
+      { id:'wa12', topic:'what_are', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about INVASION GAMES is FALSE?', options:['Teams stay separated by a high net', 'Both teams share the playing space', 'Play flips between attack & defence', 'Scoring targets sit in rival territory'], answer:0, tip:'A central dividing net belongs to Net/Wall games—Invasion Games share one open pitch or court!', takeaway:'invasion games share one playing space rather than separating teams with a net', svg:null },
       // ===================== 2. ATTACKING & CREATING SPACE (4E, 4M, 4H) =====================
-      { id:'as01', topic:'attacking', difficulty:'easy', type:'mcq', badge:'Open Space', prompt:'Look at the invasion field diagram. Your teammate (BALL) is attacking to the right, and two red defenders (X) block the middle. Which numbered spot is the best OPEN SPACE to run into?', options:['Spot 3','Spot 1','Spot 2','Stand behind both defenders'], answer:0, tip:'Spot 3 opens up a clean, unblocked passing lane away from both red defenders!', takeaway:'moving into an open passing lane away from defenders creates an easy pass', svg:{ type:'invasion_space' } },
-      { id:'as02', topic:'attacking', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after you pass the ball to a teammate in an invasion game, should you MOVE into open space or STAND STILL?', options:['Move into open space','Stand still and watch'], answer:0, tip:'"Pass and move" (Give-and-Go) immediately pulls defenders out of shape and gives your teammate a fresh option!', takeaway:'passing and moving into open space (Give-and-Go) keeps attacks alive', svg:null },
-      { id:'as03', topic:'attacking', difficulty:'easy', type:'mcq', badge:'Avoiding Bunching', prompt:'Why do PE coaches warn against "BEE-HIVE" play (everyone swarming right around the ball)?', options:['Leaves zero space & easy to defend','Makes the pitch much wider','Creates too many passing lanes','Helps the team score faster'], answer:0, tip:'When everyone bunches around the ball, one defender can block three attackers at once—spread out!', takeaway:'avoiding "bee-hive" bunching creates space and stretches defenders apart', svg:null },
-      { id:'as04', topic:'attacking', difficulty:'easy', type:'mcq', badge:'Passing Triangles', prompt:'Why is forming a PASSING TRIANGLE around the ball carrier such a powerful attacking tactic?', options:['Gives the ball carrier 2 angled options','Forces everyone into a straight line','Stops the other team from running','Uses fewer players on the pitch'], answer:0, tip:'A triangle always gives the player with the ball two different angled passing lanes, making it super hard to intercept!', takeaway:'forming passing triangles gives the ball carrier two angled passing options', svg:null },
-
-      { id:'as05', topic:'attacking', difficulty:'medium', type:'mcq', badge:'Width & Depth', prompt:'What does using WIDTH and DEPTH mean when your team is attacking?', options:['Spreading side-to-side & front-to-back','Standing shoulder-to-shoulder in a row','Running only down the centre line','Staying inside your own goal area'], answer:0, tip:'Width stretches defenders sideline-to-sideline; depth stretches them forward and back—opening huge gaps!', takeaway:'using width and depth stretches defenders both sideways and front-to-back', svg:null },
-      { id:'as06', topic:'attacking', difficulty:'medium', type:'mcq', badge:'Switching Play', prompt:'The right side of the court is packed with defenders, while the left wing is completely empty. What is the smartest attacking move?', options:['Switch play across to the quiet wing','Force a pass into the packed crowd','Dribble straight into 3 defenders','Kick or throw the ball out of bounds'], answer:0, tip:'Switching play moves the ball faster than defenders can sprint, giving your teammate time and space!', takeaway:'switching play moves the ball away from crowded areas to the open side', svg:null },
-      { id:'as07', topic:'attacking', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to support a teammate who has the ball.', options:['Move into a clear passing lane','Call out clearly & show a target','Hide directly behind a defender','Crowd 1 metre away from them'], answer:[0,1], tip:'Good off-the-ball support = finding a clear lane and communicating so your teammate knows where you are!', takeaway:'moving into a clear lane and communicating clearly are the best ways to support a teammate', svg:{ type:'invasion_space' } },
-      { id:'as08', topic:'attacking', difficulty:'medium', type:'mcq', badge:'2v1 Overload', prompt:'You and a teammate have a 2v1 breakaway against one lone defender. When is the BEST moment to pass?', options:['Once the defender commits to you','Before you even cross half court','Never — dribble into the defender','After you run out of bounds'], answer:0, tip:'Draw the defender toward you first—the second they step to stop you, your teammate is wide open!', takeaway:'in a 2v1 overload, passing once the defender commits leaves your teammate wide open', svg:null },
-
-      { id:'as09', topic:'attacking', difficulty:'hard', type:'mcq', badge:'Possession', prompt:'Your teammate is tightly marked near the goal, with no safe forward pass. What is the smartest decision to PROTECT POSSESSION?', options:['Play a safe drop pass to a supporter','Blindly lob it into 3 defenders','Close your eyes and shoot anyway','Drop the ball and walk away'], answer:0, tip:'Keeping possession with a calm sideways or backward ("drop") pass resets the attack instead of giving the ball away!', takeaway:'playing a safe drop pass protects possession when forward lanes are blocked', svg:null },
-      { id:'as10', topic:'attacking', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why moving OFF THE BALL is just as important as having the ball.', options:['Pulls defenders away from teammates','Opens up new passing triangles','Lets you rest in the corner','Prevents any goals being scored'], answer:[0,1], tip:'You spend most of an invasion game WITHOUT the ball—smart off-the-ball runs create space for everyone!', takeaway:'smart off-the-ball movement pulls defenders away and opens new passing triangles', svg:null },
-      { id:'as11', topic:'attacking', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Look at the invasion field diagram. Which statement about Spots 1, 2, and 3 is FALSE?', options:['Spot 2 is the best wide-open wing','Spot 3 has a clear passing lane','Spot 1 is blocked by a red defender','Spot 2 is crowded right next to BALL'], answer:0, tip:'Spot 2 is bunched right next to your teammate with the ball—Spot 3 is the wide-open passing lane!', takeaway:'avoiding crowded spots right next to the ball carrier opens up clean passing lanes', svg:{ type:'invasion_space' } },
-      { id:'as12', topic:'attacking', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which attacking habit is INCORRECT in invasion games?', options:['Always force passes into traffic','Use width to stretch defenders','Pass and move into open space','Commit the defender in a 2v1'], answer:0, tip:'Forcing passes into a crowd causes turnovers—keep the ball moving into open lanes instead!', takeaway:'forcing passes into traffic causes turnovers; always look for open passing lanes', svg:null },
-
+      { id:'as01', topic:'attacking', difficulty:'easy', type:'mcq', badge:'Open Space', prompt:'Look at the invasion field diagram. Your teammate (BALL) is attacking to the right, and two red defenders (X) block the middle. Which numbered spot is the best OPEN SPACE to run into?', options:['Spot 3', 'Spot 1', 'Spot 2', 'Stand behind both defenders'], answer:0, tip:'Spot 3 opens up a clean, unblocked passing lane away from both red defenders!', takeaway:'moving into an open passing lane away from defenders creates an easy pass', svg:{ type:'invasion_space' } },
+      { id:'as02', topic:'attacking', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after you pass the ball to a teammate in an invasion game, should you MOVE into open space or STAND STILL?', options:['Move into open space', 'Stand still and watch'], answer:0, tip:'"Pass and move" (Give-and-Go) immediately pulls defenders out of shape and gives your teammate a fresh option!', takeaway:'passing and moving into open space (Give-and-Go) keeps attacks alive', svg:null },
+      { id:'as03', topic:'attacking', difficulty:'easy', type:'mcq', badge:'Avoiding Bunching', prompt:'Why do PE coaches warn against "BEE-HIVE" play (everyone swarming right around the ball)?', options:['Crowds the ball & clogs passing lanes', 'Stretches defenders across the pitch', 'Opens up too many wide passing lanes', 'Helps the attacking team score faster'], answer:0, tip:'When everyone swarms the ball, loads of empty space goes unused—one defender can block three attackers at once and there are no clear passing lanes!', takeaway:'avoiding "bee-hive" bunching keeps passing lanes open and stops one defender blocking multiple attackers', svg:null },
+      { id:'as04', topic:'attacking', difficulty:'easy', type:'mcq', badge:'Passing Triangles', prompt:'Why is forming a PASSING TRIANGLE around the ball carrier such a powerful attacking tactic?', options:['Gives the ball carrier 2 angled options', 'Forces everyone into a straight line', 'Stops the other team from running', 'Uses fewer players on the pitch'], answer:0, tip:'A triangle always gives the player with the ball two different angled passing lanes, making it super hard to intercept!', takeaway:'forming passing triangles gives the ball carrier two angled passing options', svg:null },
+      { id:'as05', topic:'attacking', difficulty:'medium', type:'mcq', badge:'Width & Depth', prompt:'What does using WIDTH and DEPTH mean when your team is attacking?', options:['Spreading side-to-side & front-to-back', 'Standing shoulder-to-shoulder in a row', 'Running only down the centre line', 'Staying inside your own goal area'], answer:0, tip:'Width stretches defenders sideline-to-sideline; depth stretches them forward and back—opening huge gaps!', takeaway:'using width and depth stretches defenders both sideways and front-to-back', svg:null },
+      { id:'as06', topic:'attacking', difficulty:'medium', type:'mcq', badge:'Switching Play', prompt:'The right side of the court is packed with defenders, while the left wing is completely empty. What is the smartest attacking move?', options:['Switch play across to the quiet wing', 'Force a pass into the packed crowd', 'Dribble straight into 3 defenders', 'Kick or throw the ball out of bounds'], answer:0, tip:'Switching play moves the ball faster than defenders can sprint, giving your teammate time and space!', takeaway:'switching play moves the ball away from crowded areas to the open side', svg:null },
+      { id:'as07', topic:'attacking', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart ways to support a teammate who has the ball.', options:['Move into a clear passing lane', 'Call out clearly & show a target', 'Hide directly behind a defender', 'Crowd 1 metre away from them'], answer:[0, 1], tip:'Good off-the-ball support = finding a clear lane and communicating so your teammate knows where you are!', takeaway:'moving into a clear lane and communicating clearly are the best ways to support a teammate', svg:{ type:'invasion_space' } },
+      { id:'as08', topic:'attacking', difficulty:'medium', type:'mcq', badge:'2v1 Overload', prompt:'You and a teammate have a 2v1 breakaway against one lone defender. When is the BEST moment to pass?', options:['Once the defender commits to you', 'Before you even cross half court', 'Never — dribble into the defender', 'After you run out of bounds'], answer:0, tip:'Draw the defender toward you first—the second they step to stop you, your teammate is wide open!', takeaway:'in a 2v1 overload, passing once the defender commits leaves your teammate wide open', svg:null },
+      { id:'as09', topic:'attacking', difficulty:'hard', type:'mcq', badge:'Possession', prompt:'Your teammate is tightly marked near the goal, with no safe forward pass. What is the smartest decision to PROTECT POSSESSION?', options:['Play a safe drop pass to a supporter', 'Blindly lob it into 3 defenders', 'Close your eyes and shoot anyway', 'Drop the ball and walk away'], answer:0, tip:'Keeping possession with a calm sideways or backward ("drop") pass resets the attack instead of giving the ball away!', takeaway:'playing a safe drop pass protects possession when forward lanes are blocked', svg:null },
+      { id:'as10', topic:'attacking', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO reasons why moving OFF THE BALL is just as important as having the ball.', options:['Pulls defenders away from teammates', 'Opens up new passing triangles', 'Lets you rest in the corner', 'Prevents any goals being scored'], answer:[0, 1], tip:'You spend most of an invasion game WITHOUT the ball—smart off-the-ball runs create space for everyone!', takeaway:'smart off-the-ball movement pulls defenders away and opens new passing triangles', svg:null },
+      { id:'as11', topic:'attacking', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Look at the invasion field diagram. Which statement about Spots 1, 2, and 3 is FALSE?', options:['Spot 2 is the best wide-open wing', 'Spot 3 has a clear passing lane', 'Spot 1 is blocked by a red defender', 'Spot 2 is crowded right next to BALL'], answer:0, tip:'Spot 2 is bunched right next to your teammate with the ball—Spot 3 is the wide-open passing lane!', takeaway:'avoiding crowded spots right next to the ball carrier opens up clean passing lanes', svg:{ type:'invasion_space' } },
+      { id:'as12', topic:'attacking', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which attacking habit is INCORRECT in invasion games?', options:['Always force passes into traffic', 'Use width to stretch defenders', 'Pass and move into open space', 'Commit the defender in a 2v1'], answer:0, tip:'Forcing passes into a crowd causes turnovers—keep the ball moving into open lanes instead!', takeaway:'forcing passes into traffic causes turnovers; always look for open passing lanes', svg:null },
       // ===================== 3. DEFENDING & TRANSITIONS (4E, 4M, 4H) =====================
-      { id:'dt01', topic:'defending', difficulty:'easy', type:'mcq', badge:'Goal-Side Defence', prompt:'Look at the defending diagram. Attacker (A) is trying to score in the goal on the left. Which numbered defender is in the best GOAL-SIDE position?', options:['Defender 1','Defender 2','Defender 3','None of the defenders'], answer:0, tip:'Defender 1 is positioned directly between Attacker A and the goal—blocking the direct path to score!', takeaway:'defending goal-side means positioning yourself between the attacker and your own goal', svg:{ type:'goal_side' } },
-      { id:'dt02', topic:'defending', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When your team suddenly LOSES the ball, should you react immediately to defend (Transition) or jog back slowly?', options:['React immediately to defend','Jog back slowly'], answer:0, tip:'The first few seconds after losing the ball are when teams are most vulnerable—fast transitions stop easy counter-attacks!', takeaway:'reacting immediately during transitions stops fast counter-attacks', svg:null },
-      { id:'dt03', topic:'defending', difficulty:'easy', type:'mcq', badge:'Jockeying', prompt:'When an attacker is dribbling straight at you, what does JOCKEYING mean?', options:['Stay low, back up & delay them','Dive recklessly at their feet','Turn your back and run away','Stand straight up with locked knees'], answer:0, tip:'Jockeying slows the attacker down and buys precious time for your teammates to get back and help!', takeaway:'jockeying slows down an attacker and buys time for teammates to recover', svg:null },
-      { id:'dt04', topic:'defending', difficulty:'easy', type:'mcq', badge:'Communication', prompt:'Why is clear COMMUNICATION ("I\'ve got ball!", "Watch left!") so important for defenders?', options:['Stops two defenders chasing same player','Confuses your own goalkeeper','Makes the game much slower','Breaks the fair-play rules'], answer:0, tip:'Talking loudly keeps defenders organised so no attacker is left unmarked in front of goal!', takeaway:'clear defensive communication stops players from leaving attackers unmarked', svg:null },
-
-      { id:'dt05', topic:'defending', difficulty:'medium', type:'mcq', badge:'Defensive Systems', prompt:'What is the difference between PERSON-TO-PERSON defence and ZONE defence?', options:['Person guards a player; Zone guards area','Person uses sticks; Zone uses feet','Zone has no goal; Person has two goals','Person is only used in Volleyball'], answer:0, tip:'In Person-to-Person each defender tracks one specific opponent; in a Zone each defender protects a space on the pitch!', takeaway:'Person-to-Person defence tracks a specific opponent, while Zone defence protects a court area', svg:null },
-      { id:'dt06', topic:'defending', difficulty:'medium', type:'mcq', badge:'Closing Lanes', prompt:'Look at the defending diagram. Why is Defender 2 in a BAD defensive position against Attacker A?', options:['Chasing from behind (wrong side)','Standing directly between A and goal','Protecting the goal crease','Blocking the attacker\'s shot'], answer:0, tip:'Defender 2 is behind Attacker A—leaving a wide-open run straight toward the goal!', takeaway:'chasing an attacker from behind leaves the path to your goal wide open', svg:{ type:'goal_side' } },
-      { id:'dt07', topic:'defending', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great defensive habits in any Invasion Game.', options:['Stay goal-side of your opponent','Keep eyes on ball & attacker','All 5 defenders chase the ball','Dive in recklessly every time'], answer:[0,1], tip:'Goal-side positioning and watching both the ball and your marker keep your defence rock-solid!', takeaway:'staying goal-side and tracking both the ball and your marker build strong defence', svg:null },
-      { id:'dt08', topic:'defending', difficulty:'medium', type:'mcq', badge:'Winning Possession', prompt:'Your team just intercepted a pass! What is the smartest TRANSITION (defence → attack) move?', options:['Spread out fast into open space','Stay bunched around your own goal','Stop moving for 10 seconds','Pass it straight back to rivals'], answer:0, tip:'Expanding quickly into open space catches the other team out of position before they can set up their defence!', takeaway:'spreading out quickly after winning possession catches opponents out of position', svg:null },
-
-      { id:'dt09', topic:'defending', difficulty:'hard', type:'mcq', badge:'Channelling', prompt:'Smart defenders often "CHANNEL" an attacker toward the sideline instead of the middle of the pitch. Why?', options:['Sideline acts like an extra defender','It gives the attacker a better shot','It opens up passing lanes inside','It makes the pitch wider'], answer:0, tip:'Pushing an attacker toward the sideline cuts their passing options in half and narrows their shooting angle!', takeaway:'channelling an attacker toward the sideline limits their passing and shooting options', svg:null },
-      { id:'dt10', topic:'defending', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO advantages of a well-organised ZONE defence.', options:['Protects dangerous central scoring area','Saves energy against constant cutting','Leaves the middle of goal empty','Means defenders never need to talk'], answer:[0,1], tip:'Zone defence packs the dangerous central area and stops defenders from getting exhausted chasing cutters everywhere!', takeaway:'zone defence protects the central scoring area and saves energy against constant cutting', svg:null },
-      { id:'dt11', topic:'defending', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Look at the defending diagram. Which statement about Defenders 1, 2, and 3 is FALSE?', options:['Defender 3 is guarding Attacker A','Defender 1 is in goal-side position','Defender 2 is caught behind A','Defender 3 is far out of position'], answer:0, tip:'Defender 3 is stranded way over on the far sideline—nowhere near Attacker A or the goal!', takeaway:'staying compact and goal-side keeps defenders connected to the play', svg:{ type:'goal_side' } },
-      { id:'dt12', topic:'defending', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about TRANSITIONS in invasion games is FALSE?', options:['Transitions only happen at halftime','They happen whenever possession flips','Fast attack transitions catch rivals out','Fast defence transitions stop counters'], answer:0, tip:'Transitions happen dozens of times every match—the instant possession flips from one team to the other!', takeaway:'transitions happen constantly whenever possession flips between teams', svg:null },
-
+      { id:'dt01', topic:'defending', difficulty:'easy', type:'mcq', badge:'Goal-Side Defence', prompt:'Look at the defending diagram. Attacker (A) is trying to score in the goal on the left. Which numbered defender is in the best GOAL-SIDE position?', options:['Defender 1', 'Defender 2', 'Defender 3', 'None of the defenders'], answer:0, tip:'Defender 1 is positioned directly between Attacker A and the goal—blocking the direct path to score!', takeaway:'defending goal-side means positioning yourself between the attacker and your own goal', svg:{ type:'goal_side' } },
+      { id:'dt02', topic:'defending', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When your team suddenly LOSES the ball, should you react immediately to defend (Transition) or jog back slowly?', options:['React immediately to defend', 'Jog back slowly'], answer:0, tip:'The first few seconds after losing the ball are when teams are most vulnerable—fast transitions stop easy counter-attacks!', takeaway:'reacting immediately during transitions stops fast counter-attacks', svg:null },
+      { id:'dt03', topic:'defending', difficulty:'easy', type:'mcq', badge:'Jockeying', prompt:'When an attacker is dribbling straight at you, what does JOCKEYING mean?', options:['Stay low, back up & delay them', 'Dive recklessly at their feet', 'Turn your back and run away', 'Stand straight up with locked knees'], answer:0, tip:'Jockeying slows the attacker down and buys precious time for your teammates to get back and help!', takeaway:'jockeying slows down an attacker and buys time for teammates to recover', svg:null },
+      { id:'dt04', topic:'defending', difficulty:'easy', type:'mcq', badge:'Communication', prompt:'Why is clear COMMUNICATION ("Mark number 10!", "Watch the back post!") so important for defenders?', options:['Stops attackers being left unmarked', 'Confuses your own teammates on defence', 'Slows the game down to a walking pace', 'Breaks the fair-play rules in PE class'], answer:0, tip:'Specific calls like "Mark number 10!" or "Watch the back post!" keep defenders organised so nobody chases the same player and leaves an attacker free!', takeaway:'clear defensive calls like "Mark number 10!" stop players chasing the same opponent and leaving attackers unmarked', svg:null },
+      { id:'dt05', topic:'defending', difficulty:'medium', type:'mcq', badge:'Defensive Systems', prompt:'What is the difference between PERSON-TO-PERSON defence and ZONE defence?', options:['Person guards a player; Zone guards area', 'Person uses sticks; Zone uses feet', 'Zone has no goal; Person has two goals', 'Person is only used in Volleyball'], answer:0, tip:'In Person-to-Person each defender tracks one specific opponent; in a Zone each defender protects a space on the pitch!', takeaway:'Person-to-Person defence tracks a specific opponent, while Zone defence protects a court area', svg:null },
+      { id:'dt06', topic:'defending', difficulty:'medium', type:'mcq', badge:'Closing Lanes', prompt:'Look at the defending diagram. Why is Defender 2 in a BAD defensive position against Attacker A?', options:['Chasing from behind (wrong side)', 'Standing directly between A and goal', 'Protecting the goal crease', 'Blocking the attacker\'s shot'], answer:0, tip:'Defender 2 is behind Attacker A—leaving a wide-open run straight toward the goal!', takeaway:'chasing an attacker from behind leaves the path to your goal wide open', svg:{ type:'goal_side' } },
+      { id:'dt07', topic:'defending', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great defensive habits in any Invasion Game.', options:['Stay goal-side of your opponent', 'Keep eyes on ball & attacker', 'All 5 defenders chase the ball', 'Dive in recklessly every time'], answer:[0, 1], tip:'Goal-side positioning and watching both the ball and your marker keep your defence rock-solid!', takeaway:'staying goal-side and tracking both the ball and your marker build strong defence', svg:null },
+      { id:'dt08', topic:'defending', difficulty:'medium', type:'mcq', badge:'Winning Possession', prompt:'Your team just intercepted a pass! What is the smartest TRANSITION (defence → attack) move?', options:['Spread out fast into open space', 'Stay bunched around your own goal', 'Stop moving for 10 seconds', 'Pass it straight back to rivals'], answer:0, tip:'Expanding quickly into open space catches the other team out of position before they can set up their defence!', takeaway:'spreading out quickly after winning possession catches opponents out of position', svg:null },
+      { id:'dt09', topic:'defending', difficulty:'hard', type:'mcq', badge:'Channelling', prompt:'Smart defenders often "CHANNEL" an attacker toward the sideline instead of the middle of the pitch. Why?', options:['Sideline acts like an extra defender', 'It gives the attacker a better shot', 'It opens up passing lanes inside', 'It makes the pitch wider'], answer:0, tip:'Pushing an attacker toward the sideline cuts their passing options in half and narrows their shooting angle!', takeaway:'channelling an attacker toward the sideline limits their passing and shooting options', svg:null },
+      { id:'dt10', topic:'defending', difficulty:'hard', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO advantages of a well-organised ZONE defence.', options:['Protects dangerous central scoring area', 'Saves energy against constant cutting', 'Leaves the middle of goal empty', 'Means defenders never need to talk'], answer:[0, 1], tip:'Zone defence packs the dangerous central area and stops defenders from getting exhausted chasing cutters everywhere!', takeaway:'zone defence protects the central scoring area and saves energy against constant cutting', svg:null },
+      { id:'dt11', topic:'defending', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Look at the defending diagram. Which statement about Defenders 1, 2, and 3 is FALSE?', options:['Defender 3 is guarding Attacker A', 'Defender 1 is in goal-side position', 'Defender 2 is caught behind A', 'Defender 3 is far out of position'], answer:0, tip:'Defender 3 is stranded way over on the far sideline—nowhere near Attacker A or the goal!', takeaway:'staying compact and goal-side keeps defenders connected to the play', svg:{ type:'goal_side' } },
+      { id:'dt12', topic:'defending', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about TRANSITIONS in invasion games is FALSE?', options:['Transitions only happen at halftime', 'They happen whenever possession flips', 'Fast attack transitions catch rivals out', 'Fast defence transitions stop counters'], answer:0, tip:'Transitions happen dozens of times every match—the instant possession flips from one team to the other!', takeaway:'transitions happen constantly whenever possession flips between teams', svg:null },
       // ===================== 4. CDL SPORTS & SKILL TRANSFER (4E, 4M, 4H) =====================
-      { id:'ct01', topic:'cdl_transfer', difficulty:'easy', type:'mcq', badge:'Skill Transfer', prompt:'You learn "head-up scanning" while dribbling in Football. Which other CDL PE sports use this EXACT same habit?', options:['Basketball & Swiss Floor Hockey','Solo 1500m & Shot Put','Gymnastics vault & Beam','High Jump & Long Jump'], answer:0, tip:'Whether you\'re dribbling with feet, hands, or a Unihockey stick, keeping your head up lets you read the whole game!', takeaway:'head-up scanning transfers directly across Football, Basketball, and Floor Hockey', svg:{ type:'focus_card', label:'CDL Sports & Transfer' } },
-      { id:'ct02', topic:'cdl_transfer', difficulty:'easy', type:'mcq', badge:'CDL Benchball', prompt:'In Middle School PE, open-court BENCHBALL is an awesome invasion game. How does your team score in Benchball?', options:['Pass to a teammate standing on bench','Kick a ball into a hockey net','Hit a shuttlecock over a net','Run around four softball bases'], answer:0, tip:'In open-court Benchball, you invade the other half and pass cleanly to a teammate standing on the bench—pure spacing and teamwork!', takeaway:'open-court Benchball is a CDL invasion game where teams score by passing to a teammate on the bench', svg:null },
-      { id:'ct03', topic:'cdl_transfer', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Does the "Give-and-Go" (pass and move) tactic from Basketball work just as well in Football and Floor Hockey?', options:['Yes — works in all three','No — only in Basketball'], answer:0, tip:'Pass-and-move is a universal invasion-game superpower—it works in every single invasion sport!', takeaway:'the Give-and-Go tactic transfers seamlessly across Basketball, Football, and Floor Hockey', svg:null },
-      { id:'ct04', topic:'cdl_transfer', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that CHANGE from one CDL invasion sport to another (while tactics stay the same).', options:['Equipment (stick, ball, or flags)','Scoring target (hoop, goal, or bench)','The need to find open space','The need to communicate clearly'], answer:[0,1], tip:'Equipment and targets change, but open space, triangles, and communication transfer straight across!', takeaway:'equipment and scoring targets change between invasion sports, while core tactics transfer', svg:null },
-
-      { id:'ct05', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Flag Football', prompt:'In CDL Flag Football, how do you stop an attacker from invading your endzone safely without tackling?', options:['Pull a flag off their waist belt','Slide-tackle their ankles','Push them over the sideline','Block them with a hockey stick'], answer:0, tip:'Flag Football keeps all the invasion tactics of American Football—spacing, routes, and goal-side defence—with zero tackling!', takeaway:'Flag Football uses flag-pulling for safe, non-contact invasion defence', svg:null },
-      { id:'ct06', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Creating passing triangles and banking passes off Floor Hockey boards or Basketball backboards connect PE directly to:', options:['Geometry & angles (Maths)','Memorising historical dates','Painting watercolours','Chemical periodic tables'], answer:0, tip:'Angles of reflection and triangular passing lanes are pure Maths in action on the court and pitch!', takeaway:'passing triangles and bank shots connect invasion games directly to Geometry in Maths', svg:null },
-      { id:'ct07', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'Invasion games like Football, Basketball, and Floor Hockey mix steady jogging with explosive sprints. Which energy systems do they use (Science)?', options:['Both aerobic & anaerobic systems','Only anaerobic for 40 minutes','Only aerobic with zero sprints','Neither energy system'], answer:0, tip:'You jog around aerobically, then fire anaerobic bursts to sprint into space or chase a breakaway!', takeaway:'invasion games use both aerobic endurance for jogging and anaerobic bursts for sprinting', svg:null },
-      { id:'ct08', topic:'cdl_transfer', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Panthers Fitness Challenge components that help you excel in ALL CDL invasion games.', options:['Agility (changing direction fast)','Cardiovascular endurance (stamina)','Static handstand balance','Holding breath underwater'], answer:[0,1], tip:'Agility helps you dodge defenders, and stamina keeps your brain and legs sharp from start to finish!', takeaway:'agility and cardiovascular endurance are key Panthers Fitness components for invasion games', svg:null },
-
-      { id:'ct09', topic:'cdl_transfer', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'During a fast-paced Benchball or Floor Hockey transition, why do your heart rate and breathing speed up (Science)?', options:['Clear rising CO₂ & deliver fresh O₂','To stop blood from reaching legs','To make your shoes grip better','Because gravity increases indoors'], answer:0, tip:'Working muscles produce extra CO₂, triggering faster breathing while your heart pumps harder to clear waste and deliver fresh O₂!', takeaway:'heart rate and breathing rise during invasion transitions to clear rising CO₂ and deliver fresh O₂', svg:null },
-      { id:'ct10', topic:'cdl_transfer', difficulty:'hard', type:'mcq', badge:'Rule Contrast', prompt:'Compare Basketball and Football boundary rules: what happens when the ball TOUCHES the sideline?', options:['Basketball = OUT; Football = IN play','Football = OUT; Basketball = IN play','Both are immediately OUT','Both stay IN play forever'], answer:0, tip:'Tricky contrast! In Basketball touching the line is OUT; in Football the WHOLE ball must cross the line!', takeaway:'touching the sideline is OUT in Basketball, whereas the whole ball must cross in Football', svg:null },
-      { id:'ct11', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which skill from Football does NOT transfer directly to Basketball?', options:['Kicking passes with your feet','Scanning with your head up','Forming passing triangles','Defending goal-side / basket-side'], answer:0, tip:'In Basketball kicking the ball is a violation—whereas vision, triangles, and goal-side defending transfer straight across!', takeaway:'vision, triangles, and goal-side defending transfer from Football to Basketball, but kicking does not', svg:null },
-      { id:'ct12', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about CDL PE invasion games is FALSE?', options:['Tactics only work in one sport','Benchball uses invasion spacing','Flag Football is non-contact','Floor Hockey uses passing triangles'], answer:0, tip:'The whole magic of invasion games is that tactical IQ transfers from one sport straight to the next!', takeaway:'tactical invasion-game skills transfer across multiple PE sports rather than just one', svg:null },
-
+      { id:'ct01', topic:'cdl_transfer', difficulty:'easy', type:'mcq', badge:'Skill Transfer', prompt:'You learn "head-up scanning" while dribbling in Football. Which other CDL PE sports use this EXACT same habit?', options:['Basketball & Swiss Floor Hockey', 'Solo 1500m & Shot Put', 'Gymnastics vault & Beam', 'High Jump & Long Jump'], answer:0, tip:'Whether you\'re dribbling with feet, hands, or a Unihockey stick, keeping your head up lets you read the whole game!', takeaway:'head-up scanning transfers directly across Football, Basketball, and Floor Hockey', svg:{ type:'focus_card', label:'CDL Sports & Transfer' } },
+      { id:'ct02', topic:'cdl_transfer', difficulty:'easy', type:'mcq', badge:'CDL Benchball', prompt:'In Middle School PE, open-court BENCHBALL is an awesome invasion game. How does your team score in Benchball?', options:['Pass to a teammate standing on bench', 'Kick a ball into a hockey net', 'Hit a shuttlecock over a net', 'Run around four softball bases'], answer:0, tip:'In open-court Benchball, you invade the other half and pass cleanly to a teammate standing on the bench—pure spacing and teamwork!', takeaway:'open-court Benchball is a CDL invasion game where teams score by passing to a teammate on the bench', svg:null },
+      { id:'ct03', topic:'cdl_transfer', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Does the "Give-and-Go" (pass and move) tactic from Basketball work just as well in Football and Floor Hockey?', options:['Yes — works in all three', 'No — only in Basketball'], answer:0, tip:'Pass-and-move is a universal invasion-game superpower—it works in every single invasion sport!', takeaway:'the Give-and-Go tactic transfers seamlessly across Basketball, Football, and Floor Hockey', svg:null },
+      { id:'ct04', topic:'cdl_transfer', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that CHANGE from one CDL invasion sport to another (while tactics stay the same).', options:['Equipment (stick, ball, or flags)', 'Scoring target (hoop, goal, or bench)', 'The need to find open space', 'The need to communicate clearly'], answer:[0, 1], tip:'Equipment and targets change, but open space, triangles, and communication transfer straight across!', takeaway:'equipment and scoring targets change between invasion sports, while core tactics transfer', svg:null },
+      { id:'ct05', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Flag Football', prompt:'In CDL Flag Football, how do you stop an attacker from invading your endzone safely without tackling?', options:['Pull a flag off their waist belt', 'Slide-tackle their ankles', 'Push them over the sideline', 'Block them with a hockey stick'], answer:0, tip:'Flag Football keeps all the invasion tactics of American Football—spacing, routes, and goal-side defence—with zero tackling!', takeaway:'Flag Football uses flag-pulling for safe, non-contact invasion defence', svg:null },
+      { id:'ct06', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Maths Link', prompt:'Creating passing triangles and banking passes off Floor Hockey boards or Basketball backboards connect PE directly to:', options:['Geometry & angles (Maths)', 'Memorising historical dates', 'Painting watercolours', 'Chemical periodic tables'], answer:0, tip:'Angles of reflection and triangular passing lanes are pure Maths in action on the court and pitch!', takeaway:'passing triangles and bank shots connect invasion games directly to Geometry in Maths', svg:null },
+      { id:'ct07', topic:'cdl_transfer', difficulty:'medium', type:'mcq', badge:'Science Link', prompt:'Invasion games like Football, Basketball, and Floor Hockey mix steady jogging with explosive sprints. Which energy systems do they use (Science)?', options:['Both aerobic & anaerobic systems', 'Only anaerobic for 40 minutes', 'Only aerobic with zero sprints', 'Neither energy system'], answer:0, tip:'You jog around aerobically, then fire anaerobic bursts to sprint into space or chase a breakaway!', takeaway:'invasion games use both aerobic endurance for jogging and anaerobic bursts for sprinting', svg:null },
+      { id:'ct08', topic:'cdl_transfer', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO Panthers Fitness Challenge components that help you excel in ALL CDL invasion games.', options:['Agility (changing direction fast)', 'Cardiovascular endurance (stamina)', 'Static handstand balance', 'Holding breath underwater'], answer:[0, 1], tip:'Agility helps you dodge defenders, and stamina keeps your brain and legs sharp from start to finish!', takeaway:'agility and cardiovascular endurance are key Panthers Fitness components for invasion games', svg:null },
+      { id:'ct09', topic:'cdl_transfer', difficulty:'hard', type:'mcq', badge:'Science Link', prompt:'During a fast-paced Benchball or Floor Hockey transition, why do your heart rate and breathing speed up (Science)?', options:['Clear rising CO₂ & deliver fresh O₂', 'To stop blood from reaching legs', 'To make your shoes grip better', 'Because gravity increases indoors'], answer:0, tip:'Working muscles produce extra CO₂, triggering faster breathing while your heart pumps harder to clear waste and deliver fresh O₂!', takeaway:'heart rate and breathing rise during invasion transitions to clear rising CO₂ and deliver fresh O₂', svg:null },
+      { id:'ct10', topic:'cdl_transfer', difficulty:'hard', type:'mcq', badge:'Rule Contrast', prompt:'Compare Basketball and Football boundary rules: what happens when the ball TOUCHES the sideline?', options:['Basketball = OUT; Football = IN play', 'Football = OUT; Basketball = IN play', 'Both are immediately OUT', 'Both stay IN play forever'], answer:0, tip:'Tricky contrast! In Basketball touching the line is OUT; in Football the WHOLE ball must cross the line!', takeaway:'touching the sideline is OUT in Basketball, whereas the whole ball must cross in Football', svg:null },
+      { id:'ct11', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which skill from Football does NOT transfer directly to Basketball?', options:['Kicking passes with your feet', 'Scanning with your head up', 'Forming passing triangles', 'Defending goal-side / basket-side'], answer:0, tip:'In Basketball kicking the ball is a violation—whereas vision, triangles, and goal-side defending transfer straight across!', takeaway:'vision, triangles, and goal-side defending transfer from Football to Basketball, but kicking does not', svg:null },
+      { id:'ct12', topic:'cdl_transfer', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about CDL PE invasion games is FALSE?', options:['Tactics only work in one sport', 'Benchball uses invasion spacing', 'Flag Football is non-contact', 'Floor Hockey uses passing triangles'], answer:0, tip:'The whole magic of invasion games is that tactical IQ transfers from one sport straight to the next!', takeaway:'tactical invasion-game skills transfer across multiple PE sports rather than just one', svg:null },
       // ===================== 5. INVASION GAMES AROUND THE WORLD (4E, 4M, 4H) =====================
-      { id:'wg01', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Swiss Invention!', prompt:'Which unique, zero-contact rebound invasion game was invented right near us in GENEVA, SWITZERLAND in the 1970s by Dr. Hermann Brandt?', options:['Tchoukball','Aussie Rules','Ringette','Gaelic Football'], answer:0, tip:'Tchoukball was born in Geneva to reduce sports injuries—players score by bouncing the ball off angled rebound frames with zero tackling or interceptions!', takeaway:'Tchoukball was invented in Geneva, Switzerland in the 1970s as a zero-contact rebound invasion game', svg:{ type:'focus_card', label:'Invasion Games Worldwide' } },
-      { id:'wg02', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Aussie Rules', prompt:'Australian Rules Football (Aussie Rules) is played on a massive OVAL pitch with 4 goalposts at each end. How many points is a GOAL (kicked between the two tall middle posts) worth?', options:['6 points (and 1 pt for a behind)','2 points (and 1 pt for a behind)','10 points (and 5 pts for a behind)','1 point only'], answer:0, tip:'In Aussie Rules, kicking through the two tall middle posts scores a 6-point Goal, while the outer posts score a 1-point Behind!', takeaway:'in Australian Rules Football, a goal between the tall middle posts is worth 6 points and a behind is 1 point', svg:null },
-      { id:'wg03', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Canadian Ice Game', prompt:'Invented in Canada, which fast-paced ice invasion game is played with a STRAIGHT stick (no blade!) and a blue rubber RING?', options:['Ringette','Water Polo','Netball','Korfball'], answer:0, tip:'Ringette players spear and pass a rubber ring with straight sticks—and MUST pass across every blue line, forcing awesome teamwork!', takeaway:'Ringette is a Canadian ice invasion game played with a straight stick and a blue rubber ring', svg:null },
-      { id:'wg04', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Spirit of the Game', prompt:'Which non-contact endzone invasion game is played with a flying disc and is famous for being SELF-REFEREED under "Spirit of the Game"?', options:['Ultimate Frisbee','Water Polo','Handball','Rugby'], answer:0, tip:'In Ultimate Frisbee, players make their own fair-play calls—even at the World Championships!', takeaway:'Ultimate Frisbee is a self-refereed endzone invasion game built on "Spirit of the Game"', svg:null },
-
-      { id:'wg05', topic:'world_games', difficulty:'medium', type:'mcq', badge:'Mixed-Gender Sport', prompt:'Invented in the Netherlands, which sport is the world\'s only fully MIXED-GENDER team invasion game (4 women + 4 men per team) where you cannot dribble?', options:['Korfball','Handball','Lacrosse','Gaelic Football'], answer:0, tip:'Korfball ("basket ball" in Dutch) forces pure teamwork—zero dribbling, and men guard men while women guard women!', takeaway:'Korfball from the Netherlands is a mixed-gender invasion game with no dribbling', svg:null },
-      { id:'wg06', topic:'world_games', difficulty:'medium', type:'mcq', badge:'Commonwealth Classic', prompt:'In NETBALL (hugely popular across the Commonwealth), players have strict court zones, cannot dribble, and must pass the ball within:', options:['3 seconds','15 seconds','30 seconds','1 full minute'], answer:0, tip:'With only 3 seconds to pass and zero dribbling, Netball demands lightning-fast off-the-ball movement!', takeaway:'Netball players cannot dribble, stay in court zones, and must pass within 3 seconds', svg:null },
-      { id:'wg07', topic:'world_games', difficulty:'medium', type:'mcq', badge:'Indigenous Roots', prompt:'Known as "The Creator\'s Game" and played with netted sticks, LACROSSE originated centuries ago with which group?', options:['Indigenous peoples of North America','Ancient Roman gladiators','1990s Swiss ski instructors','Australian surfers'], answer:0, tip:'Lacrosse is one of North America\'s oldest team sports, originally played by Indigenous nations across huge fields!', takeaway:'Lacrosse originated centuries ago with Indigenous peoples of North America', svg:null },
-      { id:'wg08', topic:'world_games', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO fast-paced European or Irish invasion games from this list.', options:['Handball (3 steps & crease leap)','Gaelic Football (kicking & hand-pass)','Solo 100m sprinting','Golf'], answer:[0,1], tip:'European Handball (huge in Switzerland!) and Ireland\'s Gaelic Football are both thrilling high-scoring invasion games!', takeaway:'Handball and Gaelic Football are fast-paced European and Irish invasion games', svg:null },
-
-      { id:'wg09', topic:'world_games', difficulty:'hard', type:'mcq', badge:'Aussie Rules Quirk', prompt:'When running with the oval ball in Australian Rules Football (Aussie Rules), what unique skill must a player do every 15 metres?', options:['Bounce the oval ball on the grass','Pass it backwards over their head','Stop completely for 3 seconds','Balance it on their shoulder'], answer:0, tip:'Bouncing an oval ball at full sprint on grass takes serious skill—if you run past 15 metres without bouncing, it\'s a free kick!', takeaway:'in Aussie Rules, players must bounce the oval ball on the grass every 15 metres while running', svg:null },
-      { id:'wg10', topic:'world_games', difficulty:'hard', type:'mcq', badge:'Ringette Rule', prompt:'In Canadian RINGETTE, why is a single star player NOT allowed to skate coast-to-coast carrying the ring over every blue line?', options:['Ring must be passed across blue lines','Blue lines are out of bounds','Only goalies can cross blue lines','Players are not allowed to pass'], answer:0, tip:'Requiring a pass across every blue line makes Ringette one of the most team-oriented invasion games in the world!', takeaway:'Ringette requires teams to pass the ring across every blue line, preventing solo coast-to-coast play', svg:null },
-      { id:'wg11', topic:'world_games', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Geneva-born TCHOUKBALL is FALSE?', options:['Defenders may tackle & intercept passes','It was invented in Geneva, Switzerland','Players score off angled rebound frames','It was designed to reduce injuries'], answer:0, tip:'In Tchoukball, defenders are NOT allowed to tackle or intercept passes—they position themselves to catch the rebound!', takeaway:'Tchoukball prohibits tackling and interceptions, focusing on catching rebounds safely', svg:null },
-      { id:'wg12', topic:'world_games', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which world invasion game match is INCORRECT?', options:['Water Polo — played on dry grass','Wheelchair Rugby — Paralympic invasion','Korfball — mixed-gender, no dribbling','Aussie Rules — oval pitch & 4 posts'], answer:0, tip:'Water Polo is an Olympic aquatic invasion game played while treading water in a deep pool—not on dry grass!', takeaway:'Water Polo is an aquatic Olympic invasion game, while Wheelchair Rugby, Korfball, and Aussie Rules are land-based', svg:null }
+      { id:'wg01', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Swiss Invention!', prompt:'Which unique, zero-contact rebound invasion game was invented right near us in GENEVA, SWITZERLAND in the 1970s by Dr. Hermann Brandt?', options:['Tchoukball', 'Aussie Rules', 'Ringette', 'Gaelic Football'], answer:0, tip:'Tchoukball was born in Geneva to reduce sports injuries—players score by bouncing the ball off angled rebound frames with zero tackling or interceptions!', takeaway:'Tchoukball was invented in Geneva, Switzerland in the 1970s as a zero-contact rebound invasion game', svg:{ type:'focus_card', label:'Invasion Games Worldwide' } },
+      { id:'wg02', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Aussie Rules', prompt:'Australian Rules Football (Aussie Rules) is played on a massive OVAL pitch with 4 goalposts at each end. How many points is a GOAL (kicked between the two tall middle posts) worth?', options:['6 points (and 1 pt for a behind)', '2 points (and 1 pt for a behind)', '10 points (and 5 pts for a behind)', '1 point only'], answer:0, tip:'In Aussie Rules, kicking through the two tall middle posts scores a 6-point Goal, while the outer posts score a 1-point Behind!', takeaway:'in Australian Rules Football, a goal between the tall middle posts is worth 6 points and a behind is 1 point', svg:null },
+      { id:'wg03', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Canadian Ice Game', prompt:'Invented in Canada, which fast-paced ice invasion game is played with a STRAIGHT stick (no blade!) and a blue rubber RING?', options:['Ringette', 'Water Polo', 'Netball', 'Korfball'], answer:0, tip:'Ringette players spear and pass a rubber ring with straight sticks—and MUST pass across every blue line, forcing awesome teamwork!', takeaway:'Ringette is a Canadian ice invasion game played with a straight stick and a blue rubber ring', svg:null },
+      { id:'wg04', topic:'world_games', difficulty:'easy', type:'mcq', badge:'Spirit of the Game', prompt:'Which non-contact endzone invasion game is played with a flying disc and is famous for being SELF-REFEREED under "Spirit of the Game"?', options:['Ultimate Frisbee', 'Water Polo', 'Handball', 'Rugby'], answer:0, tip:'In Ultimate Frisbee, players make their own fair-play calls—even at the World Championships!', takeaway:'Ultimate Frisbee is a self-refereed endzone invasion game built on "Spirit of the Game"', svg:null },
+      { id:'wg05', topic:'world_games', difficulty:'medium', type:'mcq', badge:'Mixed-Gender Sport', prompt:'Invented in the Netherlands, which sport is the world\'s only fully MIXED-GENDER team invasion game (4 women + 4 men per team) where you cannot dribble?', options:['Korfball', 'Handball', 'Lacrosse', 'Gaelic Football'], answer:0, tip:'Korfball ("basket ball" in Dutch) forces pure teamwork—zero dribbling, and men guard men while women guard women!', takeaway:'Korfball from the Netherlands is a mixed-gender invasion game with no dribbling', svg:null },
+      { id:'wg06', topic:'world_games', difficulty:'medium', type:'mcq', badge:'Commonwealth Classic', prompt:'In NETBALL (hugely popular across the Commonwealth), players have strict court zones, cannot dribble, and must pass the ball within:', options:['3 seconds', '15 seconds', '30 seconds', '1 full minute'], answer:0, tip:'With only 3 seconds to pass and zero dribbling, Netball demands lightning-fast off-the-ball movement!', takeaway:'Netball players cannot dribble, stay in court zones, and must pass within 3 seconds', svg:null },
+      { id:'wg07', topic:'world_games', difficulty:'medium', type:'mcq', badge:'Indigenous Roots', prompt:'Known as "The Creator\'s Game" and played with netted sticks, LACROSSE originated centuries ago with which group?', options:['Indigenous peoples of North America', 'Ancient Roman gladiators', '1990s Swiss ski instructors', 'Australian surfers'], answer:0, tip:'Lacrosse is one of North America\'s oldest team sports, originally played by Indigenous nations across huge fields!', takeaway:'Lacrosse originated centuries ago with Indigenous peoples of North America', svg:null },
+      { id:'wg08', topic:'world_games', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO fast-paced invasion games from this list.', options:['Handball', 'Gaelic Football', 'Solo 100m sprinting', 'Golf'], answer:[0, 1], tip:'European Handball (3 steps & crease leap—huge in Switzerland!) and Ireland\'s Gaelic Football (kicking & hand-passing) are both thrilling high-scoring invasion games!', takeaway:'Handball and Gaelic Football are fast-paced invasion games', svg:null },
+      { id:'wg09', topic:'world_games', difficulty:'hard', type:'mcq', badge:'Aussie Rules Quirk', prompt:'When running with the oval ball in Australian Rules Football (Aussie Rules), what unique skill must a player do every 15 metres?', options:['Bounce the oval ball on the grass', 'Pass it backwards over their head', 'Stop completely for 3 seconds', 'Balance it on their shoulder'], answer:0, tip:'Bouncing an oval ball at full sprint on grass takes serious skill—if you run past 15 metres without bouncing, it\'s a free kick!', takeaway:'in Aussie Rules, players must bounce the oval ball on the grass every 15 metres while running', svg:null },
+      { id:'wg10', topic:'world_games', difficulty:'hard', type:'mcq', badge:'Ringette Rule', prompt:'In Canadian RINGETTE, why is a single star player NOT allowed to skate coast-to-coast carrying the ring over every blue line?', options:['Ring must be passed across blue lines', 'Blue lines are out of bounds', 'Only goalies can cross blue lines', 'Players are not allowed to pass'], answer:0, tip:'Requiring a pass across every blue line makes Ringette one of the most team-oriented invasion games in the world!', takeaway:'Ringette requires teams to pass the ring across every blue line, preventing solo coast-to-coast play', svg:null },
+      { id:'wg11', topic:'world_games', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Geneva-born TCHOUKBALL is FALSE?', options:['Defenders may tackle & intercept passes', 'It was invented in Geneva, Switzerland', 'Players score off angled rebound frames', 'It was designed to reduce injuries'], answer:0, tip:'In Tchoukball, defenders are NOT allowed to tackle or intercept passes—they position themselves to catch the rebound!', takeaway:'Tchoukball prohibits tackling and interceptions, focusing on catching rebounds safely', svg:null },
+      { id:'wg12', topic:'world_games', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which world invasion game match is INCORRECT?', options:['Water Polo — played on dry grass', 'Wheelchair Rugby — Paralympic invasion', 'Korfball — mixed-gender, no dribbling', 'Aussie Rules — oval pitch & 4 posts'], answer:0, tip:'Water Polo is an Olympic aquatic invasion game played while treading water in a deep pool—not on dry grass!', takeaway:'Water Polo is an aquatic Olympic invasion game, while Wheelchair Rugby, Korfball, and Aussie Rules are land-based', svg:null }
     ];
 
     // =========================================================================
@@ -912,7 +898,7 @@
       { emoji:'👀', title:'Space Detective', prompt:'Watch the live game for 20 seconds: spot ONE player who moves into open space WITHOUT the ball to create an easy passing lane.' },
       { emoji:'⚡', title:'Transition Tracker', prompt:'Watch the next 20 seconds of play: notice which team reacts FASTER the exact second possession flips from attack to defence!' },
       { emoji:'🛡️', title:'Goal-Side Scout', prompt:'Focus on the defending team for 20 seconds: spot a defender staying GOAL-SIDE (between their opponent and the goal/target).' },
-      { emoji:'🗣️', title:'Communication Counter', prompt:'Listen to the court/pitch for 20 seconds: count how many times players call out clearly ("Here!", "Switch!", "I\'ve got ball!") to help teammates!' }
+      { emoji:'🗣️', title:'Communication Counter', prompt:'Listen to the court/pitch for 20 seconds: count how many times players call out clearly ("Mark number 10!", "Back post!", "Switch!") to help teammates!' }
     ];
 
     // =========================================================================
@@ -923,93 +909,174 @@
 
       if (spec.type === 'invasion_space') {
         const bannerTxt = state.lang === 'fr' ? 'ATTAQUE VERS LA DROITE →' : 'ATTACKING THIS WAY →';
-        return `<svg viewBox="0 0 360 195" class="w-full max-w-[350px] h-auto" aria-label="Invasion Game Open Space Diagram">
-          <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
-          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">${bannerTxt}</text>
-          <rect x="12" y="32" width="336" height="154" rx="12" fill="#E0F2FE" stroke="#004587" stroke-width="3.5"/>
-          <line x1="180" y1="32" x2="180" y2="186" stroke="#004587" stroke-width="2" stroke-dasharray="5 4" opacity="0.45"/>
-          <circle cx="180" cy="109" r="22" fill="none" stroke="#004587" stroke-width="2" opacity="0.45"/>
-          <!-- Left & Right Scoring Zones -->
-          <rect x="12" y="72" width="28" height="74" fill="#FFFFFF" stroke="#004587" stroke-width="2" opacity="0.85"/>
-          <rect x="320" y="72" width="28" height="74" fill="#FFFFFF" stroke="#004587" stroke-width="2" opacity="0.85"/>
+        return `<svg viewBox="0 0 360 202" class="w-full max-w-[350px] h-auto" aria-label="Invasion Game Open Space Diagram">
+          <!-- Direction Banner Pill -->
+          <rect x="66" y="4" width="228" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.6"/>
+          <text x="180" y="18.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="10.5" letter-spacing="0.8">${bannerTxt}</text>
+
+          <!-- Tactical Court Surface with Subtle Zone Striping -->
+          <rect x="12" y="32" width="336" height="160" rx="12" fill="#E8F4FA" stroke="#004587" stroke-width="3.5"/>
+          <rect x="68" y="34" width="56" height="156" fill="#D9EEF9" opacity="0.6"/>
+          <rect x="180" y="34" width="56" height="156" fill="#D9EEF9" opacity="0.6"/>
+          <rect x="292" y="34" width="54" height="156" rx="10" fill="#D9EEF9" opacity="0.45"/>
+
+          <!-- Centre Line & Circle -->
+          <line x1="180" y1="32" x2="180" y2="192" stroke="#004587" stroke-width="2" stroke-dasharray="5 4" opacity="0.4"/>
+          <circle cx="180" cy="112" r="24" fill="none" stroke="#004587" stroke-width="2" opacity="0.4"/>
+          <circle cx="180" cy="112" r="3" fill="#004587" opacity="0.45"/>
+
+          <!-- Left & Right Scoring Targets / Creases -->
+          <rect x="12" y="72" width="28" height="80" rx="4" fill="#FFFFFF" fill-opacity="0.85" stroke="#004587" stroke-width="2.2"/>
+          <rect x="5" y="88" width="7" height="48" rx="2" fill="#004587"/>
+          <rect x="320" y="72" width="28" height="80" rx="4" fill="#FFFFFF" fill-opacity="0.85" stroke="#004587" stroke-width="2.2"/>
+          <rect x="348" y="88" width="7" height="48" rx="2" fill="#004587"/>
+
           <!-- Teammate with BALL -->
-          <circle cx="72" cy="112" r="18" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
-          <text x="72" y="116" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="9.5">BALL</text>
-          <circle cx="93" cy="118" r="5" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
+          <circle cx="74" cy="116" r="18" fill="#004587" opacity="0.16"/>
+          <circle cx="73" cy="114" r="18" fill="#004587" stroke="#FFFFFF" stroke-width="2.6"/>
+          <text x="73" y="117.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="9.5" letter-spacing="0.4">BALL</text>
+          <circle cx="96" cy="120" r="6" fill="#FBBA07" stroke="#004587" stroke-width="1.6"/>
+
           <!-- Two Red Defenders (X) -->
-          <circle cx="152" cy="118" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="152" y="123" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <circle cx="188" cy="148" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="188" y="153" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <!-- Identically styled neutral white/navy Spots 1, 2, 3 -->
-          <circle cx="204" cy="118" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="204" y="123" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
-          <circle cx="98" cy="146" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="98" y="151" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
-          <circle cx="268" cy="60" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="268" y="65" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="154" cy="121" r="13.5" fill="#004587" opacity="0.15"/>
+          <circle cx="153" cy="119" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="153" y="123.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+
+          <circle cx="190" cy="152" r="13.5" fill="#004587" opacity="0.15"/>
+          <circle cx="189" cy="150" r="13.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.2"/>
+          <text x="189" y="154.5" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+
+          <!-- 3 Identically Styled Spoiler-Free Badges (1, 2, 3) -->
+          <!-- Spot 1: Behind defender -->
+          <circle cx="211" cy="121" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="210" cy="119" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="210" y="124" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
+          <!-- Spot 2: Crowded next to BALL -->
+          <circle cx="101" cy="152" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="100" cy="150" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="100" y="155" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
+          <!-- Spot 3: Wide open on the wing -->
+          <circle cx="271" cy="64" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="270" cy="62" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="270" y="67" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'game_categories') {
-        return `<svg viewBox="0 0 340 124" class="w-full max-w-[330px] h-auto" aria-label="Three PE Game Category Layouts">
-          <!-- Card 1: Invasion (shared rectangular court with goal at each end) -->
-          <rect x="16" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <rect x="30" y="54" width="66" height="40" rx="2" fill="none" stroke="#004587" stroke-width="2.2"/>
-          <line x1="63" y1="54" x2="63" y2="94" stroke="#004587" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <rect x="30" y="66" width="8" height="16" fill="none" stroke="#004587" stroke-width="2"/>
-          <rect x="88" y="66" width="8" height="16" fill="none" stroke="#004587" stroke-width="2"/>
-          <circle cx="63" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="63" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <!-- Card 2: Net/Wall (divided down the middle by a net) -->
-          <rect x="123" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <rect x="137" y="54" width="66" height="40" rx="2" fill="none" stroke="#004587" stroke-width="2.2"/>
-          <line x1="170" y1="50" x2="170" y2="98" stroke="#004587" stroke-width="4" stroke-dasharray="4 2"/>
-          <circle cx="170" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
-          <!-- Card 3: Striking/Fielding (baseball/softball diamond with bases) -->
-          <rect x="230" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <polygon points="277,54 297,74 277,94 257,74" fill="none" stroke="#004587" stroke-width="2.2"/>
-          <rect x="274" y="51" width="6" height="6" fill="#004587"/>
-          <rect x="294" y="71" width="6" height="6" fill="#004587"/>
-          <rect x="274" y="91" width="6" height="6" fill="#004587"/>
-          <rect x="254" y="71" width="6" height="6" fill="#004587"/>
-          <circle cx="277" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="277" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        // 3 clean visual mini-pitches (Invasion, Net/Wall, Striking/Fielding) with identical neutral badges 1, 2, 3
+        return `<svg viewBox="0 0 360 132" class="w-full max-w-[350px] h-auto" aria-label="Three PE Game Category Layouts">
+          <!-- Card 1: Invasion (shared open field, goals at both ends, mixed players sharing space) -->
+          <rect x="11" y="14" width="104" height="108" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="10" y="12" width="104" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="22" y="54" width="80" height="52" rx="5" fill="#E0F2FE" stroke="#004587" stroke-width="2"/>
+          <line x1="62" y1="54" x2="62" y2="106" stroke="#004587" stroke-width="1.4" stroke-dasharray="3 2.5" opacity="0.6"/>
+          <circle cx="62" cy="80" r="8" fill="none" stroke="#004587" stroke-width="1.4" opacity="0.6"/>
+          <rect x="22" y="69" width="9" height="22" fill="#FFFFFF" stroke="#004587" stroke-width="1.8"/>
+          <rect x="93" y="69" width="9" height="22" fill="#FFFFFF" stroke="#004587" stroke-width="1.8"/>
+          <!-- Shared-space player dots -->
+          <circle cx="46" cy="70" r="3.5" fill="#004587"/>
+          <circle cx="76" cy="74" r="3.5" fill="#004587"/>
+          <circle cx="52" cy="89" r="3.5" fill="#E73037"/>
+          <circle cx="80" cy="91" r="3.5" fill="#E73037"/>
+          <circle cx="62" cy="32" r="12.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="62" y="36.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">1</text>
+
+          <!-- Card 2: Net/Wall (divided down the middle by a central net, teams separated) -->
+          <rect x="129" y="14" width="104" height="108" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="128" y="12" width="104" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="140" y="54" width="80" height="52" rx="5" fill="#FEF3C7" stroke="#004587" stroke-width="2"/>
+          <line x1="158" y1="54" x2="158" y2="106" stroke="#004587" stroke-width="1" opacity="0.35"/>
+          <line x1="202" y1="54" x2="202" y2="106" stroke="#004587" stroke-width="1" opacity="0.35"/>
+          <!-- Central Net + Posts -->
+          <rect x="177.5" y="50" width="5" height="60" rx="2" fill="#004587"/>
+          <line x1="180" y1="52" x2="180" y2="108" stroke="#FFFFFF" stroke-width="1.6" stroke-dasharray="3 2.5"/>
+          <circle cx="180" cy="50" r="2.8" fill="#E73037"/>
+          <circle cx="180" cy="110" r="2.8" fill="#E73037"/>
+          <!-- Separated team dots -->
+          <circle cx="158" cy="80" r="4" fill="#004587"/>
+          <circle cx="202" cy="80" r="4" fill="#E73037"/>
+          <circle cx="180" cy="32" r="12.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="180" y="36.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">2</text>
+
+          <!-- Card 3: Striking/Fielding (green outfield + infield diamond + 4 bases) -->
+          <rect x="247" y="14" width="104" height="108" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="246" y="12" width="104" height="108" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <!-- Outfield Wedge -->
+          <path d="M 298 106 L 260 68 A 54 54 0 0 1 336 68 Z" fill="#DCFCE7" stroke="#004587" stroke-width="1.8" stroke-linejoin="round"/>
+          <!-- Infield Diamond -->
+          <polygon points="298,64 319,85 298,106 277,85" fill="#FDE68A" stroke="#004587" stroke-width="2" stroke-linejoin="round"/>
+          <!-- Pitcher Mound & 4 White Bases -->
+          <circle cx="298" cy="85" r="3" fill="#004587" opacity="0.55"/>
+          <rect x="294.5" y="60.5" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#004587" stroke-width="1.6"/>
+          <rect x="315.5" y="81.5" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#004587" stroke-width="1.6"/>
+          <rect x="294.5" y="102.5" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#004587" stroke-width="1.6"/>
+          <rect x="273.5" y="81.5" width="7" height="7" rx="1" fill="#FFFFFF" stroke="#004587" stroke-width="1.6"/>
+          <circle cx="298" cy="32" r="12.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="298" y="36.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">3</text>
         </svg>`;
       }
 
       if (spec.type === 'goal_side') {
         const goalTxt = state.lang === 'fr' ? 'BUT' : 'GOAL';
-        return `<svg viewBox="0 0 360 178" class="w-full max-w-[350px] h-auto" aria-label="Goal-Side Defending Diagram">
-          <rect x="16" y="16" width="328" height="146" rx="12" fill="#E0F2FE" stroke="#004587" stroke-width="3.5"/>
-          <!-- Defended Goal on Left -->
-          <rect x="16" y="54" width="22" height="70" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
-          <text x="27" y="93" text-anchor="middle" fill="#004587" font-weight="bold" font-size="9" transform="rotate(-90 27 89)">${goalTxt}</text>
+        return `<svg viewBox="0 0 360 186" class="w-full max-w-[350px] h-auto" aria-label="Goal-Side Defending Diagram">
+          <!-- Tactical Field Surface -->
+          <rect x="16" y="14" width="328" height="158" rx="12" fill="#E8F4FA" stroke="#004587" stroke-width="3.5"/>
+          <rect x="76" y="16" width="60" height="154" fill="#D9EEF9" opacity="0.55"/>
+          <rect x="196" y="16" width="60" height="154" fill="#D9EEF9" opacity="0.55"/>
+          <!-- Penalty / Crease Area around Goal -->
+          <path d="M 16 42 L 58 42 A 51 51 0 0 1 58 144 L 16 144" fill="#FFFFFF" fill-opacity="0.45" stroke="#004587" stroke-width="2" stroke-dasharray="4 3.5" opacity="0.7"/>
+          <!-- Halfway Line Hint on Right -->
+          <line x1="330" y1="14" x2="330" y2="172" stroke="#004587" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.35"/>
+
+          <!-- Defended Goal on Left with Net Pattern -->
+          <rect x="8" y="57" width="30" height="72" rx="4" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
+          <line x1="14" y1="57" x2="14" y2="129" stroke="#CBD5E1" stroke-width="1"/>
+          <line x1="8" y1="75" x2="38" y2="75" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="8" y1="93" x2="38" y2="93" stroke="#E2E8F0" stroke-width="1"/>
+          <line x1="8" y1="111" x2="38" y2="111" stroke="#E2E8F0" stroke-width="1"/>
+          <text x="25" y="96" text-anchor="middle" fill="#004587" font-weight="800" font-size="9.5" letter-spacing="0.8" transform="rotate(-90 25 93)">${goalTxt}</text>
+
           <!-- Red Attacker A with Ball -->
-          <circle cx="206" cy="89" r="16" fill="#E73037" stroke="#FFFFFF" stroke-width="2.5"/>
-          <text x="206" y="94" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">A</text>
-          <circle cx="187" cy="95" r="5" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
+          <circle cx="209" cy="95" r="16.5" fill="#004587" opacity="0.16"/>
+          <circle cx="208" cy="93" r="16.5" fill="#E73037" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="208" y="98" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13.5">A</text>
+          <circle cx="187" cy="100" r="6" fill="#FBBA07" stroke="#004587" stroke-width="1.6"/>
+
+          <!-- 3 Identically Styled Spoiler-Free Defender Badges (1, 2, 3) -->
           <!-- Spot 1: Directly between A and Goal (Goal-Side) -->
-          <circle cx="122" cy="89" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="122" y="94" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
+          <circle cx="123" cy="95" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="122" cy="93" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="122" y="98" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
           <!-- Spot 2: Behind A (Wrong Side / Chasing) -->
-          <circle cx="272" cy="89" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="272" y="94" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
-          <!-- Spot 3: Far away on opposite sideline -->
-          <circle cx="298" cy="142" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="298" y="147" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="277" cy="95" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="276" cy="93" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="276" y="98" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
+          <!-- Spot 3: Far away near bottom sideline -->
+          <circle cx="297" cy="147" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="296" cy="145" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="296" y="150" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        const sub = state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE';
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Invasion Games Focus'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🗺️</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${sub}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Invasion Games'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • JEUX D\'INVASION' : 'MIDDLE SCHOOL PE • INVASION GAMES';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Invasion Games Focus'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector Tactical Compass / Triangle Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <circle cx="48" cy="39" r="13" fill="none" stroke="#1EB9DC" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <polygon points="48,29 57,46 39,46" fill="none" stroke="#FBBA07" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="48" cy="29" r="2.6" fill="#FFFFFF"/>
+          <circle cx="57" cy="46" r="2.6" fill="#FFFFFF"/>
+          <circle cx="39" cy="46" r="2.6" fill="#FFFFFF"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.2" letter-spacing="0.5">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="13.5">${spec.label || 'Invasion Games'}</text>
         </svg>`;
       }
 
@@ -1225,7 +1292,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1287,7 +1354,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1390,7 +1457,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🗺️ Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = fr ? 'Jeux d\'Invasion' : 'Invasion Games';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1411,11 +1478,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1431,8 +1495,8 @@
       // Diary Sheet Modal static labels
       $('sh-diary-title').textContent = fr ? '🗺️ Jeux d\'Invasion — Créer ta Fiche Capture d\'Écran' : '🗺️ Invasion Games — Build Your Screenshot Card';
       $('sh-intro-text').innerHTML = fr
-        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
-        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
       $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
       $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
@@ -1444,13 +1508,20 @@
       $('sh-rating-prompt').textContent = fr
         ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
         : 'Tap the emoji that best matches how much this session helped you learn:';
-      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
       $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
 
       // Re-render whichever screen/modal is currently active
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1522,9 +1593,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1644,7 +1715,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1751,54 +1822,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2176,6 +2260,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2207,12 +2337,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2220,25 +2345,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2251,19 +2359,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
