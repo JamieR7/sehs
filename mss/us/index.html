@@ -209,7 +209,7 @@
               US Games
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,7 +426,7 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
@@ -795,69 +795,69 @@
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. FLAG FOOTBALL — SKILLS, DOWNS & TACTICS (4E, 4M, 4H) =====================
-      { id:'ff01', topic:'flag_football', difficulty:'easy', type:'mcq', badge:'Flag Football Basics', prompt:'Instead of tackling the ball carrier to the ground like in NFL American Football, how do defenders stop a play in FLAG FOOTBALL?', options:['Pull one of the flags cleanly off the ball carrier\'s waist belt', 'Push them gently onto the grass', 'Grab their jersey sleeves', 'Knock the ball out with a kick'], answer:0, tip:'Flag Football is strictly non-contact—pulling a flag off the ball carrier\'s belt ends the down safely!', takeaway:'in Flag Football, defenders stop the ball carrier by pulling a flag from their waist belt with zero tackling', svg:{ type:'focus_card', label:'Flag Football: Skills & Tactics' } },
-      { id:'ff02', topic:'flag_football', difficulty:'easy', type:'mcq', badge:'Throwing a Spiral', prompt:'When throwing an American football, what key grip and release cue helps the ball spin smoothly in a tight SPIRAL?', options:['Place fingers across the laces, step with opposite foot & roll ball off fingertips', 'Hold the ball flat on your palm like a pizza', 'Throw with both hands from your chest', 'Hold the very pointy front tip'], answer:0, tip:'Fingers across the laces + stepping toward your target + letting the ball roll off your index finger creates a tight, aerodynamic spiral!', takeaway:'placing fingers across the laces, stepping with the opposite foot, and rolling the ball off the fingertips produces a smooth spiral', svg:null },
+      { id:'ff01', topic:'flag_football', difficulty:'easy', type:'mcq', badge:'Flag Football Basics', prompt:'Instead of tackling the ball carrier to the ground like in NFL American Football, how do defenders stop a play in FLAG FOOTBALL?', options:['Pull a flag off their waist belt', 'Push them gently onto the grass', 'Grab hold of their jersey sleeve', 'Knock the ball out with a kick'], answer:0, tip:'Flag Football is strictly non-contact—pulling a flag off the ball carrier\'s belt ends the down safely!', takeaway:'in Flag Football, defenders stop the ball carrier by pulling a flag from their waist belt with zero tackling', svg:{ type:'focus_card', label:'Flag Football: Skills & Tactics' } },
+      { id:'ff02', topic:'flag_football', difficulty:'easy', type:'mcq', badge:'Throwing a Spiral', prompt:'When throwing an American football, what key grip and release cue helps the ball spin smoothly in a tight SPIRAL?', options:['Fingers on laces & roll off fingertips', 'Hold the ball flat like a pizza box', 'Push it with both hands from chest', 'Grip only the very pointy front tip'], answer:0, tip:'Fingers across the laces + stepping toward your target + letting the ball roll off your index finger creates a tight, aerodynamic spiral!', takeaway:'placing fingers across the laces, stepping with the opposite foot, and rolling the ball off the fingertips produces a smooth spiral', svg:null },
       { id:'ff03', topic:'flag_football', difficulty:'easy', type:'mcq', badge:'Scoring a Touchdown', prompt:'In Flag Football (and the NFL), how many points is a TOUCHDOWN worth when a player carries or catches the ball in the opponent\'s end zone?', options:['6 points', '1 point', '3 points', '10 points'], answer:0, tip:'A Touchdown scores 6 points—and teams can then try a 1-point or 2-point extra-point play!', takeaway:'a touchdown in Flag Football and American Football is worth 6 points (plus an extra-point attempt)', svg:null },
       { id:'ff04', topic:'flag_football', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In Flag Football, does every offensive play start with the Center "SNAPPING" the ball backward between their legs to the Quarterback from the Line of Scrimmage?', options:['Yes — snapped backward from the Line of Scrimmage', 'No — kicked forward like a football kickoff'], answer:0, tip:'The snap from the Center to the Quarterback officially starts every single down!', takeaway:'every Flag Football down begins with the center snapping the ball backward to the quarterback from the line of scrimmage', svg:null },
-      { id:'ff05', topic:'flag_football', difficulty:'medium', type:'mcq', badge:'Passing Routes', prompt:'Look at the 3 Flag Football Passing Routes diagram. Which numbered route is a quick diagonal "SLANT" cutting sharply across the middle of the field?', options:['Route 1 (short forward step, then sharp diagonal cut inside)', 'Route 2 (breaks sharply out to the sideline)', 'Route 3 (sprints straight deep downfield)', 'None of them'], answer:0, tip:'Route 1 = Slant (quick diagonal inside), Route 2 = Out (breaks to sideline), Route 3 = Go / Streak (deep straight sprint)!', takeaway:'a Slant route breaks sharply diagonally across the middle, an Out breaks to the sideline, and a Go sprints straight deep', svg:{ type:'flag_routes' } },
+      { id:'ff05', topic:'flag_football', difficulty:'medium', type:'mcq', badge:'Passing Routes', prompt:'Look at the 3 Flag Football Passing Routes diagram. Which numbered route is a quick diagonal "SLANT" cutting sharply across the middle of the field?', options:['Route 1 (diagonal cut inside)', 'Route 2 (break to sideline)', 'Route 3 (sprint straight deep)', 'None of the three routes'], answer:0, tip:'Route 1 = Slant (quick diagonal inside), Route 2 = Out (breaks to sideline), Route 3 = Go / Streak (deep straight sprint)!', takeaway:'a Slant route breaks sharply diagonally across the middle, an Out breaks to the sideline, and a Go sprints straight deep', svg:{ type:'flag_routes' } },
       { id:'ff06', topic:'flag_football', difficulty:'medium', type:'mcq', badge:'The 4-Down System', prompt:'In standard Flag Football, how many tries ("DOWNS") does the offense normally get to cross midfield for a new set of downs (or score a touchdown)?', options:['4 downs', '1 down only', '10 downs', 'Unlimited downs'], answer:0, tip:'4 downs to reach midfield (first down), then 4 more downs to reach the end zone—if you fail on 4th down, the other team takes over!', takeaway:'Flag Football typically gives the offense 4 downs to reach midfield for a first down, and 4 more to score', svg:null },
-      { id:'ff07', topic:'flag_football', difficulty:'medium', type:'mcq', badge:'Flag Guarding', prompt:'What is "FLAG GUARDING" in Flag Football—and is it allowed?', options:['Illegal penalty: using your hands, arms, or ball to swat away a defender or shield your flags', 'A smart legal move to swat defenders\' hands', 'Wearing two belts at once', 'Standing still in the end zone'], answer:0, tip:'Keep your hands away from your hips when running! Swatting a defender\'s hand or shielding your flag is an illegal Flag Guarding penalty.', takeaway:'flag guarding—using hands, arms, or the ball to shield your flags or swat a defender—is an illegal penalty', svg:null },
+      { id:'ff07', topic:'flag_football', difficulty:'medium', type:'mcq', badge:'Flag Guarding', prompt:'What is "FLAG GUARDING" in Flag Football—and is it allowed?', options:['Illegal penalty: shielding your flags', 'A legal move to swat hands away', 'Wearing two flag belts at once', 'Standing still inside the end zone'], answer:0, tip:'Keep your hands away from your hips when running! Swatting a defender\'s hand or shielding your flag is an illegal Flag Guarding penalty.', takeaway:'flag guarding—using hands, arms, or the ball to shield your flags or swat a defender—is an illegal penalty', svg:null },
       { id:'ff08', topic:'flag_football', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways the defense can force a TURNOVER (win possession of the ball) in Flag Football.', options:['Intercept a forward pass cleanly in the air', 'Stop the offense on all 4 downs ("turnover on downs")', 'Tackle the quarterback to the ground', 'Hide the ball behind the bench'], answer:[0, 1], tip:'Interceptions (which you can even run back for a "Pick-6"!) and stopping the offense on 4th down both flip possession!', takeaway:'defenses win possession in Flag Football via interceptions or stopping the offense on all 4 downs', svg:null },
-      { id:'ff09', topic:'flag_football', difficulty:'hard', type:'mcq', badge:'Passing Rule', prompt:'Look at the Passing Routes diagram. Where MUST the Quarterback be standing when releasing a FORWARD PASS?', options:['Strictly BEHIND the Line of Scrimmage (and only 1 forward pass per down!)', 'Anywhere past midfield', 'Standing inside the opponent\'s end zone', 'You can throw 5 forward passes in one play'], answer:0, tip:'Only ONE forward pass is allowed per down, and the passer\'s feet must stay behind the Line of Scrimmage when releasing it!', takeaway:'only one forward pass is allowed per down, and it must be thrown from behind the line of scrimmage', svg:{ type:'flag_routes' } },
-      { id:'ff10', topic:'flag_football', difficulty:'hard', type:'mcq', badge:'Defensive Tactics', prompt:'What is the difference between MAN-TO-MAN defense and ZONE defense in Flag Football?', options:['Man-to-man = each defender tracks 1 specific receiver; Zone = each defender guards an area of the field', 'Man-to-man = only 1 defender plays; Zone = 15 defenders play', 'Both mean rushing the QB every play', 'Zone defense bans interceptions'], answer:0, tip:'Zone defense keeps defenders\' eyes on the Quarterback to jump passes; Man-to-man shadows speedy receivers step-for-step!', takeaway:'in man-to-man defense each defender tracks one receiver, whereas in zone defense each guards a specific area of the field', svg:null },
+      { id:'ff09', topic:'flag_football', difficulty:'hard', type:'mcq', badge:'Passing Rule', prompt:'Look at the Passing Routes diagram. Where MUST the Quarterback be standing when releasing a FORWARD PASS?', options:['Behind the Line of Scrimmage', 'Anywhere past the midfield line', 'Inside the opponent\'s end zone', 'Up to 5 passes from any spot'], answer:0, tip:'Only ONE forward pass is allowed per down, and the passer\'s feet must stay behind the Line of Scrimmage when releasing it!', takeaway:'only one forward pass is allowed per down, and it must be thrown from behind the line of scrimmage', svg:{ type:'flag_routes' } },
+      { id:'ff10', topic:'flag_football', difficulty:'hard', type:'mcq', badge:'Defensive Tactics', prompt:'What is the difference between MAN-TO-MAN defense and ZONE defense in Flag Football?', options:['Man tracks 1 player; Zone guards area', 'Man uses 1 defender; Zone uses 15', 'Both mean rushing the QB every play', 'Zone defense bans all interceptions'], answer:0, tip:'Zone defense keeps defenders\' eyes on the Quarterback to jump passes; Man-to-man shadows speedy receivers step-for-step!', takeaway:'in man-to-man defense each defender tracks one receiver, whereas in zone defense each guards a specific area of the field', svg:null },
       { id:'ff11', topic:'flag_football', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Flag Football is FALSE?', options:['Flag Football will NOT be at the Los Angeles 2028 Olympics', 'Flag Football makes its official Olympic Games debut at Los Angeles 2028!', 'Passing Route 3 (Go/Streak) sprints straight deep downfield', 'A rushing defender in PE usually waits for a count (e.g., 5-Mississippi) or starts 7 yards back'], answer:0, tip:'Big news! Flag Football (men\'s and women\'s 5v5) is making its official Olympic debut at Los Angeles 2028!', takeaway:'Flag Football will make its official Olympic Games debut at Los Angeles 2028', svg:{ type:'flag_routes' } },
       { id:'ff12', topic:'flag_football', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Flag Football rule is FALSE?', options:['Ball carriers are allowed to stiff-arm defenders and dive headfirst across the goal line', 'Flag guarding, stiff-arming, and diving are banned for safety', 'Every play starts with a snap from the Line of Scrimmage', 'Pulling a flag cleanly stops the runner at the spot where the flag was pulled'], answer:0, tip:'No stiff-arms, no blocking contact, and no diving! Keeping Flag Football non-contact lets everyone play fast and safely.', takeaway:'stiff-arming, diving, and contact blocking are banned in Flag Football to keep play fast and safe', svg:null },
       // ===================== 2. SOFTBALL — BATTING, FIELDING & BASE-RUNNING (4E, 4M, 4H) =====================
-      { id:'sb01', topic:'softball', difficulty:'easy', type:'mcq', badge:'The Diamond', prompt:'Look at the Softball Diamond diagram. After hitting a fair ball from Home Plate (Spot 3), which numbered base MUST you run to FIRST?', options:['Spot 1 (First Base — running counter-clockwise!)', 'Spot 2 (Second Base directly)', 'Third Base (running clockwise)', 'Straight to the pitcher\'s circle'], answer:0, tip:'Always run COUNTER-CLOCKWISE: Home Plate (3) → 1st Base (1) → 2nd Base (2) → 3rd Base → Home Plate (3) to score a run!', takeaway:'in Softball and Baseball, runners circle the diamond counter-clockwise: Home → 1st → 2nd → 3rd → Home', svg:{ type:'diamond_zones' } },
-      { id:'sb02', topic:'softball', difficulty:'easy', type:'mcq', badge:'Softball Pitching', prompt:'What is the biggest visual difference between how a SOFTBALL pitcher throws and how a BASEBALL pitcher throws?', options:['Softball pitchers ALWAYS pitch UNDERARM (windmill or slow-pitch arc); Baseball pitches overarm', 'Softball pitchers kick the ball', 'Baseball pitchers roll the ball on the grass', 'There is no pitcher in Softball'], answer:0, tip:'Softball uses a slightly larger ball pitched UNDERARM from a flat circle—never overarm like baseball!', takeaway:'softball pitchers always deliver the ball underarm, whereas baseball pitchers throw overarm', svg:null },
+      { id:'sb01', topic:'softball', difficulty:'easy', type:'mcq', badge:'The Diamond', prompt:'Look at the Softball Diamond diagram. After hitting a fair ball from Home Plate (H), which numbered base MUST you run to FIRST?', options:['Spot 1 (First Base)', 'Spot 2 (Second Base)', 'Spot 3 (Third Base)', 'The pitcher\'s circle'], answer:0, tip:'Always run counter-clockwise: Home Plate (H) → 1st Base (1) → 2nd Base (2) → 3rd Base (3) → Home Plate (H) to score a run!', takeaway:'in Softball and Baseball, runners circle the diamond counter-clockwise: Home → 1st → 2nd → 3rd → Home', svg:{ type:'diamond_zones' } },
+      { id:'sb02', topic:'softball', difficulty:'easy', type:'mcq', badge:'Softball Pitching', prompt:'What is the biggest visual difference between how a SOFTBALL pitcher throws and how a BASEBALL pitcher throws?', options:['Softball pitchers pitch underarm', 'Softball pitchers kick the ball', 'Baseball pitchers roll the ball', 'There is no pitcher in Softball'], answer:0, tip:'Softball pitchers always pitch underarm (windmill or slow-pitch arc) from a flat circle, whereas baseball pitchers throw overarm!', takeaway:'softball pitchers always deliver the ball underarm, whereas baseball pitchers throw overarm', svg:null },
       { id:'sb03', topic:'softball', difficulty:'easy', type:'mcq', badge:'3 Outs Rule', prompt:'In a standard Softball inning, how many OUTS must the fielding team record before the two teams swap from fielding to batting?', options:['3 outs', '1 out', '6 outs', '10 outs'], answer:0, tip:'3 strikes = 1 out for a batter, and 3 outs ends the half-inning so the fielding team gets their turn to bat!', takeaway:'in Softball, 3 outs end a half-inning and the batting and fielding teams swap roles', svg:null },
-      { id:'sb04', topic:'softball', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When you hit a fair ball in Softball and start sprinting to 1st Base, should you DROP/PLACE the bat cleanly beside home plate rather than flinging it behind you?', options:['Yes — drop/place the bat safely (never throw it!)', 'No — sling the bat as far as possible'], answer:0, tip:'Throwing the bat is the #1 injury risk near home plate—drop it smoothly beside the plate as you take off!', takeaway:'after hitting in Softball, always drop or place the bat safely beside home plate—never throw it', svg:null },
-      { id:'sb05', topic:'softball', difficulty:'medium', type:'mcq', badge:'Force Out vs Tag Out', prompt:'In Softball, you hit a ground ball and sprint toward 1st Base (Spot 1). The first baseman catches the throw and simply steps on 1st Base BEFORE you arrive—without touching you! Are you out?', options:['Yes — that is a FORCE OUT because you were forced to run to 1st Base!', 'No — they must always tag your helmet', 'Only if it\'s the 9th inning', 'No — you get a free base'], answer:0, tip:'Whenever a runner is FORCED to advance (like the batter running to 1st, or a runner pushed off 1st by the batter), fielders only need to step on the base with the ball!', takeaway:'on a force play, a fielder only needs to hold the ball and step on the base before the runner arrives—no tag needed', svg:{ type:'diamond_zones' } },
-      { id:'sb06', topic:'softball', difficulty:'medium', type:'mcq', badge:'Fielding Grounders', prompt:'What is the safest, cleanest technique for fielding a fast rolling GROUND BALL in Softball?', options:['Get your body behind the ball, knees bent, glove low to the grass & trap it with your throwing hand ("alligator jaws")', 'Reach out lazily with one hand while standing straight up', 'Turn your back and let it hit your heels', 'Kick it toward 1st Base'], answer:0, tip:'Knees low, glove touching the dirt, throwing hand right on top ("alligator jaws") keeps the ball from sneaking between your legs!', takeaway:'field ground balls with knees low, body behind the ball, glove on the ground, and throwing hand trapping it on top', svg:null },
-      { id:'sb07', topic:'softball', difficulty:'medium', type:'mcq', badge:'Caught Fly Ball', prompt:'You hit a high fly ball into the outfield and a fielder catches it cleanly BEFORE it touches the ground. What happens to you—and to a teammate already standing on 2nd Base?', options:['You are OUT; your teammate must touch ("tag up" on) 2nd Base after the catch before trying to run', 'You get a home run', 'Both of you are automatically safe at Home', 'The inning ends instantly even with 0 outs'], answer:0, tip:'A caught fly ball puts the batter out immediately, and any base runner must "tag up" (touch their original base once caught) before advancing!', takeaway:'if a fly ball is caught on the full, the batter is out and base runners must tag up before advancing', svg:{ type:'diamond_zones' } },
+      { id:'sb04', topic:'softball', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When you hit a fair ball in Softball and start sprinting to 1st Base, should you DROP/PLACE the bat cleanly beside home plate rather than flinging it behind you?', options:['Yes — drop/place the bat safely', 'No — sling the bat as far as possible'], answer:0, tip:'Throwing the bat is the #1 injury risk near home plate—drop it smoothly beside the plate as you take off!', takeaway:'after hitting in Softball, always drop or place the bat safely beside home plate—never throw it', svg:null },
+      { id:'sb05', topic:'softball', difficulty:'medium', type:'mcq', badge:'Force Out vs Tag Out', prompt:'In Softball, you hit a ground ball and sprint toward 1st Base (Spot 1). The first baseman catches the throw and simply steps on 1st Base BEFORE you arrive—without touching you! Are you out?', options:['Yes — it is a force out', 'No — they must tag your helmet', 'Only during the 9th inning', 'No — you earn a free base'], answer:0, tip:'That is a force out! Whenever a runner is forced to advance (like the batter running to 1st, or a runner pushed off 1st), fielders only need to hold the ball and step on the base.', takeaway:'on a force play, a fielder only needs to hold the ball and step on the base before the runner arrives—no tag needed', svg:{ type:'diamond_zones' } },
+      { id:'sb06', topic:'softball', difficulty:'medium', type:'mcq', badge:'Fielding Grounders', prompt:'What is the safest, cleanest technique for fielding a fast rolling GROUND BALL in Softball?', options:['Body behind, knees low, glove on grass', 'Reach out lazily standing straight up', 'Turn your back and stop it with heels', 'Kick the ball straight toward 1st Base'], answer:0, tip:'Get your body behind the ball with knees bent, glove low to the grass, and trap it with your throwing hand ("alligator jaws") so it cannot sneak through!', takeaway:'field ground balls with knees low, body behind the ball, glove on the ground, and throwing hand trapping it on top', svg:null },
+      { id:'sb07', topic:'softball', difficulty:'medium', type:'mcq', badge:'Caught Fly Ball', prompt:'You hit a high fly ball into the outfield and a fielder catches it cleanly BEFORE it touches the ground. What happens to you—and to a teammate already standing on 2nd Base?', options:['Out; teammate must tag up on 2nd', 'You automatically score a home run', 'Both runners are safe at Home Plate', 'The inning ends even with 0 outs'], answer:0, tip:'A caught fly ball puts the batter out immediately, and any base runner must "tag up" (touch their original base once the ball is caught) before trying to advance!', takeaway:'if a fly ball is caught on the full, the batter is out and base runners must tag up before advancing', svg:{ type:'diamond_zones' } },
       { id:'sb08', topic:'softball', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO key coaching cues for a strong, accurate SOFTBALL BATTING SWING.', options:['Stand side-on to the pitcher, hands back, eyes locked on the ball', 'Step toward the pitcher, rotate your hips ("squash the bug") & swing level', 'Close your eyes and swing straight downward at your toes', 'Stand facing directly toward the catcher'], answer:[0, 1], tip:'Side-on stance, eyes on the ball, hip rotation ("squashing the bug" with your back foot), and a smooth level swing produce crisp line drives!', takeaway:'good softball batting combines a side-on stance, eyes on the ball, hip rotation, and a level swing', svg:null },
-      { id:'sb09', topic:'softball', difficulty:'hard', type:'mcq', badge:'Overrunning 1st Base', prompt:'You sprint full speed and touch 1st Base (Spot 1) safely, running 2 metres PAST it into foul territory. Can the fielder tag you out while you slow down and walk back?', options:['No — 1st Base is the ONLY base you may legally overrun without being tagged out (as long as you don\'t turn toward 2nd!)', 'Yes — you must stop dead on every base', 'You may overrun 2nd and 3rd Base too', 'Only if you slide headfirst'], answer:0, tip:'Always sprint FULL SPEED straight through 1st Base! Just don\'t make a move toward 2nd Base—that\'s the only time you can be tagged out.', takeaway:'1st Base is the only base a runner may safely overrun at full speed without risk of being tagged out', svg:{ type:'diamond_zones' } },
+      { id:'sb09', topic:'softball', difficulty:'hard', type:'mcq', badge:'Overrunning 1st Base', prompt:'You sprint full speed and touch 1st Base (Spot 1) safely, running 2 metres PAST it into foul territory. Can the fielder tag you out while you slow down and walk back?', options:['No — you may safely overrun 1st Base', 'Yes — you must stop dead on every base', 'You may overrun 2nd and 3rd Base too', 'Only if you slide headfirst past it'], answer:0, tip:'1st Base is the ONLY base you may legally overrun at full speed without being tagged out—as long as you do not turn toward 2nd Base!', takeaway:'1st Base is the only base a runner may safely overrun at full speed without risk of being tagged out', svg:{ type:'diamond_zones' } },
       { id:'sb10', topic:'softball', difficulty:'hard', type:'mcq', badge:'Double Play!', prompt:'There is a runner on 1st Base (Spot 1) with 0 outs. The batter hits a crisp grounder to the Shortstop, who throws to 2nd Base (Spot 2) for Out #1, and 2nd throws to 1st (Spot 1) for Out #2! What is this called?', options:['A Double Play', 'A Grand Slam', 'A Strikeout', 'A Walk'], answer:0, tip:'A Double Play gets TWO outs on a single batted ball—one of the most exciting defensive plays in Softball and Baseball!', takeaway:'recording two outs on a single batted ball (e.g., throwing to 2nd then 1st) is called a Double Play', svg:{ type:'diamond_zones' } },
       { id:'sb11', topic:'softball', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Softball foul-ball rule is FALSE?', options:['Hitting a foul ball on Strike 2 automatically strikes you out', 'Foul balls count as Strikes 1 and 2, but normally cannot be Strike 3 (unless caught!)', 'A ball landing directly ON the white foul line is FAIR (in play)', 'A foul ball caught on the full before bouncing puts the batter OUT'], answer:0, tip:'You can stay alive by fouling off pitches with 2 strikes—unless a fielder catches your foul pop-up on the full!', takeaway:'foul balls count as strikes 1 and 2, but normally cannot be strike 3 unless caught in the air', svg:null },
       { id:'sb12', topic:'softball', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Softball rule is FALSE?', options:['A "Grand Slam" scores 2 runs', 'A "Grand Slam" is a home run with all 3 bases loaded, scoring 4 runs!', 'A batter who gets 4 "balls" (pitches outside the strike zone) earns a free Walk to 1st Base', 'In Softball, runners may NOT overtake a slower teammate ahead of them on the bases'], answer:0, tip:'Bases loaded (3 runners) + the batter = 4 runs on a single Grand Slam home run!', takeaway:'a Grand Slam is a home run with all three bases loaded, scoring 4 runs at once', svg:{ type:'diamond_zones' } },
       // ===================== 3. KICKBALL & ULTIMATE FRISBEE (4E, 4M, 4H) =====================
-      { id:'ku01', topic:'kickball_ultimate', difficulty:'easy', type:'mcq', badge:'Kickball Basics', prompt:'KICKBALL (a classic US schoolyard favourite!) blends the diamond rules of Softball/Baseball with kicking a large rubber ball. How must the pitcher deliver the ball?', options:['Roll it smoothly along the ground across home plate (no fast bouncing throws!)', 'Throw it overarm at head height', 'Drop it straight from a ladder', 'Punt it high into the sky'], answer:0, tip:'A smooth ground roll across home plate gives everyone a fair, fun chance to kick and get the game moving!', takeaway:'in Kickball, the pitcher rolls a rubber ball smoothly along the ground across home plate', svg:{ type:'diamond_zones' } },
-      { id:'ku02', topic:'kickball_ultimate', difficulty:'easy', type:'mcq', badge:'Ultimate Rule #1', prompt:'In ULTIMATE FRISBEE, once you catch the flying disc, what are you STRICTLY NOT allowed to do?', options:['Run with the disc — you must stop and keep ONE pivot foot planted while looking to pass!', 'Pass the disc to a teammate', 'Catch the disc with two hands', 'Score by catching it inside the end zone'], answer:0, tip:'Just like Netball or stopping your dribble in Basketball, you can pivot 360° on one foot—but you cannot run with the Frisbee!', takeaway:'in Ultimate Frisbee, players may not run with the disc—they must stop and use a pivot foot to pass', svg:null },
-      { id:'ku03', topic:'kickball_ultimate', difficulty:'easy', type:'mcq', badge:'Backhand Throw', prompt:'When throwing a classic BACKHAND pass in Ultimate Frisbee, what makes the disc glide flat and straight instead of wobbling upward?', options:['Keep the disc FLAT (level), curl your wrist in, step across & snap your wrist smoothly', 'Point the front edge straight up toward the ceiling', 'Throw it like a shot put with a stiff wrist', 'Close your eyes and spin'], answer:0, tip:'A crisp wrist snap gives the disc spin (gyroscopic stability!), and keeping it level stops it from stalling up into the sky!', takeaway:'keeping the Frisbee flat and snapping the wrist creates spin for a smooth, straight backhand throw', svg:null },
-      { id:'ku04', topic:'kickball_ultimate', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In PE Kickball, is throwing the ball at a runner\'s HEAD strictly banned for safety?', options:['Yes — below the shoulders only (or tag/force out only!)', 'No — headshots earn double outs'], answer:0, tip:'Safety first: in PE Kickball, never throw at anyone\'s head—aim strictly below the shoulders or use clean force outs and tags!', takeaway:'throwing at a runner\'s head is strictly banned in Kickball; force outs, tags, or below-shoulder hits keep play safe', svg:null },
-      { id:'ku05', topic:'kickball_ultimate', difficulty:'medium', type:'mcq', badge:'Ultimate Turnovers', prompt:'In Ultimate Frisbee, what happens IMMEDIATELY if a pass hits the ground, goes out of bounds, or is intercepted by a defender?', options:['Instant TURNOVER — the other team picks up the disc right there and attacks the opposite end zone!', 'The throwing team gets 3 more tries', 'The game stops for a 2-minute break', 'The defense must throw it back to the offense'], answer:0, tip:'Zero whistles needed! Any incomplete pass, drop, or interception immediately flips possession right on the spot!', takeaway:'in Ultimate Frisbee, any dropped, out-of-bounds, or intercepted pass causes an immediate turnover on the spot', svg:null },
-      { id:'ku06', topic:'kickball_ultimate', difficulty:'medium', type:'mcq', badge:'The Stall Count', prompt:'In Ultimate Frisbee, how many seconds does the thrower have to release a pass once a defender is marking them closely ("Stalling 1... 2...")?', options:['10 seconds (if the marker reaches "10," it\'s a turnover!)', '2 seconds', '60 seconds', 'Unlimited time'], answer:0, tip:'The 10-second stall count keeps Ultimate fast and prevents players from holding the disc forever!', takeaway:'in Ultimate Frisbee, a thrower has a 10-second stall count to pass the disc or suffer a turnover', svg:null },
-      { id:'ku07', topic:'kickball_ultimate', difficulty:'medium', type:'mcq', badge:'Pancake Catch', prompt:'What is the most reliable way to catch a chest-high Frisbee in Ultimate so it doesn\'t bounce off your fingertips?', options:['The "Alligator / Pancake Catch" — clap both hands flat together (one above, one below the disc)', 'Poke at it with one finger', 'Let it hit your stomach first', 'Catch it with your elbows'], answer:0, tip:'Clapping both palms together like a pancake (or alligator jaws) traps the spinning rim dead in its tracks!', takeaway:'the two-handed "pancake/alligator" catch (one hand above, one below) is the safest way to catch a chest-high Frisbee', svg:null },
+      { id:'ku01', topic:'kickball_ultimate', difficulty:'easy', type:'mcq', badge:'Kickball Basics', prompt:'KICKBALL (a classic US schoolyard favourite!) blends the diamond rules of Softball/Baseball with kicking a large rubber ball. How must the pitcher deliver the ball?', options:['Roll it smoothly along the ground', 'Throw it overarm at head height', 'Drop it straight from a ladder', 'Punt it high into the air'], answer:0, tip:'A smooth ground roll across home plate gives everyone a fair, fun chance to kick and get the game moving!', takeaway:'in Kickball, the pitcher rolls a rubber ball smoothly along the ground across home plate', svg:{ type:'diamond_zones' } },
+      { id:'ku02', topic:'kickball_ultimate', difficulty:'easy', type:'mcq', badge:'Ultimate Rule #1', prompt:'In ULTIMATE FRISBEE, once you catch the flying disc, what are you STRICTLY NOT allowed to do?', options:['Run with the disc', 'Pass to a teammate', 'Catch with two hands', 'Score in the end zone'], answer:0, tip:'Just like Netball or stopping your dribble in Basketball, you must stop and keep one pivot foot planted while looking to pass—no running with the Frisbee!', takeaway:'in Ultimate Frisbee, players may not run with the disc—they must stop and use a pivot foot to pass', svg:null },
+      { id:'ku03', topic:'kickball_ultimate', difficulty:'easy', type:'mcq', badge:'Backhand Throw', prompt:'When throwing a classic BACKHAND pass in Ultimate Frisbee, what makes the disc glide flat and straight instead of wobbling upward?', options:['Keep disc flat & snap your wrist', 'Tilt the front edge up at the sky', 'Push it like a shot put stiffly', 'Close your eyes and spin around'], answer:0, tip:'Keep the disc flat (level), curl your wrist in, step across, and snap your wrist smoothly—spin creates gyroscopic stability so it glides straight!', takeaway:'keeping the Frisbee flat and snapping the wrist creates spin for a smooth, straight backhand throw', svg:null },
+      { id:'ku04', topic:'kickball_ultimate', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'In PE Kickball, is throwing the ball at a runner\'s HEAD strictly banned for safety?', options:['Yes — below the shoulders only', 'No — headshots earn double outs'], answer:0, tip:'Safety first: in PE Kickball, never throw at anyone\'s head—aim strictly below the shoulders or use clean force outs and tags!', takeaway:'throwing at a runner\'s head is strictly banned in Kickball; force outs, tags, or below-shoulder hits keep play safe', svg:null },
+      { id:'ku05', topic:'kickball_ultimate', difficulty:'medium', type:'mcq', badge:'Ultimate Turnovers', prompt:'In Ultimate Frisbee, what happens IMMEDIATELY if a pass hits the ground, goes out of bounds, or is intercepted by a defender?', options:['Instant turnover', 'Offense gets 3 more tries', 'Play pauses for 2 minutes', 'Defense throws it back'], answer:0, tip:'An instant turnover means possession flips immediately on the spot—the other team picks up the disc right there and attacks the opposite end zone!', takeaway:'in Ultimate Frisbee, any dropped, out-of-bounds, or intercepted pass causes an immediate turnover on the spot', svg:null },
+      { id:'ku06', topic:'kickball_ultimate', difficulty:'medium', type:'mcq', badge:'The Stall Count', prompt:'In Ultimate Frisbee, how many seconds does the thrower have to release a pass once a defender is marking them closely ("Stalling 1... 2...")?', options:['10 seconds', '2 seconds', '60 seconds', 'Unlimited time'], answer:0, tip:'If the close defender reaches "10" on the stall count ("Stalling 1... 2... 10!"), it is an immediate turnover—keeping Ultimate fast-paced!', takeaway:'in Ultimate Frisbee, a thrower has a 10-second stall count to pass the disc or suffer a turnover', svg:null },
+      { id:'ku07', topic:'kickball_ultimate', difficulty:'medium', type:'mcq', badge:'Pancake Catch', prompt:'What is the most reliable way to catch a chest-high Frisbee in Ultimate so it doesn\'t bounce off your fingertips?', options:['The "Alligator / Pancake Catch"', 'Poke at it with one finger', 'Let it bounce off your stomach', 'Trap it between your elbows'], answer:0, tip:'For the Alligator / Pancake Catch, clap both flat palms together (one above, one below the disc) to trap the spinning rim cleanly!', takeaway:'the two-handed "pancake/alligator" catch (one hand above, one below) is the safest way to catch a chest-high Frisbee', svg:null },
       { id:'ku08', topic:'kickball_ultimate', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO rules that KICKBALL shares directly with SOFTBALL.', options:['3 outs switch teams from kicking/batting to fielding', 'Runners circle the 4 bases counter-clockwise & force outs apply', 'Both use a wooden bat to hit the ball', 'Both forbid running around bases'], answer:[0, 1], tip:'Kickball uses Softball\'s exact diamond logic (3 outs, force outs, caught fly balls, counter-clockwise bases)—just with your foot instead of a bat!', takeaway:'Kickball shares Softball\'s diamond structure, counter-clockwise base-running, force outs, and 3-out innings', svg:{ type:'diamond_zones' } },
-      { id:'ku09', topic:'kickball_ultimate', difficulty:'hard', type:'mcq', badge:'The Forehand ("Flick")', prompt:'In Ultimate Frisbee, when a defender blocks your backhand side, skilled players use a FOREHAND ("flick") throw on their open side. How do you grip a forehand?', options:['Peace-sign (index & middle) fingers tucked under the rim, thumb on top, elbow near hip & snap wrist', 'Hold it upside down behind your back', 'Throw it with both hands overhead', 'Balance it on your knuckles'], answer:0, tip:'Peace-sign fingers inside the rim + thumb on top + crisp wrist flick opens up BOTH sides of the field to pass!', takeaway:'a forehand ("flick") Frisbee throw uses two fingers under the rim and a crisp wrist snap to pass around a defender', svg:null },
-      { id:'ku10', topic:'kickball_ultimate', difficulty:'hard', type:'mcq', badge:'Kickball Strategy', prompt:'In Kickball, the defense is playing very DEEP in the outfield expecting a giant kick. What clever tactical kick can beat them easily?', options:['A soft, controlled "bunt" tap just past the pitcher into the empty infield grass', 'Kick it straight to the deepest outfielder\'s hands', 'Kick it backward into foul territory', 'Refuse to run after kicking'], answer:0, tip:'Just like a bunt in Softball or a drop shot in Badminton, tapping a Kickball softly into empty infield space beats deep defenders!', takeaway:'tapping a soft "bunt" into empty infield space in Kickball beats a defense playing too deep', svg:null },
+      { id:'ku09', topic:'kickball_ultimate', difficulty:'hard', type:'mcq', badge:'The Forehand ("Flick")', prompt:'In Ultimate Frisbee, when a defender blocks your backhand side, skilled players use a FOREHAND ("flick") throw on their open side. How do you grip a forehand?', options:['Two fingers under rim & wrist flick', 'Hold it upside down behind your back', 'Throw with both hands overhead', 'Balance the disc on your knuckles'], answer:0, tip:'Tuck peace-sign (index & middle) fingers under the rim, thumb on top, elbow near your hip, and snap your wrist to open up both sides of the field!', takeaway:'a forehand ("flick") Frisbee throw uses two fingers under the rim and a crisp wrist snap to pass around a defender', svg:null },
+      { id:'ku10', topic:'kickball_ultimate', difficulty:'hard', type:'mcq', badge:'Kickball Strategy', prompt:'In Kickball, the defense is playing very DEEP in the outfield expecting a giant kick. What clever tactical kick can beat them easily?', options:['A soft "bunt" into empty infield', 'Kick straight to the deepest fielder', 'Kick backward into foul territory', 'Refuse to run after kicking it'], answer:0, tip:'Just like a bunt in Softball or a drop shot in Badminton, tapping a Kickball softly into empty infield space beats deep defenders!', takeaway:'tapping a soft "bunt" into empty infield space in Kickball beats a defense playing too deep', svg:null },
       { id:'ku11', topic:'kickball_ultimate', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Ultimate Frisbee rule is FALSE?', options:['Defenders are allowed to knock or rip the Frisbee directly out of the thrower\'s hands', 'Ultimate is non-contact: defenders may NOT strip the disc from a player\'s hands', 'Every point starts with a long throw-off called a "Pull" from one end zone to the other', 'Players self-officiate using "Spirit of the Game" with zero referees'], answer:0, tip:'You can block or intercept a disc IN THE AIR—but knocking it out of a player\'s hands is a "strip" foul!', takeaway:'Ultimate Frisbee is non-contact: defenders may block throws in the air but may never strip the disc from a player\'s hands', svg:null },
       { id:'ku12', topic:'kickball_ultimate', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Kickball rule is FALSE?', options:['In Kickball, you are allowed to kick the ball with your hands', 'In Kickball, you kick the rolled ball with your foot or leg', 'If a kicked fly ball is caught before bouncing, the kicker is OUT', 'Runners must touch all 4 bases in order to score a run'], answer:0, tip:'Kickball is strictly foot/leg kicks—if you want to swing with your hands, that\'s Softball!', takeaway:'in Kickball, the rolled pitch is kicked with the foot or leg, and caught fly balls put the kicker out', svg:null },
       // ===================== 4. SAFETY, TEAMWORK & GAME SENSE (4E, 4M, 4H) =====================
-      { id:'st01', topic:'safety_tactics', difficulty:'easy', type:'mcq', badge:'Softball Safety #1', prompt:'While waiting for your turn to bat in Softball, where MUST you wait so you don\'t get hit by a swinging bat or foul ball?', options:['Well back behind the protective fence/backstop or safe waiting bench', 'Standing 1 metre behind the batter', 'Sitting right beside 1st Base', 'Standing directly behind the pitcher'], answer:0, tip:'Only the active batter (and catcher) belong near Home Plate—everyone else stays safely behind the backstop or designated waiting line!', takeaway:'waiting batters in Softball must stay well behind the backstop or safe waiting zone away from the swinging bat', svg:{ type:'focus_card', label:'Safety, Teamwork & Game Sense' } },
-      { id:'st02', topic:'safety_tactics', difficulty:'easy', type:'mcq', badge:'Preventing Collisions', prompt:'A high fly ball goes up between two fielders in Softball or Kickball. What simple communication habit prevents a painful head-on collision?', options:['Loudly call "MINE!" or "I GOT IT!" early while the other fielder peels off to back up', 'Stay completely silent and both dive at full speed', 'Look down at your shoes', 'Both run away from the ball'], answer:0, tip:'Loud, early calling ("MINE!") lets one fielder make a calm catch while the teammate safely backs them up!', takeaway:'calling loudly ("I got it!" / "Mine!") on fly balls prevents fielder collisions and lets teammates back up safely', svg:null },
-      { id:'st03', topic:'safety_tactics', difficulty:'easy', type:'mcq', badge:'Spacing Rule', prompt:'In BOTH Flag Football and Ultimate Frisbee, what happens if all 4 attacking receivers run into the exact same spot together?', options:['One single defender can guard all of you at once — SPREAD OUT to create open lanes!', 'You score 4× as many points', 'The defense has to leave the field', 'Passes become 10× easier'], answer:0, tip:'Spreading out forces defenders to stretch across the field—opening huge throwing windows for your Quarterback or thrower!', takeaway:'spreading out across the field in Flag Football and Ultimate Frisbee stretches defenders and opens passing lanes', svg:null },
-      { id:'st04', topic:'safety_tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When running past a fielder who is trying to catch a ball on 1st Base in Softball, should you use the outer orange safety base (if present) or avoid colliding with the fielder?', options:['Yes — avoid collisions & use the safety base', 'No — crash into the first baseman'], answer:0, tip:'Double safety bases (white for the fielder, orange for the runner) were invented specifically to prevent ankle and body collisions at 1st Base!', takeaway:'avoiding collisions—and using the orange outer safety base at 1st Base when present—keeps base-running safe', svg:{ type:'diamond_zones' } },
-      { id:'st05', topic:'safety_tactics', difficulty:'medium', type:'mcq', badge:'Backing Up Throws', prompt:'In Softball or Kickball, the Shortstop throws to 1st Base (Spot 1), and the ball sails past the first baseman! Which teammate should already be running behind 1st Base to BACK UP the throw?', options:['The Right Fielder (stopping the ball from rolling forever!)', 'The Left Fielder on the opposite side', 'The batter', 'Nobody — just watch it roll'], answer:0, tip:'Smart fielders move on EVERY play—the Right Fielder backs up 1st Base so an overthrow doesn\'t gift extra bases!', takeaway:'backing up throws (like the right fielder backing up 1st base) stops overthrows from gifting extra bases', svg:{ type:'diamond_zones' } },
-      { id:'st06', topic:'safety_tactics', difficulty:'medium', type:'mcq', badge:'Leading Your Receiver', prompt:'In Flag Football and Ultimate Frisbee, when a teammate is sprinting open downfield, WHERE should you aim your pass?', options:['Slightly AHEAD of them into the space they are running into ("leading" them)', '2 metres BEHIND their heels', 'Straight into the ground', 'Directly at the nearest defender'], answer:0, tip:'Throwing slightly ahead of a moving receiver lets them catch the ball in full stride without slowing down!', takeaway:'throwing slightly ahead of a moving receiver ("leading" them) lets them catch in full stride', svg:{ type:'flag_routes' } },
+      { id:'st01', topic:'safety_tactics', difficulty:'easy', type:'mcq', badge:'Softball Safety #1', prompt:'While waiting for your turn to bat in Softball, where MUST you wait so you don\'t get hit by a swinging bat or foul ball?', options:['Behind the backstop or safe bench', 'Standing 1 metre behind the batter', 'Sitting right beside 1st Base', 'Standing directly behind pitcher'], answer:0, tip:'Only the active batter (and catcher) belong near Home Plate—everyone else stays safely behind the backstop or designated waiting line!', takeaway:'waiting batters in Softball must stay well behind the backstop or safe waiting zone away from the swinging bat', svg:{ type:'focus_card', label:'Safety, Teamwork & Game Sense' } },
+      { id:'st02', topic:'safety_tactics', difficulty:'easy', type:'mcq', badge:'Preventing Collisions', prompt:'A high fly ball goes up between two fielders in Softball or Kickball. What simple communication habit prevents a painful head-on collision?', options:['Call "Mine!" early while others peel off', 'Stay silent and both dive full speed', 'Look straight down at your shoes', 'Both fielders run away from the ball'], answer:0, tip:'Loud, early calling ("MINE!") lets one fielder make a calm catch while the teammate safely backs them up!', takeaway:'calling loudly ("I got it!" / "Mine!") on fly balls prevents fielder collisions and lets teammates back up safely', svg:null },
+      { id:'st03', topic:'safety_tactics', difficulty:'easy', type:'mcq', badge:'Spacing Rule', prompt:'In BOTH Flag Football and Ultimate Frisbee, what happens if all 4 attacking receivers run into the exact same spot together?', options:['One defender can guard everyone at once', 'Your team scores 4× as many points', 'The defense has to leave the field', 'Forward passes become 10× easier'], answer:0, tip:'If everyone bunches up, one defender covers the whole group! Spread out across the field to stretch defenders and open huge throwing lanes.', takeaway:'spreading out across the field in Flag Football and Ultimate Frisbee stretches defenders and opens passing lanes', svg:null },
+      { id:'st04', topic:'safety_tactics', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When running past a fielder who is trying to catch a ball on 1st Base in Softball, should you use the outer orange safety base (if present) or avoid colliding with the fielder?', options:['Yes; avoid collisions & use the safety base', 'No; crash into the first baseman'], answer:0, tip:'Double safety bases (white for the fielder, orange for the runner) were invented specifically to prevent ankle and body collisions at 1st Base!', takeaway:'avoiding collisions—and using the orange outer safety base at 1st Base when present—keeps base-running safe', svg:{ type:'diamond_zones' } },
+      { id:'st05', topic:'safety_tactics', difficulty:'medium', type:'mcq', badge:'Backing Up Throws', prompt:'In Softball or Kickball, the Shortstop throws to 1st Base (Spot 1), and the ball sails past the first baseman! Which teammate should already be running behind 1st Base to BACK UP the throw?', options:['The Right Fielder', 'The Left Fielder', 'The active batter', 'Nobody — let it roll'], answer:0, tip:'Smart fielders move on every play—the Right Fielder backs up 1st Base, stopping the ball from rolling forever so an overthrow doesn\'t gift extra bases!', takeaway:'backing up throws (like the right fielder backing up 1st base) stops overthrows from gifting extra bases', svg:{ type:'diamond_zones' } },
+      { id:'st06', topic:'safety_tactics', difficulty:'medium', type:'mcq', badge:'Leading Your Receiver', prompt:'In Flag Football and Ultimate Frisbee, when a teammate is sprinting open downfield, WHERE should you aim your pass?', options:['Slightly ahead into open space', 'Two metres behind their heels', 'Straight down into the grass', 'Directly at the nearest defender'], answer:0, tip:'Throwing slightly ahead of a moving receiver ("leading" them into space) lets them catch the pass in full stride without slowing down!', takeaway:'throwing slightly ahead of a moving receiver ("leading" them) lets them catch in full stride', svg:{ type:'flag_routes' } },
       { id:'st07', topic:'safety_tactics', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO smart safety habits across ALL four US Games (Flag Football, Softball, Kickball, Ultimate).', options:['Keep eyes up & communicate loudly to avoid player collisions', 'Respect non-contact rules (pull flags cleanly, no bat throwing, no headshots)', 'Wear untied shoelaces on wet grass', 'Swing bats next to teammates while chatting'], answer:[0, 1], tip:'Eyes up, loud communication, and zero reckless contact keep every US Games lesson safe and high-energy!', takeaway:'keeping eyes up, communicating clearly, and respecting non-contact rules prevent injuries across all US Games', svg:null },
-      { id:'st08', topic:'safety_tactics', difficulty:'medium', type:'mcq', badge:'Cut-Off Relay Throw', prompt:'In Softball, a batter smashes a ball deep into the outfield. Why does the outfielder throw to an INFIELDER ("cut-off" player) instead of trying a huge 80-metre heave all the way to Home Plate?', options:['Two crisp, accurate shorter throws arrive faster & let the infielder choose which base to throw to', 'Outfielders aren\'t allowed to throw more than 5 metres', 'It slows the ball down on purpose', 'To let every runner score'], answer:0, tip:'A crisp relay through the cut-off player is faster, more accurate, and prevents wild overthrows!', takeaway:'using an infield cut-off relay throw in Softball gets the ball in faster and more accurately than one wild long heave', svg:null },
-      { id:'st09', topic:'safety_tactics', difficulty:'hard', type:'mcq', badge:'Ultimate "Stack" Tactic', prompt:'In Ultimate Frisbee, why do attacking teams often line up down the middle of the field in a "VERTICAL STACK" before taking turns cutting out to the open sides?', options:['Keeps BOTH sidelines wide open as huge empty cutting lanes so teammates don\'t clog space', 'So everyone can stand shoulder-to-shoulder the whole game', 'To hide the disc from the referee', 'To block their own thrower'], answer:0, tip:'Lining up in a central stack clears out the left and right sidelines—then one player cuts hard into open space at a time!', takeaway:'an Ultimate Frisbee "vertical stack" clears the sidelines so cutters can sprint into wide-open lanes one at a time', svg:null },
-      { id:'st10', topic:'safety_tactics', difficulty:'hard', type:'mcq', badge:'Softball Maths!', prompt:'In Baseball and Softball, a player\'s BATTING AVERAGE is Hits ÷ At-Bats. If you get 3 hits in 10 official at-bats, what is your batting average (Maths)?', options:['.300 (30% — considered elite in pro baseball!)', '.030 (3%)', '3.000 (300%)', '.750 (75%)'], answer:0, tip:'3 ÷ 10 = 0.300! Fun fact: hitting a 150 km/h pitch is so tough that failing 7 times out of 10 (.300) makes you an All-Star in MLB!', takeaway:'batting average equals Hits ÷ At-Bats—so 3 hits in 10 at-bats is .300 (30%), an elite mark in baseball', svg:null },
+      { id:'st08', topic:'safety_tactics', difficulty:'medium', type:'mcq', badge:'Cut-Off Relay Throw', prompt:'In Softball, a batter smashes a ball deep into the outfield. Why does the outfielder throw to an INFIELDER ("cut-off" player) instead of trying a huge 80-metre heave all the way to Home Plate?', options:['Two crisp throws arrive faster & safer', 'Outfielders may only throw 5 metres', 'It slows the ball down on purpose', 'To give every runner time to score'], answer:0, tip:'Two crisp, accurate shorter throws through an infield cut-off player arrive faster than one wild 80m heave and let the infielder choose which base to throw to!', takeaway:'using an infield cut-off relay throw in Softball gets the ball in faster and more accurately than one wild long heave', svg:null },
+      { id:'st09', topic:'safety_tactics', difficulty:'hard', type:'mcq', badge:'Ultimate "Stack" Tactic', prompt:'In Ultimate Frisbee, why do attacking teams often line up down the middle of the field in a "VERTICAL STACK" before taking turns cutting out to the open sides?', options:['Clears both sidelines as cutting lanes', 'Lets everyone stand shoulder-to-shoulder', 'Hides the disc from the referee', 'Blocks their own thrower on purpose'], answer:0, tip:'Lining up in a central vertical stack keeps both sidelines wide open so teammates take turns cutting hard into open space without clogging lanes!', takeaway:'an Ultimate Frisbee "vertical stack" clears the sidelines so cutters can sprint into wide-open lanes one at a time', svg:null },
+      { id:'st10', topic:'safety_tactics', difficulty:'hard', type:'mcq', badge:'Softball Maths!', prompt:'In Baseball and Softball, a player\'s BATTING AVERAGE is Hits ÷ At-Bats. If you get 3 hits in 10 official at-bats, what is your batting average (Maths)?', options:['.300 (30%)', '.030 (3%)', '3.000 (300%)', '.750 (75%)'], answer:0, tip:'3 ÷ 10 = 0.300! Fun fact: hitting a 150 km/h pitch is so tough that failing 7 times out of 10 (.300) makes you an All-Star in MLB!', takeaway:'batting average equals Hits ÷ At-Bats—so 3 hits in 10 at-bats is .300 (30%), an elite mark in baseball', svg:null },
       { id:'st11', topic:'safety_tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which tactical statement across US Games is FALSE?', options:['In Flag Football, all receivers should run to the exact same spot to confuse the Quarterback', 'In Flag Football, mixing short routes (Slant/Out) and deep routes (Go) stretches the defense', 'In Softball, backing up throws prevents extra bases on overthrows', 'In Ultimate Frisbee, quick short passes often beat risky 60-metre hail-mary throws'], answer:0, tip:'Running to the same spot only helps the defense! Mix short and deep routes to stretch defenders apart.', takeaway:'mixing short and deep routes stretches Flag Football defenses, whereas bunching up makes defending easy', svg:{ type:'flag_routes' } },
       { id:'st12', topic:'safety_tactics', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which Softball safety statement is FALSE?', options:['Swinging a warm-up bat inside the crowded team bench area is totally safe', 'Only the active batter should swing a bat in a clear, safe hitting area', 'Dropping the bat cleanly beside home plate protects the catcher and teammates', 'Calling "Mine!" loudly prevents outfielders from colliding on fly balls'], answer:0, tip:'Never swing a bat near waiting teammates—keep all bats put down until you step into a clear, supervised hitting zone!', takeaway:'never swing a softball bat near waiting teammates; bats are swung only in a clear, supervised hitting area', svg:null },
       // ===================== 5. HOW SPORT WORKS IN AMERICA (4E, 4M, 4H) =====================
-      { id:'us01', topic:'us_sport_culture', difficulty:'easy', type:'mcq', badge:'The "Big Four"', prompt:'What are the famous "BIG FOUR" major professional sports leagues in North America (USA & Canada)?', options:['NFL (American Football), NBA (Basketball), MLB (Baseball) & NHL (Ice Hockey)', 'Premier League, La Liga, Serie A & Bundesliga', 'Wimbledon, Roland-Garros, US Open & Australian Open', 'Tour de France, Giro, Vuelta & Tour de Suisse'], answer:0, tip:'NFL, NBA, MLB, and NHL are North America\'s classic "Big Four"—with MLS (soccer), WNBA, and NWSL also growing rapidly!', takeaway:'North America\'s classic "Big Four" pro leagues are the NFL, NBA, MLB, and NHL', svg:{ type:'focus_card', label:'How Sport Works in America' } },
-      { id:'us02', topic:'us_sport_culture', difficulty:'easy', type:'mcq', badge:'School vs Club Sport', prompt:'In Switzerland and Europe, kids mostly play competitive sport for LOCAL TOWN CLUBS. Where do most American teenagers play their main competitive sports?', options:['Directly for their HIGH SCHOOL and later UNIVERSITY (College / NCAA) teams!', 'Only in professional leagues from age 12', 'Only in the summer Olympics', 'Schools in the US do not have sports teams'], answer:0, tip:'In the US, Friday-night High School games and College (NCAA) stadiums can pack 100,000 fans—schools ARE the main pathway to pro sport!', takeaway:'unlike Europe\'s local club system, competitive youth sport in the US is built heavily around High School and College (NCAA) teams', svg:null },
+      { id:'us01', topic:'us_sport_culture', difficulty:'easy', type:'mcq', badge:'The "Big Four"', prompt:'What are the famous "BIG FOUR" major professional sports leagues in North America (USA & Canada)?', options:['NFL, NBA, MLB & NHL', 'Premier League, La Liga & Serie A', 'Wimbledon, French, US & Aus Open', 'Tour de France, Giro & Vuelta'], answer:0, tip:'The NFL (American Football), NBA (Basketball), MLB (Baseball), and NHL (Ice Hockey) are North America\'s classic "Big Four"—with MLS, WNBA, and NWSL also growing rapidly!', takeaway:'North America\'s classic "Big Four" pro leagues are the NFL, NBA, MLB, and NHL', svg:{ type:'focus_card', label:'How Sport Works in America' } },
+      { id:'us02', topic:'us_sport_culture', difficulty:'easy', type:'mcq', badge:'School vs Club Sport', prompt:'In Switzerland and Europe, kids mostly play competitive sport for LOCAL TOWN CLUBS. Where do most American teenagers play their main competitive sports?', options:['High School & College (NCAA) teams', 'Only pro leagues from age 12 up', 'Only at the Summer Olympic Games', 'US schools have no sports teams'], answer:0, tip:'In the US, Friday-night High School games and College (NCAA) stadiums can pack 100,000 fans—schools ARE the main pathway to pro sport!', takeaway:'unlike Europe\'s local club system, competitive youth sport in the US is built heavily around High School and College (NCAA) teams', svg:null },
       { id:'us03', topic:'us_sport_culture', difficulty:'easy', type:'mcq', badge:'Big Championships', prompt:'What is the famous championship game of the NFL (American Football) called—watched by over 100 million people every February?', options:['The Super Bowl', 'The World Series', 'The Stanley Cup', 'The Champions League Final'], answer:0, tip:'The Super Bowl is the NFL\'s single-game championship (complete with a giant halftime concert!), while Baseball\'s final is the World Series.', takeaway:'the Super Bowl is the NFL\'s single-game championship, while the World Series is MLB\'s championship', svg:null },
       { id:'us04', topic:'us_sport_culture', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Look at the 2 League Systems diagram. Does Panel 2 (a single closed league with NO teams moving up or down divisions) represent how major US pro leagues work?', options:['Yes — Panel 2 is the closed US league system', 'No — US leagues relegate bottom teams every year'], answer:0, tip:'Panel 1 = European open pyramid (promotion & relegation); Panel 2 = American closed franchise system (no relegation)!', takeaway:'major US pro leagues use a closed system with no promotion or relegation, unlike Europe\'s open football pyramid', svg:{ type:'league_models' } },
-      { id:'us05', topic:'us_sport_culture', difficulty:'medium', type:'mcq', badge:'The Draft System', prompt:'Since US leagues don\'t relegate the last-place team, how does THE DRAFT help struggling teams become competitive again?', options:['The team that finishes LAST gets the FIRST pick of the best young college/rookie players!', 'The team that wins the title gets ALL the best rookies', 'The last-place team is deleted forever', 'Players choose their team by rolling dice'], answer:0, tip:'Giving the worst team the #1 Draft pick (or best lottery odds) is designed to create "parity"—so almost any team can rebuild into a champion!', takeaway:'in the US Draft system, lower-finishing teams pick first among incoming young talent to keep leagues balanced', svg:{ type:'league_models' } },
-      { id:'us06', topic:'us_sport_culture', difficulty:'medium', type:'mcq', badge:'Playoffs vs League Table', prompt:'In European football (like the Premier League), finishing 1st in the regular-season table wins the title. How do US leagues like the NBA, NFL, MLB, and NHL crown their champion?', options:['The top teams qualify for a post-season knockout tournament called the PLAYOFFS', 'The team with the nicest stadium wins', 'Whoever scores the first goal of the season wins', 'They flip a coin in June'], answer:0, tip:'The regular season is just to qualify—then the Playoffs (like the NBA Finals or NFL Playoffs) create huge "win-or-go-home" drama!', takeaway:'US pro leagues crown their champion through a post-season Playoffs tournament rather than regular-season standings alone', svg:null },
-      { id:'us07', topic:'us_sport_culture', difficulty:'medium', type:'mcq', badge:'Salary Cap', prompt:'Why do leagues like the NFL, NBA, and NHL use a "SALARY CAP" (a strict limit on how much money a team can spend on player wages)?', options:['Stops the richest big-city teams from buying every superstar, keeping small-city teams competitive', 'Forces players to play for free', 'Bans teams from having coaches', 'Makes tickets cost $1 million'], answer:0, tip:'Combined with the Draft, the Salary Cap helps smaller cities (like Green Bay or Oklahoma City) compete fairly with New York and Los Angeles!', takeaway:'a salary cap limits total team payroll so wealthy big-city franchises cannot simply buy every superstar', svg:null },
+      { id:'us05', topic:'us_sport_culture', difficulty:'medium', type:'mcq', badge:'The Draft System', prompt:'Since US leagues don\'t relegate the last-place team, how does THE DRAFT help struggling teams become competitive again?', options:['Last-place team picks top rookies first', 'Title winner gets all the best rookies', 'Last-place team is deleted forever', 'Players pick teams by rolling dice'], answer:0, tip:'Giving the worst team the #1 Draft pick (or best lottery odds) is designed to create "parity"—so almost any team can rebuild into a champion!', takeaway:'in the US Draft system, lower-finishing teams pick first among incoming young talent to keep leagues balanced', svg:{ type:'league_models' } },
+      { id:'us06', topic:'us_sport_culture', difficulty:'medium', type:'mcq', badge:'Playoffs vs League Table', prompt:'In European football (like the Premier League), finishing 1st in the regular-season table wins the title. How do US leagues like the NBA, NFL, MLB, and NHL crown their champion?', options:['Post-season knockout Playoffs', 'Team with the nicest stadium', 'First goal of the regular season', 'They flip a coin every June'], answer:0, tip:'The regular season is just to qualify—then the Playoffs (like the NBA Finals or NFL Playoffs) create huge "win-or-go-home" drama!', takeaway:'US pro leagues crown their champion through a post-season Playoffs tournament rather than regular-season standings alone', svg:null },
+      { id:'us07', topic:'us_sport_culture', difficulty:'medium', type:'mcq', badge:'Salary Cap', prompt:'Why do leagues like the NFL, NBA, and NHL use a "SALARY CAP" (a strict limit on how much money a team can spend on player wages)?', options:['Stops rich teams buying every star', 'Forces pro players to play for free', 'Bans franchises from hiring coaches', 'Makes stadium tickets cost $1 million'], answer:0, tip:'Combined with the Draft, the Salary Cap helps smaller cities (like Green Bay or Oklahoma City) compete fairly with New York and Los Angeles!', takeaway:'a salary cap limits total team payroll so wealthy big-city franchises cannot simply buy every superstar', svg:null },
       { id:'us08', topic:'us_sport_culture', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO big ways American sport differs from European football (soccer) culture.', options:['Closed franchise leagues (no relegation) + Draft & Playoffs', 'Huge High School & College (NCAA) sports system (including March Madness!)', 'American teams never wear team jerseys', 'American sports have no fans in stadiums'], answer:[0, 1], tip:'Closed leagues + Draft/Playoffs + giant College sports (like NCAA March Madness basketball!) give American sport its own unique flavour!', takeaway:'American sport stands out for closed leagues (Draft & Playoffs) and massive High School and NCAA College sports', svg:{ type:'league_models' } },
-      { id:'us09', topic:'us_sport_culture', difficulty:'hard', type:'mcq', badge:'Athletic Scholarships', prompt:'Why do thousands of talented young athletes from Europe (including Switzerland!) dream of playing NCAA College Sport in the USA?', options:['US universities can award athletic scholarships (paying tuition) while you earn a university degree & train like a pro', 'College athletes never attend any classes', 'Every college player automatically wins an Olympic gold', 'Universities are free for everyone in the US'], answer:0, tip:'US college tuition is expensive, so athletic scholarships let student-athletes combine top-level facilities with a university degree!', takeaway:'US universities can offer athletic scholarships that help cover tuition while student-athletes train and earn a degree', svg:null },
-      { id:'us10', topic:'us_sport_culture', difficulty:'hard', type:'mcq', badge:'Moving Cities!', prompt:'Something that almost NEVER happens in European football happens regularly in US pro sports: a team (franchise) can literally MOVE to a brand-new city! Which famous NBA team started in Minneapolis ("Land of 10,000 Lakes") before moving to California?', options:['The Los Angeles Lakers (that\'s why they\'re called the Lakers even though LA has few lakes!)', 'The Boston Celtics', 'The Chicago Bulls', 'The New York Knicks'], answer:0, tip:'The Los Angeles Lakers kept their name from Minneapolis ("Land of 10,000 Lakes")—and the Utah Jazz kept their name after moving from New Orleans!', takeaway:'US pro teams are franchises that can relocate cities—which is why the Los Angeles Lakers kept their name from Minneapolis', svg:null },
-      { id:'us11', topic:'us_sport_culture', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about how sport works in America is FALSE?', options:['If an NFL or NBA team finishes in last place, it gets relegated down to a lower division next season', 'US pro leagues are closed franchise leagues with no promotion or relegation', 'The NCAA runs huge American college sports tournaments like March Madness', 'The Draft and Salary Cap are designed to keep US leagues competitive and balanced'], answer:0, tip:'No relegation! Finishing last in the NFL or NBA keeps you right in the top league—and actually rewards you with a top Draft pick!', takeaway:'NFL and NBA teams are never relegated for finishing last; instead, they receive top picks in the Draft', svg:{ type:'league_models' } },
+      { id:'us09', topic:'us_sport_culture', difficulty:'hard', type:'mcq', badge:'Athletic Scholarships', prompt:'Why do thousands of talented young athletes from Europe (including Switzerland!) dream of playing NCAA College Sport in the USA?', options:['Athletic scholarships + degree & training', 'College athletes never attend classes', 'Every player wins an Olympic medal', 'US universities are free for everyone'], answer:0, tip:'US college tuition is expensive, so NCAA athletic scholarships can help pay tuition while student-athletes earn a university degree and train like pros!', takeaway:'US universities can offer athletic scholarships that help cover tuition while student-athletes train and earn a degree', svg:null },
+      { id:'us10', topic:'us_sport_culture', difficulty:'hard', type:'mcq', badge:'Moving Cities!', prompt:'Something that almost NEVER happens in European football happens regularly in US pro sports: a team (franchise) can literally MOVE to a brand-new city! Which famous NBA team started in Minneapolis ("Land of 10,000 Lakes") before moving to California?', options:['The Los Angeles Lakers', 'The Boston Celtics', 'The Chicago Bulls', 'The New York Knicks'], answer:0, tip:'The Los Angeles Lakers kept their name from Minneapolis ("Land of 10,000 Lakes") even though LA has few lakes—and the Utah Jazz kept their name after moving from New Orleans!', takeaway:'US pro teams are franchises that can relocate cities—which is why the Los Angeles Lakers kept their name from Minneapolis', svg:null },
+      { id:'us11', topic:'us_sport_culture', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about how sport works in America is FALSE?', options:['Last-place NFL or NBA teams get relegated to a lower division next season', 'US pro leagues are closed franchise leagues with no promotion or relegation', 'The NCAA runs huge American college sports tournaments like March Madness', 'The Draft and Salary Cap are designed to keep US leagues competitive and balanced'], answer:0, tip:'No relegation! Finishing last in the NFL or NBA keeps you right in the top league—and actually rewards you with a top Draft pick!', takeaway:'NFL and NBA teams are never relegated for finishing last; instead, they receive top picks in the Draft', svg:{ type:'league_models' } },
       { id:'us12', topic:'us_sport_culture', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about North American sports leagues is FALSE?', options:['Only teams located inside the United States can play in the NBA, MLB, and NHL', 'Canadian cities (like Toronto, Montreal, and Vancouver) play in the NHL, NBA, or MLB', 'Major League Baseball\'s championship is called the World Series', 'Softball and Flag Football are both included in the Los Angeles 2028 Olympics'], answer:0, tip:'Canada is a huge part of North American leagues—Toronto has the Raptors (NBA), Blue Jays (MLB), and Maple Leafs (NHL)!', takeaway:'Canadian franchises compete alongside US teams in the NBA, MLB, and NHL, and both Softball and Flag Football feature at LA 2028', svg:null }
     ];
 
@@ -878,90 +878,131 @@
       if (!spec || !spec.type) return '';
 
       if (spec.type === 'diamond_zones') {
-        // Top-down Softball/Kickball diamond: 1 = 1st Base (right), 2 = 2nd Base (top), 3 = Home Plate (bottom)
-        return `<svg viewBox="0 0 280 168" class="w-full max-w-[270px] h-auto" aria-label="Softball and Kickball Diamond Bases">
-          <rect x="14" y="10" width="252" height="148" rx="14" fill="#DCFCE7" stroke="#004587" stroke-width="2.5"/>
-          <!-- Foul lines -->
-          <line x1="140" y1="138" x2="246" y2="32" stroke="#FFFFFF" stroke-width="2.5"/>
-          <line x1="140" y1="138" x2="34" y2="32" stroke="#FFFFFF" stroke-width="2.5"/>
-          <!-- Infield diamond -->
-          <polygon points="140,38 196,88 140,138 84,88" fill="#FEF3C7" stroke="#D97706" stroke-width="2.2"/>
-          <!-- Pitcher circle -->
-          <circle cx="140" cy="88" r="10" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
-          <!-- 3rd base square -->
-          <rect x="78" y="82" width="12" height="12" fill="#FFFFFF" stroke="#004587" stroke-width="1.8"/>
-          <!-- Counter-clockwise direction hint arrow (Home -> 1st) -->
-          <path d="M 156 126 L 182 102" stroke="#1EB9DC" stroke-width="3" stroke-linecap="round"/>
-          <!-- Numbered badges: 1 = 1st Base, 2 = 2nd Base, 3 = Home Plate -->
-          <circle cx="198" cy="88" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="198" y="93" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <circle cx="140" cy="36" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="140" y="41" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
-          <circle cx="140" cy="138" r="13" fill="#FBBA07" stroke="#004587" stroke-width="2.5"/>
-          <text x="140" y="143" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        // Aesthetic top-down Softball/Kickball diamond:
+        // Home Plate = H (bottom pentagon), 1 = 1st Base (right), 2 = 2nd Base (top), 3 = 3rd Base (left)
+        // Zero direction arrow so sb01 (which base do you run to FIRST?) has zero visual spoiler!
+        return `<svg viewBox="0 0 320 184" class="w-full max-w-[310px] h-auto" aria-label="Softball and Kickball Diamond Bases">
+          <!-- Outfield Grass -->
+          <rect x="12" y="10" width="296" height="164" rx="16" fill="#DCFCE7" stroke="#004587" stroke-width="2.5"/>
+          <!-- Outfield Dirt Arc -->
+          <path d="M 52 92 A 108 108 0 0 1 268 92 L 160 156 Z" fill="#FDE68A" opacity="0.55"/>
+          <!-- Chalk Foul Lines -->
+          <line x1="160" y1="150" x2="288" y2="26" stroke="#FFFFFF" stroke-width="2.6"/>
+          <line x1="160" y1="150" x2="32" y2="26" stroke="#FFFFFF" stroke-width="2.6"/>
+          <!-- Infield Grass Diamond -->
+          <polygon points="160,38 224,94 160,150 96,94" fill="#BBF7D0" stroke="#D97706" stroke-width="2.4"/>
+          <!-- Pitcher's Circle & Rubber -->
+          <circle cx="160" cy="94" r="13" fill="#FDE68A" stroke="#D97706" stroke-width="1.8"/>
+          <rect x="154" y="92.5" width="12" height="3" rx="1" fill="#FFFFFF" stroke="#004587" stroke-width="0.8"/>
+
+          <!-- Home Plate (Classic Pentagon + H) -->
+          <polygon points="148,142 172,142 172,153 160,163 148,153" fill="#FBBA07" stroke="#004587" stroke-width="2.4" stroke-linejoin="round"/>
+          <text x="160" y="155" text-anchor="middle" fill="#004587" font-weight="800" font-size="11.5">H</text>
+
+          <!-- 3 Identically Styled Spoiler-Free Base Badges: 1 = 1st Base, 2 = 2nd Base, 3 = 3rd Base -->
+          <!-- Spot 1: 1st Base (Right) -->
+          <circle cx="225" cy="96" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="224" cy="94" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="224" y="99" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
+          <!-- Spot 2: 2nd Base (Top) -->
+          <circle cx="161" cy="40" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="160" cy="38" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="160" y="43" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
+          <!-- Spot 3: 3rd Base (Left) -->
+          <circle cx="97" cy="96" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="96" cy="94" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="96" y="99" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'flag_routes') {
-        // Offensive Flag Football half-field: Line of scrimmage at bottom, 3 numbered routes: 1 = Slant (diagonal inside), 2 = Out (sideline break), 3 = Go/Streak (deep straight)
-        return `<svg viewBox="0 0 320 156" class="w-full max-w-[310px] h-auto" aria-label="Three Flag Football Passing Routes">
-          <rect x="14" y="10" width="292" height="136" rx="14" fill="#DCFCE7" stroke="#004587" stroke-width="2.5"/>
-          <!-- Line of scrimmage -->
-          <line x1="22" y1="116" x2="298" y2="116" stroke="#1EB9DC" stroke-width="3" stroke-dasharray="6 4"/>
-          <!-- QB dot behind line -->
-          <circle cx="160" cy="131" r="7" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
+        // Aesthetic Offensive Flag Football half-field:
+        // End zone band at top, yard lines, dashed blue Line of Scrimmage, QB behind line,
+        // 3 numbered routes: 1 = Slant (diagonal inside), 2 = Out (sideline break), 3 = Go/Streak (deep straight)
+        return `<svg viewBox="0 0 340 168" class="w-full max-w-[330px] h-auto" aria-label="Three Flag Football Passing Routes">
+          <rect x="12" y="10" width="316" height="148" rx="14" fill="#DCFCE7" stroke="#004587" stroke-width="2.5"/>
+          <!-- End Zone Band -->
+          <rect x="13" y="11" width="314" height="20" rx="12" fill="#004587" opacity="0.12"/>
+          <line x1="14" y1="31" x2="326" y2="31" stroke="#004587" stroke-width="1.6" opacity="0.4"/>
+          <!-- Subtle Yard Lines -->
+          <line x1="20" y1="62" x2="320" y2="62" stroke="#FFFFFF" stroke-width="1.5" opacity="0.75"/>
+          <line x1="20" y1="92" x2="320" y2="92" stroke="#FFFFFF" stroke-width="1.5" opacity="0.75"/>
+          <!-- Line of Scrimmage -->
+          <line x1="20" y1="122" x2="320" y2="122" stroke="#1EB9DC" stroke-width="3.2" stroke-dasharray="6 4"/>
+          <!-- Center & QB behind line -->
+          <circle cx="170" cy="122" r="5.5" fill="#004587"/>
+          <circle cx="170" cy="141" r="8" fill="#FBBA07" stroke="#004587" stroke-width="2.2"/>
+          <text x="170" y="144.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="8.5">QB</text>
+
           <!-- Route 1: Left receiver runs Slant (up then sharp diagonal inside) -->
-          <circle cx="62" cy="116" r="6" fill="#004587"/>
-          <path d="M 62 110 L 62 84 L 128 52" fill="none" stroke="#E73037" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="128" cy="48" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
-          <text x="128" y="52" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11.5">1</text>
+          <circle cx="58" cy="122" r="6" fill="#004587"/>
+          <path d="M 58 115 L 58 88 L 128 54" fill="none" stroke="#E73037" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="136" cy="50" r="13" fill="#004587" opacity="0.14"/>
+          <circle cx="135" cy="48" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="135" y="52.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">1</text>
 
           <!-- Route 2: Right slot runs Out (up then sharp break to right sideline) -->
-          <circle cx="212" cy="116" r="6" fill="#004587"/>
-          <path d="M 212 110 L 212 72 L 266 72" fill="none" stroke="#004587" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="272" cy="72" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
-          <text x="272" y="76" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11.5">2</text>
+          <circle cx="226" cy="122" r="6" fill="#004587"/>
+          <path d="M 226 115 L 226 78 L 278 78" fill="none" stroke="#004587" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="292" cy="80" r="13" fill="#004587" opacity="0.14"/>
+          <circle cx="291" cy="78" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="291" y="82.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">2</text>
 
           <!-- Route 3: Far-right receiver runs Go/Streak (straight deep) -->
-          <circle cx="274" cy="116" r="6" fill="#004587"/>
-          <path d="M 274 110 L 274 36" fill="none" stroke="#10B981" stroke-width="3.5" stroke-linecap="round"/>
-          <circle cx="274" cy="28" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
-          <text x="274" y="32" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11.5">3</text>
+          <circle cx="294" cy="122" r="6" fill="#004587"/>
+          <path d="M 294 115 L 294 42" fill="none" stroke="#10B981" stroke-width="3.4" stroke-linecap="round"/>
+          <circle cx="295" cy="30" r="13" fill="#004587" opacity="0.14"/>
+          <circle cx="294" cy="28" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="294" y="32.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">3</text>
         </svg>`;
       }
 
       if (spec.type === 'league_models') {
-        // 2-panel spoiler-free comparison: 1 = Open Pyramid (3 tiers + up/down arrows), 2 = Closed Single-Tier League Box (no relegation)
-        return `<svg viewBox="0 0 340 136" class="w-full max-w-[330px] h-auto" aria-label="Open Pyramid vs Closed Franchise League">
-          <!-- Panel 1: European Open Pyramid -->
-          <rect x="14" y="12" width="148" height="112" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <circle cx="34" cy="30" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
-          <text x="34" y="34" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">1</text>
-          <!-- 3 pyramid tiers -->
-          <rect x="66" y="24" width="52" height="20" rx="5" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
-          <rect x="52" y="56" width="80" height="20" rx="5" fill="#DBEAFE" stroke="#004587" stroke-width="1.8"/>
-          <rect x="38" y="88" width="108" height="20" rx="5" fill="#F1F5F9" stroke="#004587" stroke-width="1.8"/>
-          <!-- Up/down arrows -->
-          <path d="M 80 54 L 80 46 M 104 46 L 104 54 M 80 86 L 80 78 M 104 78 L 104 86" stroke="#E73037" stroke-width="2.5" stroke-linecap="round"/>
+        // Aesthetic 2-panel comparison: 1 = Open Pyramid (3 tiers + up/down arrows), 2 = Closed Single-Tier Franchise Box
+        return `<svg viewBox="0 0 360 144" class="w-full max-w-[350px] h-auto" aria-label="Open Pyramid vs Closed Franchise League">
+          <!-- Panel 1: Open Pyramid -->
+          <rect x="13" y="12" width="160" height="120" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="12" y="10" width="160" height="120" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <circle cx="32" cy="29" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="32" y="33.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="11.5">1</text>
+          <!-- 3 Pyramid Tiers -->
+          <rect x="68" y="24" width="56" height="21" rx="5" fill="#FBBA07" stroke="#004587" stroke-width="1.8"/>
+          <rect x="52" y="60" width="88" height="21" rx="5" fill="#DBEAFE" stroke="#004587" stroke-width="1.8"/>
+          <rect x="36" y="96" width="120" height="21" rx="5" fill="#F1F5F9" stroke="#004587" stroke-width="1.8"/>
+          <!-- Promotion (green up) & Relegation (red down) arrows -->
+          <path d="M 84 57 L 84 48 M 80 51 L 84 47 L 88 51" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 108 47 L 108 56 M 104 53 L 108 57 L 112 53" fill="none" stroke="#E73037" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 84 93 L 84 84 M 80 87 L 84 83 L 88 87" fill="none" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M 108 83 L 108 92 M 104 89 L 108 93 L 112 89" fill="none" stroke="#E73037" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
 
-          <!-- Panel 2: Closed US Franchise League -->
-          <rect x="178" y="12" width="148" height="112" rx="14" fill="#EFF6FF" stroke="#004587" stroke-width="2.5"/>
-          <circle cx="198" cy="30" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
-          <text x="198" y="34" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">2</text>
-          <!-- Single closed league box with team dots -->
-          <rect x="198" y="48" width="108" height="58" rx="10" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
-          <circle cx="220" cy="68" r="7" fill="#004587"/><circle cx="252" cy="68" r="7" fill="#E73037"/><circle cx="284" cy="68" r="7" fill="#1EB9DC"/>
-          <circle cx="220" cy="90" r="7" fill="#10B981"/><circle cx="252" cy="90" r="7" fill="#FBBA07"/><circle cx="284" cy="90" r="7" fill="#6366F1"/>
+          <!-- Panel 2: Closed Franchise League -->
+          <rect x="189" y="12" width="160" height="120" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="188" y="10" width="160" height="120" rx="14" fill="#EFF6FF" stroke="#004587" stroke-width="2.4"/>
+          <circle cx="208" cy="29" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="208" y="33.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="11.5">2</text>
+          <!-- Single Closed Box with 6 Franchise Dots -->
+          <rect x="208" y="50" width="120" height="64" rx="11" fill="#FFFFFF" stroke="#004587" stroke-width="3.2"/>
+          <circle cx="234" cy="70" r="7.5" fill="#004587"/><circle cx="268" cy="70" r="7.5" fill="#E73037"/><circle cx="302" cy="70" r="7.5" fill="#1EB9DC"/>
+          <circle cx="234" cy="94" r="7.5" fill="#10B981"/><circle cx="268" cy="94" r="7.5" fill="#FBBA07"/><circle cx="302" cy="94" r="7.5" fill="#6366F1"/>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'US Games'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏈</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'US Games'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • SPORTS NORD-AMÉRICAINS' : 'MIDDLE SCHOOL PE • US GAMES';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'US Games'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector American Football Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <ellipse cx="48" cy="39" rx="13" ry="8" transform="rotate(-25 48 39)" fill="#B45309" stroke="#FBBA07" stroke-width="1.8"/>
+          <line x1="42" y1="42" x2="54" y2="36" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+          <line x1="45" y1="38.5" x2="46.5" y2="41.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+          <line x1="49" y1="36.5" x2="50.5" y2="39.5" stroke="#FFFFFF" stroke-width="1.3" stroke-linecap="round"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="13.5">${spec.label || 'US Games'}</text>
         </svg>`;
       }
 
@@ -1177,7 +1218,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1239,7 +1280,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1342,7 +1383,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🏈 Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = fr ? 'Sports Nord-Américains' : 'US Games';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1363,11 +1404,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1403,6 +1441,13 @@
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1473,9 +1518,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1595,7 +1640,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1702,54 +1747,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2127,6 +2185,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2158,12 +2262,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2171,25 +2270,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour ton journal itslearning.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (itslearning)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2202,19 +2284,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
