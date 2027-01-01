@@ -209,7 +209,7 @@
               Basic Exercise Physiology
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,13 +426,13 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -484,7 +484,7 @@
         <!-- Clear Instruction Banner -->
         <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
           <span class="text-xl shrink-0">🎯</span>
-          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
         </div>
 
         <!-- 1. Gated Student Name Box (Starts EMPTY) -->
@@ -574,14 +574,14 @@
           ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
           <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
   <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
       <!-- Compact CDL Header Bar -->
@@ -664,7 +664,7 @@
           </div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
             <li>• <strong>Muscles only PULL (never push):</strong> They work in <strong>antagonistic pairs</strong>—while one contracts, its partner relaxes (<strong>biceps &amp; triceps</strong> at the elbow; <strong>quadriceps &amp; hamstrings</strong> at the knee).</li>
-            <li>• <strong>Key Muscles:</strong> <strong>Quads</strong> (front thigh) straighten the knee; <strong>Hamstrings</strong> (back thigh) bend it; <strong>Calves &amp; Glutes</strong> power sprinting and jumping; <strong>Abs/Core</strong> stabilize your torso.</li>
+            <li>• <strong>Key Muscles:</strong> <strong>Quads</strong> (front thigh) straighten the knee; <strong>Hamstrings</strong> (back thigh) bend it; <strong>Calves &amp; Glutes</strong> power sprinting and jumping; <strong>Abs/Core</strong> stabilise your torso.</li>
             <li>• <strong>Skeleton's Job:</strong> Bones protect vital organs (skull = brain, ribcage = heart &amp; lungs), support posture, and act as levers.</li>
           </ul>
         </div>
@@ -727,7 +727,7 @@
           </div>
           <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
             <li>• <strong>Warm-Up First:</strong> Light jog + <strong>dynamic stretches</strong> (lunges, leg swings) raise HR and warm muscles so they stretch smoothly.</li>
-            <li>• <strong>Cool-Down After:</strong> Gentle walking + <strong>static stretches</strong> (15–30s) lower HR, prevent blood pooling/dizziness, and clear waste.</li>
+            <li>• <strong>Cool-Down After:</strong> Gentle walking + <strong>static stretches</strong> (15–30s) lower HR, prevent blood pooling/dizziness, and clear acidic by-products.</li>
             <li>• <strong>Rest &amp; Sleep:</strong> Muscles actually repair and grow stronger <strong>during rest and sleep</strong>—not mid-game!</li>
           </ul>
         </div>
@@ -822,88 +822,74 @@
 
   <script>
     // =========================================================================
-    // 1. 60 MIDDLE SCHOOL PE FOOTBALL QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
+    // 1. 60 MIDDLE SCHOOL PE BASIC EXERCISE PHYSIOLOGY QUESTIONS (12 PER LENS: 4 EASY, 4 MED, 4 HARD)
     // =========================================================================
     const QUESTIONS = [
       // ===================== 1. MUSCLES & BONES (4E, 4M, 4H) =====================
-      { id:'mb01', topic:'muscles_bones', difficulty:'easy', type:'mcq', badge:'Muscle Map', prompt:'Look at the body diagram. Which major muscle group is located at Marker 1 on the FRONT of the upper thigh?', options:['Quadriceps','Hamstrings','Calves','Triceps'], answer:0, tip:'Your quadriceps (quads) sit on the front of your upper thigh and straighten your knee when you kick or jump.', takeaway:'the quadriceps are on the front of the upper thigh and straighten the knee', svg:{ type:'body_muscles' } },
-      { id:'mb02', topic:'muscles_bones', difficulty:'easy', type:'mcq', badge:'Muscle Map', prompt:'Look at the body diagram. Which muscle group is located at Marker 2 on the BACK of the upper thigh?', options:['Hamstrings','Quadriceps','Abdominals','Biceps'], answer:0, tip:'Your hamstrings sit on the back of your upper thigh and bend your knee when you run.', takeaway:'the hamstrings are on the back of the upper thigh and bend the knee', svg:{ type:'body_muscles' } },
-      { id:'mb03', topic:'muscles_bones', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Can a skeletal muscle PUSH a bone, or can muscles ONLY PULL on bones?', options:['Muscles can ONLY pull','Muscles push and pull'], answer:0, tip:'Muscles can only contract and pull—never push! That is why they work in pairs on opposite sides of a joint.', takeaway:'skeletal muscles can only pull on bones and never push', svg:null },
-      { id:'mb04', topic:'muscles_bones', difficulty:'easy', type:'mcq', badge:'Skeleton Jobs', prompt:'Which part of your skeleton acts like a protective cage around your heart and lungs?', options:['The ribcage','The kneecap','The ankle bones','The finger bones'], answer:0, tip:'Your ribcage shields your heart and lungs from knocks and collisions during PE sports.', takeaway:'the ribcage protects the heart and lungs from impact during sport', svg:null },
-
-      { id:'mb05', topic:'muscles_bones', difficulty:'medium', type:'mcq', badge:'Muscle Map', prompt:'Look at the body diagram. Which muscle group at Marker 3 stabilizes your torso during planks and twisting moves?', options:['Abdominals (Core)','Calves','Hamstrings','Biceps'], answer:0, tip:'Your core/abdominals wrap around your mid-torso to keep your spine steady and transfer power.', takeaway:'the abdominals (core) stabilize the torso during planks and twisting movements', svg:{ type:'body_muscles' } },
-      { id:'mb06', topic:'muscles_bones', difficulty:'medium', type:'mcq', badge:'Muscle Pairs', prompt:'When you bend your elbow to curl a ball up, your BICEPS contracts. Which partner muscle on the back of your arm relaxes?', options:['Triceps','Quadriceps','Calves','Glutes'], answer:0, tip:'Biceps (front of upper arm) and triceps (back of upper arm) form an antagonistic pair at the elbow.', takeaway:'the biceps and triceps work together as an antagonistic pair at the elbow', svg:null },
-      { id:'mb07', topic:'muscles_bones', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO main jobs of your SKELETON (bones) during sport and everyday life.', options:['Protects vital organs','Acts as levers for muscles','Pumps oxygen into blood','Digests your school lunch'], answer:[0,1], tip:'Bones protect organs like the brain and heart, support your posture, and give muscles levers to pull on!', takeaway:'bones protect vital organs and act as levers for muscles to pull on', svg:null },
-      { id:'mb08', topic:'muscles_bones', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO major lower-body muscles that power sprinting and vertical jumping.', options:['Calves','Glutes','Biceps','Triceps'], answer:[0,1], tip:'Your glutes drive your hips forward and your calves push off the ground for explosive speed and jump height!', takeaway:'the glutes and calves provide explosive power for sprinting and jumping', svg:null },
-
-      { id:'mb09', topic:'muscles_bones', difficulty:'hard', type:'mcq', badge:'Antagonistic Pairs', prompt:'Why MUST muscles work in antagonistic pairs (like quads & hamstrings) across a joint?', options:['One pulls to bend, one pulls to straighten','One pushes while the other sleeps','To stop bones from growing','So both muscles pull at once'], answer:0, tip:'Because muscles can only pull, you need one muscle to bend a joint and its partner on the opposite side to straighten it!', takeaway:'muscles work in antagonistic pairs because one pulls to bend and the other pulls to straighten', svg:{ type:'body_muscles' } },
-      { id:'mb10', topic:'muscles_bones', difficulty:'hard', type:'mcq', badge:'Joint Movement', prompt:'When you straighten your arm to pass a basketball, which muscle contracts and which one relaxes?', options:['Triceps contracts, biceps relaxes','Biceps contracts, triceps relaxes','Both muscles relax together','Quadriceps contracts, calves relax'], answer:0, tip:'To straighten (extend) your elbow, the triceps on the back of your arm pulls while the biceps relaxes!', takeaway:'straightening the elbow makes the triceps contract while the biceps relaxes', svg:null },
-      { id:'mb11', topic:'muscles_bones', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about how muscles and bones work is FALSE?', options:['Muscles push bones back into place','Muscles work in antagonistic pairs','Bones protect organs like the brain','Quads sit on the front of the thigh'], answer:0, tip:'Muscles NEVER push! They only pull—the opposite partner muscle pulls the bone back into place.', takeaway:'muscles never push bones back into place; the partner muscle pulls them back', svg:null },
-      { id:'mb12', topic:'muscles_bones', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which muscle-to-location match is INCORRECT?', options:['Hamstrings — front of the upper thigh','Quadriceps — front of the upper thigh','Calves — back of the lower leg','Triceps — back of the upper arm'], answer:0, tip:'Hamstrings are on the BACK of your upper thigh—quadriceps are on the front!', takeaway:'the hamstrings are on the back of the upper thigh, not the front', svg:{ type:'body_muscles' } },
-
+      { id:'mb01', topic:'muscles_bones', difficulty:'easy', type:'mcq', badge:'Muscle Map', prompt:'Look at the body diagram. Which major muscle group is located at Marker 1 on the FRONT of the upper thigh?', options:['Quadriceps', 'Hamstrings', 'Calves', 'Triceps'], answer:0, tip:'Your quadriceps (quads) sit on the front of your upper thigh and straighten your knee when you kick or jump.', takeaway:'the quadriceps are on the front of the upper thigh and straighten the knee', svg:{ type:'body_muscles' } },
+      { id:'mb02', topic:'muscles_bones', difficulty:'easy', type:'mcq', badge:'Muscle Map', prompt:'Look at the body diagram. Which muscle group is located at Marker 2 on the BACK of the upper thigh?', options:['Hamstrings', 'Quadriceps', 'Abdominals', 'Biceps'], answer:0, tip:'Your hamstrings sit on the back of your upper thigh and bend your knee when you run.', takeaway:'the hamstrings are on the back of the upper thigh and bend the knee', svg:{ type:'body_muscles' } },
+      { id:'mb03', topic:'muscles_bones', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Can a skeletal muscle PUSH a bone, or can muscles ONLY PULL on bones?', options:['Muscles can ONLY pull', 'Muscles push and pull'], answer:0, tip:'Muscles can only contract and pull—never push! That is why they work in pairs on opposite sides of a joint.', takeaway:'skeletal muscles can only pull on bones and never push', svg:null },
+      { id:'mb04', topic:'muscles_bones', difficulty:'easy', type:'mcq', badge:'Skeleton Jobs', prompt:'Which part of your skeleton acts like a protective cage around your heart and lungs?', options:['The ribcage', 'The kneecap', 'The ankle bones', 'The finger bones'], answer:0, tip:'Your ribcage shields your heart and lungs from knocks and collisions during PE sports.', takeaway:'the ribcage protects the heart and lungs from impact during sport', svg:null },
+      { id:'mb05', topic:'muscles_bones', difficulty:'medium', type:'mcq', badge:'Muscle Map', prompt:'Look at the body diagram. Which muscle group at Marker 3 stabilises your torso during planks and twisting moves?', options:['Abdominals (Core)', 'Calves', 'Hamstrings', 'Biceps'], answer:0, tip:'Your core/abdominals wrap around your mid-torso to keep your spine steady and transfer power.', takeaway:'the abdominals (core) stabilise the torso during planks and twisting movements', svg:{ type:'body_muscles' } },
+      { id:'mb06', topic:'muscles_bones', difficulty:'medium', type:'mcq', badge:'Muscle Pairs', prompt:'When you bend your elbow to curl a ball up, your BICEPS contracts. Which partner muscle on the back of your arm relaxes?', options:['Triceps', 'Quadriceps', 'Calves', 'Glutes'], answer:0, tip:'Biceps (front of upper arm) and triceps (back of upper arm) form an antagonistic pair at the elbow.', takeaway:'the biceps and triceps work together as an antagonistic pair at the elbow', svg:null },
+      { id:'mb07', topic:'muscles_bones', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO main jobs of your SKELETON (bones) during sport and everyday life.', options:['Protects vital organs', 'Acts as levers for muscles', 'Pumps oxygen into blood', 'Digests your school lunch'], answer:[0, 1], tip:'Bones protect organs like the brain and heart, support your posture, and give muscles levers to pull on!', takeaway:'bones protect vital organs and act as levers for muscles to pull on', svg:null },
+      { id:'mb08', topic:'muscles_bones', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO major lower-body muscles that power sprinting and vertical jumping.', options:['Calves', 'Glutes', 'Biceps', 'Triceps'], answer:[0, 1], tip:'Your glutes drive your hips forward and your calves push off the ground for explosive speed and jump height!', takeaway:'the glutes and calves provide explosive power for sprinting and jumping', svg:null },
+      { id:'mb09', topic:'muscles_bones', difficulty:'hard', type:'mcq', badge:'Antagonistic Pairs', prompt:'Why MUST muscles work in antagonistic pairs (like quads & hamstrings) across a joint?', options:['One pulls to bend, one pulls to straighten', 'One pushes while the other sleeps', 'To stop bones from growing', 'So both muscles pull at once'], answer:0, tip:'Because muscles can only pull, you need one muscle to bend a joint and its partner on the opposite side to straighten it!', takeaway:'muscles work in antagonistic pairs because one pulls to bend and the other pulls to straighten', svg:{ type:'body_muscles' } },
+      { id:'mb10', topic:'muscles_bones', difficulty:'hard', type:'mcq', badge:'Joint Movement', prompt:'When you straighten your arm to pass a basketball, which muscle contracts and which one relaxes?', options:['Triceps contracts, biceps relaxes', 'Biceps contracts, triceps relaxes', 'Both muscles relax together', 'Quadriceps contracts, calves relax'], answer:0, tip:'To straighten (extend) your elbow, the triceps on the back of your arm pulls while the biceps relaxes!', takeaway:'straightening the elbow makes the triceps contract while the biceps relaxes', svg:null },
+      { id:'mb11', topic:'muscles_bones', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about how muscles and bones work is FALSE?', options:['Muscles push bones back into place', 'Muscles work in antagonistic pairs', 'Bones protect organs like the brain', 'Quads sit on the front of the thigh'], answer:0, tip:'Muscles NEVER push! They only pull—the opposite partner muscle pulls the bone back into place.', takeaway:'muscles never push bones back into place; the partner muscle pulls them back', svg:null },
+      { id:'mb12', topic:'muscles_bones', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which muscle-to-location match is INCORRECT?', options:['Hamstrings — front of the upper thigh', 'Quadriceps — front of the upper thigh', 'Calves — back of the lower leg', 'Triceps — back of the upper arm'], answer:0, tip:'Hamstrings are on the BACK of your upper thigh—quadriceps are on the front!', takeaway:'the hamstrings are on the back of the upper thigh, not the front', svg:{ type:'body_muscles' } },
       // ===================== 2. HEART, LUNGS & OXYGEN (4E, 4M, 4H) =====================
-      { id:'hl01', topic:'heart_lungs', difficulty:'easy', type:'mcq', badge:'Exercise Response', prompt:'Why do your HEART RATE and BREATHING RATE speed up as soon as you start running in PE?', options:['Clear rising CO₂ & deliver fresh O₂','To cool your shoes down','To stop blood from moving','To make you feel sleepy'], answer:0, tip:'Working muscles produce extra carbon dioxide (CO₂), which triggers your lungs to breathe faster to blow it out while your heart pumps fresh oxygen!', takeaway:'heart rate and breathing rate rise during PE to clear rising CO₂ and deliver fresh O₂', svg:{ type:'hr_curve' } },
-      { id:'hl02', topic:'heart_lungs', difficulty:'easy', type:'mcq', badge:'Heart Rate Graph', prompt:'Look at the Heart Rate graph. Which numbered point shows your body at REST before exercise begins?', options:['Point 1 — low flat resting line','Point 2 — high active plateau','Point 3 — sloping down after play','None of the points on the graph'], answer:0, tip:'Point 1 is your resting heart rate—low and steady before you start moving!', takeaway:'resting heart rate is a low, steady line before exercise begins', svg:{ type:'hr_curve' } },
-      { id:'hl03', topic:'heart_lungs', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When you check your pulse at your wrist or neck, should you use TWO FINGERS or your THUMB?', options:['Two fingers (index & middle)','Your thumb'], answer:0, tip:'Your thumb has its own tiny pulse that can confuse your count—always use your index and middle fingers!', takeaway:'you should check your pulse with two fingers, never your thumb', svg:null },
-      { id:'hl04', topic:'heart_lungs', difficulty:'easy', type:'mcq', badge:'Waste Gas', prompt:'You breathe IN oxygen for your working muscles. Which waste gas do your lungs breathe OUT?', options:['Carbon dioxide (CO₂)','Pure liquid water','Solid lactic acid','Nitrogen gas only'], answer:0, tip:'Your blood carries waste carbon dioxide back from your muscles to your lungs so you can breathe it out.', takeaway:'your lungs breathe in oxygen and breathe out waste carbon dioxide', svg:null },
-
-      { id:'hl05', topic:'heart_lungs', difficulty:'medium', type:'mcq', badge:'Pulse Points', prompt:'What are the two easiest places on your body to feel your PULSE during a PE lesson?', options:['Radial (wrist) & Carotid (neck)','Kneecap & top of the shoulder','Tip of the nose & elbow','Heel of the foot & ribcage'], answer:0, tip:'The radial artery (thumb-side of your wrist) and carotid artery (side of your neck) are the easiest pulse points!', takeaway:'the radial (wrist) and carotid (neck) arteries are the easiest places to check your pulse', svg:null },
-      { id:'hl06', topic:'heart_lungs', difficulty:'medium', type:'mcq', badge:'Oxygen Pathway', prompt:'What is the correct pathway OXYGEN takes to reach your leg muscles during a game?', options:['Lungs → Blood → Working muscles','Stomach → Bones → Lungs','Muscles → Skin → Heart','Ears → Blood → Lungs'], answer:0, tip:'You breathe oxygen into your lungs, it enters your bloodstream, and your heart pumps it straight to working muscles!', takeaway:'oxygen travels from the lungs into the blood and then to working muscles', svg:null },
-      { id:'hl07', topic:'heart_lungs', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that happen to your breathing when you start playing an intense PE match.', options:['Breathing rate gets faster','Breaths become deeper','Breathing stops completely','Lungs shrink in size'], answer:[0,1], tip:'You breathe both faster AND deeper so your lungs can blow out extra CO₂ and pull in plenty of fresh O₂ per minute!', takeaway:'during intense exercise, your breathing becomes both faster and deeper to clear CO₂ and pull in O₂', svg:null },
-      { id:'hl08', topic:'heart_lungs', difficulty:'medium', type:'mcq', badge:'Heart Rate Graph', prompt:'Look at the Heart Rate graph. Which numbered zone represents your heart working hard during an ACTIVE PE match?', options:['Point 2 — high active plateau','Point 1 — low resting line','Point 3 — cooling down to rest','Below the time axis'], answer:0, tip:'Point 2 shows your elevated working heart rate while you are actively running and competing!', takeaway:'your heart rate rises to a high working plateau during active exercise', svg:{ type:'hr_curve' } },
-
-      { id:'hl09', topic:'heart_lungs', difficulty:'hard', type:'mcq', badge:'Heart Fitness', prompt:'Why does a fit endurance athlete usually have a LOWER resting heart rate than an inactive person?', options:['Stronger heart pumps more per beat','Their heart is much smaller','Their muscles do not need oxygen','Their blood stops flowing at rest'], answer:0, tip:'Regular exercise makes the heart muscle stronger, so it pumps more blood with every single beat—needing fewer beats at rest!', takeaway:'a lower resting heart rate means a stronger heart that pumps more blood per beat', svg:null },
-      { id:'hl10', topic:'heart_lungs', difficulty:'hard', type:'mcq', badge:'Heart Rate Graph', prompt:'Look at the Heart Rate graph. A fitter athlete\'s heart rate drops faster during Point 3 (Recovery). What does fast recovery show?', options:['Good cardiovascular fitness','Poor warm-up habits','Weak leg muscles','Not trying during the game'], answer:0, tip:'How quickly your heart rate returns toward rest at Point 3 is one of the best real-world signs of cardiovascular fitness!', takeaway:'a faster heart rate drop during recovery is a sign of good cardiovascular fitness', svg:{ type:'hr_curve' } },
-      { id:'hl11', topic:'heart_lungs', difficulty:'hard', type:'mcq', badge:'Breathing Trigger', prompt:'Plot twist! What is the main chemical trigger that tells your brain to breathe faster during exercise?', options:['Rising carbon dioxide (CO₂) in blood','Running completely out of oxygen','Sweat dripping onto your forehead','Your stomach feeling empty'], answer:0, tip:'Your brain senses rising CO₂ piling up in your blood and hits the gas pedal on your lungs to blow it out!', takeaway:'rising carbon dioxide (CO₂) in the blood is the main trigger telling your brain to breathe faster', svg:null },
-      { id:'hl12', topic:'heart_lungs', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the heart and lungs during exercise is FALSE?', options:['Blood carries oxygen to the lungs','Lungs pass oxygen into the blood','Heart pumps oxygenated blood out','Lungs breathe out carbon dioxide'], answer:0, tip:'It\'s the other way around! Lungs pass oxygen INTO the blood, and blood carries waste carbon dioxide back to the lungs.', takeaway:'lungs pass oxygen into the blood, while blood brings carbon dioxide back to the lungs', svg:null },
-
+      { id:'hl01', topic:'heart_lungs', difficulty:'easy', type:'mcq', badge:'Exercise Response', prompt:'Why do your HEART RATE and BREATHING RATE speed up as soon as you start running in PE?', options:['Clear rising CO₂ & deliver fresh O₂', 'To cool your shoes down', 'To stop blood from moving', 'To make you feel sleepy'], answer:0, tip:'Working muscles produce extra carbon dioxide (CO₂), which triggers your lungs to breathe faster to blow it out while your heart pumps fresh oxygen!', takeaway:'heart rate and breathing rate rise during PE to clear rising CO₂ and deliver fresh O₂', svg:{ type:'hr_curve' } },
+      { id:'hl02', topic:'heart_lungs', difficulty:'easy', type:'mcq', badge:'Heart Rate Graph', prompt:'Look at the Heart Rate graph. Which numbered point shows your body at REST before exercise begins?', options:['Point 1 — low flat resting line', 'Point 2 — high active plateau', 'Point 3 — sloping down after play', 'None of the points on the graph'], answer:0, tip:'Point 1 is your resting heart rate—low and steady before you start moving!', takeaway:'resting heart rate is a low, steady line before exercise begins', svg:{ type:'hr_curve' } },
+      { id:'hl03', topic:'heart_lungs', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'When you check your pulse at your wrist or neck, should you use TWO FINGERS or your THUMB?', options:['Two fingers (index & middle)', 'Your thumb'], answer:0, tip:'Your thumb has its own tiny pulse that can confuse your count—always use your index and middle fingers!', takeaway:'you should check your pulse with two fingers, never your thumb', svg:null },
+      { id:'hl04', topic:'heart_lungs', difficulty:'easy', type:'mcq', badge:'Waste Gas', prompt:'You breathe IN oxygen for your working muscles. Which waste gas do your lungs breathe OUT?', options:['Carbon dioxide (CO₂)', 'Pure liquid water', 'Solid lactic acid', 'Nitrogen gas only'], answer:0, tip:'Your blood carries waste carbon dioxide back from your muscles to your lungs so you can breathe it out.', takeaway:'your lungs breathe in oxygen and breathe out waste carbon dioxide', svg:null },
+      { id:'hl05', topic:'heart_lungs', difficulty:'medium', type:'mcq', badge:'Pulse Points', prompt:'What are the two easiest places on your body to feel your PULSE during a PE lesson?', options:['Radial (wrist) & Carotid (neck)', 'Kneecap & top of the shoulder', 'Tip of the nose & elbow', 'Heel of the foot & ribcage'], answer:0, tip:'The radial artery (thumb-side of your wrist) and carotid artery (side of your neck) are the easiest pulse points!', takeaway:'the radial (wrist) and carotid (neck) arteries are the easiest places to check your pulse', svg:null },
+      { id:'hl06', topic:'heart_lungs', difficulty:'medium', type:'mcq', badge:'Oxygen Pathway', prompt:'What is the correct pathway OXYGEN takes to reach your leg muscles during a game?', options:['Lungs → Blood → Working muscles', 'Stomach → Bones → Lungs', 'Muscles → Skin → Heart', 'Ears → Blood → Lungs'], answer:0, tip:'You breathe oxygen into your lungs, it enters your bloodstream, and your heart pumps it straight to working muscles!', takeaway:'oxygen travels from the lungs into the blood and then to working muscles', svg:null },
+      { id:'hl07', topic:'heart_lungs', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO things that happen to your breathing when you start playing an intense PE match.', options:['Breathing rate gets faster', 'Breaths become deeper', 'Breathing stops completely', 'Lungs shrink in size'], answer:[0, 1], tip:'You breathe both faster AND deeper so your lungs can blow out extra CO₂ and pull in plenty of fresh O₂ per minute!', takeaway:'during intense exercise, your breathing becomes both faster and deeper to clear CO₂ and pull in O₂', svg:null },
+      { id:'hl08', topic:'heart_lungs', difficulty:'medium', type:'mcq', badge:'Heart Rate Graph', prompt:'Look at the Heart Rate graph. Which numbered zone represents your heart working hard during an ACTIVE PE match?', options:['Point 2 — high active plateau', 'Point 1 — low resting line', 'Point 3 — cooling down to rest', 'Below the time axis'], answer:0, tip:'Point 2 shows your elevated working heart rate while you are actively running and competing!', takeaway:'your heart rate rises to a high working plateau during active exercise', svg:{ type:'hr_curve' } },
+      { id:'hl09', topic:'heart_lungs', difficulty:'hard', type:'mcq', badge:'Heart Fitness', prompt:'Why does a fit endurance athlete usually have a LOWER resting heart rate than an inactive person?', options:['Stronger heart pumps more per beat', 'Their heart is much smaller', 'Their muscles do not need oxygen', 'Their blood stops flowing at rest'], answer:0, tip:'Regular exercise makes the heart muscle stronger, so it pumps more blood with every single beat—needing fewer beats at rest!', takeaway:'a lower resting heart rate means a stronger heart that pumps more blood per beat', svg:null },
+      { id:'hl10', topic:'heart_lungs', difficulty:'hard', type:'mcq', badge:'Heart Rate Graph', prompt:'Look at the Heart Rate graph. A fitter athlete\'s heart rate drops faster during Point 3 (Recovery). What does fast recovery show?', options:['Good cardiovascular fitness', 'Poor warm-up habits', 'Weak leg muscles', 'Not trying during the game'], answer:0, tip:'How quickly your heart rate returns toward rest at Point 3 is one of the best real-world signs of cardiovascular fitness!', takeaway:'a faster heart rate drop during recovery is a sign of good cardiovascular fitness', svg:{ type:'hr_curve' } },
+      { id:'hl11', topic:'heart_lungs', difficulty:'hard', type:'mcq', badge:'Breathing Trigger', prompt:'Plot twist! What is the main chemical trigger that tells your brain to breathe faster during exercise?', options:['Rising carbon dioxide (CO₂) in blood', 'Running completely out of oxygen', 'Sweat dripping onto your forehead', 'Your stomach feeling empty'], answer:0, tip:'Your brain senses rising CO₂ piling up in your blood and hits the gas pedal on your lungs to blow it out!', takeaway:'rising carbon dioxide (CO₂) in the blood is the main trigger telling your brain to breathe faster', svg:null },
+      { id:'hl12', topic:'heart_lungs', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the heart and lungs during exercise is FALSE?', options:['Blood carries oxygen to the lungs', 'Lungs pass oxygen into the blood', 'Heart pumps oxygenated blood out', 'Lungs breathe out carbon dioxide'], answer:0, tip:'It\'s the other way around! Lungs pass oxygen INTO the blood, and blood carries waste carbon dioxide back to the lungs.', takeaway:'lungs pass oxygen into the blood, while blood brings carbon dioxide back to the lungs', svg:null },
       // ===================== 3. ENERGY: LONG VS. FAST (4E, 4M, 4H) =====================
-      { id:'en01', topic:'energy', difficulty:'easy', type:'mcq', badge:'Energy Systems', prompt:'What does the word AEROBIC exercise mean in plain English?', options:['"With oxygen" — steady longer effort','"Without oxygen" — 5-second burst','Only exercising underwater','Stretching while sitting still'], answer:0, tip:'Aerobic means "with oxygen"—your heart and lungs can supply enough oxygen to keep you going steadily!', takeaway:'aerobic exercise means "with oxygen" for steady, longer efforts', svg:{ type:'effort_scale' } },
-      { id:'en02', topic:'energy', difficulty:'easy', type:'mcq', badge:'Energy Systems', prompt:'What does ANAEROBIC exercise mean in PE?', options:['"Without oxygen" — fast max burst','Jogging slowly for 30 minutes','Walking to the locker room','Holding a calm yoga pose'], answer:0, tip:'Anaerobic means "without oxygen"—your muscles make rapid energy for short, explosive bursts!', takeaway:'anaerobic exercise means "without oxygen" for short, explosive bursts', svg:{ type:'effort_scale' } },
-      { id:'en03', topic:'energy', difficulty:'easy', type:'mcq', badge:'Intensity Gauge', prompt:'Look at the Effort Gauge. Which numbered zone matches running the CdL Mile or 1500m at a steady pace?', options:['Zone 2 — 15-minute steady pace','Zone 1 — 10-second max burst','Zone 3 — gentle walk / rest','None of the zones shown'], answer:0, tip:'Zone 2 (steady, sustainable pace) is classic aerobic exercise like the CdL Mile or 1500m!', takeaway:'running the CdL Mile or 1500m at a steady pace is aerobic exercise', svg:{ type:'effort_scale' } },
-      { id:'en04', topic:'energy', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is an all-out 50-metre sprint mainly AEROBIC (steady) or ANAEROBIC (fast burst)?', options:['Anaerobic (fast burst)','Aerobic (steady)'], answer:0, tip:'A 50m sprint is too fast and explosive for oxygen delivery alone—it runs on anaerobic burst energy!', takeaway:'an all-out 50m sprint uses mainly anaerobic burst energy', svg:null },
-
-      { id:'en05', topic:'energy', difficulty:'medium', type:'mcq', badge:'Muscle Burn', prompt:'During a tough, all-out sprint, what waste product builds up in your muscles and causes that heavy, burning feeling?', options:['Lactic acid','Pure oxygen','Calcium','Water vapour'], answer:0, tip:'Working anaerobically produces lactic acid—that\'s the "burn" telling your muscles they are working at max effort!', takeaway:'lactic acid builds up during hard anaerobic bursts and causes the burning feeling in muscles', svg:null },
-      { id:'en06', topic:'energy', difficulty:'medium', type:'mcq', badge:'Intensity Gauge', prompt:'Look at the Effort Gauge. Which numbered zone represents an explosive basketball jump or floor hockey breakaway?', options:['Zone 1 — 10-second max burst','Zone 2 — 15-minute steady pace','Zone 3 — gentle walk / rest','Zone 2 and Zone 3 combined'], answer:0, tip:'Short, explosive all-out actions like jumps and breakaways sit right in Zone 1 (anaerobic)!', takeaway:'explosive jumps and breakaways use short, max-effort anaerobic energy', svg:{ type:'effort_scale' } },
-      { id:'en07', topic:'energy', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO PE activities that are mainly AEROBIC (steady, longer efforts).', options:['Running the CdL Mile','Swimming steady laps for 15 mins','A single vertical jump','Throwing a shot put once'], answer:[0,1], tip:'Anything you can keep going steadily for several minutes—like the CdL Mile or steady swimming—is aerobic!', takeaway:'the CdL Mile and steady lap swimming are mainly aerobic activities', svg:null },
-      { id:'en08', topic:'energy', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO PE activities that are mainly ANAEROBIC (short, explosive bursts).', options:['A 50m all-out sprint','A high jump take-off','A 20-minute easy jog','A 30-minute brisk walk'], answer:[0,1], tip:'Short, powerful bursts lasting just a few seconds are powered by anaerobic energy!', takeaway:'a 50m sprint and a high jump take-off are mainly anaerobic activities', svg:null },
-
-      { id:'en09', topic:'energy', difficulty:'hard', type:'mcq', badge:'Oxygen Debt', prompt:'Why do sprinters keep breathing super heavily for a minute AFTER they have already crossed the finish line?', options:['To repay oxygen debt & clear waste','Because they forgot to breathe','To make their legs heavier','Because their lungs are shrinking'], answer:0, tip:'During the sprint you worked faster than oxygen could arrive—heavy breathing afterwards repays that "oxygen debt" and clears lactic acid!', takeaway:'heavy breathing after a sprint repays oxygen debt and helps clear lactic acid', svg:null },
-      { id:'en10', topic:'energy', difficulty:'hard', type:'mcq', badge:'Team Sports', prompt:'In a 30-minute Football or Floor Hockey match, which energy system do players use?', options:['Both — aerobic jog & anaerobic bursts','Only anaerobic for 30 minutes','Only aerobic with zero sprints','Neither energy system is used'], answer:0, tip:'Team invasion games mix both! You jog around aerobically, then fire anaerobic bursts to sprint for the ball or shoot.', takeaway:'team sports like Football and Floor Hockey use both aerobic jogging and anaerobic sprints', svg:null },
-      { id:'en11', topic:'energy', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about AEROBIC exercise is FALSE?', options:['It can only last 5 to 10 seconds','It means working "with oxygen"','The CdL Mile is mainly aerobic','Your heart & lungs supply steady O₂'], answer:0, tip:'Aerobic exercise lasts minutes or even hours—5 to 10 seconds of max effort is ANAEROBIC!', takeaway:'aerobic exercise can be sustained for minutes, unlike 5-to-10-second anaerobic bursts', svg:null },
-      { id:'en12', topic:'energy', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about ANAEROBIC exercise is FALSE?', options:['It never produces any lactic acid','It powers short, explosive bursts','A 50m sprint is mainly anaerobic','It leaves you with an oxygen debt'], answer:0, tip:'Hard anaerobic bursts DO produce lactic acid—that\'s what causes the burning feeling in tired legs!', takeaway:'hard anaerobic exercise produces lactic acid and creates an oxygen debt', svg:null },
-
+      { id:'en01', topic:'energy', difficulty:'easy', type:'mcq', badge:'Energy Systems', prompt:'What does the word AEROBIC exercise mean in plain English?', options:['"With oxygen" — steady longer effort', '"Without oxygen" — 5-second burst', 'Only exercising underwater', 'Stretching while sitting still'], answer:0, tip:'Aerobic means "with oxygen"—your heart and lungs can supply enough oxygen to keep you going steadily!', takeaway:'aerobic exercise means "with oxygen" for steady, longer efforts', svg:{ type:'effort_scale' } },
+      { id:'en02', topic:'energy', difficulty:'easy', type:'mcq', badge:'Energy Systems', prompt:'What does ANAEROBIC exercise mean in PE?', options:['"Without oxygen" — fast max burst', 'Jogging slowly for 30 minutes', 'Walking to the locker room', 'Holding a calm yoga pose'], answer:0, tip:'Anaerobic means "without oxygen"—your muscles make rapid energy for short, explosive bursts!', takeaway:'anaerobic exercise means "without oxygen" for short, explosive bursts', svg:{ type:'effort_scale' } },
+      { id:'en03', topic:'energy', difficulty:'easy', type:'mcq', badge:'Intensity Gauge', prompt:'Look at the Effort Gauge. Which numbered zone matches running the CdL Mile or 1500m at a steady pace?', options:['Zone 2 — 15-minute steady pace', 'Zone 1 — 10-second max burst', 'Zone 3 — gentle walk / rest', 'None of the zones shown'], answer:0, tip:'Zone 2 (steady, sustainable pace) is classic aerobic exercise like the CdL Mile or 1500m!', takeaway:'running the CdL Mile or 1500m at a steady pace is aerobic exercise', svg:{ type:'effort_scale' } },
+      { id:'en04', topic:'energy', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Is an all-out 50-metre sprint mainly AEROBIC (steady) or ANAEROBIC (fast burst)?', options:['Anaerobic (fast burst)', 'Aerobic (steady)'], answer:0, tip:'A 50m sprint is too fast and explosive for oxygen delivery alone—it runs on anaerobic burst energy!', takeaway:'an all-out 50m sprint uses mainly anaerobic burst energy', svg:null },
+      { id:'en05', topic:'energy', difficulty:'medium', type:'mcq', badge:'Muscle Burn', prompt:'During a tough, all-out sprint, what acidic by-product builds up in your muscles and is linked to that heavy, burning feeling?', options:['Lactic acid', 'Pure oxygen', 'Calcium', 'Water vapour'], answer:0, tip:'Working hard anaerobically builds up lactic acid and muscular acidity (H⁺ ions)—that is the "burn" signalling max effort!', takeaway:'lactic acid builds up during hard anaerobic bursts and causes the burning feeling in muscles', svg:null },
+      { id:'en06', topic:'energy', difficulty:'medium', type:'mcq', badge:'Intensity Gauge', prompt:'Look at the Effort Gauge. Which numbered zone represents an explosive basketball jump or floor hockey breakaway?', options:['Zone 1 — 10-second max burst', 'Zone 2 — 15-minute steady pace', 'Zone 3 — gentle walk / rest', 'Zone 2 and Zone 3 combined'], answer:0, tip:'Short, explosive all-out actions like jumps and breakaways sit right in Zone 1 (anaerobic)!', takeaway:'explosive jumps and breakaways use short, max-effort anaerobic energy', svg:{ type:'effort_scale' } },
+      { id:'en07', topic:'energy', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO PE activities that are mainly AEROBIC (steady, longer efforts).', options:['Running the CdL Mile', 'Swimming steady laps for 15 mins', 'A single vertical jump', 'Throwing a shot put once'], answer:[0, 1], tip:'Anything you can keep going steadily for several minutes—like the CdL Mile or steady swimming—is aerobic!', takeaway:'the CdL Mile and steady lap swimming are mainly aerobic activities', svg:null },
+      { id:'en08', topic:'energy', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO PE activities that are mainly ANAEROBIC (short, explosive bursts).', options:['A 50m all-out sprint', 'A high jump take-off', 'A 20-minute easy jog', 'A 30-minute brisk walk'], answer:[0, 1], tip:'Short, powerful bursts lasting just a few seconds are powered by anaerobic energy!', takeaway:'a 50m sprint and a high jump take-off are mainly anaerobic activities', svg:null },
+      { id:'en09', topic:'energy', difficulty:'hard', type:'mcq', badge:'Oxygen Debt', prompt:'Why do sprinters keep breathing super heavily for a minute AFTER they have already crossed the finish line?', options:['To repay oxygen debt & clear by-products', 'Because they forgot to breathe', 'To make their legs heavier', 'Because their lungs are shrinking'], answer:0, tip:'During the sprint you worked faster than oxygen could arrive—heavy breathing afterwards repays that "oxygen debt" and clears acidic by-products!', takeaway:'heavy breathing after a sprint repays oxygen debt and helps clear lactic acid', svg:null },
+      { id:'en10', topic:'energy', difficulty:'hard', type:'mcq', badge:'Team Sports', prompt:'In a 30-minute Football or Floor Hockey match, which energy system do players use?', options:['Both — aerobic jog & anaerobic bursts', 'Only anaerobic for 30 minutes', 'Only aerobic with zero sprints', 'Neither energy system is used'], answer:0, tip:'Team invasion games mix both! You jog around aerobically, then fire anaerobic bursts to sprint for the ball or shoot.', takeaway:'team sports like Football and Floor Hockey use both aerobic jogging and anaerobic sprints', svg:null },
+      { id:'en11', topic:'energy', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about AEROBIC exercise is FALSE?', options:['It can only last 5 to 10 seconds', 'It means working "with oxygen"', 'The CdL Mile is mainly aerobic', 'Your heart & lungs supply steady O₂'], answer:0, tip:'Aerobic exercise lasts minutes or even hours—5 to 10 seconds of max effort is ANAEROBIC!', takeaway:'aerobic exercise can be sustained for minutes, unlike 5-to-10-second anaerobic bursts', svg:null },
+      { id:'en12', topic:'energy', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about ANAEROBIC exercise is FALSE?', options:['It never produces any lactic acid', 'It powers short, explosive bursts', 'A 50m sprint is mainly anaerobic', 'It leaves you with an oxygen debt'], answer:0, tip:'Hard anaerobic bursts DO produce lactic acid and muscular acidity—causing that heavy, burning feeling in tired legs!', takeaway:'hard anaerobic exercise produces lactic acid and creates an oxygen debt', svg:null },
       // ===================== 4. WARM-UP, COOL-DOWN & RECOVERY (4E, 4M, 4H) =====================
-      { id:'wr01', topic:'warmup_recovery', difficulty:'easy', type:'mcq', badge:'Warm-Up Purpose', prompt:'Why do PE teachers always start lessons with a light jog and warm-up before playing full-speed games?', options:['Raises heart rate & warms muscles','Makes you tired before the match','Cools your muscles down to ice','Replaces the need to drink water'], answer:0, tip:'Warming up raises your heart rate gradually and warms your muscles so they stretch smoothly and resist injury!', takeaway:'a warm-up gradually raises heart rate and warms muscles to reduce injury risk', svg:{ type:'focus_card', label:'Warm-Up & Recovery' } },
-      { id:'wr02', topic:'warmup_recovery', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Before a fast PE sport, should you do DYNAMIC (moving) stretches or long STATIC (sitting still) stretches?', options:['Dynamic (moving) stretches','Long static stretches'], answer:0, tip:'Dynamic stretches (like leg swings, high knees, and walking lunges) keep your muscles warm and ready to explode!', takeaway:'dynamic (moving) stretches are best during a warm-up before PE', svg:null },
-      { id:'wr03', topic:'warmup_recovery', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after a tough run, is it better to walk gently for a cool-down or collapse straight onto the floor?', options:['Walk gently to cool down','Collapse straight on floor'], answer:0, tip:'Walking gently lets your heart rate come down smoothly and stops blood from pooling in your legs!', takeaway:'walking gently after intense exercise helps your heart rate recover safely', svg:null },
-      { id:'wr04', topic:'warmup_recovery', difficulty:'easy', type:'mcq', badge:'Recovery', prompt:'When do your muscles actually repair themselves and grow STRONGER after exercise?', options:['During rest and sleep afterwards','Only during the first 10 seconds','Only while you are sprinting','Never — muscles cannot adapt'], answer:0, tip:'Training challenges your muscles, and rest + good sleep is when your body rebuilds them stronger!', takeaway:'muscles repair and grow stronger during rest and sleep after exercise', svg:null },
-
-      { id:'wr05', topic:'warmup_recovery', difficulty:'medium', type:'mcq', badge:'Stretching Types', prompt:'When are STATIC stretches (holding a stretch still for 15–30 seconds) most useful in PE?', options:['During the cool-down after play','Before you even leave the bench','Right in the middle of a sprint','Instead of drinking water'], answer:0, tip:'When your muscles are super warm at the end of a lesson, static stretching safely improves flexibility and relaxes them!', takeaway:'static stretches are best saved for the cool-down when muscles are warm', svg:null },
-      { id:'wr06', topic:'warmup_recovery', difficulty:'medium', type:'mcq', badge:'Cool-Down Science', prompt:'Why can stopping DEAD STILL right after a hard race sometimes make you feel lightheaded or dizzy?', options:['Blood pools in your leg veins','Your heart stops beating forever','Your lungs run out of air','Your bones soften suddenly'], answer:0, tip:'Gentle walking keeps your leg muscles pumping blood back up to your heart and brain—preventing dizziness!', takeaway:'cooling down gently prevents blood pooling in the legs and stops dizziness', svg:{ type:'hr_curve' } },
-      { id:'wr07', topic:'warmup_recovery', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great examples of DYNAMIC stretches for a PE warm-up.', options:['Walking lunges','Controlled leg swings','Sitting still touching toes for 60s','Lying flat on a mat with eyes shut'], answer:[0,1], tip:'Walking lunges, arm circles, and leg swings move your joints through full range while keeping your heart rate up!', takeaway:'walking lunges and controlled leg swings are great dynamic warm-up stretches', svg:null },
-      { id:'wr08', topic:'warmup_recovery', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO benefits of doing a proper COOL-DOWN at the end of PE.', options:['Gradually lowers heart rate','Helps clear lactic acid waste','Makes you sprint even faster now','Guarantees zero sweat tomorrow'], answer:[0,1], tip:'A cool-down brings your heart rate back toward rest and helps flush out lactic acid so you feel less stiff!', takeaway:'cooling down lowers heart rate gradually and helps clear lactic acid', svg:null },
-
-      { id:'wr09', topic:'warmup_recovery', difficulty:'hard', type:'mcq', badge:'Warm Muscles', prompt:'Think of a cold rubber band vs. a warm rubber band. Why are WARM muscles less likely to tear or strain?', options:['Warm muscles are more stretchy','Cold muscles are too strong','Warm muscles turn into bone','Cold muscles have too much oxygen'], answer:0, tip:'Just like a warm rubber band, warm muscles have better elasticity and stretch smoothly instead of snapping!', takeaway:'warm muscles are more elastic and less likely to strain or tear', svg:null },
-      { id:'wr10', topic:'warmup_recovery', difficulty:'hard', type:'mcq', badge:'Overtraining', prompt:'If a middle school athlete trains hard every single day with zero rest days and poor sleep, what is most likely to happen?', options:['Fatigue, soreness & higher injury risk','Instant Olympic gold medal','Zero need to ever warm up','Muscles double in size overnight'], answer:0, tip:'Without rest days and sleep, your body cannot repair properly—leading to tiredness and overuse injuries!', takeaway:'skipping rest and sleep leads to fatigue and a higher risk of injury', svg:null },
-      { id:'wr11', topic:'warmup_recovery', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about a good PE WARM-UP is FALSE?', options:['Start with an all-out 100% sprint','Gradually raise your heart rate','Include dynamic moving stretches','Finish with sport-specific drills'], answer:0, tip:'Never start cold with an all-out sprint! Ease in gently with light jogging before building up speed.', takeaway:'you should never start a warm-up cold with an all-out 100% sprint', svg:null },
-      { id:'wr12', topic:'warmup_recovery', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about RECOVERY is FALSE?', options:['Muscles only grow during the game','Sleep is essential for muscle repair','Cool-downs help prevent dizziness','Static stretching fits the cool-down'], answer:0, tip:'Exercise gives the signal, but your muscles actually rebuild and grow stronger during rest and sleep!', takeaway:'muscles rebuild and grow stronger during rest and sleep, not during the game itself', svg:null },
-
+      { id:'wr01', topic:'warmup_recovery', difficulty:'easy', type:'mcq', badge:'Warm-Up Purpose', prompt:'Why do PE teachers always start lessons with a light jog and warm-up before playing full-speed games?', options:['Raises heart rate & warms muscles', 'Makes you tired before the match', 'Cools your muscles down to ice', 'Replaces the need to drink water'], answer:0, tip:'Warming up raises your heart rate gradually and warms your muscles so they stretch smoothly and resist injury!', takeaway:'a warm-up gradually raises heart rate and warms muscles to reduce injury risk', svg:{ type:'focus_card', label:'Warm-Up & Recovery' } },
+      { id:'wr02', topic:'warmup_recovery', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Before a fast PE sport, should you do DYNAMIC (moving) stretches or long STATIC (sitting still) stretches?', options:['Dynamic (moving) stretches', 'Long static stretches'], answer:0, tip:'Dynamic stretches (like leg swings, high knees, and walking lunges) keep your muscles warm and ready to explode!', takeaway:'dynamic (moving) stretches are best during a warm-up before PE', svg:null },
+      { id:'wr03', topic:'warmup_recovery', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Right after a tough run, is it better to walk gently for a cool-down or collapse straight onto the floor?', options:['Walk gently to cool down', 'Collapse straight on floor'], answer:0, tip:'Walking gently lets your heart rate come down smoothly and stops blood from pooling in your legs!', takeaway:'walking gently after intense exercise helps your heart rate recover safely', svg:null },
+      { id:'wr04', topic:'warmup_recovery', difficulty:'easy', type:'mcq', badge:'Recovery', prompt:'When do your muscles actually repair themselves and grow STRONGER after exercise?', options:['During rest and sleep afterwards', 'Only during the first 10 seconds', 'Only while you are sprinting', 'Never — muscles cannot adapt'], answer:0, tip:'Training challenges your muscles, and rest + good sleep is when your body rebuilds them stronger!', takeaway:'muscles repair and grow stronger during rest and sleep after exercise', svg:null },
+      { id:'wr05', topic:'warmup_recovery', difficulty:'medium', type:'mcq', badge:'Stretching Types', prompt:'When are STATIC stretches (holding a stretch still for 15–30 seconds) most useful in PE?', options:['During the cool-down after play', 'Before you even leave the bench', 'Right in the middle of a sprint', 'Instead of drinking water'], answer:0, tip:'When your muscles are super warm at the end of a lesson, static stretching safely improves flexibility and relaxes them!', takeaway:'static stretches are best saved for the cool-down when muscles are warm', svg:null },
+      { id:'wr06', topic:'warmup_recovery', difficulty:'medium', type:'mcq', badge:'Cool-Down Science', prompt:'Why can stopping DEAD STILL right after a hard race sometimes make you feel lightheaded or dizzy?', options:['Blood pools in your leg veins', 'Your heart stops beating forever', 'Your lungs run out of air', 'Your bones soften suddenly'], answer:0, tip:'Gentle walking keeps your leg muscles pumping blood back up to your heart and brain—preventing dizziness!', takeaway:'cooling down gently prevents blood pooling in the legs and stops dizziness', svg:{ type:'hr_curve' } },
+      { id:'wr07', topic:'warmup_recovery', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO great examples of DYNAMIC stretches for a PE warm-up.', options:['Walking lunges', 'Controlled leg swings', 'Sitting still touching toes for 60s', 'Lying flat on a mat with eyes shut'], answer:[0, 1], tip:'Walking lunges, arm circles, and leg swings move your joints through full range while keeping your heart rate up!', takeaway:'walking lunges and controlled leg swings are great dynamic warm-up stretches', svg:null },
+      { id:'wr08', topic:'warmup_recovery', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO benefits of doing a proper COOL-DOWN at the end of PE.', options:['Gradually lowers heart rate', 'Helps clear acidic by-products', 'Makes you sprint even faster now', 'Guarantees zero sweat tomorrow'], answer:[0, 1], tip:'A cool-down brings your heart rate back toward rest and helps clear acidic by-products so you feel less stiff!', takeaway:'cooling down lowers heart rate gradually and helps clear lactic acid', svg:null },
+      { id:'wr09', topic:'warmup_recovery', difficulty:'hard', type:'mcq', badge:'Warm Muscles', prompt:'Think of a cold rubber band vs. a warm rubber band. Why are WARM muscles less likely to tear or strain?', options:['Warm muscles are more stretchy', 'Cold muscles are too strong', 'Warm muscles turn into bone', 'Cold muscles have too much oxygen'], answer:0, tip:'Just like a warm rubber band, warm muscles have better elasticity and stretch smoothly instead of snapping!', takeaway:'warm muscles are more elastic and less likely to strain or tear', svg:null },
+      { id:'wr10', topic:'warmup_recovery', difficulty:'hard', type:'mcq', badge:'Overtraining', prompt:'If a middle school athlete trains hard every single day with zero rest days and poor sleep, what is most likely to happen?', options:['Fatigue, soreness & higher injury risk', 'Instant Olympic gold medal', 'Zero need to ever warm up', 'Muscles double in size overnight'], answer:0, tip:'Without rest days and sleep, your body cannot repair properly—leading to tiredness and overuse injuries!', takeaway:'skipping rest and sleep leads to fatigue and a higher risk of injury', svg:null },
+      { id:'wr11', topic:'warmup_recovery', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about a good PE WARM-UP is FALSE?', options:['Start with an all-out 100% sprint', 'Gradually raise your heart rate', 'Include dynamic moving stretches', 'Finish with sport-specific drills'], answer:0, tip:'Never start cold with an all-out sprint! Ease in gently with light jogging before building up speed.', takeaway:'you should never start a warm-up cold with an all-out 100% sprint', svg:null },
+      { id:'wr12', topic:'warmup_recovery', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about RECOVERY is FALSE?', options:['Muscles only grow during the game', 'Sleep is essential for muscle repair', 'Cool-downs help prevent dizziness', 'Static stretching fits the cool-down'], answer:0, tip:'Exercise gives the signal, but your muscles actually rebuild and grow stronger during rest and sleep!', takeaway:'muscles rebuild and grow stronger during rest and sleep, not during the game itself', svg:null },
       // ===================== 5. SPORT LINKS & BODY MYTHS (4E, 4M, 4H) =====================
-      { id:'lm01', topic:'links_myths', difficulty:'easy', type:'mcq', badge:'PE Sport Link', prompt:'When you swing your leg forward to kick a football, which muscle at Marker 1 straightens your knee to power the kick?', options:['Quadriceps','Biceps','Abdominals','Triceps'], answer:0, tip:'Your quadriceps on the front of your thigh straighten your knee powerfully when striking a football!', takeaway:'the quadriceps straighten the knee to power a football kick', svg:{ type:'body_muscles' } },
-      { id:'lm02', topic:'links_myths', difficulty:'easy', type:'mcq', badge:'PE Sport Link', prompt:'When you hold a steady PLANK during the Panthers Fitness Challenge, which muscle area at Marker 3 works hardest?', options:['Abdominals (Core)','Calves','Hamstrings','Biceps'], answer:0, tip:'Your core/abdominals brace tight to stop your hips from sagging during a plank!', takeaway:'holding a Panthers Fitness Challenge plank works the abdominals (core) hardest', svg:{ type:'body_muscles' } },
-      { id:'lm03', topic:'links_myths', difficulty:'easy', type:'binary', badge:'Myth Buster', prompt:'BODY MYTH CHECK: "No pain, no gain — you should always push through sharp joint pain." TRUE or FALSE?', options:['False — sharp pain warns you','True — ignore all pain'], answer:0, tip:'Myth busted! Mild muscle tiredness is normal, but sharp pain is your body\'s alarm bell telling you to stop.', takeaway:'sharp pain is a warning sign of injury, busting the "no pain, no gain" myth', svg:{ type:'focus_card', label:'Sport Links & Myths' } },
-      { id:'lm04', topic:'links_myths', difficulty:'easy', type:'binary', badge:'Myth Buster', prompt:'BODY MYTH CHECK: "If you stop exercising, your muscle literally turns into fat." TRUE or FALSE?', options:['False — completely different','True — muscle melts to fat'], answer:0, tip:'Myth busted! Muscle and fat are two totally different types of tissue—one can NEVER turn into the other!', takeaway:'muscle cannot turn into fat because they are two completely different tissues', svg:null },
-
-      { id:'lm05', topic:'links_myths', difficulty:'medium', type:'mcq', badge:'PE Sport Link', prompt:'When you leap up for a volleyball spike or basketball rebound, which TWO lower-leg/thigh muscles work together to launch you?', options:['Quadriceps & Calves','Biceps & Triceps','Abdominals & Neck','Forearms & Fingers'], answer:0, tip:'Your quads straighten your knees while your calves push off your toes for maximum jump height!', takeaway:'jumping in volleyball and basketball is powered by the quadriceps and calves', svg:null },
-      { id:'lm06', topic:'links_myths', difficulty:'medium', type:'mcq', badge:'Myth Buster', prompt:'Someone says: "You\'re sweating so much, you must be really unfit!" Why is that a MYTH?', options:['Fit athletes often sweat early to cool','Fit people never sweat at all','Sweat is made of muscle fibre','Sweating means you have no oxygen'], answer:0, tip:'Sweating is your body\'s built-in air conditioner! Fit athletes often start sweating sooner to keep cool efficiently.', takeaway:'sweating is your body\'s cooling system and does not mean you are unfit', svg:null },
-      { id:'lm07', topic:'links_myths', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Exercise Physiology links directly to your SCHOOL SCIENCE lessons.', options:['Oxygen & carbon dioxide gas exchange','Muscles pulling bones like levers','Memorising football World Cup dates','Designing team jersey logos'], answer:[0,1], tip:'Respiration (gas exchange) and biomechanical levers are pure Biology and Physics in action on the pitch!', takeaway:'exercise physiology connects PE to Science through gas exchange and bone levers', svg:null },
-      { id:'lm08', topic:'links_myths', difficulty:'medium', type:'mcq', badge:'PE Sport Link', prompt:'When you pace yourself smoothly through the CdL Mile, which energy system is doing the main work?', options:['Aerobic ("with oxygen")','Anaerobic (10s max burst)','Static stretching only','Holding your breath'], answer:0, tip:'The CdL Mile lasts several minutes—classic steady aerobic endurance!', takeaway:'pacing the CdL Mile relies mainly on the aerobic energy system', svg:{ type:'effort_scale' } },
-
-      { id:'lm09', topic:'links_myths', difficulty:'hard', type:'mcq', badge:'Myth Buster', prompt:'Why is holding long, cold STATIC stretches right BEFORE a 100m sprint actually a bad idea?', options:['Can temporarily reduce sprint power','Makes you run twice as fast','Warms your heart up too much','Increases your oxygen debt'], answer:0, tip:'Long static stretches before sprinting can slightly relax the muscle\'s "spring"—use dynamic warm-ups instead!', takeaway:'long static stretches before a sprint can temporarily reduce explosive power', svg:null },
-      { id:'lm10', topic:'links_myths', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'You count 20 heartbeats in 15 seconds at your radial pulse. What is your heart rate in BEATS PER MINUTE (Maths)?', options:['80 beats per minute','60 beats per minute','100 beats per minute','40 beats per minute'], answer:0, tip:'There are four 15-second blocks in a minute: 20 × 4 = 80 beats per minute (bpm)!', takeaway:'multiplying a 15-second pulse count by 4 gives your heart rate in beats per minute', svg:null },
-      { id:'lm11', topic:'links_myths', difficulty:'hard', type:'mcq', badge:'Weird Body Fact', prompt:'When your body burns fat for energy, where does MOST of the lost weight (over 80%) actually leave your body?', options:['Breathed out through mouth/nose as CO₂','Melts away purely as sweat','Turns directly into muscle fibre','Disappears completely inside bones'], answer:0, tip:'Wild but true! Over 80% of burned fat leaves your body as CO₂ when you breathe out—your lungs are your body\'s main exhaust pipe!', takeaway:'over 80% of burned fat leaves your body through your mouth and nose as CO₂ when you breathe out', svg:null },
-      { id:'lm12', topic:'links_myths', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which PE sport-to-physiology link is INCORRECT?', options:['50m sprint — purely aerobic pace','CdL Mile — mainly aerobic endurance','Panthers plank — core/abdominals','Football kick — quadriceps power'], answer:0, tip:'A 50m all-out sprint is classic ANAEROBIC burst power—not a steady aerobic pace!', takeaway:'a 50m sprint is anaerobic burst power, whereas the CdL Mile is mainly aerobic', svg:null }
+      { id:'lm01', topic:'links_myths', difficulty:'easy', type:'mcq', badge:'PE Sport Link', prompt:'When you swing your leg forward to kick a football, which muscle at Marker 1 straightens your knee to power the kick?', options:['Quadriceps', 'Biceps', 'Abdominals', 'Triceps'], answer:0, tip:'Your quadriceps on the front of your thigh straighten your knee powerfully when striking a football!', takeaway:'the quadriceps straighten the knee to power a football kick', svg:{ type:'body_muscles' } },
+      { id:'lm02', topic:'links_myths', difficulty:'easy', type:'mcq', badge:'PE Sport Link', prompt:'When you hold a steady PLANK during the Panthers Fitness Challenge, which muscle area at Marker 3 works hardest?', options:['Abdominals (Core)', 'Calves', 'Hamstrings', 'Biceps'], answer:0, tip:'Your core/abdominals brace tight to stop your hips from sagging during a plank!', takeaway:'holding a Panthers Fitness Challenge plank works the abdominals (core) hardest', svg:{ type:'body_muscles' } },
+      { id:'lm03', topic:'links_myths', difficulty:'easy', type:'binary', badge:'Myth Buster', prompt:'BODY MYTH CHECK: "No pain, no gain — you should always push through sharp joint pain." TRUE or FALSE?', options:['False — sharp pain warns you', 'True — ignore all pain'], answer:0, tip:'Myth busted! Mild muscle tiredness is normal, but sharp pain is your body\'s alarm bell telling you to stop.', takeaway:'sharp pain is a warning sign of injury, busting the "no pain, no gain" myth', svg:{ type:'focus_card', label:'Sport Links & Myths' } },
+      { id:'lm04', topic:'links_myths', difficulty:'easy', type:'binary', badge:'Myth Buster', prompt:'BODY MYTH CHECK: "If you stop exercising, your muscle literally turns into fat." TRUE or FALSE?', options:['False — completely different', 'True — muscle melts to fat'], answer:0, tip:'Myth busted! Muscle and fat are two totally different types of tissue—one can NEVER turn into the other!', takeaway:'muscle cannot turn into fat because they are two completely different tissues', svg:null },
+      { id:'lm05', topic:'links_myths', difficulty:'medium', type:'mcq', badge:'PE Sport Link', prompt:'When you leap up for a volleyball spike or basketball rebound, which TWO lower-leg/thigh muscles work together to launch you?', options:['Quadriceps & Calves', 'Biceps & Triceps', 'Abdominals & Neck', 'Forearms & Fingers'], answer:0, tip:'Your quads straighten your knees while your calves push off your toes for maximum jump height!', takeaway:'jumping in volleyball and basketball is powered by the quadriceps and calves', svg:null },
+      { id:'lm06', topic:'links_myths', difficulty:'medium', type:'mcq', badge:'Myth Buster', prompt:'Someone says: "You\'re sweating so much, you must be really unfit!" Why is that a MYTH?', options:['Fit athletes often sweat early to cool', 'Fit people never sweat at all', 'Sweat is made of muscle fibre', 'Sweating means you have no oxygen'], answer:0, tip:'Sweating is your body\'s built-in air conditioner! Fit athletes often start sweating sooner to keep cool efficiently.', takeaway:'sweating is your body\'s cooling system and does not mean you are unfit', svg:null },
+      { id:'lm07', topic:'links_myths', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways Exercise Physiology links directly to your SCHOOL SCIENCE lessons.', options:['Oxygen & carbon dioxide gas exchange', 'Muscles pulling bones like levers', 'Memorising football World Cup dates', 'Designing team jersey logos'], answer:[0, 1], tip:'Respiration (gas exchange) and biomechanical levers are pure Biology and Physics in action on the pitch!', takeaway:'exercise physiology connects PE to Science through gas exchange and bone levers', svg:null },
+      { id:'lm08', topic:'links_myths', difficulty:'medium', type:'mcq', badge:'PE Sport Link', prompt:'When you pace yourself smoothly through the CdL Mile, which energy system is doing the main work?', options:['Aerobic ("with oxygen")', 'Anaerobic (10s max burst)', 'Static stretching only', 'Holding your breath'], answer:0, tip:'The CdL Mile lasts several minutes—classic steady aerobic endurance!', takeaway:'pacing the CdL Mile relies mainly on the aerobic energy system', svg:{ type:'effort_scale' } },
+      { id:'lm09', topic:'links_myths', difficulty:'hard', type:'mcq', badge:'Myth Buster', prompt:'Why is holding long, cold STATIC stretches right BEFORE a 100m sprint actually a bad idea?', options:['Can temporarily reduce sprint power', 'Makes you run twice as fast', 'Warms your heart up too much', 'Increases your oxygen debt'], answer:0, tip:'Long static stretches before sprinting can slightly relax the muscle\'s "spring"—use dynamic warm-ups instead!', takeaway:'long static stretches before a sprint can temporarily reduce explosive power', svg:null },
+      { id:'lm10', topic:'links_myths', difficulty:'hard', type:'mcq', badge:'Maths Link', prompt:'You count 20 heartbeats in 15 seconds at your radial pulse. What is your heart rate in BEATS PER MINUTE (Maths)?', options:['80 beats per minute', '60 beats per minute', '100 beats per minute', '40 beats per minute'], answer:0, tip:'There are four 15-second blocks in a minute: 20 × 4 = 80 beats per minute (bpm)!', takeaway:'multiplying a 15-second pulse count by 4 gives your heart rate in beats per minute', svg:null },
+      { id:'lm11', topic:'links_myths', difficulty:'hard', type:'mcq', badge:'Weird Body Fact', prompt:'When your body burns fat for energy, where does MOST of the lost weight (over 80%) actually leave your body?', options:['Breathed out through mouth/nose as CO₂', 'Melts away purely as sweat', 'Turns directly into muscle fibre', 'Disappears completely inside bones'], answer:0, tip:'Wild but true! Over 80% of burned fat leaves your body as CO₂ when you breathe out—your lungs are your body\'s main exhaust pipe!', takeaway:'over 80% of burned fat leaves your body through your mouth and nose as CO₂ when you breathe out', svg:null },
+      { id:'lm12', topic:'links_myths', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which PE sport-to-physiology link is INCORRECT?', options:['50m sprint — purely aerobic pace', 'CdL Mile — mainly aerobic endurance', 'Panthers plank — core/abdominals', 'Football kick — quadriceps power'], answer:0, tip:'A 50m all-out sprint is classic ANAEROBIC burst power—not a steady aerobic pace!', takeaway:'a 50m sprint is anaerobic burst power, whereas the CdL Mile is mainly aerobic', svg:null }
     ];
 
     // =========================================================================
@@ -923,98 +909,115 @@
       if (!spec || !spec.type) return '';
 
       if (spec.type === 'body_muscles') {
+        // Aesthetic side-view runner silhouette with 3 identically styled spoiler-free badges:
+        // 1 = Front of Upper Thigh (Quads), 2 = Back of Upper Thigh (Hamstrings), 3 = Mid-Torso (Core/Abs)
         return `<svg viewBox="0 0 320 195" class="w-full max-w-[310px] h-auto" aria-label="Side-View Runner Muscle Zones Diagram">
-          <!-- Side-View Runner Silhouette Facing Right -->
+          <rect x="8" y="6" width="304" height="183" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
           <!-- Head -->
           <circle cx="164" cy="24" r="13" fill="#CBD5E1" stroke="#004587" stroke-width="2.5"/>
           <!-- Torso (side profile leaning slightly forward) -->
           <path d="M 150 40 L 174 42 L 166 98 L 144 96 Z" fill="#E2E8F0" stroke="#004587" stroke-width="2.5" stroke-linejoin="round"/>
           <!-- Arm (side stride) -->
           <path d="M 158 52 L 138 74 L 154 84" fill="none" stroke="#004587" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Back/Trailing Leg (for natural side-view depth) -->
+          <!-- Back/Trailing Leg -->
           <path d="M 152 96 L 130 132 L 106 164" fill="none" stroke="#94A3B8" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M 152 96 L 130 132 L 106 164" fill="none" stroke="#004587" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Front/Lead Leg (clearly showing FRONT vs BACK of upper thigh) -->
+          <!-- Front/Lead Leg -->
           <path d="M 158 96 L 182 134 L 172 178" fill="none" stroke="#CBD5E1" stroke-width="19" stroke-linecap="round" stroke-linejoin="round"/>
           <path d="M 158 96 L 182 134 L 172 178" fill="none" stroke="#004587" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Highlighted Zones (No text labels) -->
-          <!-- Zone 1: FRONT of upper thigh (Quads) -->
-          <ellipse cx="177" cy="112" rx="5.5" ry="13" transform="rotate(-32 177 112)" fill="#1EB9DC" opacity="0.8"/>
-          <!-- Zone 2: BACK of upper thigh (Hamstrings) -->
-          <ellipse cx="163" cy="120" rx="5.5" ry="13" transform="rotate(-32 163 120)" fill="#FBBA07" opacity="0.85"/>
-          <!-- Zone 3: Mid-torso stomach area (Core/Abs) -->
-          <rect x="159" y="64" width="11" height="22" rx="4" fill="#EF8162" opacity="0.85"/>
+          <!-- Subtle Highlighted Muscle Zones (No text labels) -->
+          <ellipse cx="177" cy="112" rx="5.5" ry="13" transform="rotate(-32 177 112)" fill="#1EB9DC" opacity="0.82"/>
+          <ellipse cx="163" cy="120" rx="5.5" ry="13" transform="rotate(-32 163 120)" fill="#FBBA07" opacity="0.88"/>
+          <rect x="159" y="64" width="11" height="22" rx="4" fill="#EF8162" opacity="0.88"/>
           <!-- Pointer Lines -->
           <line x1="184" y1="110" x2="234" y2="110" stroke="#004587" stroke-width="2" stroke-dasharray="3 3"/>
           <line x1="88" y1="126" x2="155" y2="122" stroke="#004587" stroke-width="2" stroke-dasharray="3 3"/>
           <line x1="172" y1="74" x2="234" y2="74" stroke="#004587" stroke-width="2" stroke-dasharray="3 3"/>
-          <!-- Marker 1: Front of Upper Thigh (Quads) -->
-          <circle cx="248" cy="110" r="14" fill="#1EB9DC" stroke="#004587" stroke-width="2.5"/>
-          <text x="248" y="115" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">1</text>
-          <!-- Marker 2: Back of Upper Thigh (Hamstrings) -->
-          <circle cx="74" cy="126" r="14" fill="#FBBA07" stroke="#004587" stroke-width="2.5"/>
-          <text x="74" y="131" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
-          <!-- Marker 3: Mid-Torso Stomach Area (Core/Abs) -->
-          <circle cx="248" cy="74" r="14" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="248" y="79" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">3</text>
+          <!-- 3 Identically Styled Spoiler-Free Badges (1, 2, 3) -->
+          <circle cx="249" cy="112" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="248" cy="110" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="248" y="115" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
+          <circle cx="75" cy="128" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="74" cy="126" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="74" y="131" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
+          <circle cx="249" cy="76" r="14" fill="#004587" opacity="0.14"/>
+          <circle cx="248" cy="74" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="248" y="79" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'hr_curve') {
         return `<svg viewBox="0 0 340 175" class="w-full max-w-[330px] h-auto" aria-label="Heart Rate vs Time Graph">
-          <!-- Axes -->
-          <line x1="46" y1="20" x2="46" y2="145" stroke="#004587" stroke-width="3" stroke-linecap="round"/>
-          <line x1="46" y1="145" x2="316" y2="145" stroke="#004587" stroke-width="3" stroke-linecap="round"/>
+          <rect x="8" y="6" width="324" height="163" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+          <!-- Axes with Arrowheads -->
+          <line x1="48" y1="20" x2="48" y2="145" stroke="#004587" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 43 26 L 48 19 L 53 26" fill="none" stroke="#004587" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="48" y1="145" x2="316" y2="145" stroke="#004587" stroke-width="2.6" stroke-linecap="round"/>
+          <path d="M 310 140 L 317 145 L 310 150" fill="none" stroke="#004587" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
           <!-- Axis Labels -->
-          <text x="16" y="85" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" transform="rotate(-90 16 85)">${state.lang === 'fr' ? 'Fréq. Cardiaque' : 'Heart Rate'}</text>
-          <text x="180" y="166" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${state.lang === 'fr' ? 'Temps' : 'Time'}</text>
+          <text x="24" y="85" text-anchor="middle" fill="#004587" font-weight="800" font-size="10.5" transform="rotate(-90 24 85)">${state.lang === 'fr' ? 'Fréq. Cardiaque' : 'Heart Rate'}</text>
+          <text x="182" y="162" text-anchor="middle" fill="#004587" font-weight="800" font-size="10.5">${state.lang === 'fr' ? 'Temps' : 'Time'}</text>
           <!-- Subtle Grid Lines -->
-          <line x1="46" y1="45" x2="312" y2="45" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
-          <line x1="46" y1="95" x2="312" y2="95" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+          <line x1="48" y1="45" x2="312" y2="45" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <line x1="48" y1="95" x2="312" y2="95" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
           <!-- Heart Rate Curve -->
-          <path d="M 52 122 L 106 122 C 122 122, 128 45, 146 45 L 222 45 C 244 45, 258 118, 308 122" fill="none" stroke="#E73037" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
-          <!-- Marker 1: Resting Flat Line -->
-          <circle cx="80" cy="122" r="13" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
-          <text x="80" y="127" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">1</text>
-          <!-- Marker 2: High Active Plateau -->
-          <circle cx="184" cy="45" r="13" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
-          <text x="184" y="50" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
-          <!-- Marker 3: Sloping Downward Recovery -->
-          <circle cx="264" cy="96" r="13" fill="#004587" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="264" y="101" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">3</text>
+          <path d="M 54 122 L 106 122 C 122 122, 128 45, 146 45 L 222 45 C 244 45, 258 118, 308 122" fill="none" stroke="#E73037" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- 3 Identically Styled Spoiler-Free Badges (1, 2, 3) -->
+          <circle cx="81" cy="124" r="13" fill="#004587" opacity="0.14"/>
+          <circle cx="80" cy="122" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="80" y="126.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">1</text>
+
+          <circle cx="185" cy="47" r="13" fill="#004587" opacity="0.14"/>
+          <circle cx="184" cy="45" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="184" y="49.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">2</text>
+
+          <circle cx="265" cy="98" r="13" fill="#004587" opacity="0.14"/>
+          <circle cx="264" cy="96" r="13" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="264" y="100.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">3</text>
         </svg>`;
       }
 
       if (spec.type === 'effort_scale') {
-        return `<svg viewBox="0 0 340 128" class="w-full max-w-[330px] h-auto" aria-label="3-Zone Effort Intensity Gauge">
+        return `<svg viewBox="0 0 360 132" class="w-full max-w-[350px] h-auto" aria-label="3-Zone Effort Intensity Gauge">
           <!-- Zone 1: 10-second max burst -->
-          <rect x="12" y="18" width="98" height="92" rx="14" fill="#FEE2E2" stroke="#E73037" stroke-width="2.5"/>
-          <circle cx="61" cy="44" r="14" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="61" y="49" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">1</text>
-          <text x="61" y="78" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${state.lang === 'fr' ? '10 Secondes' : '10-Second'}</text>
-          <text x="61" y="94" text-anchor="middle" fill="#475569" font-weight="bold" font-size="10.5">${state.lang === 'fr' ? 'Effort Max' : 'Max Burst'}</text>
+          <rect x="11" y="16" width="104" height="102" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="10" y="14" width="104" height="102" rx="14" fill="#FEF2F2" stroke="#E73037" stroke-width="2.4"/>
+          <circle cx="62" cy="43" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="62" y="48" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">1</text>
+          <text x="62" y="80" text-anchor="middle" fill="#004587" font-weight="800" font-size="11">${state.lang === 'fr' ? '10 Secondes' : '10-Second'}</text>
+          <text x="62" y="96" text-anchor="middle" fill="#475569" font-weight="700" font-size="10.5">${state.lang === 'fr' ? 'Effort Max' : 'Max Burst'}</text>
+
           <!-- Zone 2: 15-minute steady pace -->
-          <rect x="121" y="18" width="98" height="92" rx="14" fill="#FEF3C7" stroke="#FBBA07" stroke-width="2.5"/>
-          <circle cx="170" cy="44" r="14" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
-          <text x="170" y="49" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
-          <text x="170" y="78" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${state.lang === 'fr' ? '15 Minutes' : '15-Minute'}</text>
-          <text x="170" y="94" text-anchor="middle" fill="#475569" font-weight="bold" font-size="10.5">${state.lang === 'fr' ? 'Rythme Régulier' : 'Steady Pace'}</text>
+          <rect x="129" y="16" width="104" height="102" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="128" y="14" width="104" height="102" rx="14" fill="#FFFBEB" stroke="#FBBA07" stroke-width="2.4"/>
+          <circle cx="180" cy="43" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="180" y="48" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">2</text>
+          <text x="180" y="80" text-anchor="middle" fill="#004587" font-weight="800" font-size="11">${state.lang === 'fr' ? '15 Minutes' : '15-Minute'}</text>
+          <text x="180" y="96" text-anchor="middle" fill="#475569" font-weight="700" font-size="10.5">${state.lang === 'fr' ? 'Rythme Régulier' : 'Steady Pace'}</text>
+
           <!-- Zone 3: Gentle walk / rest -->
-          <rect x="230" y="18" width="98" height="92" rx="14" fill="#E0F2FE" stroke="#1EB9DC" stroke-width="2.5"/>
-          <circle cx="279" cy="44" r="14" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
-          <text x="279" y="49" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">3</text>
-          <text x="279" y="78" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${state.lang === 'fr' ? 'Marche Douce' : 'Gentle Walk'}</text>
-          <text x="279" y="94" text-anchor="middle" fill="#475569" font-weight="bold" font-size="10.5">${state.lang === 'fr' ? '/ Repos' : '/ Rest'}</text>
+          <rect x="247" y="16" width="104" height="102" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="246" y="14" width="104" height="102" rx="14" fill="#F0F9FF" stroke="#1EB9DC" stroke-width="2.4"/>
+          <circle cx="298" cy="43" r="13.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="298" y="48" text-anchor="middle" fill="#004587" font-weight="800" font-size="12.5">3</text>
+          <text x="298" y="80" text-anchor="middle" fill="#004587" font-weight="800" font-size="11">${state.lang === 'fr' ? 'Marche Douce' : 'Gentle Walk'}</text>
+          <text x="298" y="96" text-anchor="middle" fill="#475569" font-weight="700" font-size="10.5">${state.lang === 'fr' ? '/ Repos' : '/ Rest'}</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Exercise Physiology Focus'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🫀</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE'}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Basic Exercise Physiology'}</text>
+        const sub = state.lang === 'fr' ? "EPS COLLÈGE • PHYSIOLOGIE DE L'EFFORT" : 'MIDDLE SCHOOL PE • EXERCISE PHYSIOLOGY';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Exercise Physiology Focus'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector Heart + ECG Pulse Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <path d="M 33 39 L 40 39 L 44 30 L 49 48 L 53 35 L 56 39 L 63 39" fill="none" stroke="#FBBA07" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="13.5">${spec.label || 'Basic Exercise Physiology'}</text>
         </svg>`;
       }
 
@@ -1230,7 +1233,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1292,7 +1295,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1395,7 +1398,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🫀 Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = fr ? 'Physiologie de l\'Effort' : 'Basic Exercise Physiology';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1416,11 +1419,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1436,8 +1436,8 @@
       // Diary Sheet Modal static labels
       $('sh-diary-title').textContent = fr ? '🫀 Physiologie de l\'Effort — Créer ta Fiche Capture d\'Écran' : '🫀 Basic Exercise Physiology — Build Your Screenshot Card';
       $('sh-intro-text').innerHTML = fr
-        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
-        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
       $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
       $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
@@ -1449,13 +1449,20 @@
       $('sh-rating-prompt').textContent = fr
         ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
         : 'Tap the emoji that best matches how much this session helped you learn:';
-      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
       $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
 
       // Re-render whichever screen/modal is currently active
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1527,9 +1534,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1649,7 +1656,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1756,54 +1763,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2181,6 +2201,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2212,12 +2278,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2225,25 +2286,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2256,19 +2300,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
@@ -2791,7 +2823,7 @@
       applyLanguage(savedLang);
     }
 
-   state.seenQuestionIds = getStats().seenIds;
+    state.seenQuestionIds = getStats().seenIds;
     checkURLParams();
     renderStartScreen();
   </script>
