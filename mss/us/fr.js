@@ -1,6 +1,6 @@
 // =========================================================================
 // Collège du Léman — Middle School PE Coach's Corner
-// French Translation Pack: US Games — mss/us-games/fr.js
+// French Translation Pack: US Games — mss/usgames/fr.js
 // =========================================================================
 window.FR_DATA = {
   lang: 'fr',
@@ -16,18 +16,18 @@ window.FR_DATA = {
     soundOn: 'Son Activé',
     soundOff: 'Muet',
     heroBadge: "🏈 Coach's Corner • Session Adaptative en 2 Manches",
-    heroDesc: "60 questions d'EPS sur le Flag Football, le Softball, le Kickball, l'Ultimate et le sport aux États-Unis. Termine les DEUX manches pour débloquer ta Fiche Capture d'Écran pour itslearning !",
+    heroDesc: "60 questions d'EPS réparties sur 5 axes (10 questions par manche — 2 par axe). Termine les DEUX manches (Manche 1 et Manche 2) pour valider la tâche et débloquer ta Fiche Capture d'Écran pour ton journal itslearning !",
     yourRank: 'Ton Rang',
     highScore: 'Meilleur Score',
     bestStreak: 'Meilleure Série',
     sprintsRun: 'Manches Jouées',
     step1Label: "1. Choisis ton axe d'apprentissage",
     step2Label: '2. ⏱️ Quel est ton niveau de confiance en Sports Nord-Américains ? Choisis ton chrono :',
-    refCalloutTitle: 'Besoin d\'un rappel rapide ? <span class="underline">CLIQUE ICI</span> pour ouvrir le Guide Rapide Sports Nord-Américains →',
-    refCalloutSub: "L'essentiel des 5 axes (Flag Football, Softball, Kickball/Ultimate, sécurité et système sportif américain).",
+    refCalloutTitle: 'Besoin d\'un rappel rapide ? <span class="underline">CLIQUE ICI</span> pour ouvrir le Guide Rapide des Sports Nord-Américains →',
+    refCalloutSub: "L'essentiel des 5 axes (Flag Football, Softball, Kickball & Ultimate, sécurité/tactiques et sport aux USA) avant de commencer.",
     clickToOpen: 'OUVRIR',
     startRunPrefix: 'DÉMARRER LA MANCHE',
-    questionsLabel: '12 QUESTIONS',
+    questionsLabel: '10 QUESTIONS',
     timerOpts: {
       20: { label: '20s', sub: 'Très confiant' },
       40: { label: '40s', sub: 'Assez confiant' },
@@ -46,6 +46,7 @@ window.FR_DATA = {
     readyRun2Title: 'Manche 1 terminée — Fais la Manche 2 pour finir !',
     readyRun2Text: "Tu dois terminer 2 manches pour compléter l'activité et débloquer ta Fiche Capture d'Écran pour ton journal itslearning.",
     startRun2Btn: 'Démarrer la Manche 2 →',
+    lockedDiaryBtn: "🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d'Écran (itslearning)",
     openDiaryBtn: "📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d'Écran (itslearning)",
     playAgainBtn: '🔄 Jouer une autre manche',
     sidelineScoutBtn: '👀 Observation 20s',
@@ -57,8 +58,8 @@ window.FR_DATA = {
     timeChoiceLabel: '⏱️ 2. Mon choix de chrono',
     timeChoicePlaceholder: 'Explique pourquoi tu as choisi ce chrono selon ton niveau de confiance...',
     linksLabel: "🔗 3. Liens avec d'autres matières et sports",
-    linksPrompt: "Quels liens avec d'autres matières (Maths, Sciences, Géographie/Histoire) ou d'autres sports d'EPS peux-tu retenir ?",
-    linksPlaceholder: "ex. La moyenne au bâton (3/10 = 0,300) se relie aux Maths, la rotation du frisbee et de la spirale aux Sciences, et les ligues fermées US vs pyramides européennes à la Géographie...",
+    linksPrompt: "Quels liens avec d'autres matières (Maths, Sciences, Géographie/Sciences Humaines) ou d'autres sports d'EPS peux-tu retenir ?",
+    linksPlaceholder: "ex. La moyenne au bâton (3/10 = .300) rejoint les Maths, la spirale et la rotation du Frisbee les Sciences, et les ligues fermées US vs pyramides européennes les Sciences Humaines...",
     requiredBadge: 'Obligatoire',
     doneBadge: '✓ Fait',
     closeBtn: 'Fermer',
@@ -74,48 +75,48 @@ window.FR_DATA = {
   topics: {
     all: 'Tous les 5 axes (60 Qs)',
     flag_football: '1. Flag Football — Technique & Tactique (12)',
-    softball: '2. Softball — Frappe, Défense & Course (12)',
+    softball: '2. Softball — Batte & Course aux Bases (12)',
     kickball_ultimate: '3. Kickball & Ultimate Frisbee (12)',
-    safety_tactics: '4. Sécurité, Collectif & Sens du Jeu (12)',
-    us_sport_culture: '5. Comment Fonctionne le Sport aux USA (12)'
+    safety_tactics: '4. Sécurité, Équipe & Sens du Jeu (12)',
+    us_sport_culture: '5. Le Sport en Amérique du Nord (12)'
   },
 
   // 3. 20s Sideline Scout Breaks
   scouts: [
-    { emoji: '🏈', title: "Chasseur d'Espaces", prompt: "Observe le match de Flag Football ou d'Ultimate pendant 20 secondes : repère UN receveur qui crée un espace libre au lieu de se regrouper avec ses coéquipiers !" },
-    { emoji: '🥎', title: 'Vigilance Softball', prompt: "Observe le terrain de Softball ou Kickball pendant 20 secondes : vérifie que les attaquants attendent en zone sûre et que les défenseurs fléchissent les genoux !" },
-    { emoji: '🥏', title: 'Pivot & Prise Sandwich', prompt: "Regarde un échange d'Ultimate Frisbee pendant 20 secondes : observe une belle prise « sandwich » à deux mains et un pied de pivot bien stable !" },
-    { emoji: '🏟️', title: 'Débat USA vs Europe', prompt: "Réfléchis 20 secondes : préfères-tu la pyramide européenne (montée/relégation) ou le système fermé américain (Draft et Playoffs) ?" }
+    { emoji: '🏈', title: 'Scout des Espaces', prompt: "Observe le match de Flag Football ou d'Ultimate pendant 20 secondes : repère UN receveur qui crée un espace libre au lieu de se regrouper !" },
+    { emoji: '🥎', title: 'Sécurité & Gant Bas', prompt: "Observe le terrain de Softball ou Kickball pendant 20 secondes : vérifie que les batteurs attendent derrière la ligne et que les défenseurs restent bas !" },
+    { emoji: '🥏', title: 'Pivot & Pancake', prompt: "Observe un échange d'Ultimate Frisbee pendant 20 secondes : repère une belle prise « pancake » à deux mains et un pied pivot bien stable !" },
+    { emoji: '🏟️', title: 'Débat USA vs Europe', prompt: "Réfléchis 20 secondes : préférerais-tu jouer dans une pyramide européenne ouverte (montée/descente) ou une ligue US fermée (Draft & Playoffs) ?" }
   ],
 
   // 4. Quick Reference Playbook
-  playbookHtml: `    <!-- 1. Flag Football — Skills, Downs & Tactics -->
+  playbookHtml: `    <!-- 1. Flag Football -->
     <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-[#004587]/20 shadow-sm">
       <div class="flex items-center gap-3 mb-3">
         <span class="w-11 h-11 rounded-2xl bg-[#004587] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🏈</span>
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Axe 1 • Sport Olympique LA 2028 !</span>
-          <h4 class="font-extrabold text-[#004587] text-base m-0">Flag Football — Technique &amp; Tactique</h4>
+          <h4 class="font-extrabold text-[#004587] text-base m-0">Flag Football — Technique, Downs &amp; Tactiques</h4>
         </div>
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-        <li>• <strong>Règles Clés :</strong> Sans contact — arracher un flag proprement (pas de plaquage, plongeon ni <strong>flag guarding</strong>). Snap sur la ligne d'engagement ; <strong>4 downs</strong> pour atteindre le milieu / marquer ; <strong>Touchdown = 6 pts</strong> ; 1 passe avant par down depuis l'arrière de la ligne.</li>
-        <li>• <strong>Gestes &amp; Tracés :</strong> Spirale = doigts sur les lacets + lâcher par l'index. Tracés : <strong>Slant</strong> (diagonale intérieure), <strong>Out</strong> (vers la touche), <strong>Go</strong> (profondeur). Défense : <strong>Individuelle</strong> vs <strong>Zone</strong>.</li>
+        <li>• <strong>Règles Clés :</strong> Sans contact — arracher un flag à la ceinture (interdit de plaquer, plonger ou faire du <strong>flag guarding</strong>). Snap depuis la ligne ; <strong>4 downs</strong> pour le milieu / marquer ; <strong>Touchdown = 6 pts</strong> ; 1 passe avant par down derrière la ligne.</li>
+        <li>• <strong>Technique &amp; Tracés :</strong> Spirale = doigts sur les lacets + déroulé du bout des doigts. Tracés : <strong>Slant</strong> (diagonale intérieure), <strong>Out</strong> (touche), <strong>Go</strong> (profondeur). Défense : <strong>Individuelle</strong> vs <strong>Zone</strong>.</li>
       </ul>
     </div>
 
-    <!-- 2. Softball — Batting, Fielding & Base-Running -->
+    <!-- 2. Softball -->
     <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/50 shadow-sm">
       <div class="flex items-center gap-3 mb-3">
         <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🥎</span>
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-extrabold text-[10px] uppercase tracking-wider">Axe 2 • Bases du Diamant</span>
-          <h4 class="font-extrabold text-[#004587] text-base m-0">Softball — Frappe, Défense &amp; Course</h4>
+          <h4 class="font-extrabold text-[#004587] text-base m-0">Softball — Batte, Défense &amp; Course aux Bases</h4>
         </div>
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-        <li>• <strong>Règles Clés :</strong> Lancer toujours <strong>par en dessous</strong> ; course <strong>anti-horaire</strong> (Marbre → 1re → 2e → 3e → Marbre) ; <strong>3 retraits</strong> inversent les équipes. <strong>Retrait forcé</strong> = pied sur la base balle en main ; balle attrapée de volée = frappeur éliminé &amp; <strong>tag up</strong> ; on peut <strong>dépasser la 1re base</strong> uniquement !</li>
-        <li>• <strong>Gestes &amp; Termes :</strong> Frappe horizontale de profil + lâcher la batte proprement ; genoux bas + « mâchoire de crocodile » au sol ; <strong>Double Play</strong> = 2 retraits en 1 action ; <strong>Grand Chelem</strong> = 4 points.</li>
+        <li>• <strong>Règles Clés :</strong> Lancer toujours <strong>par-dessous</strong> ; course <strong>anti-horaire</strong> (Marbre H → 1 → 2 → 3 → H) ; <strong>3 retraits</strong> inversent les rôles. <strong>Retrait forcé</strong> = toucher la base balle en main ; volée attrapée = batteur retiré &amp; coureurs doivent <strong>tag up</strong> ; on peut dépasser la <strong>1re Base</strong> uniquement !</li>
+        <li>• <strong>Gestes &amp; Termes :</strong> Profil, swing horizontal &amp; poser la batte ; genoux bas + « mâchoire d'alligator » au sol ; <strong>Double Play</strong> = 2 retraits sur 1 frappe ; <strong>Grand Slam</strong> = 4 points (bases pleines).</li>
       </ul>
     </div>
 
@@ -124,13 +125,13 @@ window.FR_DATA = {
       <div class="flex items-center gap-3 mb-3">
         <span class="w-11 h-11 rounded-2xl bg-[#FBBA07] text-[#004587] text-2xl flex items-center justify-center shrink-0 shadow-sm">🥏</span>
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Axe 3 • Cour &amp; Disque</span>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 font-extrabold text-[10px] uppercase tracking-wider">Axe 3 • Classiques US</span>
           <h4 class="font-extrabold text-[#004587] text-base m-0">Kickball &amp; Ultimate Frisbee</h4>
         </div>
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-        <li>• <strong>Kickball :</strong> Règles du diamant de Softball avec ballon roulé au sol et frappé au pied (jamais viser la tête — sous les épaules ou retraits forcés ; amorti « bunt » contre défense reculée !).</li>
-        <li>• <strong>Ultimate Frisbee :</strong> Sans contact, auto-arbitré (<strong>Esprit du Jeu</strong>) ; <strong>interdit de courir disque en main</strong> (pied de pivot) ; <strong>compte de 10 s</strong> ; turnover immédiat si tombé/sorti/intercepté ; <strong>Revers</strong> à plat, <strong>Coup droit (« flick »)</strong> et prise <strong>Sandwich</strong>.</li>
+        <li>• <strong>Kickball :</strong> Règles du diamant de Softball avec ballon roulé frappé au pied (jamais à la tête — sous les épaules ou retraits forcés ; les petits amortis battent une défense reculée !).</li>
+        <li>• <strong>Ultimate Frisbee :</strong> Sans contact, auto-arbitré (<strong>Spirit of the Game</strong>) ; <strong>interdit de courir avec le disque</strong> (pied pivot) ; <strong>compte de 10 s</strong> ; turnover immédiat si tombé/sorti/intercepté ; <strong>Revers</strong> plat, <strong>Coup droit (« flick »)</strong> et prise <strong>Pancake</strong>.</li>
       </ul>
     </div>
 
@@ -140,12 +141,12 @@ window.FR_DATA = {
         <span class="w-11 h-11 rounded-2xl bg-[#1EB9DC] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🛡️</span>
         <div>
           <span class="inline-block px-2.5 py-0.5 rounded-full bg-sky-100 text-[#004587] font-extrabold text-[10px] uppercase tracking-wider">Axe 4 • Jeu Sûr &amp; Malin</span>
-          <h4 class="font-extrabold text-[#004587] text-base m-0">Sécurité, Collectif &amp; Sens du Jeu</h4>
+          <h4 class="font-extrabold text-[#004587] text-base m-0">Sécurité, Équipe &amp; Sens du Jeu</h4>
         </div>
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-        <li>• <strong>Sécurité :</strong> Attendre derrière le grillage/zone sûre au Softball ; poser la batte proprement ; utiliser la double base orange en 1re ; crier <strong>« J'ai ! »</strong> sur les balles hautes.</li>
-        <li>• <strong>Collectif &amp; Maths :</strong> S'écarter (ou <strong>Vertical Stack</strong> en Ultimate) ; passer devant le receveur en course ; couvrir derrière les bases &amp; relais <strong>cut-off</strong>. Moyenne au bâton = Coups sûrs ÷ Passages (3/10 = <strong>0,300</strong>).</li>
+        <li>• <strong>Sécurité :</strong> Attendre derrière le filet/banc au Softball ; poser la batte ; utiliser la base orange en 1re ; crier <strong>« J'ai ! »</strong> tôt sur les balles hautes pour éviter les chocs.</li>
+        <li>• <strong>Équipe &amp; Maths :</strong> S'écarter (ou utiliser un <strong>Stack Vertical</strong> en Ultimate) ; mener la passe devant le receveur ; couvrir les relais &amp; utiliser un <strong>relayeur (cut-off)</strong>. Moyenne au bâton = 3/10 = <strong>.300</strong>.</li>
       </ul>
     </div>
 
@@ -154,437 +155,437 @@ window.FR_DATA = {
       <div class="flex items-center gap-3 mb-3">
         <span class="w-11 h-11 rounded-2xl bg-[#E73037] text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">🇺🇸</span>
         <div>
-          <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-[#E73037] font-extrabold text-[10px] uppercase tracking-wider">Axe 5 • Modèle Américain vs Européen</span>
-          <h4 class="font-extrabold text-[#004587] text-base m-0">Comment Fonctionne le Sport aux USA</h4>
+          <span class="inline-block px-2.5 py-0.5 rounded-full bg-red-100 text-[#E73037] font-extrabold text-[10px] uppercase tracking-wider">Axe 5 • USA vs Europe</span>
+          <h4 class="font-extrabold text-[#004587] text-base m-0">Comment Fonctionne le Sport en Amérique</h4>
         </div>
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
-        <li>• <strong>Ligues Fermées :</strong> Les <strong>Big Four</strong> (NFL, NBA, MLB, NHL — avec des équipes canadiennes !) n'ont <strong>pas de montée ni relégation</strong>. <strong>La Draft</strong> (le dernier choisit en 1er !) et le <strong>Salary Cap</strong> équilibrent la ligue, et les titres se jouent en <strong>Playoffs</strong> (Super Bowl, World Series).</li>
-        <li>• <strong>Écoles &amp; Universités :</strong> Contrairement aux clubs locaux européens, le sport jeune US passe par les <strong>Lycées</strong> et les <strong>Universités NCAA</strong> (avec <strong>bourses sportives</strong>) — et une franchise peut même déménager de ville (comme les LA Lakers venus de Minneapolis) !</li>
+        <li>• <strong>Ligues Fermées :</strong> Le <strong>Big Four</strong> (NFL, NBA, MLB, NHL — avec des villes canadiennes !) n'a <strong>ni montée ni relégation</strong>. La <strong>Draft</strong> (le dernier choisit 1er !) et le <strong>Salary Cap</strong> équilibrent la ligue, et les <strong>Playoffs</strong> désignent le champion (Super Bowl, World Series).</li>
+        <li>• <strong>Écoles &amp; Universités :</strong> Au lieu des clubs locaux, les jeunes jouent pour leur <strong>Lycée</strong> et l'<strong>Université (NCAA)</strong> (avec <strong>bourses sportives</strong>) — et les franchises pros peuvent même déménager (comme les LA Lakers venus de Minneapolis) !</li>
       </ul>
     </div>`,
 
   // 5. All 60 Translated Questions
   questions: {
     ff01: {
-      badge: 'Bases du Flag Football',
-      prompt: 'Au lieu de plaquer le porteur du ballon au sol comme en NFL, comment les défenseurs arrêtent-ils l\'action en FLAG FOOTBALL ?',
-      options: ['En arrachant proprement un des drapeaux (flags) à sa ceinture', 'En le poussant doucement au sol', 'En tirant son maillot', 'En frappant le ballon au pied'],
-      tip: 'Le Flag Football est un sport sans contact : arracher un flag à la ceinture arrête l\'action en toute sécurité !',
-      takeaway: 'au Flag Football, on stoppe le porteur du ballon en lui arrachant un flag à la ceinture, sans aucun plaquage'
+      badge: 'Bases Flag Football',
+      prompt: 'Au lieu de plaquer le porteur de balle au sol comme en NFL, comment les défenseurs arrêtent-ils une action en FLAG FOOTBALL ?',
+      options: ['Arracher un drapeau à sa ceinture', 'Le pousser doucement sur l\'herbe', 'Attraper la manche de son maillot', 'Dégager le ballon au pied'],
+      tip: 'Le Flag Football est strictement sans contact — arracher un drapeau (flag) à la ceinture du porteur stoppe l\'action en sécurité !',
+      takeaway: 'au Flag Football, on stoppe le porteur de balle en arrachant un drapeau à sa ceinture sans aucun plaquage'
     },
     ff02: {
       badge: 'Lancer en Spirale',
-      prompt: 'Pour lancer un ballon de football américain en belle SPIRALE fluide, quel est le bon geste de prise et de lâcher ?',
-      options: ['Doigts sur les lacets, pas du pied opposé et dérouler le ballon du bout des doigts', 'Poser le ballon à plat sur la paume', 'Lancer à deux mains depuis la poitrine', 'Tenir uniquement la pointe avant'],
-      tip: 'Les doigts sur les lacets + un pas vers la cible + le lâcher par l\'index créent une spirale stable et précise !',
-      takeaway: 'placer les doigts sur les lacets et dérouler le ballon du bout des doigts crée une spirale précise'
+      prompt: 'Quand on lance un ballon de football américain, quel geste clé permet au ballon de tourner proprement en SPIRALE ?',
+      options: ['Doigts sur lacets & rouler bout doigts', 'Tenir le ballon à plat comme un plateau', 'Pousser à deux mains depuis la poitrine', 'Tenir uniquement la pointe avant'],
+      tip: 'Doigts sur les lacets + pas du pied opposé + laisser le ballon rouler sur l\'index crée une spirale serrée et aérodynamique !',
+      takeaway: 'placer les doigts sur les lacets, avancer le pied opposé et dérouler au bout des doigts produit une belle spirale'
     },
     ff03: {
       badge: 'Marquer un Touchdown',
-      prompt: 'En Flag Football (et en NFL), combien de points vaut un TOUCHDOWN lorsqu\'un joueur court ou attrape le ballon dans l\'en-but adverse ?',
+      prompt: 'En Flag Football (et en NFL), combien de points vaut un TOUCHDOWN lorsqu\'un joueur porte ou attrape le ballon dans la zone d\'en-but adverse ?',
       options: ['6 points', '1 point', '3 points', '10 points'],
-      tip: 'Un Touchdown vaut 6 points, suivi d\'une tentative de transformation à 1 ou 2 points !',
-      takeaway: 'un touchdown en Flag Football et football américain vaut 6 points (plus une tentative de bonus)'
+      tip: 'Un Touchdown rapporte 6 points — et l\'équipe peut ensuite tenter une transformation à 1 ou 2 points !',
+      takeaway: 'un touchdown en Flag Football et en football américain vaut 6 points (plus une tentative de transformation)'
     },
     ff04: {
       badge: 'Réflexe Rapide',
-      prompt: 'En Flag Football, chaque action offensive commence-t-elle par un « SNAP » (passe entre les jambes vers l\'arrière au Quarterback) depuis la ligne d\'engagement ?',
-      options: ['Oui — snap vers l\'arrière depuis la ligne d\'engagement', 'Non — coup de pied vers l\'avant'],
-      tip: 'Le snap du Centre vers le Quarterback déclenche officiellement chaque tentative (down) !',
-      takeaway: 'chaque action de Flag Football démarre par un snap entre les jambes vers le quarterback'
+      prompt: 'En Flag Football, chaque action offensive démarre-t-elle par le Centre qui « SNAPPE » le ballon entre ses jambes au Quarterback depuis la ligne de scrimmage ?',
+      options: ['Oui — snappé en arrière depuis la ligne', 'Non — botté vers l\'avant au pied'],
+      tip: 'Le snap du Centre vers le Quarterback lance officiellement chaque nouvelle tentative (down) !',
+      takeaway: 'chaque action de Flag Football démarre par le snap du centre vers le quarterback depuis la ligne de scrimmage'
     },
     ff05: {
       badge: 'Tracés de Passe',
-      prompt: 'Observe les 3 tracés de Flag Football. Quel numéro représente un « SLANT » (départ court puis coupe sèche en diagonale vers le centre) ?',
-      options: ['Tracé 1 (quelques pas puis diagonale sèche vers l\'intérieur)', 'Tracé 2 (coupe vers la ligne de touche)', 'Tracé 3 (sprint tout droit en profondeur)', 'Aucun'],
-      tip: 'Tracé 1 = Slant (diagonale intérieure), Tracé 2 = Out (vers la touche), Tracé 3 = Go / Streak (tout droit au fond) !',
-      takeaway: 'un tracé Slant coupe en diagonale vers le centre, un Out vers la touche et un Go file en profondeur'
+      prompt: 'Observe le schéma des 3 tracés de Flag Football. Quel numéro montre un « SLANT » rapide coupant nettement en diagonale vers le milieu ?',
+      options: ['Tracé 1 (coupe diagonale dedans)', 'Tracé 2 (coupe vers la touche)', 'Tracé 3 (sprint droit au fond)', 'Aucun de ces trois tracés'],
+      tip: 'Tracé 1 = Slant (diagonale intérieure), Tracé 2 = Out (vers la touche), Tracé 3 = Go / Streak (tout droit en profondeur) !',
+      takeaway: 'un tracé Slant coupe en diagonale vers le milieu, un Out casse vers la touche et un Go file droit en profondeur'
     },
     ff06: {
-      badge: 'Les 4 Tentatives (Downs)',
-      prompt: 'En Flag Football classique, combien de tentatives (« DOWNS ») l\'attaque a-t-elle généralement pour franchir le milieu de terrain (ou marquer) ?',
-      options: ['4 tentatives (downs)', '1 seule tentative', '10 tentatives', 'Tentatives illimitées'],
-      tip: '4 tentatives pour atteindre la ligne médiane (1st down), puis 4 nouvelles tentatives pour marquer un touchdown !',
-      takeaway: 'au Flag Football, l\'attaque dispose généralement de 4 downs pour atteindre le milieu puis 4 autres pour marquer'
+      badge: 'Système des 4 Downs',
+      prompt: 'En Flag Football classique, combien de tentatives (« DOWNS ») l\'attaque a-t-elle normalement pour franchir le milieu du terrain (ou marquer) ?',
+      options: ['4 downs', '1 seul down', '10 downs', 'Nombre illimité'],
+      tip: '4 downs pour atteindre la ligne médiane (nouveau 1st down), puis 4 autres pour marquer — sinon le ballon change de camp !',
+      takeaway: 'au Flag Football, l\'attaque dispose généralement de 4 downs pour franchir le milieu, puis 4 autres pour marquer'
     },
     ff07: {
-      badge: 'Protection de Flag',
+      badge: 'Flag Guarding',
       prompt: 'Qu\'est-ce que le « FLAG GUARDING » en Flag Football — et est-ce autorisé ?',
-      options: ['Faute interdite : utiliser ses mains, bras ou le ballon pour cacher son flag ou repousser le défenseur', 'Un geste autorisé pour écarter les mains adverses', 'Porter deux ceintures', 'Rester dans l\'en-but'],
-      tip: 'Garde les mains loin de tes hanches en courant : protéger son flag ou taper la main du défenseur est sanctionné !',
-      takeaway: 'le « flag guarding » (protéger ses flags ou repousser la main du défenseur) est une faute interdite'
+      options: ['Faute : protéger ses drapeaux main/bras', 'Un geste légal pour écarter les mains', 'Porter deux ceintures en même temps', 'Rester immobile dans son en-but'],
+      tip: 'Garde tes mains loin de tes hanches en courant ! Protéger ses drapeaux ou repousser la main d\'un défenseur est une faute de Flag Guarding.',
+      takeaway: 'le flag guarding — protéger ses drapeaux avec les mains, les bras ou le ballon — est une faute interdite'
     },
     ff08: {
       badge: 'Choisis Deux',
-      prompt: 'Sélectionne DEUX façons pour la défense de récupérer la possession du ballon (TURNOVER) en Flag Football.',
-      options: ['Intercepter une passe en avant dans les airs', 'Bloquer l\'attaque sur ses 4 tentatives (4e down manqué)', 'Plaquer le quarterback au sol', 'Cacher le ballon derrière le banc'],
-      tip: 'Une interception en plein vol ou un arrêt défensif sur 4e tentative redonne aussitôt le ballon à ton équipe !',
+      prompt: 'Sélectionne DEUX façons dont la défense peut récupérer le ballon (TURNOVER) en Flag Football.',
+      options: ['Intercepter une passe en plein vol', 'Stopper l\'attaque sur ses 4 downs', 'Plaquer le quarterback au sol', 'Cacher le ballon derrière le banc'],
+      tip: 'Les interceptions (qu\'on peut même remonter pour un « Pick-6 » !) et stopper l\'attaque au 4e down rendent le ballon à la défense !',
       takeaway: 'en Flag Football, la défense récupère la possession par interception ou en stoppant l\'attaque sur 4 downs'
     },
     ff09: {
       badge: 'Règle de Passe Avant',
       prompt: 'Observe le schéma des tracés. Où le Quarterback DOIT-IL se trouver au moment de lancer une PASSE EN AVANT ?',
-      options: ['Strictement DERRIÈRE la ligne d\'engagement (et une seule passe avant par down !)', 'N\'importe où au-delà du milieu', 'Dans l\'en-but adverse', 'On peut faire 5 passes en avant par action'],
-      tip: 'Une seule passe en avant est autorisée par action, et uniquement depuis l\'arrière de la ligne d\'engagement !',
-      takeaway: 'une seule passe en avant est autorisée par down et doit partir de derrière la ligne d\'engagement'
+      options: ['Derrière la ligne de scrimmage', 'N\'importe où après le milieu', 'Dans la zone d\'en-but adverse', 'Jusqu\'à 5 passes où il veut'],
+      tip: 'Une seule passe en avant est permise par down, et les pieds du passeur doivent rester derrière la ligne de scrimmage au lancer !',
+      takeaway: 'une seule passe en avant est autorisée par down, et elle doit être lancée depuis l\'arrière de la ligne de scrimmage'
     },
     ff10: {
-      badge: 'Tactique Défensive',
-      prompt: 'Quelle est la différence entre une défense INDIVIDUELLE (man-to-man) et une défense de ZONE en Flag Football ?',
-      options: ['Individuelle = chaque défenseur suit 1 receveur précis ; Zone = chaque défenseur protège un espace du terrain', 'Individuelle = 1 seul défenseur ; Zone = 15 défenseurs', 'Les deux consistent à foncer sur le QB', 'La zone interdit les interceptions'],
-      tip: 'En zone, les yeux restent sur le Quarterback pour lire la passe ; en individuelle, on colle aux pas de son receveur !',
-      takeaway: 'en défense individuelle on suit un receveur précis, tandis qu\'en zone on protège une portion du terrain'
+      badge: 'Tactiques Défensives',
+      prompt: 'Quelle est la différence entre défense INDIVIDUELLE (Man-to-Man) et défense de ZONE en Flag Football ?',
+      options: ['Indiv. = 1 joueur ; Zone = 1 espace', 'Indiv. = 1 défenseur ; Zone = 15', 'Les deux foncent sur le QB toujours', 'La zone interdit les interceptions'],
+      tip: 'En Zone, les défenseurs gardent les yeux sur le Quarterback pour couper les passes ; en Individuelle, chacun suit son receveur !',
+      takeaway: 'en défense individuelle on suit un receveur précis, tandis qu\'en zone on protège un secteur du terrain'
     },
     ff11: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle affirmation sur le Flag Football est FAUSSE ?',
-      options: ['Le Flag Football ne sera PAS aux Jeux Olympiques de Los Angeles 2028', 'Le Flag Football fait ses débuts olympiques officiels à Los Angeles 2028 !', 'Le Tracé 3 (Go/Streak) file tout droit en profondeur', 'En EPS, le défenseur qui presse le QB attend un décompte ou part à 7 yards'],
-      tip: 'Grande nouvelle : le Flag Football (5c5 hommes et femmes) fera ses débuts officiels aux JO de Los Angeles 2028 !',
+      options: ['Le Flag Football ne sera PAS aux JO 2028', 'Le Flag Football débute aux JO de LA 2028 !', 'Le Tracé 3 (Go) file tout droit au fond', 'En EPS, le rusher attend un compte ou 7 yards'],
+      tip: 'Grande nouvelle : le Flag Football (5c5 masculin et féminin) fait ses débuts olympiques officiels à Los Angeles 2028 !',
       takeaway: 'le Flag Football fera ses débuts officiels aux Jeux Olympiques de Los Angeles 2028'
     },
     ff12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle règle de Flag Football est FAUSSE ?',
-      options: ['Le porteur du ballon peut repousser le défenseur du bras tendu et plonger tête la première', 'Repousser du bras, plonger et le flag guarding sont interdits par sécurité', 'Chaque action démarre par un snap sur la ligne d\'engagement', 'Arracher le flag stoppe l\'action à l\'endroit exact où il a été pris'],
-      tip: 'Pas de rafut (bras tendu), pas de plongeon, pas de contact : c\'est ce qui rend le Flag Football rapide et sûr !',
-      takeaway: 'repousser du bras et plonger sont interdits en Flag Football pour garantir la sécurité'
+      options: ['On peut repousser au bras & plonger en-but', 'Plonger, bloquer ou repousser est interdit', 'Chaque action démarre d\'un snap à la ligne', 'Arracher un flag stoppe le porteur sur place'],
+      tip: 'Zéro bras tendu (« stiff-arm »), zéro blocage contact et zéro plongeon ! Le sans-contact garde le Flag Football rapide et sûr.',
+      takeaway: 'repousser un défenseur, plonger et bloquer avec contact sont interdits au Flag Football pour la sécurité'
     },
     sb01: {
       badge: 'Le Diamant',
-      prompt: 'Observe le diamant de Softball. Après une frappe valable depuis le Marbre (Zone 3), vers quelle base numérotée DOIS-TU courir en PREMIER ?',
-      options: ['Zone 1 (1re base — sens inverse des aiguilles d\'une montre !)', 'Zone 2 (2e base directement)', '3e base (sens horaire)', 'Tout droit vers le lanceur'],
-      tip: 'On tourne toujours dans le sens ANTI-HORAIRE : Marbre (3) → 1re base (1) → 2e base (2) → 3e base → Marbre (3) !',
-      takeaway: 'en Softball et Baseball, on court dans le sens anti-horaire : Marbre → 1re → 2e → 3e → Marbre'
+      prompt: 'Observe le diamant de Softball. Après avoir frappé une balle bonne depuis le Marbre (H), vers quelle base numérotée DOIS-TU courir en PREMIER ?',
+      options: ['Base 1 (Première Base)', 'Base 2 (Deuxième Base)', 'Base 3 (Troisième Base)', 'Le cercle du lanceur'],
+      tip: 'Cours toujours dans le sens ANTI-HORAIRE : Marbre (H) → 1re Base (1) → 2e Base (2) → 3e Base (3) → Marbre (H) pour marquer un point !',
+      takeaway: 'au Softball et au Baseball, on parcourt les bases dans le sens anti-horaire : Marbre → 1re → 2e → 3e → Marbre'
     },
     sb02: {
       badge: 'Lancer au Softball',
-      prompt: 'Quelle est la plus grande différence visuelle entre le lancer du lanceur de SOFTBALL et celui de BASEBALL ?',
-      options: ['Au Softball on lance toujours PAR EN DESSOUS (moulinet ou cloche) ; au Baseball on lance par-dessus l\'épaule', 'Au Softball on frappe au pied', 'Au Baseball on fait rouler la balle au sol', 'Il n\'y a pas de lanceur au Softball'],
-      tip: 'Au Softball, la balle (un peu plus grosse) est toujours lancée PAR EN DESSOUS depuis un cercle plat !',
-      takeaway: 'au Softball le lanceur lance toujours par en dessous, contrairement au lancer par-dessus l\'épaule du Baseball'
+      prompt: 'Quelle est la plus grande différence visuelle entre le lancer d\'un lanceur de SOFTBALL et celui d\'un lanceur de BASEBALL ?',
+      options: ['Au Softball on lance par-dessous', 'Au Softball on frappe au pied', 'Au Baseball on roule au sol', 'Il n\'y a pas de lanceur Softball'],
+      tip: 'Au Softball, la balle (plus grosse) est toujours lancée par-dessous (moulinet ou cloche) depuis un cercle plat, contre par-dessus au Baseball !',
+      takeaway: 'au softball on lance toujours la balle par-dessous, alors qu\'au baseball on lance par-dessus l\'épaule'
     },
     sb03: {
       badge: 'Règle des 3 Retraits',
-      prompt: 'Dans une manche de Softball classique, combien de RETRAITS (outs) la défense doit-elle réussir avant que les équipes échangent attaque et défense ?',
-      options: ['3 retraits (outs)', '1 retrait', '6 retraits', '10 retraits'],
-      tip: '3 prises (strikes) = 1 retrait, et 3 retraits terminent la demi-manche pour inverser les rôles !',
-      takeaway: 'au Softball, 3 retraits terminent la demi-manche et inversent les équipes en attaque et en défense'
+      prompt: 'Dans une manche classique de Softball, combien de RETRAITS (outs) la défense doit-elle réussir avant que les deux équipes inversent les rôles ?',
+      options: ['3 retraits', '1 retrait', '6 retraits', '10 retraits'],
+      tip: '3 prises (strikes) = 1 retrait pour le batteur, et 3 retraits mettent fin à la demi-manche pour passer à la batte !',
+      takeaway: 'au Softball, 3 retraits terminent la demi-manche et les équipes échangent défense et attaque'
     },
     sb04: {
       badge: 'Réflexe Rapide',
-      prompt: 'Après avoir frappé la balle au Softball, dois-tu POSER/LÂCHER proprement la batte près du marbre plutôt que de la lancer en courant ?',
-      options: ['Oui — poser/lâcher la batte en sécurité (jamais la lancer !)', 'Non — la jeter loin derrière soi'],
-      tip: 'Lancer la batte est le premier risque d\'accident près du marbre : lâche-la proprement avant de sprinter !',
-      takeaway: 'au Softball, il faut toujours lâcher proprement la batte au marbre et ne jamais la projeter'
+      prompt: 'Quand tu frappes une bonne balle au Softball et fonces vers la 1re Base, dois-tu POSER/LÂCHER la batte proprement plutôt que la jeter derrière toi ?',
+      options: ['Oui — poser/lâcher la batte en sécurité', 'Non — lancer la batte le plus loin possible'],
+      tip: 'Jeter la batte est le risque N° 1 près du marbre — lâche-la doucement à côté du marbre en démarrant ta course !',
+      takeaway: 'après avoir frappé au Softball, il faut toujours déposer la batte près du marbre et ne jamais la jeter'
     },
     sb05: {
       badge: 'Retrait Forcé vs Tag',
-      prompt: 'Au Softball, tu frappes au sol et cours vers la 1re base (Zone 1). Le défenseur attrape la balle et pose simplement le pied sur la base AVANT ton arrivée, sans te toucher. Es-tu éliminé ?',
-      options: ['Oui — c\'est un RETRAIT FORCÉ car tu es obligé de courir vers la 1re base !', 'Non — il faut toujours toucher le coureur', 'Seulement en dernière manche', 'Non — tu gagnes une base'],
-      tip: 'Dès qu\'un coureur est FORCÉ d\'avancer, toucher la base avec la balle en main suffit pour l\'éliminer !',
-      takeaway: 'sur un jeu forcé, le défenseur n\'a qu\'à toucher la base balle en main avant le coureur pour l\'éliminer'
+      prompt: 'Au Softball, tu frappes au sol et sprintes vers la 1re Base (Base 1). Le défenseur attrape la balle et pose juste le pied sur la base AVANT toi — sans te toucher ! Es-tu retiré ?',
+      options: ['Oui — c\'est un retrait forcé', 'Non — il doit toucher ton casque', 'Seulement en 9e manche', 'Non — tu gagnes une base gratuite'],
+      tip: 'C\'est un retrait forcé (force out) ! Dès qu\'un coureur est obligé d\'avancer (comme vers la 1re Base), il suffit de toucher la base avec la balle en main.',
+      takeaway: 'sur un jeu forcé, le défenseur n\'a qu\'à tenir la balle et toucher la base avant le coureur, sans avoir à le toucher'
     },
     sb06: {
-      badge: 'Attraper une Balle au Sol',
-      prompt: 'Quelle est la technique la plus sûre pour arrêter une balle roulante rapide au sol au Softball ?',
-      options: ['Corps face à la balle, genoux fléchis, gant au ras du sol et main libre par-dessus (« mâchoire de crocodile »)', 'Tendre paresseusement une main jambes tendues', 'Tourner le dos à la balle', 'La renvoyer au pied'],
-      tip: 'Genoux bas, gant collé au sol et main libre au-dessus pour refermer sur la balle : zéro balle qui passe entre les jambes !',
-      takeaway: 'on capte une balle au sol genoux bas, gant au ras du sol et main libre par-dessus pour sécuriser la prise'
+      badge: 'Défendre au Sol',
+      prompt: 'Quelle est la technique la plus sûre et propre pour bloquer une balle roulante rapide au Softball ?',
+      options: ['Corps derrière, bas, gant au sol', 'Tendre une main jambes raides', 'Tourner le dos pour la freiner', 'La taper du pied vers la 1re Base'],
+      tip: 'Place ton corps derrière la balle, genoux fléchis, gant collé à l\'herbe et ferme l\'autre main dessus (« mâchoire d\'alligator ») !',
+      takeaway: 'on bloque une balle au sol en plaçant le corps derrière, genoux bas, gant au sol et main libre en sécurité par-dessus'
     },
     sb07: {
       badge: 'Balle Attrappée de Volée',
-      prompt: 'Tu frappes une balle haute dans le champ extérieur et un défenseur l\'attrape AVANT qu\'elle ne touche le sol. Que se passe-t-il pour toi et pour un coéquipier en 2e base ?',
-      options: ['Tu es ÉLIMINÉ ; ton coéquipier doit retoucher la 2e base (« tag up ») après la prise avant d\'avancer', 'Tu marques un home run', 'Vous êtes tous les deux saufs au marbre', 'La manche s\'arrête même à 0 retrait'],
-      tip: 'Une balle attrapée de volée élimine le frappeur, et les coureurs doivent retoucher leur base d\'origine après la prise avant de courir !',
-      takeaway: 'sur une balle attrapée de volée, le frappeur est éliminé et les coureurs doivent retoucher leur base (« tag up ») avant d\'avancer'
+      prompt: 'Tu frappes une balle haute (fly ball) et un défenseur l\'attrape AVANT qu\'elle touche le sol. Que se passe-t-il pour toi — et pour ton coéquipier en 2e Base ?',
+      options: ['Retiré ; l\'autre retouche sa base', 'Tu marques direct un home run', 'Vous êtes tous deux saufs marbre', 'La manche s\'arrête à 0 retrait'],
+      tip: 'Une balle attrapée de volée élimine le batteur aussitôt, et tout coureur déjà sur base doit « tag up » (retoucher sa base après l\'attrapé) avant de repartir !',
+      takeaway: 'si une balle haute est attrapée de volée, le batteur est retiré et les coureurs doivent retoucher leur base avant d\'avancer'
     },
     sb08: {
       badge: 'Choisis Deux',
-      prompt: 'Sélectionne DEUX conseils clés pour réussir une bonne FRAPPE AU BÂTON au Softball.',
-      options: ['Se placer de profil face au lanceur, mains prêtes et yeux fixés sur la balle', 'Avancer le pied avant, pivoter les hanches et frapper horizontalement', 'Fermer les yeux et frapper vers ses pieds', 'Se placer dos au lanceur'],
-      tip: 'Position de profil, regard sur la balle, rotation des hanches et frappe horizontale donnent des coups puissants et précis !',
-      takeaway: 'une bonne frappe de softball associe position de profil, yeux sur la balle, rotation des hanches et geste horizontal'
+      prompt: 'Sélectionne DEUX repères techniques clés pour une belle frappe de BATTE au Softball.',
+      options: ['Profil face au lanceur, mains arrière, yeux balle', 'Avancer le pied, pivoter hanches & frapper à plat', 'Fermer les yeux et frapper droit vers ses pieds', 'Se placer face au receveur derrière soi'],
+      tip: 'Posture de profil, yeux sur la balle, rotation des hanches (« écraser l\'insecte » du pied arrière) et swing horizontal donnent des frappes tendues !',
+      takeaway: 'une bonne frappe de softball unit posture de profil, yeux sur la balle, rotation des hanches et swing horizontal'
     },
     sb09: {
       badge: 'Dépasser la 1re Base',
-      prompt: 'Tu sprintes à fond, touches la 1re base (Zone 1) et continues 2 mètres au-delà pour freiner. Le défenseur peut-il t\'éliminer en te touchant pendant ton retour ?',
-      options: ['Non — la 1re base est la SEULE base qu\'on peut dépasser sans risque (sans tourner vers la 2e !)', 'Oui — il faut s\'arrêter net sur toutes les bases', 'On peut aussi dépasser la 2e et la 3e base', 'Seulement en glissant'],
-      tip: 'Sprinte toujours À FOND au-delà de la 1re base ! Ne fais juste pas mine de partir vers la 2e base.',
-      takeaway: 'la 1re base est la seule base qu\'un coureur peut dépasser à pleine vitesse sans risquer d\'être éliminé'
+      prompt: 'Tu sprintes à fond, touches la 1re Base (Base 1) à temps et continues 2 mètres au-delà en zone faute. Peut-on t\'éliminer pendant que tu ralentis ?',
+      options: ['Non — on peut dépasser la 1re Base', 'Oui — arrêt net obligatoire partout', 'On peut aussi dépasser 2e et 3e Base', 'Seulement en glissant tête première'],
+      tip: 'La 1re Base est la SEULE base qu\'on peut dépasser à plein sprint sans risque d\'être touché — tant qu\'on ne tourne pas vers la 2e Base !',
+      takeaway: 'la 1re Base est la seule base qu\'un coureur peut dépasser à pleine vitesse sans risque d\'être éliminé'
     },
     sb10: {
       badge: 'Double Jeu !',
-      prompt: 'Un coureur est en 1re base (0 retrait). Le frappeur tape au sol : la défense lance en 2e base (retrait n° 1) puis en 1re base (retrait n° 2) sur la MÊME action ! Comment appelle-t-on cela ?',
-      options: ['Un Double Jeu (Double Play)', 'Un Grand Chelem', 'Un Strikeout', 'Un But sur balles'],
-      tip: 'Réussir DEUX retraits sur une seule frappe est un Double Play — l\'une des plus belles actions défensives !',
-      takeaway: 'réussir deux retraits sur une seule balle frappée s\'appelle un Double Jeu (Double Play)'
+      prompt: 'Il y a un coureur en 1re Base (Base 1) avec 0 retrait. Le batteur frappe au sol : relais en 2e Base (Base 2) pour le 1er retrait, puis en 1re Base (Base 1) pour le 2e ! Comment appelle-t-on cette action ?',
+      options: ['Un Double Play (double jeu)', 'Un Grand Slam (grand chelem)', 'Un Strikeout (retrait sur prises)', 'Un Walk (but sur balles)'],
+      tip: 'Un Double Play réussit DEUX retraits sur une seule frappe — l\'une des actions défensives les plus spectaculaires du Softball et Baseball !',
+      takeaway: 'réussir deux retraits sur une seule balle frappée (ex. relais en 2e puis en 1re base) s\'appelle un Double Play'
     },
     sb11: {
       badge: 'Piège !',
-      prompt: 'REPÈRE LE PIÈGE : Quelle règle sur les balles fausses (foul balls) au Softball est FAUSSE ?',
-      options: ['Frapper une balle fausse alors qu\'on a déjà 2 prises (strikes) élimine automatiquement le frappeur', 'Une balle fausse compte pour prise 1 et 2, mais pas pour la 3e prise (sauf attrapée de volée)', 'Une balle qui touche directement la ligne blanche est BONNE (fair)', 'Une balle fausse attrapée de volée élimine le frappeur'],
-      tip: 'À 2 prises, frapper une balle fausse non attrapée maintient le frappeur en vie !',
-      takeaway: 'une balle fausse compte pour les prises 1 et 2, mais n\'élimine pas sur la 3e prise sauf si elle est attrapée de volée'
+      prompt: 'REPÈRE LE PIÈGE : Quelle règle sur les balles FAUTES (foul balls) au Softball est FAUSSE ?',
+      options: ['Une balle faute à 2 prises élimine auto', 'Les fautes valent prise 1 et 2, pas la 3e', 'Une balle qui touche la ligne est BONNE', 'Une balle faute attrapée de volée élimine'],
+      tip: 'À 2 prises, frapper en zone faute te garde en vie — sauf si un défenseur attrape ta balle faute de volée !',
+      takeaway: 'les balles fautes comptent comme 1re et 2e prises, mais n\'éliminent pas à la 3e sauf si elles sont attrapées de volée'
     },
     sb12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle règle de Softball est FAUSSE ?',
-      options: ['Un « Grand Chelem » (Grand Slam) rapporte 2 points', 'Un « Grand Chelem » est un home run bases pleines qui rapporte 4 points !', 'Après 4 balles hors zone, le frappeur avance gratuitement en 1re base (Walk)', 'Un coureur ne peut pas dépasser un coéquipier plus lent devant lui sur les bases'],
-      tip: '3 coureurs sur bases + le frappeur = 4 points d\'un coup sur un Grand Chelem !',
-      takeaway: 'un Grand Chelem (home run bases pleines) rapporte 4 points d\'un coup'
+      options: ['Un « Grand Slam » rapporte 2 points', 'Un « Grand Slam » bases pleines vaut 4 pts', '4 « balles » hors zone offrent la 1re Base', 'Un coureur ne peut pas doubler son coéquipier'],
+      tip: 'Bases pleines (3 coureurs) + le batteur = 4 points marqués d\'un seul coup sur un Grand Slam !',
+      takeaway: 'un Grand Slam est un home run avec les trois bases pleines, qui rapporte 4 points d\'un coup'
     },
     ku01: {
       badge: 'Bases du Kickball',
-      prompt: 'Le KICKBALL (grand classique scolaire américain !) mêle les règles du diamant de Softball au tir au pied. Comment le lanceur doit-il envoyer le ballon ?',
-      options: ['Le faire rouler doucement au sol vers le marbre (sans rebonds rapides !)', 'Le lancer fort à hauteur de tête', 'Le lâcher d\'une échelle', 'Le dégager haut au pied'],
-      tip: 'Un ballon qui roule proprement au sol vers le marbre permet à tout le monde de frapper facilement !',
-      takeaway: 'au Kickball, le lanceur fait rouler le ballon en caoutchouc doucement au sol vers le marbre'
+      prompt: 'Le KICKBALL (grand classique des cours d\'école US !) marie les règles du diamant de Softball au tir du pied. Comment le lanceur doit-il envoyer le ballon ?',
+      options: ['Le faire rouler doucement au sol', 'Le lancer par-dessus à la tête', 'Le lâcher du haut d\'une échelle', 'Le dégager haut dans le ciel'],
+      tip: 'Un ballon qui roule proprement sur le marbre donne à chacun une chance juste et amusante de frapper !',
+      takeaway: 'au Kickball, le lanceur fait rouler un gros ballon en caoutchouc doucement au sol sur le marbre'
     },
     ku02: {
-      badge: 'Règle N° 1 d\'Ultimate',
+      badge: 'Règle N° 1 Ultimate',
       prompt: 'En ULTIMATE FRISBEE, une fois le disque attrapé, qu\'est-il STRICTEMENT INTERDIT de faire ?',
-      options: ['Courir avec le disque — il faut s\'arrêter et garder UN pied de pivot au sol pour passer !', 'Faire une passe à un coéquipier', 'Attraper le disque à deux mains', 'Marquer en attrapant dans la zone d\'en-but'],
-      tip: 'Comme au basket à l\'arrêt, tu peux pivoter à 360° sur un pied, mais jamais courir disque en main !',
-      takeaway: 'en Ultimate Frisbee, on ne court pas avec le disque : on s\'arrête et on utilise un pied de pivot pour passer'
+      options: ['Courir avec le disque', 'Passer à un coéquipier', 'Attraper à deux mains', 'Marquer dans l\'en-but'],
+      tip: 'Comme au Netball ou après l\'arrêt du dribble au Basket, tu dois t\'arrêter et garder un pied pivot au sol pour passer — interdit de courir avec le Frisbee !',
+      takeaway: 'en Ultimate Frisbee, il est interdit de courir avec le disque : il faut s\'arrêter et utiliser un pied pivot'
     },
     ku03: {
-      badge: 'Lancer Revers (Backhand)',
-      prompt: 'En Ultimate Frisbee, qu\'est-ce qui permet à une passe REVERS (backhand) de planer bien à plat et droit au lieu de monter et tomber ?',
-      options: ['Garder le disque bien À PLAT, armer le poignet, avancer le pied et fouetter souplement le poignet', 'Pointer le bord avant vers le plafond', 'Le pousser poignet bloqué comme au poids', 'Tourner sur soi yeux fermés'],
-      tip: 'Un bon fouetté du poignet donne de la rotation (stabilité gyroscopique !) et un disque à plat file droit !',
-      takeaway: 'garder le frisbee à plat avec un fouetté du poignet donne la rotation nécessaire à une passe droite'
+      badge: 'Lancer Revers',
+      prompt: 'Sur une passe classique en REVERS (backhand) en Ultimate Frisbee, qu\'est-ce qui fait planer le disque bien droit au lieu de monter en cloche ?',
+      options: ['Garder disque plat & fouetter poignet', 'Pointer le bord avant vers le ciel', 'Pousser raide comme un poids', 'Fermer les yeux en tournant'],
+      tip: 'Garde le disque bien à plat, enroule le poignet, avance la jambe et claque le poignet — la rotation crée la stabilité gyroscopique !',
+      takeaway: 'garder le Frisbee à plat et fouetter le poignet crée la rotation nécessaire à une passe revers droite'
     },
     ku04: {
       badge: 'Réflexe Rapide',
-      prompt: 'En Kickball en EPS, lancer le ballon vers la TÊTE d\'un coureur est-il strictement interdit par sécurité ?',
-      options: ['Oui — uniquement sous les épaules (ou retrait forcé / toucher à la main !)', 'Non — viser la tête compte double'],
-      tip: 'Sécurité absolue : on ne vise jamais la tête, on privilégie les retraits forcés, le toucher ou sous les épaules !',
-      takeaway: 'au Kickball, viser la tête est strictement interdit ; on privilégie les retraits forcés ou sous les épaules'
+      prompt: 'En Kickball d\'EPS, est-il strictement interdit de viser la TÊTE d\'un coureur avec le ballon ?',
+      options: ['Oui — sous les épaules uniquement', 'Non — viser la tête vaut 2 retraits'],
+      tip: 'Sécurité avant tout : ne vise jamais la tête — touche uniquement sous les épaules ou utilise les retraits forcés et tags propres !',
+      takeaway: 'viser la tête d\'un coureur est strictement interdit au Kickball ; on utilise retraits forcés, tags ou touches sous les épaules'
     },
     ku05: {
       badge: 'Changement de Possession',
       prompt: 'En Ultimate Frisbee, que se passe-t-il IMMÉDIATEMENT si une passe touche le sol, sort des limites ou est interceptée ?',
-      options: ['TURNOVER immédiat — l\'autre équipe ramasse le disque sur place et attaque vers l\'en-but opposé !', 'L\'équipe a droit à 3 essais de plus', 'Le jeu s\'arrête 2 minutes', 'La défense rend le disque'],
-      tip: 'Jeu ultra-fluide : dès que le disque tombe, sort ou est intercepté, la possession change instantanément !',
-      takeaway: 'en Ultimate, toute passe tombée, sortie ou interceptée entraîne un changement de possession immédiat'
+      options: ['Perte immédiate (turnover)', 'L\'attaque a 3 essais de plus', 'Le jeu s\'arrête 2 minutes', 'La défense renvoie le disque'],
+      tip: 'Un turnover immédiat signifie que la possession change sur place : l\'autre équipe ramasse le disque là où il est tombé et attaque l\'en-but opposé !',
+      takeaway: 'en Ultimate Frisbee, toute passe tombée, sortie ou interceptée entraîne un turnover immédiat sur place'
     },
     ku06: {
-      badge: 'Compte des 10 Secondes',
-      prompt: 'En Ultimate Frisbee, combien de secondes a le porteur du disque pour faire sa passe lorsqu\'un défenseur le marque de près (« 1... 2... ») ?',
-      options: ['10 secondes (à « 10 », changement de possession !)', '2 secondes', '60 secondes', 'Temps illimité'],
-      tip: 'Le compte de 10 secondes dynamise le jeu et empêche de bloquer le disque trop longtemps !',
-      takeaway: 'en Ultimate Frisbee, le porteur a 10 secondes pour passer sous pression défensive avant de perdre le disque'
+      badge: 'Le Compte (Stall)',
+      prompt: 'En Ultimate Frisbee, combien de secondes le porteur a-t-il pour passer le disque dès qu\'un défenseur le marque de près (« Compté 1... 2... ») ?',
+      options: ['10 secondes', '2 secondes', '60 secondes', 'Temps illimité'],
+      tip: 'Si le défenseur atteint « 10 » avant la passe, c\'est un turnover immédiat — ce qui rend l\'Ultimate ultra-dynamique !',
+      takeaway: 'en Ultimate Frisbee, le porteur dispose d\'un compte de 10 secondes pour passer sous peine de turnover'
     },
     ku07: {
-      badge: 'Prise « Sandwich »',
-      prompt: 'Quelle est la façon la plus sûre d\'attraper un frisbee à hauteur de poitrine en Ultimate pour éviter qu\'il ne rebondisse ?',
-      options: ['La prise « Sandwich / Crocodile » — refermer les deux mains à plat (une dessus, une dessous)', 'Le toucher d\'un seul doigt', 'Le bloquer avec le ventre', 'L\'attraper avec les coudes'],
-      tip: 'Refermer les deux paumes à plat (une dessus, une dessous) stoppe net la rotation du disque !',
-      takeaway: 'la prise « sandwich » à deux mains (une dessus, une dessous) sécurise la réception d\'un frisbee à hauteur de poitrine'
+      badge: 'Prise Pancake',
+      prompt: 'Quelle est la technique la plus fiable pour attraper un Frisbee à hauteur de poitrine sans qu\'il rebondisse sur les doigts ?',
+      options: ['La prise « Alligator / Pancake »', 'Le toucher d\'un seul doigt', 'Le laisser rebondir au ventre', 'Le bloquer entre les coudes'],
+      tip: 'Pour la prise Alligator / Pancake, claque tes deux paumes à plat (une au-dessus, une en dessous du disque) pour bloquer net la rotation !',
+      takeaway: 'la prise « pancake / alligator » à deux mains (une dessus, une dessous) est la plus sûre pour attraper un Frisbee'
     },
     ku08: {
       badge: 'Choisis Deux',
       prompt: 'Sélectionne DEUX règles que le KICKBALL partage directement avec le SOFTBALL.',
-      options: ['3 retraits inversent l\'équipe en attaque et celle en défense', 'On tourne autour des 4 bases dans le sens anti-horaire avec retraits forcés', 'Les deux utilisent une batte en bois', 'Les deux interdisent de courir sur les bases'],
-      tip: 'Le Kickball reprend toute la logique du diamant de Softball (3 retraits, retraits forcés, balles attrapées de volée) — mais au pied !',
-      takeaway: 'le Kickball partage avec le Softball le diamant, la course anti-horaire, les retraits forcés et les 3 retraits'
+      options: ['3 retraits inversent attaque et défense', '4 bases en sens anti-horaire & retraits forcés', 'Les deux utilisent une batte en bois', 'Les deux interdisent de courir aux bases'],
+      tip: 'Le Kickball reprend exactement la logique du diamant de Softball (3 retraits, retraits forcés, volées attrapées) — juste avec le pied !',
+      takeaway: 'le Kickball partage avec le Softball le diamant, la course anti-horaire, les retraits forcés et les manches à 3 retraits'
     },
     ku09: {
       badge: 'Le Coup Droit (« Flick »)',
-      prompt: 'En Ultimate Frisbee, quand le défenseur bloque ton côté revers, on utilise le COUP DROIT (« flick »). Quelle est la prise ?',
-      options: ['Index et majeur en « V » sous le rebord, pouce au-dessus, coude près de la hanche et fouetté du poignet', 'Tenir le disque à l\'envers derrière le dos', 'Lancer à deux mains au-dessus de la tête', 'Poser sur les phalanges'],
-      tip: 'Deux doigts sous le rebord + pouce au-dessus + fouetté vif du poignet te permettent de passer des DEUX côtés !',
-      takeaway: 'le coup droit (« flick ») utilise deux doigts sous le rebord et un fouetté du poignet pour contourner le défenseur'
+      prompt: 'En Ultimate, quand le défenseur bloque ton revers, on utilise un COUP DROIT (« flick ») côté ouvert. Comment tenir le disque ?',
+      options: ['2 doigts sous bord & coup poignet', 'À l\'envers derrière son dos', 'À deux mains au-dessus tête', 'En équilibre sur les phalanges'],
+      tip: 'Glisse index et majeur (signe « V ») sous le bord, pouce dessus, coude près de la hanche et claque le poignet pour ouvrir les deux côtés !',
+      takeaway: 'un coup droit (« flick ») au Frisbee place deux doigts sous le rebord avec un claquement vif du poignet'
     },
     ku10: {
-      badge: 'Tactique Kickball',
-      prompt: 'Au Kickball, la défense recule très LOIN dans le champ extérieur en attendant un énorme coup de pied. Quelle frappe maline peut la piéger ?',
-      options: ['Un petit amorti contrôlé (« bunt ») juste dans l\'espace vide du champ intérieur', 'Taper droit dans les mains du joueur le plus loin', 'Taper en arrière hors jeu', 'Ne pas courir après avoir tapé'],
-      tip: 'Comme un amorti au badminton ou un bunt au softball, glisser le ballon doucement dans l\'espace libre devant bat une défense trop reculée !',
-      takeaway: 'au Kickball, un petit coup dosé (« bunt ») dans le champ intérieur vide piège une défense trop reculée'
+      badge: 'Stratégie Kickball',
+      prompt: 'Au Kickball, la défense recule très LOIN au champ extérieur en attendant un énorme tir. Quel coup malin peut la piéger facilement ?',
+      options: ['Un petit amorti dans le champ libre', 'Tirer droit sur le plus loin défenseur', 'Frapper en arrière hors limites', 'Refuser de courir après le tir'],
+      tip: 'Comme un « bunt » au Softball ou un amorti au Badminton, toucher doucement le ballon dans l\'espace vide bat une défense trop reculée !',
+      takeaway: 'un petit amorti (« bunt ») dans l\'espace intérieur libre au Kickball piège une défense placée trop loin'
     },
     ku11: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle règle d\'Ultimate Frisbee est FAUSSE ?',
-      options: ['Un défenseur a le droit d\'arracher le frisbee directement des mains du lanceur', 'L\'Ultimate est sans contact : interdit d\'arracher le disque des mains', 'Chaque point débute par un long lancer d\'engagement appelé « Pull »', 'Les joueurs s\'auto-arbitrent selon l\'« Esprit du Jeu » sans arbitre'],
-      tip: 'On peut contrer ou intercepter le disque EN VOL, mais jamais l\'arracher des mains du porteur (faute de « strip ») !',
-      takeaway: 'en Ultimate, on peut contrer le disque en vol mais jamais l\'arracher des mains du joueur'
+      options: ['On peut arracher le disque des mains', 'Sans contact : interdit d\'arracher disque', 'Chaque point débute par un « Pull » long', 'Auto-arbitrage selon « Spirit of the Game »'],
+      tip: 'Tu peux contrer ou intercepter un disque EN L\'AIR — mais le frapper ou l\'arracher des mains du porteur est une faute (« strip ») !',
+      takeaway: 'en Ultimate Frisbee, on peut bloquer un disque en vol mais jamais l\'arracher des mains d\'un joueur'
     },
     ku12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle règle de Kickball est FAUSSE ?',
-      options: ['Au Kickball, on a le droit de frapper le ballon avec les mains', 'Au Kickball, on frappe le ballon roulé avec le pied ou la jambe', 'Si un ballon frappé est attrapé de volée sans rebond, le botteur est éliminé', 'Les coureurs doivent toucher les 4 bases dans l\'ordre pour marquer'],
-      tip: 'Au Kickball on joue au pied uniquement — avec une batte dans les mains, c\'est du Softball !',
-      takeaway: 'au Kickball, on frappe le ballon au pied ou à la jambe et toute balle attrapée de volée élimine le frappeur'
+      options: ['On a le droit de frapper à la main', 'On frappe la balle roulée au pied/jambe', 'Un ballon attrapé de volée élimine', 'Il faut toucher les 4 bases dans l\'ordre'],
+      tip: 'Le Kickball se joue strictement au pied ou à la jambe — pour frapper avec les mains, c\'est le Softball !',
+      takeaway: 'au Kickball, la balle roulée se frappe au pied ou à la jambe, et un attrapé de volée élimine le botteur'
     },
     st01: {
       badge: 'Sécurité Softball #1',
-      prompt: 'En attendant ton tour de frapper au Softball, où DOIS-TU rester pour éviter tout risque avec la batte ou une balle fausse ?',
-      options: ['Bien en retrait derrière le filet/grillages ou sur la zone d\'attente sécurisée', 'À 1 mètre derrière le frappeur', 'Assis à côté de la 1re base', 'Juste derrière le lanceur'],
-      tip: 'Seuls le frappeur et le receveur restent près du marbre : tout le reste de l\'équipe attend en sécurité en retrait !',
-      takeaway: 'au Softball, les joueurs en attente restent toujours derrière la zone de sécurité loin du geste de la batte'
+      prompt: 'En attendant ton tour à la batte au Softball, où DOIS-TU rester pour éviter un coup de batte ou une balle faute ?',
+      options: ['Derrière le filet ou banc sécurisé', 'Debout à 1 m derrière le batteur', 'Assis juste à côté de la 1re Base', 'Juste derrière le lanceur'],
+      tip: 'Seuls le batteur actif (et le receveur) restent près du marbre — tout le reste attend en sécurité derrière la zone protégée !',
+      takeaway: 'les batteurs en attente au Softball doivent rester loin derrière la zone ou le filet de sécurité'
     },
     st02: {
-      badge: 'Éviter les Collisions',
-      prompt: 'Une balle haute monte entre deux défenseurs au Softball ou au Kickball. Quel réflexe simple évite une collision dangereuse ?',
-      options: ['Crier fort « J\'AI ! » ou « À MOI ! » très tôt pendant que le coéquipier s\'écarte en soutien', 'Rester muet et foncer tous les deux', 'Regarder ses chaussures', 'S\'éloigner tous les deux'],
-      tip: 'S\'annoncer fort et tôt permet à un joueur d\'attraper sereinement pendant que l\'autre couvre derrière !',
-      takeaway: 'crier fort « J\'ai ! » sur les balles hautes évite les collisions entre coéquipiers'
+      badge: 'Éviter les Chocs',
+      prompt: 'Une balle haute monte entre deux défenseurs au Softball ou Kickball. Quel réflexe simple évite une collision frontale ?',
+      options: ['Crier « J\'AI ! » tôt, l\'autre couvre', 'Rester muets et plonger ensemble', 'Regarder droit vers ses chaussures', 'S\'enfuir tous deux loin du ballon'],
+      tip: 'Crier fort et tôt (« J\'AI ! » / « MINE ! ») permet à un joueur d\'attraper calmement pendant que son partenaire assure derrière !',
+      takeaway: 'crier fort et tôt (« J\'ai ! » / « Mine ! ») sur une balle haute évite les collisions entre défenseurs'
     },
     st03: {
-      badge: 'Espacement sur le Terrain',
-      prompt: 'En Flag Football comme en Ultimate Frisbee, que se passe-t-il si les 4 attaquants courent tous exactement au même endroit ?',
-      options: ['Un seul défenseur peut tous vous bloquer à la fois — ÉCARTEZ-VOUS pour ouvrir des couloirs de passe !', 'On marque 4 fois plus de points', 'La défense sort du terrain', 'Les passes deviennent 10× plus faciles'],
-      tip: 'Occuper la largeur et la profondeur étire la défense et crée de vrais espaces de passe !',
-      takeaway: 's\'écarter sur tout le terrain en Flag Football et Ultimate étire la défense et ouvre des couloirs de passe'
+      badge: 'Règle d\'Espacement',
+      prompt: 'En Flag Football COMME en Ultimate Frisbee, que se passe-t-il si les 4 attaquants courent tous au même endroit ?',
+      options: ['Un seul défenseur bloque tout le monde', 'Ton équipe marque 4× plus de points', 'La défense doit quitter le terrain', 'Les passes deviennent 10× plus faciles'],
+      tip: 'Si tout le monde se regroupe, un seul défenseur couvre tout le groupe ! Écarte-toi pour étirer la défense et ouvrir des couloirs de passe.',
+      takeaway: 's\'écarter sur le terrain en Flag Football et en Ultimate étire la défense et ouvre les lignes de passe'
     },
     st04: {
       badge: 'Réflexe Rapide',
-      prompt: 'En arrivant sur la 1re base au Softball, dois-tu utiliser la double base de sécurité orange (si présente) et toujours éviter de percuter le défenseur ?',
-      options: ['Oui — éviter tout choc et utiliser la base de sécurité', 'Non — foncer dans le défenseur'],
-      tip: 'La double base (blanche pour le défenseur, orange pour le coureur) évite les chocs de chevilles et les collisions !',
-      takeaway: 'utiliser la base de sécurité en 1re base et éviter tout contact protège coureurs et défenseurs'
+      prompt: 'En courant près d\'un défenseur qui reçoit la balle sur la 1re Base au Softball, dois-tu utiliser la base orange de sécurité (si présente) et éviter le choc ?',
+      options: ['Oui ; éviter le choc & base de sécurité', 'Non ; foncer dans le joueur de 1re Base'],
+      tip: 'La double base (blanche pour le défenseur, orange extérieure pour le coureur) a été créée exprès pour éviter les chocs en 1re Base !',
+      takeaway: 'éviter les collisions et utiliser la base orange de sécurité en 1re Base rend la course plus sûre'
     },
     st05: {
-      badge: 'Couvrir les Lancers',
-      prompt: 'Au Softball ou Kickball, un lancer vers la 1re base (Zone 1) passe à côté du défenseur ! Quel coéquipier doit déjà courir derrière la 1re base en COUVERTURE ?',
-      options: ['Le joueur du champ droit (Right Fielder) pour stopper la balle !', 'Le joueur du champ gauche tout à l\'opposé', 'Le frappeur', 'Personne'],
-      tip: 'En défense, tout le monde bouge sur chaque action : couvrir derrière la 1re base évite de donner des bases gratuites !',
-      takeaway: 'couvrir derrière les bases lors des lancers empêche les mauvais relais d\'offrir des bases supplémentaires'
+      badge: 'Couvrir les Relais',
+      prompt: 'Au Softball ou Kickball, un relais vers la 1re Base (Base 1) passe au-dessus du défenseur ! Quel coéquipier doit déjà courir derrière la 1re Base en COUVERTURE ?',
+      options: ['Le champ droit (Right Fielder)', 'Le champ gauche (Left Fielder)', 'Le batteur actif', 'Personne — la laisser rouler'],
+      tip: 'Un bon défenseur bouge à chaque action : le champ droit couvre la 1re Base, empêchant la balle de rouler à l\'infini et d\'offrir des bases gratuites !',
+      takeaway: 'couvrir les relais (comme le champ droit derrière la 1re base) empêche un mauvais lancer d\'offrir des bases gratuites'
     },
     st06: {
-      badge: 'Passer dans la Course',
-      prompt: 'En Flag Football et en Ultimate Frisbee, lorsqu\'un coéquipier sprinte vers un espace libre, OÙ dois-tu viser ta passe ?',
-      options: ['Légèrement DEVANT lui dans sa course (passe dans l\'espace)', '2 mètres derrière ses talons', 'Directement au sol', 'Sur le défenseur le plus proche'],
-      tip: 'Lancer légèrement devant le receveur lui permet d\'attraper en pleine course sans avoir à freiner !',
-      takeaway: 'lancer légèrement devant un receveur en mouvement lui permet de capter en pleine course'
+      badge: 'Mener le Receveur',
+      prompt: 'En Flag Football et en Ultimate Frisbee, quand un partenaire sprinte dans un espace libre, OÙ dois-tu viser ta passe ?',
+      options: ['Légèrement devant dans sa course', 'Deux mètres derrière ses talons', 'Tout droit dans l\'herbe', 'Direct sur le défenseur proche'],
+      tip: 'Lancer légèrement devant un receveur en mouvement (« mener » la passe) lui permet d\'attraper en pleine course sans ralentir !',
+      takeaway: 'lancer légèrement devant un receveur en mouvement lui permet d\'attraper la passe sans casser sa course'
     },
     st07: {
       badge: 'Choisis Deux',
-      prompt: 'Sélectionne DEUX bons réflexes de sécurité valables dans nos QUATRE sports américains (Flag, Softball, Kickball, Ultimate).',
-      options: ['Garder les yeux levés et communiquer fort pour éviter les collisions', 'Respecter le jeu sans contact (flags propres, ne pas jeter la batte, pas de tirs à la tête)', 'Jouer lacets défaits sur herbe mouillée', 'Faire tourner la batte au milieu du groupe'],
-      tip: 'Regard levé, communication claire et respect du non-contact garantissent des séances sûres et intenses !',
-      takeaway: 'garder les yeux levés, communiquer et respecter les règles sans contact sécurisent tous nos sports américains'
+      prompt: 'Sélectionne DEUX bons réflexes de sécurité communs aux QUATRE Sports US (Flag Football, Softball, Kickball, Ultimate).',
+      options: ['Garder tête haute & communiquer pour éviter chocs', 'Respecter le sans-contact (flags, batte, pas tête)', 'Courir lacets défaits sur l\'herbe mouillée', 'Balancer une batte au milieu du banc'],
+      tip: 'Tête haute, communication claire et respect du sans-contact gardent chaque séance de Sports US sûre et intense !',
+      takeaway: 'garder la tête haute, communiquer et respecter les règles sans contact prévient les blessures dans tous les Sports US'
     },
     st08: {
-      badge: 'Relais Défensif (Cut-Off)',
-      prompt: 'Au Softball, la balle part très loin dans le champ extérieur. Pourquoi le joueur extérieur relaie-t-il vers un joueur intérieur (« cut-off ») plutôt que de tenter un énorme lancer de 80 m ?',
-      options: ['Deux lancers courts tendus et précis arrivent plus vite et permettent de choisir la bonne base', 'Interdit de lancer à plus de 5 m', 'Pour ralentir le jeu exprès', 'Pour laisser marquer tout le monde'],
-      tip: 'Un relais tendu via le joueur intérieur est plus rapide, plus précis et évite les lancers imprécis !',
-      takeaway: 'relayer par un joueur intérieur (cut-off) au Softball rend le retour de balle plus rapide et plus précis'
+      badge: 'Relais Intermédiaire',
+      prompt: 'Au Softball, un batteur frappe très loin au champ extérieur. Pourquoi lancer à un joueur de champ intérieur (« cut-off ») plutôt que tenter un tir fou de 80 m au marbre ?',
+      options: ['2 lancers nets arrivent plus vite', 'Interdit de lancer plus de 5 m', 'Pour ralentir volontairement jeu', 'Pour laisser tous marquer'],
+      tip: 'Deux lancers tendus et précis via un relayeur arrivent plus vite qu\'un tir imprécis de 80 m et permettent de choisir la bonne base !',
+      takeaway: 'utiliser un relayeur (« cut-off ») au Softball ramène la balle plus vite et plus précisément qu\'un long tir risqué'
     },
     st09: {
-      badge: 'Tactique « Stack » (Ultimate)',
-      prompt: 'En Ultimate Frisbee, pourquoi les attaquants s\'alignent-ils souvent au milieu du terrain (« Vertical Stack ») avant de faire des appels chacun leur tour sur les côtés ?',
-      options: ['Libérer de grands couloirs vides sur les DEUX côtés pour éviter d\'encombrer l\'espace', 'Pour rester collés toute la partie', 'Pour cacher le disque à l\'arbitre', 'Pour bloquer son propre lanceur'],
-      tip: 'Le stack central libère les deux couloirs latéraux : chaque attaquant peut alors démarrer fort dans un espace grand ouvert !',
-      takeaway: 'en Ultimate, le « stack » central libère les côtés afin que les receveurs démarrent dans des couloirs ouverts'
+      badge: 'Tactique « Stack » Ultimate',
+      prompt: 'En Ultimate Frisbee, pourquoi les attaquants s\'alignent-ils souvent au milieu en « STACK VERTICAL » avant de couper à tour de rôle vers les côtés ?',
+      options: ['Libère les deux couloirs latéraux', 'Pour rester collés tout le match', 'Pour cacher le disque à l\'arbitre', 'Pour gêner son propre lanceur'],
+      tip: 'S\'aligner en colonne centrale libère toute la gauche et la droite — chacun peut alors sprinter dans un grand espace libre sans gêner les autres !',
+      takeaway: 'le « stack vertical » en Ultimate dégage les côtés pour que les receveurs coupent un par un dans l\'espace libre'
     },
     st10: {
       badge: 'Maths du Softball !',
-      prompt: 'Au Baseball/Softball, la moyenne au bâton (Batting Average) = Coups sûrs ÷ Passages. Si tu réussis 3 coups sûrs en 10 passages, quelle est ta moyenne (Maths) ?',
-      options: ['0,300 (30 % — niveau All-Star chez les pros !)', '0,030 (3 %)', '3,000 (300 %)', '0,750 (75 %)'],
-      tip: '3 ÷ 10 = 0,300 ! Frapper une balle pro est si difficile que réussir 3 fois sur 10 fait de toi une star en MLB !',
-      takeaway: 'la moyenne au bâton vaut Coups sûrs ÷ Passages : 3 sur 10 donne 0,300 (30 %), un niveau élite en baseball'
+      prompt: 'Au Baseball et Softball, la MOYENNE AU BÂTON (Batting Average) = Coups sûrs ÷ Présences. Si tu réussis 3 coups sûrs sur 10, quelle est ta moyenne (Maths) ?',
+      options: ['.300 (30 %)', '.030 (3 %)', '3.000 (300 %)', '.750 (75 %)'],
+      tip: '3 ÷ 10 = 0,300 ! Fun fact : frapper une balle à 150 km/h est si dur que réussir 3 fois sur 10 (.300) fait de toi une star en MLB !',
+      takeaway: 'la moyenne au bâton vaut Coups sûrs ÷ Présences : 3 sur 10 donne .300 (30 %), un niveau d\'élite en baseball'
     },
     st11: {
       badge: 'Piège !',
-      prompt: 'REPÈRE LE PIÈGE : Quelle affirmation tactique sur nos sports américains est FAUSSE ?',
-      options: ['En Flag Football, tous les receveurs doivent courir au même endroit pour aider le Quarterback', 'Mixer tracés courts (Slant/Out) et longs (Go) étire la défense', 'Au Softball, couvrir les lancers évite les bases gratuites sur mauvais relais', 'En Ultimate, des passes courtes précises sont souvent plus sûres que de longs lancers risqués'],
-      tip: 'Se regrouper aide uniquement la défense : varie tracés courts et profonds pour ouvrir des espaces !',
-      takeaway: 'en Flag Football, combiner tracés courts et longs étire la défense, alors que se regrouper facilite son travail'
+      prompt: 'REPÈRE LE PIÈGE : Quelle affirmation tactique sur les Sports US est FAUSSE ?',
+      options: ['Tous les receveurs courent au même point', 'Mixer tracés courts & longs étire défense', 'Couvrir les relais évite bases gratuites', 'En Ultimate, passes courtes battent risques'],
+      tip: 'Courir tous au même endroit facilite la vie à la défense ! Varie tracés courts (Slant/Out) et longs (Go) pour étirer les défenseurs.',
+      takeaway: 'varier les tracés courts et profonds étire la défense en Flag Football, alors que se regrouper l\'aide'
     },
     st12: {
       badge: 'Piège !',
-      prompt: 'REPÈRE LE PIÈGE : Quelle règle de sécurité au Softball est FAUSSE ?',
-      options: ['Faire des essais de batte au milieu du banc rempli de camarades est sans danger', 'Seul le frappeur actif manipule la batte dans une zone dégagée', 'Poser proprement la batte au marbre protège le receveur et l\'équipe', 'Crier « J\'ai ! » évite les collisions entre défenseurs'],
-      tip: 'Ne JAMAIS faire tourner une batte près de ses camarades : on la pose tant qu\'on n\'est pas dans la zone de frappe dégagée !',
-      takeaway: 'on ne fait jamais d\'essais de batte près des camarades : uniquement dans la zone de frappe dégagée'
+      prompt: 'REPÈRE LE PIÈGE : Quelle affirmation de sécurité au Softball est FAUSSE ?',
+      options: ['S\'échauffer à la batte au milieu du banc', 'Seul le batteur actif manie sa batte libre', 'Poser la batte protège receveur & équipe', 'Crier « J\'ai ! » évite les chocs en vol'],
+      tip: 'Ne balance jamais une batte près des camarades qui attendent — les battes restent posées hors de la zone de frappe surveillée !',
+      takeaway: 'ne jamais balancer une batte près des coéquipiers ; la batte ne se manie que dans une zone de frappe dégagée'
     },
     us01: {
-      badge: 'Les « Big Four »',
-      prompt: 'Quelles sont les quatre grandes ligues professionnelles majeures (« BIG FOUR ») d\'Amérique du Nord (USA & Canada) ?',
-      options: ['NFL (Foot américain), NBA (Basket), MLB (Baseball) & NHL (Hockey sur glace)', 'Premier League, Liga, Serie A & Bundesliga', 'Wimbledon, Roland-Garros, US Open & Australie', 'Tour de France, Giro, Vuelta & Tour de Suisse'],
-      tip: 'NFL, NBA, MLB et NHL forment les « Big Four », rejoints par la croissance rapide de la MLS, de la WNBA et de la NWSL !',
-      takeaway: 'les quatre grandes ligues professionnelles nord-américaines sont la NFL, la NBA, la MLB et la NHL'
+      badge: 'Le « Big Four »',
+      prompt: 'Quelles sont les célèbres « BIG FOUR », les quatre grandes ligues professionnelles d\'Amérique du Nord (USA & Canada) ?',
+      options: ['NFL, NBA, MLB & NHL', 'Premier League, Liga & Serie A', 'Wimbledon, Roland-Garros, US, Aus', 'Tour de France, Giro & Vuelta'],
+      tip: 'NFL (football américain), NBA (basket), MLB (baseball) et NHL (hockey sur glace) forment le « Big Four » — avec MLS, WNBA et NWSL en plein essor !',
+      takeaway: 'les quatre grandes ligues pro nord-américaines (« Big Four ») sont la NFL, la NBA, la MLB et la NHL'
     },
     us02: {
-      badge: 'École vs Club Local',
-      prompt: 'En Suisse et en Europe, on joue surtout dans des CLUBS LOCAUX. Où la majorité des adolescents américains pratiquent-ils leur sport de compétition principal ?',
-      options: ['Directement dans les équipes de leur LYCÉE (High School) puis de leur UNIVERSITÉ (College / NCAA) !', 'Uniquement en ligue pro dès 12 ans', 'Uniquement aux JO', 'Les écoles américaines n\'ont pas d\'équipes sportives'],
-      tip: 'Aux États-Unis, les matchs de lycée et d\'université (NCAA) remplissent parfois des stades de 100 000 places !',
-      takeaway: 'contrairement aux clubs locaux européens, le sport compétitif américain repose largement sur les lycées et universités (NCAA)'
+      badge: 'École vs Club',
+      prompt: 'En Suisse et en Europe, les jeunes jouent surtout en CLUBS LOCAUX. Où la plupart des ados américains pratiquent-ils leur sport de compétition ?',
+      options: ['Équipes de lycée & fac (NCAA)', 'En ligues pros dès 12 ans', 'Seulement aux Jeux Olympiques', 'Les écoles US n\'ont pas de sport'],
+      tip: 'Aux USA, les matchs de High School du vendredi soir et les stades universitaires NCAA remplissent jusqu\'à 100 000 places !',
+      takeaway: 'contrairement aux clubs locaux européens, le sport jeune aux USA s\'organise surtout autour des lycées et universités (NCAA)'
     },
     us03: {
       badge: 'Grandes Finales',
       prompt: 'Comment s\'appelle la célèbre finale annuelle de la NFL (football américain), regardée par plus de 100 millions de personnes chaque février ?',
       options: ['Le Super Bowl', 'Les World Series', 'La Coupe Stanley', 'La Ligue des Champions'],
-      tip: 'Le Super Bowl sacre le champion NFL en un seul match (avec son concert géant à la mi-temps !), et les World Series sacrent le champion MLB.',
-      takeaway: 'le Super Bowl est la grande finale de la NFL, tandis que les World Series couronnent le champion de baseball (MLB)'
+      tip: 'Le Super Bowl est la finale unique de la NFL (avec son célèbre concert de mi-temps !), tandis que la finale de MLB s\'appelle les World Series.',
+      takeaway: 'le Super Bowl est la grande finale de la NFL, tandis que les World Series couronnent le champion de MLB'
     },
     us04: {
       badge: 'Réflexe Rapide',
-      prompt: 'Observe le schéma des 2 systèmes de ligues. Le Panneau 2 (ligue fermée SANS montée ni relégation) représente-t-il le fonctionnement des grandes ligues pro américaines ?',
-      options: ['Oui — Panneau 2 = ligue fermée américaine', 'Non — les ligues US relèguent chaque année'],
-      tip: 'Panneau 1 = pyramide ouverte européenne (montée/descente) ; Panneau 2 = ligue fermée américaine (pas de relégation) !',
-      takeaway: 'les grandes ligues pro américaines sont des ligues fermées sans montée ni relégation, contrairement à la pyramide européenne'
+      prompt: 'Observe les 2 schémas de ligues. Le Panneau 2 (une ligue fermée SANS montée ni descente entre divisions) représente-t-il les grandes ligues US ?',
+      options: ['Oui — Panneau 2 = ligue fermée US', 'Non — les derniers descendent chaque an'],
+      tip: 'Panneau 1 = pyramide ouverte européenne (montée & relégation) ; Panneau 2 = système fermé américain de franchises (sans relégation) !',
+      takeaway: 'les grandes ligues américaines fonctionnent en système fermé sans montée ni relégation, contrairement à la pyramide européenne'
     },
     us05: {
       badge: 'Le Système de la Draft',
-      prompt: 'Comme les ligues américaines ne relèguent pas le dernier, comment LA DRAFT aide-t-elle les équipes en difficulté à redevenir compétitives ?',
-      options: ['L\'équipe qui finit DERNIÈRE choisit en PREMIER parmi les meilleurs jeunes joueurs universitaires !', 'Le champion prend tous les meilleurs jeunes', 'Le dernier est supprimé de la ligue', 'On tire au sort aux dés'],
-      tip: 'Donner le 1er choix de la Draft à l\'équipe la plus faible favorise l\'équilibre des forces d\'une saison à l\'autre !',
-      takeaway: 'grâce à la Draft, les équipes les moins bien classées choisissent en premier les meilleurs jeunes talents pour équilibrer la ligue'
+      prompt: 'Comme les ligues US ne relèguent pas le dernier du classement, comment la DRAFT aide-t-elle les équipes en difficulté à redevenir compétitives ?',
+      options: ['Le dernier choisit les recrues 1er', 'Le champion prend tous les jeunes', 'Le dernier est supprimé à vie', 'On tire les équipes aux dés'],
+      tip: 'Offrir le 1er choix de Draft (ou les meilleures chances à la loterie) à la dernière équipe favorise l\'équilibre — tout le monde peut rebâtir !',
+      takeaway: 'avec la Draft américaine, les équipes les moins bien classées choisissent en premier parmi les jeunes talents'
     },
     us06: {
       badge: 'Playoffs vs Classement',
-      prompt: 'En football européen, finir 1er du classement gagne le titre. Comment la NBA, la NFL, la MLB et la NHL désignent-elles leur champion ?',
-      options: ['Les meilleures équipes se qualifient pour un tournoi final à élimination directe : les PLAYOFFS', 'L\'équipe avec le plus beau stade gagne', 'Le premier buteur de la saison gagne', 'À pile ou face en juin'],
-      tip: 'La saison régulière sert à se qualifier, puis les Playoffs offrent un suspense intense jusqu\'à la grande finale !',
-      takeaway: 'les ligues américaines couronnent leur champion via des Playoffs à élimination directe après la saison régulière'
+      prompt: 'En football européen (ex. Premier League), finir 1er du championnat donne le titre. Comment la NBA, NFL, MLB et NHL désignent-elles leur champion ?',
+      options: ['Tournoi final appelé PLAYOFFS', 'L\'équipe au plus beau stade', 'Le 1er but marqué de la saison', 'Un tirage à pile ou face'],
+      tip: 'La saison régulière sert à se qualifier — ensuite, les Playoffs à élimination directe créent un suspense électrique jusqu\'au titre !',
+      takeaway: 'les ligues pros américaines couronnent leur champion via un tournoi final de Playoffs plutôt que sur le seul classement'
     },
     us07: {
-      badge: 'Plafond Salarial (Salary Cap)',
-      prompt: 'Pourquoi des ligues comme la NFL, la NBA et la NHL imposent-elles un « SALARY CAP » (plafond de dépenses pour les salaires des joueurs) ?',
-      options: ['Empêcher les villes les plus riches d\'acheter toutes les stars et garder des matchs équilibrés', 'Obliger les joueurs à jouer gratuitement', 'Interdire les entraîneurs', 'Rendre les billets hors de prix'],
-      tip: 'Avec la Draft, le Salary Cap permet à des petites villes de rivaliser avec New York ou Los Angeles !',
-      takeaway: 'le plafond salarial (salary cap) limite les dépenses pour éviter que les villes les plus riches n\'achètent toutes les stars'
+      badge: 'Plafond Salarial',
+      prompt: 'Pourquoi des ligues comme la NFL, la NBA et la NHL imposent-elles un « SALARY CAP » (plafond salarial strict par équipe) ?',
+      options: ['Empêche les riches d\'acheter tout', 'Oblige les joueurs à jouer gratis', 'Interdit d\'embaucher des coachs', 'Met les billets à 1 million $'],
+      tip: 'Avec la Draft, le plafond salarial permet à de petites villes (Green Bay, Oklahoma City) de rivaliser avec New York ou Los Angeles !',
+      takeaway: 'un plafond salarial limite la masse salariale totale pour éviter que les clubs les plus riches n\'achètent toutes les stars'
     },
     us08: {
       badge: 'Choisis Deux',
-      prompt: 'Sélectionne DEUX grandes différences entre le sport américain et la culture du football européen.',
-      options: ['Ligues fermées (sans relégation) + Draft et Playoffs', 'Système géant de sport scolaire et universitaire (NCAA, dont la March Madness !)', 'Les équipes américaines ne portent pas de maillots', 'Il n\'y a pas de spectateurs dans les stades US'],
-      tip: 'Ligues fermées + Draft/Playoffs + immense culture universitaire (NCAA) donnent au sport américain une identité unique !',
-      takeaway: 'le sport américain se distingue par ses ligues fermées (Draft et Playoffs) et l\'ampleur du sport scolaire et universitaire (NCAA)'
+      prompt: 'Sélectionne DEUX grandes différences entre la culture sportive américaine et le football européen.',
+      options: ['Ligues fermées (sans relégation) + Draft/Playoffs', 'Immense sport scolaire & universitaire (NCAA)', 'Les équipes US ne portent pas de maillot', 'Il n\'y a aucun spectateur dans les stades'],
+      tip: 'Ligues fermées + Draft/Playoffs + sport universitaire géant (comme la March Madness NCAA !) donnent au sport US son identité unique !',
+      takeaway: 'le sport américain se distingue par ses ligues fermées (Draft et Playoffs) et son immense système scolaire et universitaire NCAA'
     },
     us09: {
-      badge: 'Bourses Sportives (NCAA)',
-      prompt: 'Pourquoi de nombreux jeunes athlètes européens (y compris suisses !) rêvent-ils de jouer en université américaine (NCAA) ?',
-      options: ['Les universités US peuvent offrir des bourses sportives (frais de scolarité) tout en préparant un diplôme et en s\'entraînant comme des pros', 'Les athlètes universitaires n\'ont aucun cours', 'On gagne automatiquement une médaille olympique', 'Toutes les universités US sont gratuites'],
-      tip: 'Les bourses sportives NCAA permettent de combiner études universitaires et infrastructures sportives de très haut niveau !',
-      takeaway: 'les universités américaines peuvent accorder des bourses sportives alliant études supérieures et entraînement de haut niveau'
+      badge: 'Bourses Sportives',
+      prompt: 'Pourquoi des milliers de jeunes athlètes européens (y compris suisses !) rêvent-ils de rejoindre une université NCAA aux États-Unis ?',
+      options: ['Bourse sportive + diplôme & haut niv.', 'Les athlètes ne vont jamais en cours', 'Tous gagnent une médaille olympique', 'La fac est gratuite pour tous aux USA'],
+      tip: 'Les universités américaines coûtent cher : les bourses sportives NCAA aident à financer les études tout en s\'entraînant dans des conditions pro !',
+      takeaway: 'les universités américaines peuvent accorder des bourses sportives pour financer un diplôme tout en s\'entraînant à haut niveau'
     },
     us10: {
-      badge: 'Changer de Ville !',
-      prompt: 'Chose quasi impensable en football européen : une franchise US peut déménager dans une autre ville ! Quelle célèbre équipe NBA vient de Minneapolis (« pays des 10 000 lacs ») avant de partir en Californie ?',
-      options: ['Les Los Angeles Lakers (d\'où leur nom « Lakers » malgré le peu de lacs à Los Angeles !)', 'Les Boston Celtics', 'Les Chicago Bulls', 'Les New York Knicks'],
-      tip: 'Les LA Lakers ont gardé leur nom de Minneapolis, tout comme le Utah Jazz venu de La Nouvelle-Orléans (berceau du jazz) !',
-      takeaway: 'les équipes pro US sont des franchises pouvant déménager — c\'est pourquoi les LA Lakers viennent à l\'origine de Minneapolis'
+      badge: 'Villes qui Changent !',
+      prompt: 'Chose quasi inimaginable en football européen, une franchise US peut DÉMÉNAGER de ville ! Quelle célèbre équipe NBA vient de Minneapolis (« pays des 10 000 lacs ») avant de partir en Californie ?',
+      options: ['Les Los Angeles Lakers', 'Les Boston Celtics', 'Les Chicago Bulls', 'Les New York Knicks'],
+      tip: 'Les LA Lakers ont gardé leur nom de Minneapolis (les lacs !) même si Los Angeles a peu de lacs — tout comme le Utah Jazz venu de La Nouvelle-Orléans !',
+      takeaway: 'les franchises américaines peuvent déménager de ville : les Los Angeles Lakers ont ainsi gardé leur nom issu de Minneapolis'
     },
     us11: {
       badge: 'Piège !',
-      prompt: 'REPÈRE LE PIÈGE : Quelle affirmation sur le fonctionnement du sport aux États-Unis est FAUSSE ?',
-      options: ['Si une équipe NFL ou NBA finit dernière, elle est reléguée en 2e division la saison suivante', 'Les ligues pro américaines sont fermées, sans montée ni relégation', 'La NCAA organise d\'immenses tournois universitaires comme la March Madness', 'La Draft et le Salary Cap visent à maintenir l\'équilibre compétitif'],
-      tip: 'Aucune relégation ! Finir dernier en NFL ou NBA te laisse dans la ligue et t\'offre même un très haut choix à la Draft !',
-      takeaway: 'les équipes NFL et NBA ne sont jamais reléguées en finissant dernières : elles obtiennent de hauts choix à la Draft'
+      prompt: 'REPÈRE LE PIÈGE : Quelle affirmation sur l\'organisation du sport en Amérique est FAUSSE ?',
+      options: ['Finir dernier en NFL/NBA fait descendre', 'Les ligues US sont fermées sans relégation', 'La NCAA organise de grands tournois facs', 'Draft et Salary Cap équilibrent la ligue'],
+      tip: 'Aucune relégation ! Finir dernier en NFL ou NBA te garde dans l\'élite — et t\'offre même un très haut choix à la Draft !',
+      takeaway: 'les équipes NFL et NBA ne sont jamais reléguées en finissant dernières ; elles obtiennent plutôt les premiers choix de Draft'
     },
     us12: {
       badge: 'Piège !',
       prompt: 'REPÈRE LE PIÈGE : Quelle affirmation sur les ligues nord-américaines est FAUSSE ?',
-      options: ['Seules des équipes situées aux États-Unis peuvent jouer en NBA, MLB et NHL', 'Des villes canadiennes (Toronto, Montréal, Vancouver...) jouent en NHL, NBA ou MLB', 'La finale de la MLB (baseball) s\'appelle les World Series', 'Le Softball et le Flag Football figurent tous deux aux JO de Los Angeles 2028'],
-      tip: 'Le Canada est très présent dans ces ligues : Toronto compte les Raptors (NBA), Blue Jays (MLB) et Maple Leafs (NHL) !',
-      takeaway: 'des franchises canadiennes jouent aux côtés des équipes US en NBA, MLB et NHL, et Softball comme Flag Football seront aux JO 2028'
+      options: ['Seules des villes des USA jouent en NBA/NHL', 'Des villes canadiennes jouent en NBA/MLB/NHL', 'La finale de MLB s\'appelle les World Series', 'Softball et Flag Football sont aux JO LA 2028'],
+      tip: 'Le Canada fait pleinement partie des ligues nord-américaines : Toronto a les Raptors (NBA), les Blue Jays (MLB) et les Maple Leafs (NHL) !',
+      takeaway: 'des franchises canadiennes jouent en NBA, MLB et NHL aux côtés des équipes américaines, et Softball comme Flag Football sont aux JO 2028'
     }
   }
 };
