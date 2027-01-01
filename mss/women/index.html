@@ -209,7 +209,7 @@
               Amazing Women in Sport
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,13 +426,13 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -484,7 +484,7 @@
         <!-- Clear Instruction Banner -->
         <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
           <span class="text-xl shrink-0">🎯</span>
-          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
         </div>
 
         <!-- 1. Gated Student Name Box (Starts EMPTY) -->
@@ -574,14 +574,14 @@
           ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
           <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
   <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
       <!-- Compact CDL Header Bar -->
@@ -927,88 +927,108 @@
         const t2 = state.lang === 'fr' ? 'Années 1970' : '1970s';
         const t3 = state.lang === 'fr' ? 'Années 2020' : '2020s';
         return `<svg viewBox="0 0 340 120" class="w-full max-w-[330px] h-auto" aria-label="3-Era Women in Sport Timeline">
-          <line x1="48" y1="54" x2="292" y2="54" stroke="#004587" stroke-width="5" stroke-linecap="round"/>
+          <rect x="8" y="8" width="324" height="104" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+          <line x1="62" y1="50" x2="278" y2="50" stroke="#004587" stroke-width="4.5" stroke-linecap="round"/>
           <!-- Stop 1 -->
-          <circle cx="62" cy="54" r="18" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
-          <text x="62" y="59" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">1</text>
-          <text x="62" y="92" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t1}</text>
+          <circle cx="63" cy="52" r="17" fill="#004587" opacity="0.14"/>
+          <circle cx="62" cy="50" r="17" fill="#FFFFFF" stroke="#004587" stroke-width="2.6"/>
+          <text x="62" y="55" text-anchor="middle" fill="#004587" font-weight="800" font-size="14">1</text>
+          <text x="62" y="90" text-anchor="middle" fill="#004587" font-weight="800" font-size="11">${t1}</text>
           <!-- Stop 2 -->
-          <circle cx="170" cy="54" r="18" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
-          <text x="170" y="59" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">2</text>
-          <text x="170" y="92" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t2}</text>
+          <circle cx="171" cy="52" r="17" fill="#004587" opacity="0.14"/>
+          <circle cx="170" cy="50" r="17" fill="#FFFFFF" stroke="#004587" stroke-width="2.6"/>
+          <text x="170" y="55" text-anchor="middle" fill="#004587" font-weight="800" font-size="14">2</text>
+          <text x="170" y="90" text-anchor="middle" fill="#004587" font-weight="800" font-size="11">${t2}</text>
           <!-- Stop 3 -->
-          <circle cx="278" cy="54" r="18" fill="#FFFFFF" stroke="#004587" stroke-width="3"/>
-          <text x="278" y="59" text-anchor="middle" fill="#004587" font-weight="bold" font-size="14">3</text>
-          <text x="278" y="92" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11">${t3}</text>
+          <circle cx="279" cy="52" r="17" fill="#004587" opacity="0.14"/>
+          <circle cx="278" cy="50" r="17" fill="#FFFFFF" stroke="#004587" stroke-width="2.6"/>
+          <text x="278" y="55" text-anchor="middle" fill="#004587" font-weight="800" font-size="14">3</text>
+          <text x="278" y="90" text-anchor="middle" fill="#004587" font-weight="800" font-size="11">${t3}</text>
         </svg>`;
       }
 
       if (spec.type === 'parity_bars') {
         const wLbl = state.lang === 'fr' ? 'Femmes' : 'Women';
         const mLbl = state.lang === 'fr' ? 'Hommes' : 'Men';
-        return `<svg viewBox="0 0 340 165" class="w-full max-w-[330px] h-auto" aria-label="Olympic Gender Participation Bars">
-          <line x1="28" y1="126" x2="312" y2="126" stroke="#004587" stroke-width="3" stroke-linecap="round"/>
+        return `<svg viewBox="0 0 340 168" class="w-full max-w-[330px] h-auto" aria-label="Olympic Gender Participation Bars">
+          <rect x="8" y="6" width="324" height="156" rx="14" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+          <!-- Subtle Gridlines -->
+          <line x1="28" y1="72" x2="312" y2="72" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <line x1="28" y1="124" x2="312" y2="124" stroke="#004587" stroke-width="2.6" stroke-linecap="round"/>
           <!-- Pair 1: ~2% Women vs ~98% Men -->
-          <rect x="48" y="120" width="24" height="6" rx="2" fill="#EF8162"/>
-          <rect x="76" y="28" width="24" height="98" rx="3" fill="#004587"/>
-          <circle cx="74" cy="146" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="74" y="150" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
+          <rect x="48" y="118" width="24" height="6" rx="2" fill="#EF8162"/>
+          <rect x="76" y="30" width="24" height="94" rx="3" fill="#004587"/>
+          <circle cx="75" cy="146" r="11.5" fill="#004587" opacity="0.14"/>
+          <circle cx="74" cy="144" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="74" y="148.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="11.5">1</text>
           <!-- Pair 2: ~25% Women vs ~75% Men -->
-          <rect x="144" y="98" width="24" height="28" rx="3" fill="#EF8162"/>
-          <rect x="172" y="48" width="24" height="78" rx="3" fill="#004587"/>
-          <circle cx="170" cy="146" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="150" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <rect x="144" y="96" width="24" height="28" rx="3" fill="#EF8162"/>
+          <rect x="172" y="48" width="24" height="76" rx="3" fill="#004587"/>
+          <circle cx="171" cy="146" r="11.5" fill="#004587" opacity="0.14"/>
+          <circle cx="170" cy="144" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="170" y="148.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="11.5">2</text>
           <!-- Pair 3: 50% Women vs 50% Men -->
-          <rect x="240" y="72" width="24" height="54" rx="3" fill="#EF8162"/>
-          <rect x="268" y="72" width="24" height="54" rx="3" fill="#004587"/>
-          <circle cx="266" cy="146" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="266" y="150" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+          <rect x="240" y="72" width="24" height="52" rx="3" fill="#EF8162"/>
+          <rect x="268" y="72" width="24" height="52" rx="3" fill="#004587"/>
+          <circle cx="267" cy="146" r="11.5" fill="#004587" opacity="0.14"/>
+          <circle cx="266" cy="144" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="266" y="148.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="11.5">3</text>
           <!-- Legend -->
-          <rect x="96" y="6" width="10" height="10" rx="2" fill="#EF8162"/>
-          <text x="111" y="15" fill="#475569" font-weight="bold" font-size="10">${wLbl}</text>
-          <rect x="184" y="6" width="10" height="10" rx="2" fill="#004587"/>
-          <text x="199" y="15" fill="#475569" font-weight="bold" font-size="10">${mLbl}</text>
+          <rect x="96" y="13" width="10" height="10" rx="2" fill="#EF8162"/>
+          <text x="111" y="22" fill="#475569" font-weight="800" font-size="10">${wLbl}</text>
+          <rect x="184" y="13" width="10" height="10" rx="2" fill="#004587"/>
+          <text x="199" y="22" fill="#475569" font-weight="800" font-size="10">${mLbl}</text>
         </svg>`;
       }
 
       if (spec.type === 'sport_zones') {
         return `<svg viewBox="0 0 340 124" class="w-full max-w-[330px] h-auto" aria-label="Three Sport Arenas">
           <!-- Arena 1: Running Track Oval -->
-          <rect x="16" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <rect x="30" y="54" width="66" height="40" rx="20" fill="none" stroke="#004587" stroke-width="2.5"/>
-          <rect x="38" y="61" width="50" height="26" rx="13" fill="none" stroke="#004587" stroke-width="1.5" stroke-dasharray="3 2"/>
-          <rect x="45" y="68" width="36" height="12" rx="6" fill="none" stroke="#004587" stroke-width="1.5"/>
-          <circle cx="63" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="63" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <!-- Arena 2: Tennis / Basketball Court -->
-          <rect x="123" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <rect x="139" y="54" width="62" height="40" rx="2" fill="none" stroke="#004587" stroke-width="2.5"/>
-          <line x1="170" y1="54" x2="170" y2="94" stroke="#004587" stroke-width="2.5" stroke-dasharray="3 2"/>
-          <line x1="147" y1="54" x2="147" y2="94" stroke="#004587" stroke-width="1.5"/>
-          <line x1="193" y1="54" x2="193" y2="94" stroke="#004587" stroke-width="1.5"/>
-          <line x1="147" y1="74" x2="193" y2="74" stroke="#004587" stroke-width="1.5"/>
-          <circle cx="170" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="170" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
+          <rect x="17" y="16" width="94" height="96" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="16" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="30" y="54" width="66" height="40" rx="20" fill="#FEF2F2" stroke="#004587" stroke-width="2.2"/>
+          <rect x="38" y="61" width="50" height="26" rx="13" fill="none" stroke="#004587" stroke-width="1.3" stroke-dasharray="3 2"/>
+          <rect x="45" y="68" width="36" height="12" rx="6" fill="#DCFCE7" stroke="#004587" stroke-width="1.3"/>
+          <circle cx="63" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="63" y="37.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">1</text>
+
+          <!-- Arena 2: Tennis / Court -->
+          <rect x="124" y="16" width="94" height="96" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="123" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="139" y="54" width="62" height="40" rx="2" fill="#EFF6FF" stroke="#004587" stroke-width="2.2"/>
+          <line x1="170" y1="54" x2="170" y2="94" stroke="#004587" stroke-width="2.4" stroke-dasharray="3 2"/>
+          <line x1="147" y1="54" x2="147" y2="94" stroke="#004587" stroke-width="1.4"/>
+          <line x1="193" y1="54" x2="193" y2="94" stroke="#004587" stroke-width="1.4"/>
+          <line x1="147" y1="74" x2="193" y2="74" stroke="#004587" stroke-width="1.4"/>
+          <circle cx="170" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="170" y="37.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">2</text>
+
           <!-- Arena 3: Football Pitch -->
-          <rect x="230" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <rect x="246" y="54" width="62" height="40" rx="2" fill="none" stroke="#004587" stroke-width="2.5"/>
-          <line x1="277" y1="54" x2="277" y2="94" stroke="#004587" stroke-width="2"/>
-          <circle cx="277" cy="74" r="7" fill="none" stroke="#004587" stroke-width="2"/>
-          <rect x="246" y="64" width="10" height="20" fill="none" stroke="#004587" stroke-width="1.8"/>
-          <rect x="298" y="64" width="10" height="20" fill="none" stroke="#004587" stroke-width="1.8"/>
-          <circle cx="277" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="277" y="38" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+          <rect x="231" y="16" width="94" height="96" rx="14" fill="#004587" opacity="0.06"/>
+          <rect x="230" y="14" width="94" height="96" rx="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <rect x="246" y="54" width="62" height="40" rx="2" fill="#DCFCE7" stroke="#004587" stroke-width="2.2"/>
+          <line x1="277" y1="54" x2="277" y2="94" stroke="#004587" stroke-width="1.8"/>
+          <circle cx="277" cy="74" r="7" fill="none" stroke="#004587" stroke-width="1.8"/>
+          <rect x="246" y="64" width="10" height="20" fill="none" stroke="#004587" stroke-width="1.6"/>
+          <rect x="298" y="64" width="10" height="20" fill="none" stroke="#004587" stroke-width="1.6"/>
+          <circle cx="277" cy="33" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="277" y="37.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">3</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        const sub = state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE';
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Amazing Women in Sport'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">🏅</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${sub}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Amazing Women in Sport'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • FEMMES DANS LE SPORT' : 'MIDDLE SCHOOL PE • WOMEN IN SPORT';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Amazing Women in Sport'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector Gold Medal & Ribbon Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <path d="M 41 24 L 46 35 M 55 24 L 50 35" stroke="#1EB9DC" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="48" cy="43" r="9.5" fill="#FBBA07" stroke="#FFFFFF" stroke-width="1.6"/>
+          <polygon points="48,37.5 49.7,41.3 53.8,41.8 50.8,44.5 51.6,48.5 48,46.5 44.4,48.5 45.2,44.5 42.2,41.8 46.3,41.3" fill="#004587"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="13.5">${spec.label || 'Amazing Women in Sport'}</text>
         </svg>`;
       }
 
@@ -1224,7 +1244,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1286,7 +1306,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1389,7 +1409,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "🏅 Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = fr ? 'Femmes dans le Sport' : 'Amazing Women in Sport';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1410,11 +1430,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1430,8 +1447,8 @@
       // Diary Sheet Modal static labels
       $('sh-diary-title').textContent = fr ? '🏅 Femmes dans le Sport — Créer ta Fiche Capture d\'Écran' : '🏅 Amazing Women in Sport — Build Your Screenshot Card';
       $('sh-intro-text').innerHTML = fr
-        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
-        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
       $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
       $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
@@ -1443,13 +1460,20 @@
       $('sh-rating-prompt').textContent = fr
         ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
         : 'Tap the emoji that best matches how much this session helped you learn:';
-      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
       $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
 
       // Re-render whichever screen/modal is currently active
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1521,9 +1545,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1643,7 +1667,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1750,54 +1774,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2175,6 +2212,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2206,12 +2289,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2219,25 +2297,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2250,19 +2311,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
@@ -2785,7 +2834,7 @@
       applyLanguage(savedLang);
     }
 
-   state.seenQuestionIds = getStats().seenIds;
+    state.seenQuestionIds = getStats().seenIds;
     checkURLParams();
     renderStartScreen();
   </script>
