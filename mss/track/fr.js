@@ -105,7 +105,7 @@ window.FR_DATA = {
       </ul>
     </div>
 
-    <!-- 2. Pacing, CdL Mile & 1500m -->
+    <!-- 2. Pacing, CDL Mile & 1500m -->
     <div class="bg-white rounded-2xl p-4 sm:p-5 border-2 border-emerald-400/50 shadow-sm">
       <div class="flex items-center gap-3 mb-3">
         <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white text-2xl flex items-center justify-center shrink-0 shadow-sm">⏱️</span>
