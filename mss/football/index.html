@@ -209,7 +209,7 @@
               Football
             </h1>
             <p id="hero-desc" class="text-slate-600 text-sm sm:text-base mt-1.5 mb-0">
-              60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!
+              60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!
             </p>
           </div>
           <div class="flex sm:flex-col items-center justify-center gap-2 sm:gap-0.5 bg-[#f8f9fa] rounded-2xl px-5 py-3.5 border border-slate-200 min-w-[140px] text-center">
@@ -308,7 +308,7 @@
       <div class="cdl-card p-4 space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2 flex-wrap">
-            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 12</span>
+            <span id="hud-counter" class="font-extrabold text-sm sm:text-base text-[#004587] bg-[#f4f7f9] px-3 py-1 rounded-full border border-slate-200">1 / 10</span>
             <span id="hud-run-badge" class="px-2.5 py-1 rounded-full bg-[#004587] text-white font-extrabold text-[11px] uppercase tracking-wider">Run 1</span>
             <span id="hud-redemption-badge" class="hidden px-3 py-1 rounded-full bg-amber-100 text-amber-900 font-extrabold text-xs uppercase tracking-wide">♻️ Redemption (50% pts)</span>
             <span id="hud-topic-badge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-[#1EB9DC]/15 text-[#004587] font-bold text-xs">Lens</span>
@@ -426,13 +426,13 @@
           </div>
           <div class="bg-[#f8f9fa] rounded-2xl p-3.5 border border-slate-200/80">
             <div class="text-[11px] font-bold uppercase text-slate-500">Main Round</div>
-            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/12</div>
+            <div id="res-correct-count" class="font-extrabold text-xl text-[#004587]">0/10</div>
           </div>
         </div>
 
         <!-- Unmistakable Clickable Reflection Diary Callout Banner -->
         <button id="open-diary-sheet-btn" class="animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5">
-          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for PPT)</span>
+          <span id="open-diary-btn-text">📸 CLICK HERE to Create Your Screenshot Card (for itslearning)</span>
         </button>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-3">
@@ -484,7 +484,7 @@
         <!-- Clear Instruction Banner -->
         <div id="sh-intro-banner" class="rounded-xl bg-[#004587]/10 border-2 border-[#004587]/25 px-4 py-3 text-xs sm:text-sm font-bold text-[#004587] flex items-center gap-2.5">
           <span class="text-xl shrink-0">🎯</span>
-          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.</span>
+          <span id="sh-intro-text">Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.</span>
         </div>
 
         <!-- 1. Gated Student Name Box (Starts EMPTY) -->
@@ -574,14 +574,14 @@
           ⚠️ Complete all 5 highlighted boxes above (0 / 5 done) to unlock your Full-Screen Screenshot Card
         </div>
         <div class="flex items-center gap-2.5">
-          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD →</button>
+          <button id="open-fullscreen-card-btn" disabled class="btn-tactile flex-1 py-3.5 px-5 rounded-full bg-slate-200 text-slate-400 font-extrabold text-sm sm:text-base cursor-not-allowed">📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →</button>
           <button id="close-diary-btn" class="btn-tactile shrink-0 px-4 py-3.5 rounded-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs sm:text-sm">Close</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD PPT SCREENSHOT) ==================== -->
+  <!-- ==================== LANDSCAPE 2-COLUMN FULL-SCREEN BREAKDOWN CARD MODAL (FOR IPAD ITSLEARNING JOURNAL SCREENSHOT) ==================== -->
   <div id="fullscreen-card-modal" class="hidden fixed inset-0 z-[60] bg-slate-950/90 backdrop-blur-sm flex items-center justify-center p-2 sm:p-4">
     <div class="w-full max-w-5xl bg-white rounded-2xl overflow-hidden shadow-2xl border-4 border-[#004587] flex flex-col max-h-[94vh] animate-pop">
       <!-- Compact CDL Header Bar -->
@@ -872,7 +872,7 @@
       { id:'ru07', topic:'rules_safety', difficulty:'medium', type:'mcq', badge:'Safety in PE', prompt:'Why are SLIDE TACKLES and STUDS-UP tackles banned in Middle School PE lessons?', options:['High risk of ankle and shin injuries','They make the game too slow','They wear out the football too fast','They are only allowed on grass'], answer:0, tip:'Staying on your feet and playing the ball cleanly keeps everyone safe from nasty collisions and sprains.', takeaway:'avoiding slide tackles and studs-up challenges prevents ankle and shin injuries in PE', svg:null },
       { id:'ru08', topic:'rules_safety', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways to show great FAIR PLAY during a PE football game.', options:['Shake hands after the match','Respect the referee\'s calls','Argue loudly after every foul','Laugh when a teammate misses'], answer:[0,1], tip:'Respecting officials, encouraging teammates, and shaking hands win or lose are core CDL sportsmanship values.', takeaway:'respecting the referee and shaking hands after the game show great fair play', svg:null },
 
-      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Offside Basics', prompt:'In simple middle-school terms, what is the OFFSIDE rule designed to prevent?', options:['Goal-hanging behind the last defender','Passing backwards to your keeper','Dribbling past two midfielders','Taking a quick throw-in'], answer:0, tip:'Offside stops attackers from camping next to the opponent\'s goal waiting for a long kick.', takeaway:'the offside rule prevents attackers from goal-hanging behind the last defender', svg:null },
+      { id:'ru09', topic:'rules_safety', difficulty:'hard', type:'mcq', badge:'Offside Basics', prompt:'What is the OFFSIDE rule designed to prevent?', options:['Goal-hanging behind the last defender','Passing backwards to your keeper','Dribbling past two midfielders','Taking a quick throw-in'], answer:0, tip:'Offside stops attackers from camping next to the opponent\'s goal waiting for a long kick.', takeaway:'the offside rule prevents attackers from goal-hanging behind the last defender', svg:null },
       { id:'ru10', topic:'rules_safety', difficulty:'hard', type:'binary', badge:'Quick Call', prompt:'On a KICK-OFF at the centre spot (Zone 3), can you pass the ball backwards to a teammate?', options:['Yes — any direction','No — forwards only'], answer:0, tip:'Modern football rules allow the kick-off to be played in any direction, including backwards to a teammate.', takeaway:'a kick-off can be passed in any direction, including backwards to a teammate', svg:{ type:'pitch_restarts' } },
       { id:'ru11', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the ball going "OUT OF PLAY" over the sideline is FALSE?', options:['It is out as soon as it touches the line','The WHOLE ball must cross the line','If part touches the line, it is in play','Play restarts with a throw-in'], answer:0, tip:'Classic football rule! If ANY part of the ball is still touching the line, it is IN PLAY. The WHOLE ball must cross!', takeaway:'a football is only out of play when the entire ball crosses over the line', svg:{ type:'pitch_restarts' } },
       { id:'ru12', topic:'rules_safety', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which action is ILLEGAL (a foul) in PE football?', options:['Pushing an opponent from behind','Passing with the inside of foot','Jockeying sideways to defend','Calling for a pass in space'], answer:0, tip:'Pushing, tripping, or holding an opponent is a foul—always play the ball cleanly!', takeaway:'pushing, tripping, or holding an opponent is a foul—always play the ball cleanly', svg:null },
@@ -899,12 +899,12 @@
       { id:'hi03', topic:'history', difficulty:'easy', type:'binary', badge:'Quick Call', prompt:'Has global TV coverage and attendance for the FIFA WOMEN\'S WORLD CUP grown massively in recent years?', options:['Yes — record crowds','No — stopped in 1999'], answer:0, tip:'The Women\'s World Cup now attracts billions of viewers worldwide and inspires millions of young players.', takeaway:'global coverage and crowds for the FIFA Women\'s World Cup have grown to record levels', svg:null },
       { id:'hi04', topic:'history', difficulty:'easy', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO ways football positively impacts local communities and society.', options:['Brings diverse cultures together','Builds friendships & teamwork','Prevents people from meeting','Requires luxury equipment'], answer:[0,1], tip:'Football unites people across languages and cultures, building social health, teamwork, and community pride.', takeaway:'football brings diverse cultures together and builds community friendships and teamwork', svg:null },
 
-      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Origins', prompt:'In which country were the first official modern rules of football written by The Football Association (The FA) in 1863?', options:['England','Brazil','Uruguay','China'], answer:0, tip:'In 1863 in London, The FA wrote the first standardized Laws of the Game, separating football from rugby.', takeaway:'the first official modern rules of football were written in England by The FA in 1863', svg:null },
+      { id:'hi05', topic:'history', difficulty:'medium', type:'mcq', badge:'Origins', prompt:'In which country were the first official modern rules of football written by The Football Association (The FA) in 1863?', options:['England','Brazil','Uruguay','China'], answer:0, tip:'In 1863 in London, The FA wrote the first standardised Laws of the Game, separating football from rugby.', takeaway:'the first official modern rules of football were written in England by The FA in 1863', svg:null },
       { id:'hi06', topic:'history', difficulty:'medium', type:'mcq', badge:'Word Origin', prompt:'Where did the nickname "SOCCER" originally come from in 19th-century Britain?', options:['Short for "Association" Football','Named after woollen socks','Invented in New York in 1990','Short for "Scoring" Goals'], answer:0, tip:'Students shortened "Association Football" to "Assoc" and then "Soccer" to tell it apart from Rugby ("Rugger")!', takeaway:'the word "soccer" came from shortening "Association Football" in 19th-century Britain', svg:null },
       { id:'hi07', topic:'history', difficulty:'medium', type:'mcq', badge:'Inclusive Sport', prompt:'How do athletes in Paralympic BLIND FOOTBALL know where the ball is on the pitch?', options:['Ball has bells inside that rattle','Ball flashes bright neon lights','Players hold hands while running','Ball glows bright neon green'], answer:0, tip:'Blind Football (5-a-side) uses a special ball with bells inside, side boards, and a quiet crowd so players can hear it!', takeaway:'Paralympic Blind Football uses a ball with bells inside so players can locate it by sound', svg:null },
       { id:'hi08', topic:'history', difficulty:'medium', type:'taptwo', badge:'Tap Two', prompt:'Tap TWO inclusive versions of football that help more people participate.', options:['Walking Football (for older adults)','Blind & Amputee Football','Zero-Passing Football','No-Goalkeeper Pro League'], answer:[0,1], tip:'Adapted formats like Walking Football, Blind Football, and Amputee Football open the game to all ages and abilities.', takeaway:'inclusive formats like Walking, Blind, and Amputee Football open the game to everyone', svg:null },
 
-      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Ancient Roots', prompt:'Over 2,000 years ago, an ancient kicking game called CUJU (recognized by FIFA as the earliest form of football) was played in:', options:['China','Australia','Canada','Iceland'], answer:0, tip:'Cuju ("kick ball") was played in ancient China as military fitness training and entertainment!', takeaway:'Cuju, played in ancient China over 2,000 years ago, is the earliest form of football', svg:null },
+      { id:'hi09', topic:'history', difficulty:'hard', type:'mcq', badge:'Ancient Roots', prompt:'Over 2,000 years ago, an ancient kicking game called CUJU (recognised by FIFA as the earliest form of football) was played in:', options:['China','Australia','Canada','Iceland'], answer:0, tip:'Cuju ("kick ball") was played in ancient China as military fitness training and entertainment!', takeaway:'Cuju, played in ancient China over 2,000 years ago, is the earliest form of football', svg:null },
       { id:'hi10', topic:'history', difficulty:'hard', type:'mcq', badge:'World Cup', prompt:'Which country hosted and won the very first FIFA World Cup in 1930?', options:['Uruguay','England','France','Japan'], answer:0, tip:'Uruguay hosted the inaugural 1930 FIFA World Cup in Montevideo and beat Argentina 4–2 in the final.', takeaway:'Uruguay hosted and won the very first FIFA World Cup in 1930', svg:null },
       { id:'hi11', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about the history of football is FALSE?', options:['First FIFA World Cup was in 1998','Modern rules began in England (1863)','Cuju was an ancient game in China','Soccer comes from Association Football'], answer:0, tip:'The first FIFA World Cup was way back in 1930 in Uruguay (France hosted and won in 1998)!', takeaway:'the first FIFA World Cup was held in 1930 in Uruguay, not 1998', svg:null },
       { id:'hi12', topic:'history', difficulty:'hard', type:'trap', badge:'Spot the Trap', prompt:'SPOT THE TRAP: Which statement about Paralympic Blind Football is FALSE?', options:['Crowds cheer loudly during open play','A ball with bells inside is used','Side boards keep the ball in play','Sighted goalkeepers guard the goal'], answer:0, tip:'Spectators must stay SILENT during open play in Blind Football so players can hear the ball and coach guides!', takeaway:'crowds stay silent during open play in Blind Football so players can hear the ball', svg:null }
@@ -928,76 +928,113 @@
 
       if (spec.type === 'pitch_space') {
         const bannerTxt = state.lang === 'fr' ? 'ATTAQUE VERS LA DROITE →' : 'ATTACKING THIS WAY →';
-        return `<svg viewBox="0 0 360 195" class="w-full max-w-[350px] h-auto" aria-label="Moving Into Open Space Diagram">
-          <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.5"/>
-          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="bold" font-size="11" letter-spacing="0.8">${bannerTxt}</text>
-          <rect x="12" y="32" width="336" height="154" rx="10" fill="#16A34A" stroke="#004587" stroke-width="3"/>
-          <line x1="180" y1="32" x2="180" y2="186" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
-          <circle cx="180" cy="109" r="24" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
-          <rect x="12" y="68" width="36" height="82" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
-          <rect x="312" y="68" width="36" height="82" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+        return `<svg viewBox="0 0 360 198" class="w-full max-w-[350px] h-auto" aria-label="Moving Into Open Space Diagram">
+          <rect x="65" y="4" width="230" height="22" rx="11" fill="#FBBA07" stroke="#004587" stroke-width="1.6"/>
+          <text x="180" y="19" text-anchor="middle" fill="#004587" font-weight="800" font-size="11" letter-spacing="0.8">${bannerTxt}</text>
+          <!-- Pitch with subtle mowed stripes -->
+          <rect x="12" y="34" width="336" height="154" rx="12" fill="#16A34A" stroke="#004587" stroke-width="2.8"/>
+          <rect x="68" y="35.5" width="56" height="151" fill="#15803D" opacity="0.32"/>
+          <rect x="180" y="35.5" width="56" height="151" fill="#15803D" opacity="0.32"/>
+          <rect x="292" y="35.5" width="54.5" height="151" rx="10" fill="#15803D" opacity="0.32"/>
+          <!-- Pitch Lines -->
+          <line x1="180" y1="34" x2="180" y2="188" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+          <circle cx="180" cy="111" r="24" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+          <rect x="12" y="70" width="36" height="82" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
+          <rect x="312" y="70" width="36" height="82" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.8"/>
           <!-- Teammate with BALL -->
-          <circle cx="72" cy="112" r="18" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
-          <text x="72" y="116" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="9.5">BALL</text>
-          <circle cx="92" cy="118" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
-          <circle cx="92" cy="118" r="1.8" fill="#0F172A"/>
+          <circle cx="72" cy="114" r="18" fill="#004587" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text x="72" y="118" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="9.5">BALL</text>
+          <circle cx="92" cy="120" r="5.5" fill="#FFFFFF" stroke="#0F172A" stroke-width="1.5"/>
+          <circle cx="92" cy="120" r="1.8" fill="#0F172A"/>
           <!-- Red Defenders (X) -->
-          <circle cx="152" cy="118" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="152" y="123" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <circle cx="188" cy="148" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
-          <text x="188" y="153" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="13">X</text>
-          <!-- Identically styled Spots 1, 2, 3 -->
-          <circle cx="204" cy="118" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="204" y="123" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">1</text>
-          <circle cx="98" cy="144" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="98" y="149" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">2</text>
-          <circle cx="268" cy="58" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
-          <text x="268" y="63" text-anchor="middle" fill="#004587" font-weight="bold" font-size="13">3</text>
+          <circle cx="152" cy="120" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="152" y="125" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+          <circle cx="188" cy="150" r="13" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/>
+          <text x="188" y="155" text-anchor="middle" fill="#FFFFFF" font-weight="800" font-size="13">X</text>
+          <!-- Identically Styled Spoiler-Free Spots 1, 2, 3 -->
+          <circle cx="205" cy="122" r="14" fill="#000000" opacity="0.18"/>
+          <circle cx="204" cy="120" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="204" y="125" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">1</text>
+
+          <circle cx="99" cy="148" r="14" fill="#000000" opacity="0.18"/>
+          <circle cx="98" cy="146" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="98" y="151" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">2</text>
+
+          <circle cx="269" cy="62" r="14" fill="#000000" opacity="0.18"/>
+          <circle cx="268" cy="60" r="14" fill="#FFFFFF" stroke="#004587" stroke-width="2.5"/>
+          <text x="268" y="65" text-anchor="middle" fill="#004587" font-weight="800" font-size="13">3</text>
         </svg>`;
       }
 
       if (spec.type === 'pitch_restarts') {
-        return `<svg viewBox="0 0 340 170" class="w-full max-w-[330px] h-auto" aria-label="Pitch Restart Zones">
-          <rect x="24" y="24" width="292" height="122" rx="4" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
-          <line x1="170" y1="24" x2="170" y2="146" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
-          <circle cx="170" cy="85" r="20" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
-          <rect x="24" y="54" width="34" height="62" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
-          <rect x="282" y="54" width="34" height="62" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.7"/>
-          <line x1="24" y1="24" x2="316" y2="24" stroke="#FBBA07" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="170" cy="14" r="12" fill="#FBBA07" stroke="#004587" stroke-width="2"/>
-          <text x="170" y="18" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <line x1="316" y1="24" x2="316" y2="146" stroke="#1EB9DC" stroke-width="6" stroke-linecap="round"/>
-          <circle cx="326" cy="85" r="12" fill="#1EB9DC" stroke="#004587" stroke-width="2"/>
-          <text x="326" y="89" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">2</text>
-          <circle cx="170" cy="85" r="11" fill="#FFFFFF" stroke="#004587" stroke-width="2"/>
-          <text x="170" y="89" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">3</text>
+        return `<svg viewBox="0 0 360 176" class="w-full max-w-[340px] h-auto" aria-label="Pitch Restart Zones">
+          <rect x="24" y="28" width="296" height="126" rx="8" fill="#16A34A" stroke="#FFFFFF" stroke-width="2.5"/>
+          <rect x="98" y="29.5" width="74" height="123" fill="#15803D" opacity="0.28"/>
+          <rect x="246" y="29.5" width="72.5" height="123" rx="6" fill="#15803D" opacity="0.28"/>
+          <line x1="172" y1="28" x2="172" y2="154" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <circle cx="172" cy="91" r="21" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <rect x="24" y="58" width="34" height="66" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <rect x="286" y="58" width="34" height="66" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.75"/>
+          <!-- Highlighted Sideline (1) & Goal Line (2) -->
+          <line x1="24" y1="28" x2="320" y2="28" stroke="#FBBA07" stroke-width="6" stroke-linecap="round"/>
+          <line x1="320" y1="28" x2="320" y2="154" stroke="#1EB9DC" stroke-width="6" stroke-linecap="round"/>
+          <!-- 3 Identically Styled Spoiler-Free Badges (1, 2, 3) -->
+          <circle cx="173" cy="18" r="12.5" fill="#004587" opacity="0.14"/>
+          <circle cx="172" cy="16" r="12.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="172" y="20.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">1</text>
+
+          <circle cx="337" cy="93" r="12.5" fill="#004587" opacity="0.14"/>
+          <circle cx="336" cy="91" r="12.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="336" y="95.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">2</text>
+
+          <circle cx="173" cy="93" r="12.5" fill="#004587" opacity="0.14"/>
+          <circle cx="172" cy="91" r="12.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="172" y="95.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">3</text>
         </svg>`;
       }
 
       if (spec.type === 'boot_zones') {
-        return `<svg viewBox="0 0 320 148" class="w-full max-w-[300px] h-auto" aria-label="Football Boot Contact Zones">
-          <path d="M 66 28 L 112 28 L 122 64 L 244 82 C 264 86, 268 106, 250 112 L 58 112 C 48 112, 46 98, 50 86 Z" fill="#004587" stroke="#002f5e" stroke-width="3"/>
-          <rect x="64" y="112" width="10" height="8" rx="2" fill="#64748B"/>
-          <rect x="108" y="112" width="10" height="8" rx="2" fill="#64748B"/>
-          <rect x="190" y="112" width="10" height="8" rx="2" fill="#64748B"/>
-          <rect x="234" y="112" width="10" height="8" rx="2" fill="#64748B"/>
-          <ellipse cx="144" cy="90" rx="28" ry="13" fill="#1EB9DC" stroke="#FFFFFF" stroke-width="2"/>
-          <circle cx="144" cy="90" r="11" fill="#FFFFFF"/><text x="144" y="94" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">1</text>
-          <path d="M 134 62 L 206 74" stroke="#FBBA07" stroke-width="10" stroke-linecap="round"/>
-          <circle cx="174" cy="52" r="12" fill="#FBBA07" stroke="#004587" stroke-width="2"/><text x="174" y="56" text-anchor="middle" fill="#004587" font-weight="bold" font-size="12">2</text>
-          <line x1="152" y1="114" x2="152" y2="128" stroke="#E73037" stroke-width="2.5"/>
-          <circle cx="152" cy="133" r="11" fill="#E73037" stroke="#FFFFFF" stroke-width="2"/><text x="152" y="137" text-anchor="middle" fill="#FFFFFF" font-weight="bold" font-size="12">3</text>
+        return `<svg viewBox="0 0 340 156" class="w-full max-w-[320px] h-auto" aria-label="Football Boot Contact Zones">
+          <rect x="8" y="8" width="324" height="140" rx="14" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>
+          <!-- Boot Silhouette -->
+          <path d="M 74 30 L 122 30 L 132 66 L 254 84 C 274 88, 278 108, 260 114 L 66 114 C 56 114, 54 100, 58 88 Z" fill="#004587" stroke="#002f5e" stroke-width="2.8"/>
+          <!-- Studs -->
+          <rect x="72" y="114" width="10" height="8" rx="2" fill="#64748B"/>
+          <rect x="116" y="114" width="10" height="8" rx="2" fill="#64748B"/>
+          <rect x="198" y="114" width="10" height="8" rx="2" fill="#64748B"/>
+          <rect x="242" y="114" width="10" height="8" rx="2" fill="#64748B"/>
+          <!-- Zone 1: Inside of Foot -->
+          <ellipse cx="152" cy="92" rx="28" ry="13" fill="#1EB9DC" stroke="#FFFFFF" stroke-width="2"/>
+          <circle cx="152" cy="92" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.2"/>
+          <text x="152" y="96" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">1</text>
+          <!-- Zone 2: Laces / Instep -->
+          <path d="M 142 64 L 214 76" stroke="#FBBA07" stroke-width="9" stroke-linecap="round"/>
+          <circle cx="182" cy="52" r="12" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="182" y="56.5" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">2</text>
+          <!-- Zone 3: Sole -->
+          <line x1="160" y1="116" x2="160" y2="124" stroke="#004587" stroke-width="2"/>
+          <circle cx="160" cy="134" r="11.5" fill="#FFFFFF" stroke="#004587" stroke-width="2.4"/>
+          <text x="160" y="138" text-anchor="middle" fill="#004587" font-weight="800" font-size="12">3</text>
         </svg>`;
       }
 
       if (spec.type === 'focus_card') {
-        const sub = state.lang === 'fr' ? 'EPS COLLÈGE' : 'MIDDLE SCHOOL PE';
-        return `<svg viewBox="0 0 320 74" class="w-full max-w-[300px] h-auto" aria-label="${spec.label || 'Football Focus'}">
-          <rect x="10" y="10" width="300" height="54" rx="14" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="2"/>
-          <circle cx="46" cy="37" r="16" fill="#004587"/>
-          <text x="46" y="43" text-anchor="middle" fill="#FBBA07" font-weight="bold" font-size="15">⚽</text>
-          <text x="78" y="32" fill="#64748B" font-weight="bold" font-size="9.5">${sub}</text>
-          <text x="78" y="49" fill="#004587" font-weight="bold" font-size="13">${spec.label || 'Football'}</text>
+        const sub = state.lang === 'fr' ? 'EPS COLLÈGE • FOOTBALL' : 'MIDDLE SCHOOL PE • FOOTBALL';
+        return `<svg viewBox="0 0 340 78" class="w-full max-w-[320px] h-auto" aria-label="${spec.label || 'Football'}">
+          <rect x="6" y="6" width="328" height="66" rx="16" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+          <rect x="6" y="6" width="10" height="66" rx="5" fill="#004587"/>
+          <!-- Custom Vector Football Emblem -->
+          <circle cx="48" cy="39" r="19" fill="#004587"/>
+          <circle cx="48" cy="39" r="12" fill="#FFFFFF" stroke="#1EB9DC" stroke-width="1.5"/>
+          <polygon points="48,33 53,37 51,43 45,43 43,37" fill="#004587"/>
+          <line x1="48" y1="33" x2="48" y2="27" stroke="#004587" stroke-width="1.3"/>
+          <line x1="53" y1="37" x2="59" y2="35" stroke="#004587" stroke-width="1.3"/>
+          <line x1="51" y1="43" x2="55" y2="48" stroke="#004587" stroke-width="1.3"/>
+          <line x1="45" y1="43" x2="41" y2="48" stroke="#004587" stroke-width="1.3"/>
+          <line x1="43" y1="37" x2="37" y2="35" stroke="#004587" stroke-width="1.3"/>
+          <!-- Clean Typography -->
+          <text x="80" y="33" fill="#64748B" font-weight="700" font-size="9.5" letter-spacing="0.6">${sub}</text>
+          <text x="80" y="51" fill="#004587" font-weight="800" font-size="13.5">${spec.label || 'Football'}</text>
         </svg>`;
       }
 
@@ -1213,7 +1250,7 @@
       { value: 2, emoji: '😕', en: 'A little', fr: 'Un peu' },
       { value: 3, emoji: '😐', en: 'Okay', fr: 'Moyen' },
       { value: 4, emoji: '🙂', en: 'Helpful', fr: 'Utile' },
-      { value: 5, emoji: '🤩', en: 'Learned loads!', fr: 'Beaucoup appris !' }
+      { value: 5, emoji: '🤩', en: 'It really helped!', fr: 'Ça m\'a vraiment aidé !' }
     ];
 
     const CONFIDENCE_CHANGE_OPTIONS = [
@@ -1275,7 +1312,7 @@
       streak: 0,
       maxStreak: 0,
       correctCount: 0,
-      totalMain: 12,
+      totalMain: 10,
       topicStats: {},
       answered: false,
       lastSelection: null,
@@ -1378,7 +1415,7 @@
       // Start Screen
       $('hero-badge').textContent = tUI('heroBadge', "⚽ Coach's Corner • Adaptive 2-Run Session");
       $('hero-title').textContent = 'Football';
-      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses. Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint!');
+      $('hero-desc').textContent = tUI('heroDesc', '60 Middle School PE questions across 5 lenses (10 questions per run — 2 from each lens). Complete BOTH Run 1 and Run 2 to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal!');
       $('lbl-your-rank').textContent = tUI('yourRank', 'Your Rank');
       $('lbl-highscore').textContent = tUI('highScore', 'High Score');
       $('lbl-beststreak').textContent = tUI('bestStreak', 'Best Streak');
@@ -1399,11 +1436,8 @@
       $('taptwo-helper-text').textContent = tUI('taptwoHelper', 'Select TWO answers — auto-submits on your 2nd tap!');
       $('next-q-btn').textContent = tUI('nextBtn', 'Next →');
 
-      // Results Screen static labels
-      $('coach-rec-title').textContent = tUI('readyRun2Title', 'Ready for Run 2!');
-      $('coach-rec-text').textContent = tUI('readyRun2Text', 'Great first run! Take on a second set of fresh questions to build your score and unlock your full Reflection Diary.');
-      $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-      $('open-diary-btn-text').textContent = tUI('openDiaryBtn', '📸 CLICK HERE to Open Your Reflection Diary Sheet (Screenshot or Print)');
+      // Results Screen static labels (gated cleanly via updateDiaryUnlockButton)
+      updateDiaryUnlockButton();
       $('play-again-btn').textContent = tUI('playAgainBtn', '🔄 Play Another Run');
       $('sideline-scout-btn').textContent = tUI('sidelineScoutBtn', '👀 20s Sideline Scout');
       $('res-open-ref-text').textContent = tUI('reviewPlaybookBtn', '📖 Click to Review the Quick Reference Playbook');
@@ -1419,8 +1453,8 @@
       // Diary Sheet Modal static labels
       $('sh-diary-title').textContent = fr ? '⚽ Football — Créer ta Fiche Capture d\'Écran' : '⚽ Football — Build Your Screenshot Card';
       $('sh-intro-text').innerHTML = fr
-        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour PowerPoint.'
-        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for PowerPoint.';
+        ? 'Complète les <strong>5 encadrés ci-dessous</strong> (ils passent au vert au fur et à mesure !) pour débloquer ta <strong>Fiche Capture d\'Écran</strong> pour ton journal itslearning.'
+        : 'Fill in all <strong>5 highlighted boxes</strong> below (they turn green as you go!) to unlock your <strong>Full-Screen Screenshot Card</strong> for your itslearning journal.';
       $('sh-name-label').textContent = fr ? '👤 1. Ton Prénom et Nom' : '👤 1. Your Name';
       $('sh-time-label').textContent = fr ? '⏱️ 2. Mon choix de chrono' : '⏱️ 2. My Time Choice';
       $('sh-time-reflection').placeholder = tUI('timeChoicePlaceholder', 'Type why you chose this timer based on your confidence (e.g. I felt fairly confident so 40s gave me time to read carefully)...');
@@ -1432,13 +1466,20 @@
       $('sh-rating-prompt').textContent = fr
         ? 'Clique sur l\'émoji qui correspond le mieux à ce que tu as appris :'
         : 'Tap the emoji that best matches how much this session helped you learn:';
-      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN (POUR PPT) →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD →';
+      $('open-fullscreen-card-btn').textContent = fr ? '📸 OUVRIR LA FICHE PLEIN ÉCRAN →' : '📸 OPEN FULL-SCREEN SCREENSHOT CARD (FOR ITSLEARNING) →';
       $('close-diary-btn').textContent = tUI('closeBtn', 'Close');
 
       // Re-render whichever screen/modal is currently active
       renderStartScreen();
       if (!screens.quiz.classList.contains('hidden')) {
         refreshActiveQuestionLanguage();
+      }
+      if (!screens.results.classList.contains('hidden')) {
+        const latestRun = state.sessionRuns[state.sessionRuns.length - 1];
+        if (latestRun) {
+          $('res-run-subtitle').textContent = `${tUI('runLabel', 'Run')} ${latestRun.runNumber} ${fr ? '— Score Final' : 'Final Score'}`;
+        }
+        renderResultsBreakdown();
       }
       if (!$('diary-modal').classList.contains('hidden')) {
         openDiarySheet(true);
@@ -1509,9 +1550,9 @@
     }
 
     function getRank(sc) {
-      if (sc >= 16000) return { name: 'Legend', icon: '🏆' };
-      if (sc >= 11000) return { name: 'Captain', icon: '🥇' };
-      if (sc >= 6000)  return { name: 'Playmaker', icon: '🥈' };
+      if (sc >= 13500) return { name: 'Legend', icon: '🏆' };
+      if (sc >= 9000)  return { name: 'Captain', icon: '🥇' };
+      if (sc >= 5000)  return { name: 'Playmaker', icon: '🥈' };
       return { name: 'Rookie', icon: '🌱' };
     }
 
@@ -1631,7 +1672,7 @@
         startBtn.className = 'btn-tactile w-full py-4 rounded-full bg-[#004587] hover:bg-[#1EB9DC] text-white font-extrabold text-base sm:text-lg tracking-wide shadow-lg shadow-[#004587]/20 flex items-center justify-center gap-2.5';
         startArrow.className = 'text-[#FBBA07] text-xl';
         const runPrefix = tUI('startRunPrefix', 'START RUN');
-        const qLabel = tUI('questionsLabel', '12 QUESTIONS');
+        const qLabel = tUI('questionsLabel', '10 QUESTIONS');
         $('start-btn-label').textContent = `${runPrefix} ${nextRunNum} — ${qLabel}`;
       }
 
@@ -1738,54 +1779,67 @@
     // =========================================================================
     // 8. SILENT ADAPTIVE MULTI-RUN QUIZ ENGINE + SINGLE-LENS POOL PADDING
     // =========================================================================
-    function buildQuestionBatch(targetDiff, rng) {
-      const basePool = state.selectedTopic === 'all'
-        ? QUESTIONS.slice()
-        : QUESTIONS.filter(q => q.topic === state.selectedTopic);
+    function pickFromPool(pool, count, diffOrder, rng) {
+      const chosen = [];
+      const chosenIds = new Set();
 
+      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
+      diffOrder.forEach(d => {
+        if (chosen.length >= count) return;
+        const candidates = seededShuffle(
+          pool.filter(q => q.difficulty === d && !chosenIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
+          rng
+        );
+        for (const q of candidates) {
+          if (chosen.length >= count) break;
+          chosen.push(q);
+          chosenIds.add(q.id);
+        }
+      });
+
+      // Pass 2: if pool exhausted, reset this pool's seen IDs to start a fresh cycle
+      if (chosen.length < count) {
+        const poolIds = new Set(pool.map(q => q.id));
+        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
+        saveSeenIds();
+        diffOrder.forEach(d => {
+          if (chosen.length >= count) return;
+          const candidates = seededShuffle(
+            pool.filter(q => q.difficulty === d && !chosenIds.has(q.id)),
+            rng
+          );
+          for (const q of candidates) {
+            if (chosen.length >= count) break;
+            chosen.push(q);
+            chosenIds.add(q.id);
+          }
+        });
+      }
+
+      return chosen;
+    }
+
+    function buildQuestionBatch(targetDiff, rng) {
       const diffOrder = targetDiff === 'hard'
         ? ['hard', 'medium', 'easy']
         : targetDiff === 'easy'
           ? ['easy', 'medium', 'hard']
           : ['medium', 'easy', 'hard'];
 
-      const picked = [];
-      const pickedIds = new Set();
-
-      // Pass 1: prioritise unseen questions in target -> adjacent difficulty order
-      diffOrder.forEach(d => {
-        if (picked.length >= 12) return;
-        const candidates = seededShuffle(
-          basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id) && !state.seenQuestionIds.includes(q.id)),
-          rng
-        );
-        for (const q of candidates) {
-          if (picked.length >= 12) break;
-          picked.push(q);
-          pickedIds.add(q.id);
-        }
-      });
-
-      // Pass 2: if still < 12, this pool is exhausted — clear its seen IDs to start a fresh cycle
-      if (picked.length < 12) {
-        const poolIds = new Set(basePool.map(q => q.id));
-        state.seenQuestionIds = state.seenQuestionIds.filter(id => !poolIds.has(id));
-        saveSeenIds();
-        diffOrder.forEach(d => {
-          if (picked.length >= 12) return;
-          const candidates = seededShuffle(
-            basePool.filter(q => q.difficulty === d && !pickedIds.has(q.id)),
-            rng
-          );
-          for (const q of candidates) {
-            if (picked.length >= 12) break;
-            picked.push(q);
-            pickedIds.add(q.id);
-          }
+      // All 5 Lenses: 10 questions total — exactly 2 from each lens
+      if (state.selectedTopic === 'all') {
+        const lensKeys = TOPIC_META.filter(t => t.key !== 'all').map(t => t.key);
+        const picked = [];
+        lensKeys.forEach(lensKey => {
+          const lensPool = QUESTIONS.filter(q => q.topic === lensKey);
+          picked.push(...pickFromPool(lensPool, 2, diffOrder, rng));
         });
+        return seededShuffle(picked, rng);
       }
 
-      return seededShuffle(picked, rng);
+      // Single Lens: 10 questions from the chosen lens
+      const basePool = QUESTIONS.filter(q => q.topic === state.selectedTopic);
+      return seededShuffle(pickFromPool(basePool, 10, diffOrder, rng), rng);
     }
 
     function startQuiz(reuseSeed = false, forcedDifficulty = null) {
@@ -2163,6 +2217,52 @@
     // =========================================================================
     // 9. RESULTS, GATED REFLECTION DIARY SHEET, FULL-SCREEN CARD, RUN 3+, SCOUT
     // =========================================================================
+    function updateDiaryUnlockButton() {
+      const recCard = $('coach-rec-card');
+      const diaryBtn = $('open-diary-sheet-btn');
+      const diaryBtnText = $('open-diary-btn-text');
+      if (state.sessionRuns.length < 2) {
+        recCard.classList.remove('hidden');
+        $('coach-rec-title').textContent = tUI('readyRun2Title', 'Run 1 Done — Complete Run 2 to Finish the Task!');
+        $('coach-rec-text').textContent = tUI(
+          'readyRun2Text',
+          'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for your itslearning journal.'
+        );
+        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
+
+        diaryBtn.disabled = true;
+        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'lockedDiaryBtn',
+          '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for itslearning)'
+        );
+      } else {
+        recCard.classList.add('hidden');
+        diaryBtn.disabled = false;
+        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
+        diaryBtnText.textContent = tUI(
+          'openDiaryBtn',
+          '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for itslearning)'
+        );
+      }
+    }
+
+    function renderResultsBreakdown() {
+      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
+        const p = Math.round((d.correct / d.total) * 100);
+        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
+        return `<div>
+          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
+            <span class="text-slate-700">${getTopicShortName(k)}</span>
+            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
+            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
     function finishQuiz() {
       clearInterval(state.timerInterval);
       SFX.fanfare();
@@ -2194,12 +2294,7 @@
       $('res-correct-count').textContent = `${state.correctCount}/${state.totalMain}`;
 
       // Silent Adaptive Logic for Run 2 + Require 2 Runs to unlock Screenshot Card
-      const recCard = $('coach-rec-card');
-      const diaryBtn = $('open-diary-sheet-btn');
-      const diaryBtnText = $('open-diary-btn-text');
-      const fr = isFR();
       if (state.sessionRuns.length < 2) {
-        recCard.classList.remove('hidden');
         if (acc >= 80) {
           state.recommendedNextDiff = 'hard';
         } else if (acc >= 50) {
@@ -2207,25 +2302,8 @@
         } else {
           state.recommendedNextDiff = 'easy';
         }
-        $('coach-rec-title').textContent = fr ? 'Manche 1 terminée — Fais la Manche 2 pour finir !' : 'Run 1 Done — Complete Run 2 to Finish the Task!';
-        $('coach-rec-text').textContent = fr
-          ? 'Tu dois terminer 2 manches pour compléter l\'activité et débloquer ta Fiche Capture d\'Écran pour PowerPoint.'
-          : 'You need to complete 2 runs to finish the task and unlock your Full-Screen Screenshot Card for PowerPoint.';
-        $('coach-rec-btn').textContent = tUI('startRun2Btn', 'Start Run 2 →');
-
-        diaryBtn.disabled = true;
-        diaryBtn.className = 'btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-slate-100 text-slate-400 font-extrabold text-sm sm:text-base border-2 border-slate-200 cursor-not-allowed flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '🔒 Termine la Manche 2 pour débloquer ta Fiche Capture d\'Écran'
-          : '🔒 Complete Run 2 First to Unlock Your Screenshot Card (for PPT)';
-      } else {
-        recCard.classList.add('hidden');
-        diaryBtn.disabled = false;
-        diaryBtn.className = 'animate-soft-pulse btn-tactile w-full mb-4 py-4 px-5 rounded-2xl bg-[#FBBA07] hover:bg-amber-400 text-[#004587] font-extrabold text-sm sm:text-base shadow-md border-2 border-amber-400 flex items-center justify-center gap-2.5';
-        diaryBtnText.textContent = fr
-          ? '📸 DERNIÈRE ÉTAPE : Complète 5 encadrés → Obtiens ta Capture d\'Écran (PPT)'
-          : '📸 FINAL STEP: Fill in 5 Quick Boxes → Get Your Screenshot Card (for PPT)';
       }
+      updateDiaryUnlockButton();
 
       const cb = $('res-challenge-banner');
       if (state.challengeTarget !== null) {
@@ -2238,19 +2316,7 @@
         cb.classList.add('hidden');
       }
 
-      $('res-topic-breakdown').innerHTML = Object.entries(state.topicStats).map(([k, d]) => {
-        const p = Math.round((d.correct / d.total) * 100);
-        const c = p >= 80 ? 'bg-emerald-500' : p >= 50 ? 'bg-[#FBBA07]' : 'bg-[#E73037]';
-        return `<div>
-          <div class="flex justify-between text-xs sm:text-sm font-bold mb-1">
-            <span class="text-slate-700">${getTopicShortName(k)}</span>
-            <span class="text-[#004587]">${d.correct}/${d.total} (${p}%)</span>
-          </div>
-          <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden">
-            <div class="h-full ${c} rounded-full transition-all duration-500" style="width:${p}%"></div>
-          </div>
-        </div>`;
-      }).join('');
+      renderResultsBreakdown();
 
       showScreen('results');
     }
