@@ -146,7 +146,7 @@ window.FR_DATA = {
       </div>
       <ul class="space-y-1.5 text-xs sm:text-sm text-slate-700 m-0 pl-1 list-none">
         <li>• <strong>Sécurité Lancer :</strong> Lancer UNIQUEMENT au signal du prof ; attendre derrière la ligne de sécurité ; ramasser UNIQUEMENT tous ensemble au sifflet ; toujours <strong>rapporter les balles à la main</strong> (jamais les relancer !).</li>
-        <li>• <strong>Règles &amp; Mesures :</strong> Arrivée sprint = passage du <strong>torse</strong> ; Longueur = 0,00 m sur la trace la plus proche jusqu'au bord avant de la planche (côté sable) ; ratisser entre les sauts ; regarder des deux côtés pour traverser une piste.</li>
+        <li>• <strong>Règles &amp; Mesures :</strong> Arrivée sprint = passage du <strong>torse</strong> ; Longueur (Sports Day) = mesurée depuis l'endroit où le pied quitte le sol dans la zone d'appel (bord arrière si derrière ; devant = essai nul) jusqu'à la trace la plus proche ; ratisser entre les sauts ; regarder des deux côtés pour traverser une piste.</li>
       </ul>
     </div>
 
